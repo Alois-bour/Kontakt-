@@ -44,7 +44,13 @@ export interface Realisation {
 
 /** Seules réalisations autorisées. `null` = information à confirmer par Kontaktcom. */
 export const realisations: Realisation[] = [
-  { nom: 'Optimise Patrimoine', url: null, activite: null, prestation: null },
+  {
+    // Activité : www.optimisepatrimoine.fr. Le site ne mentionne pas Kontaktcom : prestation à confirmer.
+    nom: 'Optimise Patrimoine',
+    url: 'https://www.optimisepatrimoine.fr/',
+    activite: 'Cabinet de conseil en gestion de patrimoine, dans le secteur de Metz.',
+    prestation: null,
+  },
   {
     // Activité : www.bouillon-rousselet.fr. Le site ne mentionne pas Kontaktcom : prestation à confirmer.
     nom: 'Le Bouillon Rousselet',

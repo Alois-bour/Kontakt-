@@ -28,7 +28,7 @@ export const entreprise: Record<
   siret: null,
   directeurPublication: 'Aloïs Bour',
   email: null,
-  telephone: null,
+  telephone: '06 78 81 39 36',
   hebergeur: 'o2switch, 222 boulevard Gustave Flaubert, 63000 Clermont-Ferrand, 04 44 44 60 40',
   dureeConservation: null,
 };

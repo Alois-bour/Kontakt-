@@ -3,6 +3,7 @@
 Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
 
 - **Objectif principal** : obtenir des demandes de devis.
+- **Offres** : sites internet (avec création de logo et rédaction de textes si besoin) et logiciels métier.
 - **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
 - **Langue** : français uniquement (`lang="fr"`), vouvoiement.
 - **Style** : moderne et tech. Design plat sans ombre ni dégradé, marine `#0F172A` et bleu `#0369A1`, police Plus Jakarta Sans, animations discrètes. Valeurs dans `src/styles/global.css`.
@@ -11,6 +12,7 @@ Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
 
 - Aucun avis client, chiffre, référence, logo, label, prix ou délai qui n'a pas été fourni par Kontaktcom.
 - Seules réalisations autorisées : Optimise Patrimoine, Le Bouillon Rousselet, Ouvran (ouvran.fr).
+- La page s'intitule « Dernières réalisations » : c'est une sélection, pas une liste complète.
 - Ne décrire une réalisation (prestation, fonctionnalités, résultats) qu'avec des faits confirmés par Kontaktcom.
 - Information manquante : écrire `[À COMPLÉTER : …]` et la signaler dans la pull request. Ne jamais la deviner, surtout dans les pages légales.
 - Aucun `[À COMPLÉTER]` ne doit rester à la mise en ligne.
@@ -22,7 +24,7 @@ Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
 | Accueil | `/` |
 | Sites internet | `/sites-internet/` |
 | Logiciels métier | `/logiciels-metier/` |
-| Réalisations | `/realisations/` |
+| Dernières réalisations | `/realisations/` |
 | Devis | `/devis/` |
 | Mentions légales | `/mentions-legales/` |
 | Confidentialité | `/confidentialite/` |

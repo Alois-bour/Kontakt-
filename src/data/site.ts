@@ -3,7 +3,7 @@ export const nom = 'Kontaktcom';
 export const navigation = [
   { href: '/sites-internet/', label: 'Sites internet' },
   { href: '/logiciels-metier/', label: 'Logiciels métier' },
-  { href: '/realisations/', label: 'Réalisations' },
+  { href: '/realisations/', label: 'Dernières réalisations' },
 ];
 
 /**
@@ -59,10 +59,10 @@ export const realisations: Realisation[] = [
     prestation: 'Création du site internet, du logo et des textes. Le site présente le restaurant et sa carte, avec un accès à la réservation.',
   },
   {
-    // Source : www.ouvran.fr (accueil et mentions légales, « Création, développement : KONTAKTCOM »).
+    // Source : www.ouvran.fr (accueil et mentions légales, « Création, développement : KONTAKTCOM »). Logo et textes confirmés par Kontaktcom.
     nom: 'Ouvran',
     url: 'https://www.ouvran.fr/',
     activite: 'Portes, fenêtres et menuiserie pour l’habitat et l’industrie, en Lorraine.',
-    prestation: 'Création et développement du site internet, avec un espace pour les particuliers et un espace pour les professionnels.',
+    prestation: 'Création du site internet, du logo et des textes. Le site comprend un espace pour les particuliers et un espace pour les professionnels.',
   },
 ];

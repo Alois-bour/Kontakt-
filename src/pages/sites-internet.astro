@@ -25,7 +25,7 @@ const etapes = [
 ];
 const questions = [
   { q: 'Combien coûte un site internet ?', r: 'Le prix dépend du nombre de pages, des fonctionnalités et des contenus à produire. Le devis précise ce qui est compris pour votre projet.' },
-  { q: 'Faut-il avoir préparé les textes et les photos ?', r: 'Non, vous pouvez faire votre demande avant. Indiquez simplement ce dont vous disposez déjà, pour en tenir compte dans le devis.' },
+  { q: 'Faut-il avoir préparé les textes et les photos ?', r: 'Non. Kontaktcom peut rédiger les textes et créer le logo. Indiquez dans votre demande ce dont vous disposez déjà, photos comprises, pour en tenir compte dans le devis.' },
   { q: 'Un site peut-il être relié à un logiciel ?', r: 'Oui, lorsque le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },
   { q: 'Un bon référencement garantit-il la première place sur Google ?', r: 'Non. Un site bien construit aide les moteurs de recherche à le comprendre, mais personne ne peut garantir une position.' },
 ];
@@ -38,6 +38,13 @@ const questions = [
     <h2>À quoi doit servir votre site ?</h2>
     <ul class="lignes">{besoins.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
+  <section class="section complement"><div class="cadre duo">
+    <h2>Le logo et les textes aussi</h2>
+    <ul class="lignes">
+      <li><h3>Logo</h3><p>Kontaktcom peut créer votre logo, pour que le site et votre identité soient cohérents.</p></li>
+      <li><h3>Textes</h3><p>Kontaktcom peut rédiger les textes à partir de ce que vous nous dites de votre activité.</p></li>
+    </ul>
+  </div></section>
   <Etapes titre="Le déroulement d’un projet" etapes={etapes} />
   <section class="section"><div class="cadre">
     <h2>Ce à quoi nous faisons attention</h2>
@@ -48,6 +55,7 @@ const questions = [
 </Base>
 <style>
   .bas { padding-top: 2rem; }
+  .complement { padding-top: 0; }
   .blanc { background: var(--surface); }
   .soin { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.5rem 4rem; margin-top: 3rem; }
   .soin p { margin-top: 0.5rem; color: var(--texte-2); }

@@ -36,7 +36,8 @@ Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent
 - Astro en génération statique, TypeScript strict, CSS natif avec variables.
 - JavaScript côté client seulement si nécessaire. Pas de framework d'interface ni de nouvelle dépendance sans justification.
 - Polices hébergées localement, images optimisées avec `astro:assets`.
-- Aucun secret dans le dépôt.
+- Hébergement o2switch, domaine `https://kontaktcom.fr`. Le formulaire de devis passe par `public/devis.php` ; ses adresses e-mail sont réglées sur le serveur (voir README).
+- Aucun secret dans le dépôt, qui est public.
 
 ## Qualité attendue
 

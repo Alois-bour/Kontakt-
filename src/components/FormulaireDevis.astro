@@ -1,5 +1,4 @@
 ---
-const envoi = import.meta.env.PUBLIC_DEVIS_ENDPOINT || undefined;
 const projets = [
   ['site', 'Un site internet'],
   ['logiciel', 'Un logiciel métier'],
@@ -8,10 +7,7 @@ const projets = [
 ];
 const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Association', 'Collectivité', 'Autre'];
 ---
-<form method="post" action={envoi} data-envoi-inactif={envoi ? undefined : ''}>
-  {!envoi && (
-    <p class="info"><mark>[À COMPLÉTER : adresse de réception des demandes]</mark> L’envoi du formulaire n’est pas encore activé.</p>
-  )}
+<form method="post" action="/devis.php">
   <p>Les champs sont obligatoires, sauf mention « facultatif ».</p>
 
   <fieldset>
@@ -61,8 +57,13 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
     </div>
   </fieldset>
 
+  <div class="piege" aria-hidden="true">
+    <label for="site_perso">Ne pas remplir ce champ</label>
+    <input id="site_perso" name="site_perso" tabindex="-1" autocomplete="off" />
+  </div>
+
   <p class="aide">Ces informations servent uniquement à traiter votre demande. En savoir plus sur la <a href="/confidentialite/">confidentialité</a>.</p>
-  <button class="bouton" type="submit" disabled={!envoi}>Envoyer la demande</button>
+  <button class="bouton" type="submit">Envoyer la demande</button>
   <p class="statut" role="status" tabindex="-1"></p>
 </form>
 
@@ -109,7 +110,9 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
           body: new FormData(form),
           headers: { Accept: 'application/json' },
         });
-        if (!reponse.ok) throw new Error(String(reponse.status));
+        // Une réponse qui n'est pas du JSON ne vient pas de devis.php : l'envoi n'a pas eu lieu.
+        const traitee = reponse.headers.get('Content-Type')?.includes('application/json');
+        if (!reponse.ok || !traitee) throw new Error(String(reponse.status));
         form.reset();
         statut.textContent = 'Votre demande a bien été envoyée. Merci.';
       } catch {
@@ -142,8 +145,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   .erreur { color: var(--erreur); font-weight: 560; }
   .erreur:not(:empty) { margin-top: 0.4rem; }
   .statut { font-weight: 600; }
-  .info { padding: 1rem; background: var(--fond); border-radius: var(--rayon); }
-  mark { background: #ffe3a3; color: #3a2a00; padding: 0.05em 0.3em; }
+  .piege { display: none; }
   .bouton { justify-self: start; }
   .bouton:disabled { background: #e2e8f0; border-color: #e2e8f0; color: var(--texte-2); cursor: not-allowed; }
   @media (min-width: 48rem) { .paire { grid-template-columns: 1fr 1fr; } }

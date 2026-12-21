@@ -1,0 +1,27 @@
+Options -Indexes
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Une seule adresse : https://kontaktcom.fr
+  RewriteCond %{HTTP_HOST} ^www\.kontaktcom\.fr$ [NC]
+  RewriteRule ^ https://kontaktcom.fr%{REQUEST_URI} [L,R=301]
+  RewriteCond %{HTTP_HOST} ^kontaktcom\.fr$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://kontaktcom.fr%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+  # Fichiers dont le nom change à chaque modification
+  <FilesMatch "\.[A-Za-z0-9_-]{8}\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml text/plain
+</IfModule>

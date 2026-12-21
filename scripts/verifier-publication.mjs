@@ -8,8 +8,6 @@ if (!fichiers.length) problemes.push('dist ne contient aucune page');
 for (const fichier of fichiers) {
   const html = await readFile(`dist/${fichier}`, 'utf8');
   for (const m of html.matchAll(/\[À COMPLÉTER[^\]]*\]/g)) problemes.push(`${fichier} : ${m[0]}`);
-  if (html.includes('content="noindex"')) problemes.push(`${fichier} : SITE_URL absente, page non indexable`);
-  if (html.includes('data-envoi-inactif')) problemes.push(`${fichier} : PUBLIC_DEVIS_ENDPOINT absente, formulaire désactivé`);
 }
 
 if (problemes.length) {

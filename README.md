@@ -12,9 +12,21 @@ Site vitrine construit avec Astro. Les règles du projet sont dans [CLAUDE.md](C
 | `npm run build` | Construire le site dans `dist/` |
 | `npm run verifier:publication` | Après la construction, signaler tout ce qui empêche la mise en ligne |
 
-## Avant la mise en ligne
+## Mise en ligne (o2switch, `https://kontaktcom.fr`)
 
-1. Compléter `src/data/site.ts` : informations légales et réalisations.
-2. Définir `SITE_URL` dans l'environnement de construction. Sans elle, les pages sont en `noindex`, sans URL canonique ni sitemap.
-3. Définir `PUBLIC_DEVIS_ENDPOINT` : une adresse HTTPS qui accepte un `POST` de formulaire, répond par un code 2xx en cas de succès et autorise le domaine du site (CORS). Elle doit aussi gérer la protection contre le spam. Sans elle, l'envoi est désactivé.
-4. Lancer `npm run build`, puis `npm run verifier:publication`.
+1. Compléter les informations légales dans `src/data/site.ts`.
+2. Lancer `npm run build`, puis `npm run verifier:publication` : aucune erreur ne doit rester.
+3. Sauvegarder le site actuel, s'il existe, puis envoyer le contenu de `dist/` dans le dossier public du domaine, fichier caché `.htaccess` compris.
+4. Créer le fichier de réglages `kontaktcom-devis.php` **à côté** du dossier public, pas dedans (par exemple `/home/compte/kontaktcom-devis.php` si le site est dans `/home/compte/public_html`) :
+
+   ```php
+   <?php
+   return [
+       'destinataire' => 'adresse qui reçoit les demandes',
+       'expediteur' => 'adresse existante en @kontaktcom.fr',
+   ];
+   ```
+
+5. Envoyer une vraie demande de test depuis le site et vérifier sa réception, courrier indésirable compris.
+
+Le formulaire est traité par `public/devis.php` (PHP 8.1 ou plus). Il ne fonctionne pas avec `npm run dev`, qui n'exécute pas PHP.

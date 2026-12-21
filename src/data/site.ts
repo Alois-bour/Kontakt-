@@ -45,7 +45,13 @@ export interface Realisation {
 /** Seules réalisations autorisées. `null` = information à confirmer par Kontaktcom. */
 export const realisations: Realisation[] = [
   { nom: 'Optimise Patrimoine', url: null, activite: null, prestation: null },
-  { nom: 'Le Bouillon Rousselet', url: null, activite: null, prestation: null },
+  {
+    // Activité : www.bouillon-rousselet.fr. Le site ne mentionne pas Kontaktcom : prestation à confirmer.
+    nom: 'Le Bouillon Rousselet',
+    url: 'https://www.bouillon-rousselet.fr/',
+    activite: 'Restaurant de cuisine française traditionnelle à Nancy.',
+    prestation: null,
+  },
   {
     // Source : www.ouvran.fr (accueil et mentions légales, « Création, développement : KONTAKTCOM »).
     nom: 'Ouvran',

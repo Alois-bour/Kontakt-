@@ -45,18 +45,18 @@ export interface Realisation {
 /** Seules réalisations autorisées. `null` = information à confirmer par Kontaktcom. */
 export const realisations: Realisation[] = [
   {
-    // Activité : www.optimisepatrimoine.fr. Le site ne mentionne pas Kontaktcom : prestation à confirmer.
+    // Activité et contenu : www.optimisepatrimoine.fr. Prestation confirmée par Kontaktcom.
     nom: 'Optimise Patrimoine',
     url: 'https://www.optimisepatrimoine.fr/',
     activite: 'Cabinet de conseil en gestion de patrimoine, dans le secteur de Metz.',
-    prestation: null,
+    prestation: 'Création du site internet, du logo et des textes. Le site présente le cabinet, ses solutions et ses actualités, avec un formulaire de contact.',
   },
   {
-    // Activité : www.bouillon-rousselet.fr. Le site ne mentionne pas Kontaktcom : prestation à confirmer.
+    // Activité et contenu : www.bouillon-rousselet.fr. Prestation confirmée par Kontaktcom.
     nom: 'Le Bouillon Rousselet',
     url: 'https://www.bouillon-rousselet.fr/',
     activite: 'Restaurant de cuisine française traditionnelle à Nancy.',
-    prestation: null,
+    prestation: 'Création du site internet, du logo et des textes. Le site présente le restaurant et sa carte, avec un accès à la réservation.',
   },
   {
     // Source : www.ouvran.fr (accueil et mentions légales, « Création, développement : KONTAKTCOM »).

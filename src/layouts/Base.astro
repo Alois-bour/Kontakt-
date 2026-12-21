@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/plus-jakarta-sans/index.css';
+import '../styles/global.css';
+import police from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import Entete from '../components/Entete.astro';
+import Pied from '../components/Pied.astro';
+import { nom } from '../data/site';
+
+interface Props { titre: string; description: string }
+const { titre, description } = Astro.props;
+const titreComplet = `${titre} | ${nom}`;
+const canonique = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const image = Astro.site && new URL('/og.png', Astro.site).href;
+const organisation = Astro.site && {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: nom,
+  url: Astro.site.href,
+  description: 'Création de sites internet et de logiciels métier',
+};
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8fafc" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={nom} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    {canonique ? (
+      <Fragment>
+        <link rel="canonical" href={canonique} />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta property="og:url" content={canonique} />
+        <meta property="og:image" content={image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Kontaktcom, création de sites internet et de logiciels métier" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Fragment>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    {organisation && Astro.url.pathname === '/' && (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />
+    )}
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <Entete />
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <Pied />
+  </body>
+</html>
+<style>
+  main:focus { outline: none; }
+</style>

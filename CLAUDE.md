@@ -5,7 +5,7 @@ Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
 - **Objectif principal** : obtenir des demandes de devis.
 - **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
 - **Langue** : français uniquement (`lang="fr"`), vouvoiement.
-- **Style** : moderne et tech.
+- **Style** : moderne et tech. Design plat sans ombre ni dégradé, marine `#0F172A` et bleu `#0369A1`, police Plus Jakarta Sans, animations discrètes. Valeurs dans `src/styles/global.css`.
 
 ## Règle absolue : ne rien inventer
 

@@ -1,0 +1,21 @@
+---
+interface Props { titre?: string; texte?: string; href?: string }
+const {
+  titre = 'Parlons de votre projet',
+  texte = 'Décrivez votre besoin en quelques lignes. Même une idée encore floue suffit pour commencer.',
+  href = '/devis/',
+} = Astro.props;
+---
+<section class="nuit section">
+  <div class="cadre">
+    <div>
+      <h2>{titre}</h2>
+      <p class="chapo">{texte}</p>
+    </div>
+    <a class="bouton" href={href}>Demander un devis</a>
+  </div>
+</section>
+<style>
+  .cadre { display: grid; gap: 2rem; justify-items: start; }
+  @media (min-width: 60rem) { .cadre { grid-template-columns: 1fr auto; align-items: end; } }
+</style>

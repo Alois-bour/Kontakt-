@@ -1,0 +1,27 @@
+---
+import Legal from '../layouts/Legal.astro';
+import ACompleter from '../components/ACompleter.astro';
+import { entreprise as e } from '../data/site';
+---
+<Legal titre="Confidentialité" description="Comment Kontaktcom utilise les données envoyées avec le formulaire de devis, et comment exercer vos droits.">
+  <h2>Responsable du traitement</h2>
+  <p><ACompleter valeur={e.raisonSociale} quoi="raison sociale ou nom de l’entrepreneur" />, joignable à l’adresse <ACompleter valeur={e.email} quoi="adresse e-mail de contact" />.</p>
+  <h2>Données collectées</h2>
+  <p>Le formulaire de devis demande votre type de projet, votre profil, la description de votre besoin, votre nom et votre adresse e-mail. Sans ces informations, la demande ne peut pas être traitée.</p>
+  <p>Vous pouvez aussi indiquer votre structure, votre téléphone, un budget et une échéance. Évitez de transmettre des informations sensibles dans la description.</p>
+  <h2>Utilisation</h2>
+  <p>Ces données servent à étudier votre demande, à vous répondre et à établir un devis. Le traitement repose sur les mesures précontractuelles prises à votre demande.</p>
+  <h2>Destinataires</h2>
+  <p>Les données sont destinées à Kontaktcom et aux prestataires techniques nécessaires à l’hébergement du site et à l’acheminement du formulaire :</p>
+  <ul>
+    <li><ACompleter valeur={e.hebergeur} quoi="hébergeur du site" /></li>
+    <li><ACompleter valeur={e.serviceFormulaire} quoi="service d’envoi du formulaire et, s’il y a lieu, transferts hors de l’Union européenne" /></li>
+  </ul>
+  <h2>Durée de conservation</h2>
+  <p><ACompleter valeur={e.dureeConservation} quoi="durée de conservation des demandes" /></p>
+  <h2>Vos droits</h2>
+  <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation de leur traitement ou leur portabilité. Écrivez à l’adresse indiquée en haut de cette page.</p>
+  <p>Vous pouvez également adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+  <h2>Cookies et mesure d’audience</h2>
+  <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience.</p>
+</Legal>

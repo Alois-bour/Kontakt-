@@ -1,0 +1,15 @@
+---
+interface Props { titre: string; texte?: string }
+const { titre, texte } = Astro.props;
+---
+<div class="cadre">
+  <h1>{titre}</h1>
+  {texte && <p class="chapo">{texte}</p>}
+  <slot />
+</div>
+<style>
+  .cadre { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
+  h1 { max-width: 18ch; }
+  .chapo { margin-top: 1.5rem; }
+  .cadre :global(.bouton) { margin-top: 2rem; }
+</style>

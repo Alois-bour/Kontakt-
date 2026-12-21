@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+import Etapes from '../components/Etapes.astro';
+import Questions from '../components/Questions.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+
+const situations = [
+  ['Des tableurs partout', 'Une seule source d’information, avec des accès définis pour chaque personne.'],
+  ['Des saisies en double', 'Une donnée entrée une fois, réutilisée là où elle est nécessaire.'],
+  ['Un suivi difficile', 'L’état de chaque dossier visible sans avoir à demander.'],
+  ['Un logiciel qui ne convient plus', 'Des écrans et un vocabulaire qui correspondent à votre métier.'],
+];
+const outils = ['Suivi de clients et de demandes', 'Planning et interventions', 'Gestion de stock', 'Gestion des adhérents', 'Portail pour vos clients ou usagers', 'Tableaux de bord'];
+const etapes = [
+  { titre: 'Observer', texte: 'Comment vous travaillez aujourd’hui, et ce qui vous fait perdre du temps.' },
+  { titre: 'Définir', texte: 'Les fonctions indispensables, celles qui peuvent attendre et les écrans clés.' },
+  { titre: 'Construire', texte: 'Le développement, avec des versions à essayer pour ajuster l’outil.' },
+  { titre: 'Mettre en service', texte: 'La reprise des données utiles, la prise en main et l’ouverture aux utilisateurs.' },
+];
+const questions = [
+  { q: 'Pourquoi ne pas choisir un logiciel existant ?', r: 'S’il couvre bien votre besoin, c’est souvent le bon choix. Le sur-mesure devient intéressant quand vous devez contourner l’outil ou en cumuler plusieurs.' },
+  { q: 'Combien coûte un logiciel métier ?', r: 'Le prix dépend des fonctions, du nombre de profils d’utilisateurs et des liens avec d’autres outils. Le devis est établi à partir de votre besoin.' },
+  { q: 'Peut-on commencer petit ?', r: 'Oui. Il est possible de traiter d’abord la tâche la plus gênante, puis d’ajouter des fonctions une fois l’outil utilisé.' },
+  { q: 'Peut-on récupérer les données existantes ?', r: 'Cela dépend de leur format et de leur qualité. Précisez dans votre demande où elles se trouvent aujourd’hui : tableur, logiciel ou papier.' },
+];
+---
+<Base titre="Logiciels métier sur mesure" description="Développement de logiciels métier sur mesure : suivi, planning, stock, adhérents ou portail client, construits autour de votre façon de travailler.">
+  <div class="nuit">
+    <EntetePage titre="Un logiciel qui suit votre façon de travailler" texte="Kontaktcom développe des outils sur mesure pour les tâches que les logiciels standards gèrent mal.">
+      <a class="bouton" href="/devis/?projet=logiciel">Demander un devis</a>
+    </EntetePage>
+  </div>
+  <section class="section"><div class="cadre duo">
+    <h2>Vous reconnaissez l’une de ces situations ?</h2>
+    <ul class="lignes">{situations.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <Etapes titre="Le déroulement d’un projet" etapes={etapes} />
+  <section class="section"><div class="cadre duo">
+    <div>
+      <h2>Quelques types d’outils</h2>
+      <p class="chapo">Des exemples pour situer votre besoin. Le vôtre peut être tout autre.</p>
+    </div>
+    <ul class="outils">{outils.map((o) => <li>{o}</li>)}</ul>
+  </div></section>
+  <div class="blanc"><Questions questions={questions} /></div>
+  <AppelDevis titre="Une tâche à simplifier ?" texte="Racontez comment elle se passe aujourd’hui. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
+</Base>
+<style>
+  .blanc { background: var(--surface); }
+  .outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2.5rem; align-content: start; }
+  .outils li { padding-block: 1.1rem; border-bottom: 1px solid var(--filet); font-size: 1.2rem; font-weight: 600; }
+</style>

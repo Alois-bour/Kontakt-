@@ -1,0 +1,27 @@
+---
+import { navigation, nom } from '../data/site';
+const legal = [
+  { href: '/mentions-legales/', label: 'Mentions légales' },
+  { href: '/confidentialite/', label: 'Confidentialité' },
+];
+---
+<footer class="nuit">
+  <div class="cadre">
+    <p><strong>{nom}</strong><br />Création de sites internet et de logiciels métier</p>
+    <nav aria-label="Pied de page">
+      <ul>
+        {[...navigation, { href: '/devis/', label: 'Devis' }, ...legal].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid var(--nuit-2); }
+  .cadre { display: grid; gap: 2rem; padding-block: 3rem; }
+  p { color: var(--texte-nuit); }
+  strong { color: #fff; font-size: 1.2rem; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1.5rem; }
+  a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  @media (min-width: 60rem) { .cadre { grid-template-columns: 1fr 1.2fr; } }
+</style>

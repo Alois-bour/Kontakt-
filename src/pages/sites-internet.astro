@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+import Etapes from '../components/Etapes.astro';
+import Questions from '../components/Questions.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+
+const besoins = [
+  ['Être présent en ligne', 'Un premier site qui dit clairement qui vous êtes, ce que vous faites et comment vous joindre.'],
+  ['Recevoir des demandes', 'Un parcours et un formulaire conçus pour obtenir des messages utiles, pas seulement des visites.'],
+  ['Remplacer un site vieillissant', 'Une refonte qui reprend vos contenus utiles et corrige ce qui gêne vos visiteurs.'],
+  ['Informer un public large', 'Une organisation simple pour des actualités, des démarches ou des documents nombreux.'],
+];
+const soin = [
+  ['Lisible sur tous les écrans', 'Les pages s’adaptent au téléphone, à la tablette et à l’ordinateur.'],
+  ['Rapide', 'Des pages légères, qui n’embarquent que le nécessaire.'],
+  ['Prêt pour les moteurs de recherche', 'Une structure, des titres et des descriptions compréhensibles par Google comme par vos visiteurs.'],
+  ['Accessible', 'Contrastes, navigation au clavier et formulaires étiquetés sont pris en compte dès la conception.'],
+];
+const etapes = [
+  { titre: 'Comprendre', texte: 'Votre activité, votre public et ce que le site doit provoquer.' },
+  { titre: 'Concevoir', texte: 'L’organisation des pages, puis leur apparence, que vous validez.' },
+  { titre: 'Développer', texte: 'La réalisation du site et l’intégration de vos contenus.' },
+  { titre: 'Mettre en ligne', texte: 'Les dernières vérifications avec vous, puis la publication.' },
+];
+const questions = [
+  { q: 'Combien coûte un site internet ?', r: 'Le prix dépend du nombre de pages, des fonctionnalités et des contenus à produire. Le devis précise ce qui est compris pour votre projet.' },
+  { q: 'Faut-il avoir préparé les textes et les photos ?', r: 'Non, vous pouvez faire votre demande avant. Indiquez simplement ce dont vous disposez déjà, pour en tenir compte dans le devis.' },
+  { q: 'Un site peut-il être relié à un logiciel ?', r: 'Oui, lorsque le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },
+  { q: 'Un bon référencement garantit-il la première place sur Google ?', r: 'Non. Un site bien construit aide les moteurs de recherche à le comprendre, mais personne ne peut garantir une position.' },
+];
+---
+<Base titre="Création de sites internet" description="Création et refonte de sites internet rapides, accessibles et adaptés au mobile, pour les professionnels, associations et collectivités.">
+  <EntetePage titre="Un site internet qui donne envie de vous contacter" texte="Kontaktcom crée des sites clairs, rapides et adaptés à votre activité, de la première page à la refonte complète.">
+    <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
+  </EntetePage>
+  <section class="section bas"><div class="cadre duo">
+    <h2>À quoi doit servir votre site ?</h2>
+    <ul class="lignes">{besoins.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <Etapes titre="Le déroulement d’un projet" etapes={etapes} />
+  <section class="section"><div class="cadre">
+    <h2>Ce à quoi nous faisons attention</h2>
+    <ul class="soin">{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <div class="blanc"><Questions questions={questions} /></div>
+  <AppelDevis titre="Un site à créer ou à refaire ?" href="/devis/?projet=site" />
+</Base>
+<style>
+  .bas { padding-top: 2rem; }
+  .blanc { background: var(--surface); }
+  .soin { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.5rem 4rem; margin-top: 3rem; }
+  .soin p { margin-top: 0.5rem; color: var(--texte-2); }
+</style>

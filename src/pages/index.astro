@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+import { realisations } from '../data/site';
+
+const clients = [
+  ['Artisans', 'Montrer votre savoir-faire et recevoir des demandes claires.'],
+  ['Commerçants', 'Présenter vos produits, vos horaires et vos services.'],
+  ['PME', 'Gagner en visibilité et simplifier la gestion quotidienne.'],
+  ['Grandes entreprises', 'Outiller un service ou un processus particulier.'],
+  ['Associations', 'Faire connaître vos actions et suivre vos adhésions.'],
+  ['Collectivités', 'Informer les habitants et faciliter leurs démarches.'],
+];
+---
+<Base titre="Création de sites internet et de logiciels métier" description="Kontaktcom crée des sites internet et des logiciels métier pour les artisans, commerçants, PME, grandes entreprises, associations et collectivités.">
+  <div class="cadre accueil">
+    <div>
+      <h1>Des sites internet et des logiciels faits pour votre métier</h1>
+      <p class="chapo">Kontaktcom conçoit le site qui vous fait connaître et l’outil qui vous aide à travailler. Séparément, ou reliés l’un à l’autre.</p>
+      <p class="actions">
+        <a class="bouton" href="/devis/">Demander un devis</a>
+        <a class="bouton bouton--ligne" href="/realisations/">Voir les réalisations</a>
+      </p>
+    </div>
+    <Illustration />
+  </div>
+
+  <section class="cadre offres" aria-labelledby="offres">
+    <h2 id="offres" class="invisible">Nos deux métiers</h2>
+    <article>
+      <h3>Sites internet</h3>
+      <p>Un site clair, rapide et lisible sur mobile, pensé pour que vos visiteurs trouvent l’information et vous contactent.</p>
+      <a class="lien" href="/sites-internet/">Découvrir la création de sites</a>
+    </article>
+    <article class="nuit">
+      <h3>Logiciels métier</h3>
+      <p>Un outil construit autour de votre façon de travailler, pour remplacer les fichiers dispersés et les doubles saisies.</p>
+      <a class="lien" href="/logiciels-metier/">Découvrir les logiciels métier</a>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="cadre duo">
+      <div>
+        <h2>À chaque structure ses besoins</h2>
+        <p class="chapo">Un artisan et une collectivité n’attendent pas la même chose. Le projet part de votre activité.</p>
+      </div>
+      <ul class="lignes">{clients.map(([qui, quoi]) => <li><h3>{qui}</h3><p>{quoi}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section projets">
+    <div class="cadre">
+      <h2>Réalisations</h2>
+      <ul>{realisations.map((r) => <li>{r.nom}</li>)}</ul>
+      <a class="lien" href="/realisations/">Voir les réalisations en détail</a>
+    </div>
+  </section>
+
+  <AppelDevis />
+</Base>
+<style>
+  .accueil { display: grid; gap: 3rem; align-items: center; padding-block: clamp(2.75rem, 6vw, 5.5rem); }
+  .accueil .chapo { margin-top: 1.5rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .offres { display: grid; gap: 1rem; }
+  .offres article { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.75rem, 4vw, 3rem); border-radius: 0.75rem; background: var(--surface); }
+  .offres article.nuit { background: var(--nuit); }
+  .offres h3 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem); letter-spacing: -0.02em; }
+  .offres p { margin: 1rem 0 2rem; color: var(--texte-2); max-width: 32rem; }
+  .offres .nuit p { color: var(--texte-nuit); }
+  .offres a { margin-top: auto; }
+  .projets { background: var(--surface); }
+  .projets ul { margin-block: 2rem; }
+  .projets li { padding-block: 0.9rem; border-bottom: 1px solid var(--filet); font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+  @media (min-width: 48rem) { .offres { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 62rem) { .accueil { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; } }
+</style>

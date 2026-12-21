@@ -1,0 +1,150 @@
+---
+const envoi = import.meta.env.PUBLIC_DEVIS_ENDPOINT || undefined;
+const projets = [
+  ['site', 'Un site internet'],
+  ['logiciel', 'Un logiciel métier'],
+  ['les-deux', 'Les deux'],
+  ['a-definir', 'Je ne sais pas encore'],
+];
+const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Association', 'Collectivité', 'Autre'];
+---
+<form method="post" action={envoi} data-envoi-inactif={envoi ? undefined : ''}>
+  {!envoi && (
+    <p class="info"><mark>[À COMPLÉTER : adresse de réception des demandes]</mark> L’envoi du formulaire n’est pas encore activé.</p>
+  )}
+  <p>Les champs sont obligatoires, sauf mention « facultatif ».</p>
+
+  <fieldset>
+    <legend>Votre projet</legend>
+    <div class="champ" role="radiogroup" aria-labelledby="l-projet" aria-describedby="e-projet">
+      <span class="etiquette" id="l-projet">De quoi avez-vous besoin ?</span>
+      <div class="choix">
+        {projets.map(([v, l]) => <label><input type="radio" name="projet" value={v} required /><span>{l}</span></label>)}
+      </div>
+      <p class="erreur" id="e-projet" data-message="Choisissez un type de projet."></p>
+    </div>
+    <div class="champ">
+      <label for="profil">Vous êtes</label>
+      <select id="profil" name="profil" required aria-describedby="e-profil">
+        <option value="">Choisir</option>
+        {profils.map((p) => <option>{p}</option>)}
+      </select>
+      <p class="erreur" id="e-profil" data-message="Indiquez votre profil."></p>
+    </div>
+    <div class="champ">
+      <label for="besoin">Décrivez votre besoin</label>
+      <p class="aide" id="a-besoin">Votre activité, ce que vous voulez améliorer, ce qui existe déjà.</p>
+      <textarea id="besoin" name="besoin" rows="6" maxlength="5000" required aria-describedby="a-besoin e-besoin"></textarea>
+      <p class="erreur" id="e-besoin" data-message="Décrivez votre besoin en quelques mots."></p>
+    </div>
+    <div class="paire">
+      <div class="champ"><label for="budget">Budget envisagé <small>(facultatif)</small></label><input id="budget" name="budget" maxlength="100" /></div>
+      <div class="champ"><label for="echeance">Échéance souhaitée <small>(facultatif)</small></label><input id="echeance" name="echeance" maxlength="100" /></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Vos coordonnées</legend>
+    <div class="paire">
+      <div class="champ">
+        <label for="nom">Nom et prénom</label>
+        <input id="nom" name="nom" autocomplete="name" maxlength="150" required aria-describedby="e-nom" />
+        <p class="erreur" id="e-nom" data-message="Indiquez votre nom."></p>
+      </div>
+      <div class="champ"><label for="structure">Structure <small>(facultatif)</small></label><input id="structure" name="structure" autocomplete="organization" maxlength="150" /></div>
+      <div class="champ">
+        <label for="email">Adresse e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="e-email" />
+        <p class="erreur" id="e-email" data-message="Indiquez une adresse e-mail valide, par exemple nom@exemple.fr."></p>
+      </div>
+      <div class="champ"><label for="telephone">Téléphone <small>(facultatif)</small></label><input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="30" /></div>
+    </div>
+  </fieldset>
+
+  <p class="aide">Ces informations servent uniquement à traiter votre demande. En savoir plus sur la <a href="/confidentialite/">confidentialité</a>.</p>
+  <button class="bouton" type="submit" disabled={!envoi}>Envoyer la demande</button>
+  <p class="statut" role="status" tabindex="-1"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[method="post"]');
+  if (form) {
+    type Champ = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+    const bouton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const statut = form.querySelector<HTMLElement>('.statut')!;
+    const champs = [...form.querySelectorAll<Champ>('[required]')];
+    form.noValidate = true;
+
+    const demande = new URLSearchParams(location.search).get('projet');
+    for (const radio of form.querySelectorAll<HTMLInputElement>('[name="projet"]')) {
+      if (radio.value === demande) radio.checked = true;
+    }
+
+    const controler = (champ: Champ) => {
+      const valide = champ.checkValidity() && (champ.type === 'radio' || champ.value.trim() !== '');
+      const erreur = document.getElementById(`e-${champ.name}`)!;
+      erreur.textContent = valide ? '' : erreur.dataset.message!;
+      const cible = champ.type === 'radio' ? champ.closest('[role="radiogroup"]')! : champ;
+      if (valide) cible.removeAttribute('aria-invalid');
+      else cible.setAttribute('aria-invalid', 'true');
+      return valide;
+    };
+    // Une erreur affichée disparaît dès que la saisie est corrigée.
+    form.addEventListener('input', (e) => {
+      const champ = e.target as Champ;
+      if (champ.required && document.getElementById(`e-${champ.name}`)?.textContent) controler(champ);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statut.textContent = '';
+      const invalides = champs.filter((c) => !controler(c));
+      if (invalides[0]) return invalides[0].focus();
+
+      bouton.disabled = true;
+      bouton.textContent = 'Envoi en cours…';
+      try {
+        const reponse = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!reponse.ok) throw new Error(String(reponse.status));
+        form.reset();
+        statut.textContent = 'Votre demande a bien été envoyée. Merci.';
+      } catch {
+        statut.textContent = 'L’envoi n’a pas abouti. Votre saisie est conservée : vérifiez votre connexion, puis réessayez.';
+      }
+      bouton.disabled = false;
+      bouton.textContent = 'Envoyer la demande';
+      statut.focus();
+    });
+  }
+</script>
+
+<style>
+  form { display: grid; gap: 2rem; padding: clamp(1.25rem, 4vw, 3rem); background: var(--surface); border-radius: 0.75rem; }
+  fieldset { min-width: 0; border: 0; display: grid; gap: 1.5rem; }
+  legend { padding: 0; margin-bottom: 1.25rem; font-size: 1.5rem; font-weight: 660; letter-spacing: -0.02em; }
+  .champ { min-width: 0; }
+  .champ > label, .etiquette { display: block; margin-bottom: 0.4rem; font-weight: 620; }
+  small { font-size: 0.95rem; font-weight: 400; color: var(--texte-2); }
+  .aide { color: var(--texte-2); font-size: 1rem; }
+  .champ .aide { margin-bottom: 0.5rem; }
+  input:not([type='radio']), select, textarea { width: 100%; min-height: 3rem; padding: 0.65rem 0.8rem; font: inherit; color: inherit; background: #fff; border: 1px solid var(--bord-champ); border-radius: var(--rayon); }
+  textarea { resize: vertical; }
+  .choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.6rem; }
+  .choix label { display: flex; align-items: center; gap: 0.65rem; min-height: 3rem; padding: 0.6rem 0.8rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); cursor: pointer; }
+  .choix label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .choix input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--accent); }
+  .paire { display: grid; gap: 1.5rem; }
+  [aria-invalid] { border-color: var(--erreur) !important; }
+  .erreur { color: var(--erreur); font-weight: 560; }
+  .erreur:not(:empty) { margin-top: 0.4rem; }
+  .statut { font-weight: 600; }
+  .info { padding: 1rem; background: var(--fond); border-radius: var(--rayon); }
+  mark { background: #ffe3a3; color: #3a2a00; padding: 0.05em 0.3em; }
+  .bouton { justify-self: start; }
+  .bouton:disabled { background: #e2e8f0; border-color: #e2e8f0; color: var(--texte-2); cursor: not-allowed; }
+  @media (min-width: 48rem) { .paire { grid-template-columns: 1fr 1fr; } }
+</style>

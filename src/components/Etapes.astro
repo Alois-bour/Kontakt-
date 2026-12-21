@@ -1,0 +1,24 @@
+---
+interface Props { titre: string; etapes: { titre: string; texte: string }[] }
+const { titre, etapes } = Astro.props;
+---
+<section class="section etapes">
+  <div class="cadre">
+    <h2>{titre}</h2>
+    <ol>{etapes.map((e) => <li><h3>{e.titre}</h3><p>{e.texte}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+  .etapes { background: var(--surface); }
+  ol { counter-reset: etape; display: grid; margin-top: 3rem; }
+  li { counter-increment: etape; position: relative; padding: 0 0 2.25rem 3.75rem; }
+  li::before { content: counter(etape); position: absolute; left: 0; top: -0.4rem; z-index: 1; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--nuit); color: #fff; font-weight: 650; }
+  li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 2px; background: var(--filet); }
+  p { margin-top: 0.5rem; color: var(--texte-2); }
+  @media (min-width: 60rem) {
+    ol { grid-template-columns: repeat(4, 1fr); }
+    li { padding: 3.75rem 2rem 0 0; }
+    li::before { top: 0; }
+    li:not(:last-child)::after { left: 0; right: 0; top: 1.15rem; bottom: auto; width: auto; height: 2px; }
+  }
+</style>

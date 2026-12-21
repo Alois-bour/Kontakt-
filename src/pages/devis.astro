@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import FormulaireDevis from '../components/FormulaireDevis.astro';
+---
+<Base titre="Demander un devis" description="Demandez un devis à Kontaktcom pour la création d’un site internet ou d’un logiciel métier. Décrivez votre besoin en quelques lignes.">
+  <div class="cadre">
+    <div>
+      <h1>Demander un devis</h1>
+      <p class="chapo">Dites-nous ce que vous voulez faire. Il n’est pas nécessaire d’avoir un cahier des charges.</p>
+      <div class="conseils">
+      <h2>Ce qui aide à chiffrer</h2>
+      <ul>
+        <li>Votre activité et le public concerné</li>
+        <li>Le résultat attendu</li>
+        <li>L’existant : site, logiciel, fichiers</li>
+        <li>Vos contraintes de date ou de budget</li>
+      </ul>
+      </div>
+    </div>
+    <FormulaireDevis />
+  </div>
+</Base>
+<style>
+  .cadre { display: grid; gap: 3rem; padding-block: clamp(3rem, 6vw, 5rem) var(--bloc); }
+  h1 { font-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.4rem); }
+  h2 { margin-top: 2.5rem; font-size: 1.25rem; letter-spacing: -0.01em; }
+  .chapo { margin-top: 1.25rem; }
+  li { padding-block: 0.7rem; border-bottom: 1px solid var(--filet); color: var(--texte-2); }
+  /* Sur petit écran, le formulaire passe en premier ; l’aide du champ « besoin » reprend ces conseils. */
+  @media (max-width: 61.99rem) { .conseils { display: none; } }
+  @media (min-width: 62rem) { .cadre { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 5rem; align-items: start; } }
+</style>

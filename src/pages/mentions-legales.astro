@@ -1,0 +1,25 @@
+---
+import Legal from '../layouts/Legal.astro';
+import ACompleter from '../components/ACompleter.astro';
+import { entreprise as e, nom } from '../data/site';
+---
+<Legal titre="Mentions légales" description="Mentions légales du site Kontaktcom : éditeur, directeur de la publication, hébergeur et propriété intellectuelle.">
+  <h2>Éditeur du site</h2>
+  <dl>
+    <dt>Nom commercial</dt><dd>{nom}</dd>
+    <dt>Raison sociale</dt><dd><ACompleter valeur={e.raisonSociale} quoi="raison sociale ou nom de l’entrepreneur" /></dd>
+    <dt>Statut</dt><dd><ACompleter valeur={e.statut} quoi="forme juridique et, s’il y a lieu, capital social" /></dd>
+    <dt>Adresse</dt><dd><ACompleter valeur={e.adresse} quoi="adresse du siège" /></dd>
+    <dt>Immatriculation</dt><dd><ACompleter valeur={e.siret} quoi="SIRET, registre et, s’il y a lieu, numéro de TVA" /></dd>
+    <dt>E-mail</dt><dd><ACompleter valeur={e.email} quoi="adresse e-mail de contact" /></dd>
+    <dt>Téléphone</dt><dd><ACompleter valeur={e.telephone} quoi="numéro de téléphone" /></dd>
+  </dl>
+  <h2>Directeur de la publication</h2>
+  <p><ACompleter valeur={e.directeurPublication} quoi="nom du directeur ou de la directrice de la publication" /></p>
+  <h2>Hébergeur</h2>
+  <p><ACompleter valeur={e.hebergeur} quoi="nom, adresse et téléphone de l’hébergeur" /></p>
+  <h2>Propriété intellectuelle</h2>
+  <p>Les contenus de ce site sont protégés par le droit de la propriété intellectuelle. Sauf exception prévue par la loi, leur reproduction nécessite l’autorisation préalable de leur titulaire. Les noms et marques cités appartiennent à leurs propriétaires respectifs.</p>
+  <h2>Données personnelles</h2>
+  <p>Le traitement des données envoyées avec le formulaire de devis est décrit dans la page <a href="/confidentialite/">Confidentialité</a>.</p>
+</Legal>

@@ -1,0 +1,51 @@
+# Kontaktcom : site vitrine
+
+Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
+
+- **Objectif principal** : obtenir des demandes de devis.
+- **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
+- **Langue** : français uniquement (`lang="fr"`), vouvoiement.
+- **Style** : moderne et tech.
+
+## Règle absolue : ne rien inventer
+
+- Aucun avis client, chiffre, référence, logo, label, prix ou délai qui n'a pas été fourni par Kontaktcom.
+- Seules réalisations autorisées : Optimise Patrimoine, Le Bouillon Rousselet, Ouvran (ouvran.fr).
+- Ne décrire une réalisation (prestation, fonctionnalités, résultats) qu'avec des faits confirmés par Kontaktcom.
+- Information manquante : écrire `[À COMPLÉTER : …]` et la signaler dans la pull request. Ne jamais la deviner, surtout dans les pages légales.
+- Aucun `[À COMPLÉTER]` ne doit rester à la mise en ligne.
+
+## Pages
+
+| Page | URL |
+| --- | --- |
+| Accueil | `/` |
+| Sites internet | `/sites-internet/` |
+| Logiciels métier | `/logiciels-metier/` |
+| Réalisations | `/realisations/` |
+| Devis | `/devis/` |
+| Mentions légales | `/mentions-legales/` |
+| Confidentialité | `/confidentialite/` |
+
+Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent dans l'en-tête de toutes les pages et à la fin de chaque page commerciale.
+
+## Technique
+
+- Astro en génération statique, TypeScript strict, CSS natif avec variables.
+- JavaScript côté client seulement si nécessaire. Pas de framework d'interface ni de nouvelle dépendance sans justification.
+- Polices hébergées localement, images optimisées avec `astro:assets`.
+- Aucun secret dans le dépôt.
+
+## Qualité attendue
+
+- **Responsive** : conception mobile d'abord, aucun défilement horizontal dès 320 px.
+- **Accessibilité** : viser WCAG 2.2 AA. HTML sémantique, navigation au clavier, focus visible, contrastes suffisants, champs étiquetés, erreurs explicites, respect de `prefers-reduced-motion`.
+- **SEO** : titre et description uniques, un seul `h1`, URL canonique, Open Graph, sitemap, `robots.txt`, données structurées limitées aux faits confirmés.
+- **Performance** : viser au moins 95 dans chaque catégorie Lighthouse sur mobile.
+- **Données personnelles** : ne collecter que le nécessaire au devis. Pas de traceur sans accord.
+
+## Méthode de travail
+
+- Proposer un plan et attendre la validation avant de coder une évolution importante.
+- Travailler sur une branche, puis ouvrir une pull request. Ne jamais pousser directement sur `main`.
+- Avant la pull request : vérifier les types, construire le site, contrôler les pages sur mobile et ordinateur.

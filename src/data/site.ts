@@ -26,7 +26,7 @@ export const entreprise: Record<
   statut: null,
   adresse: '30 rue Lazare Carnot, 54000 Nancy',
   siret: null,
-  directeurPublication: null,
+  directeurPublication: 'Aloïs Bour',
   email: null,
   telephone: null,
   hebergeur: 'o2switch, 222 boulevard Gustave Flaubert, 63000 Clermont-Ferrand, 04 44 44 60 40',

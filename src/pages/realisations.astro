@@ -16,7 +16,7 @@ import { realisations } from '../data/site';
             <div><dt>Activité</dt><dd><ACompleter valeur={r.activite} quoi="activité du client" /></dd></div>
             <div><dt>Notre intervention</dt><dd><ACompleter valeur={r.prestation} quoi="travail réalisé" /></dd></div>
           </dl>
-          {r.url && <a class="lien" href={r.url}>Visiter {new URL(r.url).hostname}</a>}
+          {r.url && <a class="lien" href={r.url}>Visiter {new URL(r.url).hostname.replace('www.', '')}</a>}
         </div>
       </article>
     ))}

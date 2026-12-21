@@ -46,5 +46,11 @@ export interface Realisation {
 export const realisations: Realisation[] = [
   { nom: 'Optimise Patrimoine', url: null, activite: null, prestation: null },
   { nom: 'Le Bouillon Rousselet', url: null, activite: null, prestation: null },
-  { nom: 'Ouvran', url: 'https://ouvran.fr', activite: null, prestation: null },
+  {
+    // Source : www.ouvran.fr (accueil et mentions légales, « Création, développement : KONTAKTCOM »).
+    nom: 'Ouvran',
+    url: 'https://www.ouvran.fr/',
+    activite: 'Portes, fenêtres et menuiserie pour l’habitat et l’industrie, en Lorraine.',
+    prestation: 'Création et développement du site internet, avec un espace pour les particuliers et un espace pour les professionnels.',
+  },
 ];

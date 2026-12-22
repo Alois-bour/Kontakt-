@@ -1,0 +1,45 @@
+---
+// Haut de page de jour : la rue s'allume à mesure que l'on descend.
+import rue from '../assets/ville/rue.svg?raw';
+interface Props { titre: string; sujet: string; texte: string }
+const { titre, sujet, texte } = Astro.props;
+// Dessin seul : ni étoiles, ni boutiques cliquables.
+const dessin = rue
+  .replace(/<g class="et">.*?<\/g>/s, '')
+  .replace(/<g class="shop".*?<\/g>/gs, '')
+  .replace('role="group" aria-label="Une rue commerçante"', 'aria-hidden="true"');
+---
+<div class="aube">
+  <div class="cadre">
+    <div>
+      <h1 class="sujet">{sujet}</h1>
+      <p class="slogan">{titre}</p>
+    </div>
+    <div>
+      <p class="chapo">{texte}</p>
+      <slot />
+    </div>
+  </div>
+  <Fragment set:html={dessin} />
+</div>
+<style is:global>
+  @property --heure { syntax: '<number>'; inherits: true; initial-value: 0.7; }
+  .aube { --heure: 0.12; position: relative; overflow: hidden; background: linear-gradient(color-mix(in oklab, #a9bdf6, #070b26 calc(var(--heure) * 100%)), color-mix(in oklab, #ddd0f0, #1a1f57 calc(var(--heure) * 90%)) 45%, color-mix(in oklab, #ffcfae, #4a2f6e calc(var(--heure) * 90%)) 80%); }
+  .aube .cadre { position: relative; z-index: 1; display: grid; gap: 1.5rem; padding-top: clamp(2rem, 4vw, 3.5rem); }
+  .aube h1.sujet { color: var(--encre); }
+  .aube .slogan { max-width: 13ch; font-size: clamp(2.6rem, 1.4rem + 4.2vw, 5rem); }
+  .aube .chapo { color: var(--encre); max-width: 30rem; }
+  .aube .bouton { margin-top: 1.5rem; }
+  .aube svg { position: relative; left: 50%; translate: -50% 0; width: max(100%, 1050px); max-width: none; margin-bottom: max(-2.6vw, -2.5rem); overflow: visible; font-family: var(--titres); }
+  .aube .mur { filter: brightness(calc(1.04 - 0.62 * var(--heure))) saturate(calc(1 - 0.18 * var(--heure))); }
+  .aube .lum { opacity: clamp(0, calc((var(--heure) - var(--s, 0.3)) * 9), 1); }
+  .aube .refl { opacity: 0.2; }
+  .aube .lune { opacity: 0; }
+  @media (min-width: 60rem) { .aube .cadre { grid-template-columns: 1.35fr 1fr; align-items: end; gap: 4rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .aube { animation: tomber linear both; animation-timeline: scroll(root); animation-range: 6rem 80vh; }
+    }
+  }
+  @keyframes tomber { to { --heure: 0.62; } }
+</style>

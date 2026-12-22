@@ -71,6 +71,8 @@ export interface Realisation {
   sur: string;
   /** Fichier dans src/assets/realisations. Sans image, le nom du client sert d'affiche. */
   capture: string | null;
+  /** Même site vu sur téléphone, dans le même dossier. */
+  mobile?: string;
   /** Page montrée sur l'image, si ce n'est pas l'accueil. */
   page?: string;
   url: string | null;
@@ -114,6 +116,7 @@ export const realisations: Realisation[] = [
     teinte: '#c91a08',
     sur: '#ffffff',
     capture: 'ouvran.jpg',
+    mobile: 'ouvran-mobile.jpg',
     secteur: 'Portes, fenêtres et menuiserie',
     url: 'https://www.ouvran.fr/',
     activite: 'Portes, fenêtres et menuiserie pour l’habitat et l’industrie, en Lorraine.',

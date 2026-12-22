@@ -1,34 +1,78 @@
 ---
+// Étapes d'un projet. Côté rue, un lampadaire s'allume à chaque étape ; ailleurs, un fil relie des numéros.
+import { universDe } from '../data/site';
 interface Props { titre: string; etapes: { titre: string; texte: string }[] }
 const { titre, etapes } = Astro.props;
+const rue = universDe(Astro.url.pathname) === 'petites';
 ---
-<section class="section etapes">
-  <div class="cadre">
-    <h2>{titre}</h2>
-    <ol>{etapes.map((e, i) => <li style={`--i:${i}`}><h3>{e.titre}</h3><p>{e.texte}</p></li>)}</ol>
-  </div>
-</section>
+{rue ? (
+  <section class="nuit chemin">
+    <div class="cadre">
+      <h2>{titre}</h2>
+      <svg class="def" width="0" height="0" aria-hidden="true"><radialGradient id="lueur"><stop stop-color="#ffdf9a" stop-opacity=".7" /><stop offset="1" stop-color="#ffdf9a" stop-opacity="0" /></radialGradient></svg>
+      <ol>{etapes.map((e, i) => (
+        <li style={`--i:${i}`}>
+          <svg viewBox="-60 0 120 210" aria-hidden="true"><path class="cone" d="M-11 42h22l49 160H-60z" /><circle class="halo" cy="28" r="62" fill="url(#lueur)" /><path class="mat" d="M0 206V50M-9 206H9" /><path class="fer" d="M-14 48h28l-5-8h-18zM-9 12h18L0 0z" /><path class="verre" d="M-12 40l3-28h18l3 28z" /></svg>
+          <div><h3>{e.titre}</h3><p>{e.texte}</p></div>
+        </li>
+      ))}</ol>
+    </div>
+  </section>
+) : (
+  <section class="section etapes">
+    <div class="cadre">
+      <h2>{titre}</h2>
+      <ol>{etapes.map((e, i) => <li style={`--i:${i}`}><h3>{e.titre}</h3><p>{e.texte}</p></li>)}</ol>
+    </div>
+  </section>
+)}
 <style>
   .etapes { background: var(--surface); }
-  ol { counter-reset: etape; display: grid; margin-top: 3rem; }
-  li { counter-increment: etape; position: relative; padding: 0 0 2.25rem 3.75rem; }
-  li::before { content: counter(etape); position: absolute; left: 0; top: -0.4rem; z-index: 1; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--nuit); color: #fff; font-family: var(--titres); font-weight: var(--graisse); font-size: 1.15rem; }
-  li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 1px; background: #a3adb9; }
-  p { margin-top: 0.5rem; color: var(--texte-2); }
-  li:not(:last-child)::after { transform-origin: left top; }
+  .etapes ol { counter-reset: etape; display: grid; margin-top: 3rem; }
+  .etapes li { counter-increment: etape; position: relative; padding: 0 0 2.25rem 3.75rem; }
+  .etapes li::before { content: counter(etape); position: absolute; left: 0; top: -0.4rem; z-index: 1; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--nuit); color: #fff; font-family: var(--titres); font-weight: var(--graisse); font-size: 1.15rem; }
+  .etapes li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 1px; background: #a3adb9; }
+  .etapes p { margin-top: 0.5rem; color: var(--texte-2); }
+  .etapes li:not(:last-child)::after { transform-origin: left top; }
   /* Le fil relie les étapes dans l'ordre, au rythme du défilement. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      ol { view-timeline: --etapes; }
-      li::after { --debut: calc(22% + var(--i) * 9%); animation: relier linear both; animation-timeline: --etapes; animation-range: cover var(--debut) cover calc(var(--debut) + 9%); }
+      .etapes ol { view-timeline: --etapes; }
+      .etapes li::after { --debut: calc(22% + var(--i) * 9%); animation: relier linear both; animation-timeline: --etapes; animation-range: cover var(--debut) cover calc(var(--debut) + 9%); }
     }
   }
   @keyframes relier { from { transform: scale(var(--x, 1), var(--y, 0)); } }
   @media (min-width: 60rem) {
-    li { --x: 0; --y: 1; }
-    ol { grid-template-columns: repeat(4, 1fr); }
-    li { padding: 3.75rem 2rem 0 0; }
-    li::before { top: 0; }
-    li:not(:last-child)::after { left: 0; right: 0; top: 1.15rem; bottom: auto; width: auto; height: 1px; }
+    .etapes li { --x: 0; --y: 1; }
+    .etapes ol { grid-template-columns: repeat(4, 1fr); }
+    .etapes li { padding: 3.75rem 2rem 0 0; }
+    .etapes li::before { top: 0; }
+    .etapes li:not(:last-child)::after { left: 0; right: 0; top: 1.15rem; bottom: auto; width: auto; height: 1px; }
   }
+  .chemin { background: linear-gradient(#1f2459, #171c42); padding-block: clamp(2.5rem, 5vw, 4rem) var(--bloc); overflow: hidden; }
+  .chemin ol { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+  .chemin li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: end; }
+  .chemin li > div { align-self: center; }
+  .chemin li p { margin-top: 0.4rem; color: var(--texte-nuit); }
+  .chemin svg { width: 100%; overflow: visible; }
+  .chemin .def { position: absolute; width: 0; }
+  .chemin .mat { stroke: #8088c4; stroke-width: 5; stroke-linecap: round; }
+  .chemin .fer { fill: #8088c4; }
+  .chemin .verre { fill: #fff0c4; }
+  .chemin .cone { fill: #ffd98a; opacity: 0.13; }
+  @media (min-width: 60rem) {
+    .chemin ol { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+    .chemin li { align-content: start; grid-template-columns: 1fr; gap: 1.4rem; align-items: start; }
+    .chemin li > div { align-self: start; }
+    .chemin li svg { width: 8rem; margin-left: -2.2rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .chemin ol { view-timeline: --chemin; }
+      .halo, .cone, .verre { --d: calc(24% + var(--i) * 7%); animation: allumer linear both; animation-timeline: --chemin; animation-range: cover var(--d) cover calc(var(--d) + 5%); }
+      .verre { animation-name: eclairer; }
+    }
+  }
+  @keyframes allumer { from { opacity: 0; } }
+  @keyframes eclairer { from { fill: #4a5390; } }
 </style>

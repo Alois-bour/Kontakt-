@@ -55,7 +55,7 @@ const questions = [
       <h2>{kit.nom}</h2>
       <p class="chapo">{kit.detail}. Le devis précise ce qui est compris selon vos produits.</p>
     </div>
-    <p class="prix">dès <b>{kit.prix}</b></p>
+    <p class="prix">dès <b>{kit.prix}</b><small>TVA non applicable, article 293 B du CGI</small></p>
     <a class="bouton" href="/petites-entreprises/#kits">Composer mon kit</a>
   </div></section>
   <Etapes titre="De l’étagère à la boutique en ligne" etapes={etapes} />
@@ -79,6 +79,7 @@ const questions = [
   .liens { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.5rem; }
   .kit { display: grid; gap: 1.5rem 3rem; align-items: center; justify-items: start; }
   .prix { font-size: 1.2rem; }
+  .prix small { font-size: 0.9375rem; color: var(--texte-nuit); }
   .prix b { display: block; font: var(--graisse) clamp(2.4rem, 4vw, 3.6rem)/1.1 var(--titres); letter-spacing: var(--serre); color: var(--accent); white-space: nowrap; }
   @media (min-width: 62rem) { .kit { grid-template-columns: 1fr auto auto; } }
 </style>

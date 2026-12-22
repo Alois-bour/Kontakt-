@@ -9,7 +9,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 - **Ton** : direct et concret. Partir du problème du client, montrer le bénéfice, amener au devis. « Nous » pour Kontaktcom, phrases courtes, pas de jargon ni de promesse de résultat.
 - **Style** : une seule ville au crépuscule, deux univers. **La rue** (petites entreprises) : boutiques illustrées, Bricolage Grotesque, ambre, angles doux. **Le quartier de verre** (PME, grandes entreprises, collectivités) : tours en 3D, Instrument Sans, bleu glacé, angles nets. Le reste du site : Instrument Sans, marine `#171C42`. Logo : un K orange `#FF6A3D`. L'univers d'une page est fixé par `universDe` dans `src/data/site.ts`, ses couleurs dans `src/styles/global.css`.
 - **Animations** : CSS natif, WebGL et TypeScript sans bibliothèque (`src/scripts/`). Le contenu reste dans le HTML et visible sans elles ; `prefers-reduced-motion` les coupe. La 3D s'efface devant une image fixe sans carte graphique ou si la machine est trop lente. Les images de `src/assets/ville/` reprennent ces scènes.
-- **Kits** : contenus et prix dans `src/data/site.ts`. Prix de départ hors taxes fixés par Kontaktcom ; la maintenance est sur devis.
+- **Kits** : contenus et prix dans `src/data/site.ts`. Prix de départ nets fixés par Kontaktcom, en franchise de TVA (n'écrire ni « HT » ni « TTC », mais « TVA non applicable, article 293 B du CGI ») ; la maintenance est sur devis.
 
 ## Règle absolue : ne rien inventer
 

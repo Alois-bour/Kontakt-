@@ -1,0 +1,1 @@
+import{a as e}from"./webgl.BwgaQgpB.js";document.querySelector(`.ascenseur`)?.addEventListener(`click`,t=>{t.preventDefault(),scrollTo({top:0,behavior:e?`instant`:`smooth`}),document.querySelector(`.evitement`)?.focus({preventScroll:!0}),document.activeElement?.blur()});

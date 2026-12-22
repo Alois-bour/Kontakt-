@@ -27,6 +27,8 @@ Site vitrine construit avec Astro. Les règles du projet sont dans [CLAUDE.md](C
    ];
    ```
 
+   L'alias `contact@kontaktcom.fr` convient pour les deux lignes. Dans cPanel, vérifier que SPF et DKIM sont valides pour le domaine (« Email Deliverability »), sinon Gmail peut classer les demandes en courrier indésirable.
+
 5. Envoyer une vraie demande de test depuis le site et vérifier sa réception, courrier indésirable compris.
 
 Le formulaire est traité par `public/devis.php` (PHP 8.1 ou plus). Il ne fonctionne pas avec `npm run dev`, qui n'exécute pas PHP.

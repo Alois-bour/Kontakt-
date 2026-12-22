@@ -55,7 +55,7 @@ import { kits, options } from '../data/site';
   };
   boutons.forEach((b) => b.addEventListener('click', () => {
     const voulu = b.dataset.avec!.split(',');
-    cases.forEach((c, i) => setTimeout(() => { c.checked = voulu.includes(c.value); dessiner(); }, sansAnimation ? 0 : i * 110));
+    cases.forEach((c, i) => setTimeout(() => { c.checked = voulu.includes(c.value); dessiner(); }, sansAnimation ? 0 : i * 50));
   }));
   form.addEventListener('input', (e) => {
     // La vente en ligne a besoin d'un site : l'un entraîne l'autre.
@@ -74,10 +74,10 @@ import { kits, options } from '../data/site';
   .vitrine .nom { display: block; margin: 2rem 0 1.2rem; font-weight: var(--demi); }
   .vitrine .nom input { display: block; width: 100%; min-height: 3.3rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; font-weight: var(--demi); }
   .kits { display: grid; gap: 0.7rem; }
-  .kits button { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; width: 100%; padding: 1.05rem 1.3rem; border: 0; border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .kits button { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; width: 100%; padding: 1.05rem 1.3rem; border: 0; border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background var(--vite), color var(--vite), scale var(--vite) var(--souple); }
   .kits b { font: var(--graisse) var(--t-appui)/1.3 var(--titres); letter-spacing: -0.02em; }
   .kits button > span:last-child { color: var(--texte-2); }
-  .kits .prix { grid-area: 1 / 2 / 3 / 3; align-self: center; text-align: right; font-weight: var(--demi); font-size: var(--t-appui); }
+  .kits .prix { grid-area: 1 / 2 / 3 / 3; align-self: center; text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--demi); font-size: var(--t-appui); }
   .kits small { display: block; font-size: var(--t-note); font-weight: 500; }
   .kits [aria-pressed='true'] { background: var(--encre); color: #fff; }
   .kits [aria-pressed='true'] > span:last-child { color: var(--texte-nuit); }
@@ -89,9 +89,9 @@ import { kits, options } from '../data/site';
   .precision { margin-top: 0.9rem; font-size: var(--t-ui); color: var(--texte-2); }
   .scene { overflow: hidden; border-radius: var(--rayon-grand); background: linear-gradient(#2a2f63, #4b467c 60%, #8d7590); }
   .scene svg { width: 100%; font-family: var(--titres); }
-  .scene .vit { stroke: none; fill-opacity: 0.9; transition: fill 0.5s; }
+  .scene .vit { stroke: none; fill-opacity: 0.9; transition: fill var(--net); }
   .scene .doux { stroke-opacity: 0.35; }
-  .scene .opt { opacity: 0; transform: translateY(16px) scale(0.94); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1); }
+  .scene .opt { opacity: 0; transform: translateY(8px) scale(0.96); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity var(--net), transform var(--net) var(--souple); }
   .scene .opt.la { opacity: 1; transform: none; }
   @media (max-width: 30rem) { .kits button { padding-inline: 1rem; } .kits .prix { font-size: var(--t-ui); } }
   @media (min-width: 62rem) { .vitrine form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4rem; } .scene { position: sticky; top: calc(var(--entete) + 1.5rem); } }

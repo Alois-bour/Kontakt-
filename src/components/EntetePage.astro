@@ -26,7 +26,7 @@ const image = { petites: rue, pme: tours }[monde] ?? ville;
   .slogan { max-width: 15ch; font-size: var(--t-page); }
   /* Chaque mot monte derrière un masque ; la marge laisse passer accents et jambages. */
   .mot { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0.04em 0.16em 0; margin-block: -0.12em -0.16em; }
-  .mot span { display: inline-block; animation: monter 0.8s calc(var(--i) * 0.045s) var(--souple) backwards; }
+  .mot span { display: inline-block; animation: monter 0.5s calc(var(--i) * 0.03s) var(--souple) backwards; }
   @keyframes monter { from { transform: translateY(115%); } }
   .chapo { margin-top: 1.4rem; max-width: 32rem; }
   .cadre :global(.bouton) { margin-top: 1.9rem; }

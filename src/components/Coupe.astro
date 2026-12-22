@@ -37,7 +37,7 @@ const { titre, texte, etages } = Astro.props;
   .colonne { stroke: var(--accent); stroke-opacity: 0.9; }
   .noeud { fill: var(--accent); stroke: none; }
   ul { border: solid var(--ligne); border-width: 0 1px; }
-  li { position: relative; display: grid; border-top: 1px solid var(--ligne); transition: background 0.4s; }
+  li { position: relative; display: grid; border-top: 1px solid var(--ligne); transition: background var(--vite); }
   li > div { padding: 1.2rem 1.5rem 1.4rem; }
   h3 a { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 1px no-repeat; }
   h3 a::after { content: ''; position: absolute; inset: 0; }

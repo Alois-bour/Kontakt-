@@ -6,6 +6,13 @@ export const navigation = [
   { href: '/realisations/', label: 'Dernières réalisations' },
 ];
 
+/** Pages de service, reliées depuis les offres et le pied de page. */
+export const services = [
+  { href: '/refonte-site-wordpress/', label: 'Refonte WordPress' },
+  { href: '/automatisation-devis-en-ligne/', label: 'Automatisation et devis en ligne' },
+  { href: '/maintenance-site-internet/', label: 'Maintenance' },
+];
+
 /**
  * Informations légales. `null` = non fournie : la page affiche « [À COMPLÉTER : …] ».
  * Ne renseigner que des données confirmées.

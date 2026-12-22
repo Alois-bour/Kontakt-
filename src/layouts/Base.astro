@@ -8,8 +8,8 @@ import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
 import { entreprise, nom } from '../data/site';
 
-interface Props { titre: string; description: string; /** Prestation décrite par la page. */ service?: string }
-const { titre, description, service } = Astro.props;
+interface Props { titre: string; description: string; /** Prestation décrite par la page. */ service?: string; /** Page d'offre dont dépend cette page. */ parent?: { titre: string; href: string }; /** Page à tenir hors des moteurs de recherche. */ horsIndex?: boolean }
+const { titre, description, service, parent, horsIndex = false } = Astro.props;
 const titreComplet = `${titre} | ${nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL('/og.png', Astro.site).href;
@@ -35,12 +35,13 @@ const estAccueil = Astro.url.pathname === '/';
 const graphe = [
   ...(estAccueil ? [societe, { '@type': 'WebSite', '@id': `${accueil}#site`, name: nom, url: accueil, inLanguage: 'fr', publisher: { '@id': societe['@id'] } }] : []),
   ...(service ? [{ '@type': 'Service', name: service, serviceType: service, description, url: canonique, areaServed: { '@type': 'City', name: ville }, provider: { ...societe } }] : []),
-  ...(estAccueil ? [] : [{
+  ...(estAccueil || horsIndex ? [] : [{
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: accueil },
-      { '@type': 'ListItem', position: 2, name: titre, item: canonique },
-    ],
+      { name: 'Accueil', item: accueil },
+      ...(parent ? [{ name: parent.titre, item: new URL(parent.href, Astro.site).href }] : []),
+      { name: titre, item: canonique },
+    ].map((e, i) => ({ '@type': 'ListItem', position: i + 1, ...e })),
   }]),
 ];
 ---
@@ -61,7 +62,7 @@ const graphe = [
     <meta property="og:site_name" content={nom} />
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
-    <link rel="canonical" href={canonique} />
+    {horsIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonique} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:url" content={canonique} />
     <meta property="og:image" content={image} />
@@ -69,7 +70,7 @@ const graphe = [
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Kontaktcom, création de sites internet et de logiciels métier" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe })} />
+    {graphe.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe })} />}
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>

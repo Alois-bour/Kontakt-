@@ -25,10 +25,14 @@ Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
 | Accueil | `/` |
 | Sites internet | `/sites-internet/` |
 | Logiciels métier | `/logiciels-metier/` |
+| Automatisation et devis en ligne | `/automatisation-devis-en-ligne/` |
+| Refonte WordPress | `/refonte-site-wordpress/` |
+| Maintenance | `/maintenance-site-internet/` |
 | Dernières réalisations | `/realisations/` |
 | Devis | `/devis/` |
 | Mentions légales | `/mentions-legales/` |
 | Confidentialité | `/confidentialite/` |
+| Page introuvable (hors index) | `/404.html` |
 
 Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent dans l'en-tête de toutes les pages et à la fin de chaque page commerciale.
 

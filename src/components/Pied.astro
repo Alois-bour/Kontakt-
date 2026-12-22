@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { entreprise, navigation, nom } from '../data/site';
+import { entreprise, navigation, nom, services } from '../data/site';
 const legal = [
   { href: '/mentions-legales/', label: 'Mentions légales' },
   { href: '/confidentialite/', label: 'Confidentialité' },
@@ -16,7 +16,7 @@ const legal = [
     </div>
     <nav aria-label="Pied de page">
       <ul>
-        {[...navigation, { href: '/devis/', label: 'Devis' }, ...legal].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {[...navigation, ...services, { href: '/devis/', label: 'Devis' }, ...legal].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
   </div>

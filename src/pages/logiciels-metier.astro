@@ -44,7 +44,10 @@ const questions = [
     <div>
       <h2>Des outils pour tous les jours</h2>
       <p class="chapo">Votre besoin n’est pas dans la liste ? C’est justement l’intérêt du sur-mesure.</p>
-      <a class="lien" href="/sites-internet/">Créer aussi votre site internet</a>
+      <ul class="liens">
+        <li><a class="lien" href="/automatisation-devis-en-ligne/">Automatisation et devis en ligne</a></li>
+        <li><a class="lien" href="/sites-internet/">Créer aussi votre site internet</a></li>
+      </ul>
     </div>
     <ul class="outils">{outils.map((o) => <li>{o}</li>)}</ul>
   </div></section>
@@ -54,6 +57,7 @@ const questions = [
   <AppelDevis titre="Une tâche que vous ne supportez plus ?" texte="Racontez-nous comment elle se passe aujourd’hui. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
 </Base>
 <style>
+  .liens { display: grid; justify-items: start; margin-top: 1rem; }
   .blanc { background: var(--surface); }
   .outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2.5rem; align-content: start; }
   .outils li { padding-block: 1.1rem; border-bottom: 1px solid var(--filet); font-family: var(--titres); font-size: 1.45rem; line-height: 1.3; }

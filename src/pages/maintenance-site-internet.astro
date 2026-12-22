@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+import Etapes from '../components/Etapes.astro';
+import Questions from '../components/Questions.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+
+const contenu = [
+  ['Mises à jour', 'Les éléments qui font fonctionner votre site ou votre logiciel restent à jour.'],
+  ['Sauvegardes', 'Une copie est conservée. En cas de problème, elle permet de revenir en arrière.'],
+  ['Sécurité', 'Les correctifs sont appliqués pour réduire les risques.'],
+  ['Petites modifications', 'Un texte, une photo, un horaire à changer ? Vous demandez, nous le faisons.'],
+];
+const risques = [
+  ['Une panne au mauvais moment', 'Un site laissé sans mise à jour peut cesser de fonctionner correctement, sans prévenir.'],
+  ['Une faille connue', 'Un composant ancien est une cible plus facile pour les attaques automatiques.'],
+  ['Des informations fausses', 'Un ancien horaire ou un service disparu, et le visiteur doute du reste.'],
+];
+const etapes = [
+  { titre: 'Faire le point', texte: 'Nous regardons comment votre site ou votre logiciel est construit, et dans quel état il se trouve.' },
+  { titre: 'Définir', texte: 'Le devis précise ce qui est compris chaque mois, pour éviter les surprises.' },
+  { titre: 'Entretenir', texte: 'Mises à jour, sauvegardes et correctifs sont assurés, sans que vous ayez à y penser.' },
+  { titre: 'Faire évoluer', texte: 'Vous signalez les petites modifications. Un ajout important fait l’objet d’un devis séparé.' },
+];
+const questions = [
+  { q: 'Que comprend la maintenance mensuelle ?', r: 'Les mises à jour, les sauvegardes, la sécurité et les petites modifications. Le devis en précise le détail pour votre site ou votre logiciel.' },
+  { q: 'Mon site a été créé par quelqu’un d’autre, est-ce possible ?', r: 'Cela dépend de la façon dont il est construit et de son état. Donnez son adresse dans votre demande pour que nous puissions l’étudier.' },
+  { q: 'La maintenance concerne-t-elle aussi les logiciels ?', r: 'Oui. Un logiciel métier s’entretient comme un site : mises à jour, sauvegardes, sécurité et petites modifications.' },
+  { q: 'Quelle différence entre une modification et une évolution ?', r: 'Changer un texte ou une photo est une petite modification. Ajouter une page complexe ou une nouvelle fonction est une évolution, chiffrée à part.' },
+];
+---
+<Base service="Maintenance de site internet et de logiciel" parent={{ titre: 'Sites internet', href: '/sites-internet/' }} titre="Maintenance de site internet à Nancy" description="Mises à jour, sauvegardes, sécurité et petites modifications : confiez chaque mois la maintenance de votre site ou logiciel à Kontaktcom, à Nancy.">
+  <EntetePage cercle sujet="Maintenance de site internet et de logiciel à Nancy" titre="Votre site suivi, votre esprit libre" texte="Mises à jour, sauvegardes, sécurité, petites modifications : chaque mois, nous nous en occupons pendant que vous travaillez.">
+    <a class="bouton" href="/devis/?projet=maintenance">Demander un devis</a>
+  </EntetePage>
+  <section class="section haut"><div class="cadre duo">
+    <h2>Ce qui est compris chaque mois</h2>
+    <ul class="lignes">{contenu.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <section class="section nuit"><div class="cadre duo">
+    <div>
+      <h2>Un site qu’on oublie finit par se voir</h2>
+      <p class="chapo">Mieux vaut un entretien régulier qu’une réparation dans l’urgence.</p>
+    </div>
+    <ul class="lignes">{risques.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <Etapes titre="Une maintenance claire dès le départ" etapes={etapes} />
+  <section class="section"><div class="cadre duo">
+    <h2>Entretenir ou refaire ?</h2>
+    <div>
+      <p class="chapo">Si votre site est trop ancien, l’entretenir peut coûter plus d’efforts que le reconstruire. Dans ce cas, nous vous le disons.</p>
+      <ul class="liens">
+        <li><a class="lien" href="/refonte-site-wordpress/">Refaire un site WordPress</a></li>
+        <li><a class="lien" href="/logiciels-metier/">Découvrir les logiciels métier</a></li>
+      </ul>
+    </div>
+  </div></section>
+  <div class="bande"><Questions questions={questions} /></div>
+  <AppelDevis titre="Confiez-nous l’entretien" texte="Donnez l’adresse de votre site ou décrivez votre logiciel. Dites-nous aussi ce qui vous inquiète aujourd’hui." href="/devis/?projet=maintenance" />
+</Base>
+<style>
+  .haut { padding-top: 2rem; }
+  .bande { background: var(--surface); }
+  .liens { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.5rem; }
+</style>

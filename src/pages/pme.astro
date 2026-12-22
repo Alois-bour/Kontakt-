@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Ville from '../components/Ville.astro';
+import Outils from '../components/Outils.astro';
+import Suivi from '../components/Suivi.astro';
+import Etapes from '../components/Etapes.astro';
+import Projets from '../components/Projets.astro';
+import Pont from '../components/Pont.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+
+const etapes = [
+  { titre: 'Observer', texte: 'Vous nous montrez comment vous travaillez et ce qui vous fait perdre du temps.' },
+  { titre: 'Définir', texte: 'Nous choisissons ensemble l’indispensable, et ce qui peut attendre.' },
+  { titre: 'Construire', texte: 'Vous essayez l’outil pendant sa création, et nous l’ajustons selon vos retours.' },
+  { titre: 'Mettre en service', texte: 'Nous reprenons les données utiles et accompagnons la prise en main.' },
+];
+---
+<Base service="Outils numériques et logiciels pour PME, grandes entreprises et collectivités" titre="Outils numériques pour PME et collectivités à Nancy" description="PME, grandes entreprises, collectivités : Kontaktcom relie vos outils à Nancy. Logiciel métier, automatisation et site qui alimente votre suivi.">
+  <Ville vue="pme">
+    <div class="gauche">
+      <h1 class="sujet">Outils numériques pour PME, grandes entreprises et collectivités à Nancy</h1>
+      <p class="slogan">Des outils à la hauteur de votre entreprise.</p>
+      <p class="intro">Tableurs, doubles saisies, demandes perdues : nous construisons le logiciel qui suit votre façon de travailler, et le site qui l’alimente. Choisissez une tour pour voir ce qu’il y change.</p>
+      <a class="bouton" href="#relier">Voir comment ça marche</a>
+    </div>
+  </Ville>
+  <Outils />
+  <Suivi />
+  <section class="section"><div class="cadre duo">
+    <div>
+      <h2>Ce que nous construisons</h2>
+      <p class="chapo">Un seul interlocuteur suit votre projet, du premier échange à la mise en service.</p>
+    </div>
+    <ul class="lignes">
+      <li><h3><a href="/logiciels-metier/">Logiciels métier</a></h3><p>Suivi de clients, planning, stock, tableaux de bord : un outil conçu pour vos étapes.</p></li>
+      <li><h3><a href="/automatisation-devis-en-ligne/">Automatisation et devis en ligne</a></h3><p>E-mails, fichiers, demandes : ce qui se répète peut se faire tout seul.</p></li>
+      <li><h3><a href="/sites-internet/">Sites reliés à vos outils</a></h3><p>Une demande faite sur le site peut arriver directement dans votre suivi.</p></li>
+      <li><h3><a href="/maintenance-site-internet/">Maintenance</a></h3><p>Mises à jour, sauvegardes, sécurité et petites modifications, chaque mois.</p></li>
+    </ul>
+  </div></section>
+  <Etapes titre="Un outil construit avec vous" etapes={etapes} />
+  <section class="section"><div class="cadre">
+    <h2>Dernières réalisations</h2>
+    <div class="vues"><Projets /></div>
+  </div></section>
+  <Pont vers="petites" />
+  <AppelDevis titre="Posons la première pierre." texte="Racontez-nous la tâche qui vous coûte le plus de temps. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
+</Base>
+<style>
+  .gauche { padding: clamp(7rem, 17svh, 11rem) var(--gouttiere) 0; }
+  .gauche > * { max-width: 46vw; }
+  .gauche h1 { max-width: 30rem; }
+  .gauche .slogan { font-size: clamp(2.45rem, 1.2rem + 3.7vw, 4.9rem); }
+  .gauche .intro { max-width: min(33rem, 35vw); margin-bottom: 1.4rem; color: #e3eaff; }
+  .vues { margin-top: 2.5rem; }
+  @media (max-width: 61.99rem) { .gauche { padding-top: calc(var(--entete) + 1.5rem); } .gauche > *, .gauche .intro { max-width: none; } }
+</style>

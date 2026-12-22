@@ -1,15 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
+import Ville from '../components/Ville.astro';
 import Composer from '../components/Composer.astro';
-import Comparateur from '../components/Comparateur.astro';
 import Projets from '../components/Projets.astro';
 import Presentation from '../components/Presentation.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import Maintenance from '../components/Maintenance.astro';
 ---
-<Base titre="Création de sites internet et logiciels métier à Nancy" description="Kontaktcom crée votre site internet ou votre logiciel métier à Nancy : artisans, commerçants, PME, associations, collectivités. Demandez un devis.">
-  <Hero />
+<Base titre="Agence digitale à Nancy : sites internet et logiciels" description="Kontaktcom, agence digitale à Nancy, crée des sites internet et des logiciels métier pour commerçants, artisans, PME et collectivités. Demandez un devis.">
+  <Ville vue="accueil">
+    <div class="choix">
+      <h1 class="sujet">Agence digitale à Nancy : création de sites internet et de logiciels métier</h1>
+      <p class="slogan">Plutôt boutique ou plutôt building ?</p>
+      <p class="intro">Choisissez votre entrée. Derrière les deux, un seul interlocuteur crée vos sites et vos outils.</p>
+      <div class="portes">
+        <div class="porte rue-porte"><h2>Petites entreprises</h2><p>Commerçants, artisans, créateurs, associations : soyez trouvé, simplement.</p><a class="bouton" href="/petites-entreprises/">Entrer dans la rue</a></div>
+        <div class="porte"><h2>PME et organisations</h2><p>Logiciels métier, automatisation, sites reliés à vos outils.</p><a class="bouton" href="/pme/">Visiter le quartier</a></div>
+      </div>
+    </div>
+  </Ville>
 
   <section class="cadre offres" aria-labelledby="offres">
     <h2 id="offres" class="invisible">Nos deux métiers</h2>
@@ -27,14 +36,12 @@ import Maintenance from '../components/Maintenance.astro';
 
   <Composer />
 
-  <Comparateur titre="Du tableur au bon outil" texte="Faites glisser la barre pour mettre de l’ordre." />
-
   <section class="section">
     <div class="cadre">
       <div class="tete">
         <div>
           <h2>Dernières réalisations</h2>
-          <p class="chapo">Un cabinet de gestion de patrimoine, un restaurant, un spécialiste des portes et fenêtres : trois métiers, trois sites.</p>
+          <p class="chapo">Un cabinet de gestion de patrimoine, un restaurant, un spécialiste des portes et fenêtres : trois métiers, trois sites.</p>
         </div>
         <a class="lien" href="/realisations/">Découvrir ces projets</a>
       </div>
@@ -57,6 +64,25 @@ import Maintenance from '../components/Maintenance.astro';
   <AppelDevis />
 </Base>
 <style>
+  .choix { padding: calc(var(--entete) + 0.9rem) var(--gouttiere) 0; text-align: center; }
+  .choix > .slogan { margin: 0.5rem 0 0.6rem; font-size: clamp(2.2rem, 1.2rem + 3.3vw, 4.5rem); }
+  .intro { max-width: 38rem; margin-inline: auto; }
+  .portes { display: grid; grid-template-columns: 1fr 1fr; margin: clamp(1.4rem, 4svh, 3rem) calc(var(--gouttiere) * -1) 0; text-align: left; }
+  .porte { padding-inline: var(--gouttiere); }
+  .porte + .porte { padding-left: 10.5vw; }
+  .porte h2 { font-size: clamp(1.7rem, 2.7vw, 2.6rem); }
+  .porte p { max-width: 25rem; margin: 0.5rem 0 1rem; }
+  .rue-porte h2, .rue-porte .bouton { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-weight: 700; }
+  .rue-porte .bouton { border-radius: 0.95rem; }
+  .porte + .porte .bouton { border-radius: 0.3rem; background: #fff; }
+  @media (min-width: 62rem) and (max-height: 56rem) { .choix { padding-top: calc(var(--entete) + 0.6rem); } .intro { display: none; } .portes { margin-top: 1.4rem; } }
+  @media (max-width: 61.99rem) {
+    .choix { padding-top: calc(var(--entete) + 1rem); text-align: left; }
+    .intro { display: none; }
+    .portes { display: block; margin-top: 1.3rem; }
+    .porte + .porte { position: absolute; top: 47.5rem; left: 0; right: 0; padding-left: var(--gouttiere); }
+    .porte + .porte p { max-width: 17rem; }
+  }
   .offres { display: grid; }
   .offres article { display: flex; flex-direction: column; align-items: flex-start; padding-block: clamp(2.75rem, 5vw, 4.5rem); }
   .offres article + article { border-top: 1px solid var(--filet); }

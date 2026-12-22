@@ -1,44 +1,53 @@
 ---
 import Logo from './Logo.astro';
-import { navigation, nom } from '../data/site';
+import { navigation, nom, univers, universDe } from '../data/site';
 const chemin = Astro.url.pathname;
 const courant = (href: string) => (chemin === href ? 'page' : undefined);
+const monde = universDe(chemin);
+const menu = [{ href: '/', label: 'Accueil' }, ...univers, ...navigation, { href: '/devis/', label: 'Demander un devis' }];
 ---
 <header>
-  <div class="cadre barre">
+  <div class="barre">
     <a class="marque" href="/" aria-current={courant('/')}><Logo />{nom}</a>
     <nav class="large" aria-label="Navigation principale">
-      <ul>{navigation.map((l) => <li><a href={l.href} aria-current={courant(l.href)}>{l.label}</a></li>)}</ul>
+      <ul class="choix">{univers.map((l) => <li><a href={l.href} aria-current={courant(l.href)} class:list={{ ici: l.id === monde }}>{l.label}</a></li>)}</ul>
+      <a class="simple" href="/realisations/" aria-current={courant('/realisations/')}>Réalisations</a>
     </nav>
-    <a class="lien" href="/devis/" aria-current={courant('/devis/')}>Demander un devis</a>
+    <a class="devis" href="/devis/" aria-current={courant('/devis/')}>Demander un devis</a>
     <button class="ouvrir" type="button" popovertarget="menu">Menu</button>
   </div>
   <nav id="menu" popover aria-label="Menu mobile">
-    <ul>
-      <li style="--i:0"><a href="/" aria-current={courant('/')}>Accueil</a></li>
-      {navigation.map((l, i) => <li style={`--i:${i + 1}`}><a href={l.href} aria-current={courant(l.href)}>{l.label}</a></li>)}
-      <li style={`--i:${navigation.length + 1}`}><a href="/devis/" aria-current={courant('/devis/')}>Demander un devis</a></li>
-    </ul>
+    <ul>{menu.map((l, i) => <li style={`--i:${i}`}><a href={l.href} aria-current={courant(l.href)}>{l.label}</a></li>)}</ul>
     <button type="button" popovertarget="menu" popovertargetaction="hide">Fermer le menu</button>
   </nav>
 </header>
 <style>
-  header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--filet); }
+  header { position: sticky; top: 0; z-index: 5; color: #fff; }
   /* Le flou est posé sur un calque : sur l'en-tête, il décalerait le menu mobile. */
-  header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 0.88); backdrop-filter: blur(18px); }
+  header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(18 23 56 / 0.95); backdrop-filter: blur(18px); }
+  /* Sur la ville, l'en-tête est transparent et se teinte dès qu'on défile. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      :global(body:has(.ville)) header::before { animation: teinter linear both; animation-timeline: scroll(root); animation-range: 0 9rem; }
+    }
+  }
+  @keyframes teinter { from { opacity: 0; } }
   @media (max-height: 30rem) { header { position: static; } }
-  .barre { display: flex; align-items: center; gap: 1.25rem; min-height: var(--entete); }
-  .marque { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin-right: auto; font-family: var(--titres); font-size: 1.6rem; letter-spacing: -0.012em; line-height: 1; text-decoration: none; }
-  .barre .lien { font-size: 1rem; white-space: nowrap; }
-  .large { display: none; }
-  .large ul { display: flex; gap: 2.25rem; }
-  .large a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1rem; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 0 1px no-repeat; transition: background-size 0.4s var(--souple); }
-  .large a:hover, .large a[aria-current] { background-size: 100% 1px; }
-  .ouvrir, #menu button { min-height: 2.75rem; padding: 0.4rem 0.9rem; font: inherit; font-weight: 500; background: none; color: inherit; border: 1px solid currentColor; cursor: pointer; }
-  #menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; overflow: auto; margin: 0; border: 0; padding: 2rem var(--gouttiere); background: var(--nuit); color: #fff; }
-  #menu a { display: block; padding-block: 0.9rem; font-family: var(--titres); font-size: 1.85rem; line-height: 1.2; text-decoration: none; border-bottom: 1px solid var(--nuit-2); }
+  .barre { display: flex; align-items: center; gap: 1.1rem; min-height: var(--entete); padding-inline: var(--gouttiere); }
+  .marque { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin-right: auto; font-size: 1.5rem; font-weight: 640; letter-spacing: -0.04em; line-height: 1; text-decoration: none; }
+  .large { display: none; align-items: center; gap: 1.6rem; }
+  .choix { display: flex; padding: 0.28rem; border-radius: 99px; background: rgb(10 16 40 / 0.62); }
+  .choix a { display: flex; align-items: center; min-height: 2.5rem; padding: 0 1.1rem; border-radius: 99px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: background 0.25s, color 0.25s; }
+  .choix .ici { background: #fff; color: var(--encre); }
+  .simple { display: flex; align-items: center; min-height: 2.75rem; font-size: 1rem; font-weight: 560; text-decoration: none; }
+  .devis, .ouvrir, #menu button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 0; border-radius: 99px; font: inherit; font-size: 1rem; font-weight: 620; white-space: nowrap; text-decoration: none; cursor: pointer; }
+  .devis, #menu button { background: #fff; color: var(--encre); }
+  .ouvrir { background: rgb(10 16 40 / 0.62); color: #fff; }
+  header :focus-visible { outline-color: var(--focus-nuit); }
+  #menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; overflow: auto; margin: 0; border: 0; padding: 1.6rem var(--gouttiere); background: var(--nuit); color: #fff; }
+  #menu a { display: block; padding-block: 0.75rem; font-size: 1.6rem; font-weight: 570; letter-spacing: -0.03em; line-height: 1.2; text-decoration: none; border-bottom: 1px solid var(--nuit-2); }
   #menu a[aria-current] { color: var(--focus-nuit); }
-  #menu button { margin-top: 2rem; }
+  #menu button { margin-top: 1.6rem; }
   /* Le menu descend comme un rideau, puis ses liens se posent l'un après l'autre. */
   #menu { clip-path: inset(0 0 100% 0); transition: clip-path 0.5s var(--souple), display 0.5s allow-discrete, overlay 0.5s allow-discrete; }
   #menu:popover-open { clip-path: inset(0); }
@@ -47,18 +56,14 @@ const courant = (href: string) => (chemin === href ? 'page' : undefined);
     #menu:popover-open { clip-path: inset(0 0 100% 0); }
     #menu:popover-open li { opacity: 0; transform: translateY(1.5rem); }
   }
-  #menu :focus-visible { outline-color: var(--focus-nuit); }
+  @media (hover: hover) { .choix a:not(.ici):hover { background: rgb(255 255 255 / 0.14); } .simple:hover { text-decoration: underline; } .devis:hover { background: var(--accent); } }
   @media (max-width: 30rem) {
-    .barre { gap: 0.8rem; }
-    .marque { font-size: 1.3rem; gap: 0.5rem; }
-    .marque :global(svg) { width: 1.9rem; }
-    .barre .lien, .ouvrir { font-size: 0.9rem; }
-    .ouvrir { padding-inline: 0.65rem; }
+    .barre { gap: 0.5rem; }
+    .marque { gap: 0.45rem; font-size: 1.2rem; }
+    .marque :global(svg) { height: 1.2rem; }
+    .devis, .ouvrir { padding-inline: 0.8rem; font-size: 0.875rem; }
   }
-  @media (max-width: 24.9rem) { .marque :global(svg) { display: none; } }
-  @media (max-width: 21.5rem) { .barre .lien { font-size: 0.8125rem; } .ouvrir { padding-inline: 0.45rem; } .barre { gap: 0.55rem; } .marque { font-size: 1.1rem; } }
-  @media (min-width: 62rem) {
-    .large { display: block; margin-right: 1rem; }
-    .ouvrir, #menu { display: none; }
-  }
+  @media (max-width: 25.5rem) { .marque { font-size: 1.1rem; } .devis, .ouvrir { padding-inline: 0.7rem; font-size: 0.8125rem; } }
+  @media (max-width: 21.5rem) { .barre { gap: 0.35rem; padding-inline: 0.9rem; } .marque { gap: 0.3rem; font-size: 1rem; } .devis, .ouvrir { padding-inline: 0.55rem; } }
+  @media (min-width: 66rem) { .large { display: flex; } .ouvrir, #menu { display: none; } }
 </style>

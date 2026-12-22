@@ -1,0 +1,109 @@
+---
+// Des fils emmêlés entre les outils, qui passent ensuite tous par le logiciel.
+const gauche = ['Site internet', 'E-mails', 'Tableurs', 'Papier'];
+const droite = ['Devis', 'Planning', 'Stock', 'Suivi client'];
+---
+<section class="section nuit" id="relier">
+  <div class="cadre">
+    <h2>Tout passe par un seul endroit</h2>
+    <p class="chapo">Une information entre une fois, puis elle sert partout. Comparez.</p>
+    <div class="bascule" role="group" aria-label="Avant ou après"><button type="button" data-ordre="0" aria-pressed="true">Aujourd’hui</button><button type="button" data-ordre="1" aria-pressed="false">Avec votre logiciel</button></div>
+    <div class="flux"><canvas aria-hidden="true"></canvas>{[...gauche, ...droite].map((n) => <span class="noeud">{n}</span>)}<span class="noeud moyeu">Votre logiciel</span></div>
+  </div>
+</section>
+
+<script>
+  import { $, $$, grandEcran, sansAnimation, toile } from '../scripts/webgl';
+  type P = [number, number];
+  const zone = $('.flux');
+  const cv = $<HTMLCanvasElement>('canvas', zone);
+  const c = cv.getContext('2d')!;
+  const fine = toile(cv, 2);
+  const noeuds = $$('.noeud:not(.moyeu)', zone);
+  const boutons = $$<HTMLButtonElement>('[data-ordre]');
+  const places = () => {
+    const [w, h, large] = [zone.clientWidth, zone.clientHeight, grandEcran()];
+    const y = (i: number) => h * (0.13 + i * 0.247);
+    return {
+      w, h, milieu: [w / 2, h / 2] as P,
+      g: [0, 1, 2, 3].map((i): P => [w * (large ? 0.1 + 0.04 * (i % 2) : 0.17), y(i)]),
+      d: [0, 1, 2, 3].map((i): P => [w * (large ? 0.9 - 0.04 * (i % 2) : 0.83), y(i)]),
+    };
+  };
+  const placer = () => {
+    const p = places();
+    noeuds.forEach((n, i) => { const [x, y] = [...p.g, ...p.d][i]; n.style.left = `${x}px`; n.style.top = `${y}px`; });
+  };
+  // Avant : chaque outil parle à un autre, sans logique.
+  const avant = [[0, 3], [1, 0], [2, 2], [3, 1], [2, 0], [0, 1], [3, 3], [1, 2]];
+  let [k, but, s, der, id, visible, montre] = [0, 0, 0, 0, 0, false, false];
+  const point = (b: number[], u: number) => { const v = 1 - u; return [0, 1].map((i) => v ** 3 * b[i] + 3 * v * v * u * b[2 + i] + 3 * v * u * u * b[4 + i] + u ** 3 * b[6 + i]); };
+  const image = (t: number) => {
+    id = 0;
+    const dt = Math.max(0, Math.min(60, t - der));
+    der = t;
+    if (!sansAnimation) s += dt / 1000;
+    k = sansAnimation ? but : k + (but - k) * Math.min(1, dt / 420);
+    const [W] = fine.taille();
+    c.setTransform(fine.q, 0, 0, fine.q, 0, 0);
+    c.clearRect(0, 0, W, cv.height);
+    const p = places();
+    const e = k * k * (3 - 2 * k);
+    c.lineCap = 'round';
+    avant.forEach(([a, b], i) => {
+      const [A, B] = [p.g[a], p.d[b]];
+      const onde = (o: number, n: number) => Math.sin(s * (0.5 + i * 0.07) + o * 2.3 + i * 1.7) * n;
+      const [X, Y] = [p.w * 0.17, p.h * 0.36];
+      const desordre = [...A, A[0] + X * 2.2 + onde(1, X), A[1] + (i % 2 ? 1 : -1) * Y * 1.5 + onde(2, Y), B[0] - X * 2.4 + onde(3, X), B[1] + ((i % 3) - 1) * Y * 1.6 + onde(4, Y), ...B];
+      const [D, F] = i < 4 ? [p.g[i], p.milieu] : [p.milieu, p.d[i - 4]];
+      const mx = (D[0] + F[0]) / 2;
+      const f = [...D, mx, D[1], mx, F[1], ...F].map((v, j) => desordre[j] + (v - desordre[j]) * e);
+      c.beginPath();
+      c.moveTo(f[0], f[1]);
+      c.bezierCurveTo(f[2], f[3], f[4], f[5], f[6], f[7]);
+      c.strokeStyle = `rgba(${Math.round(255 - 96 * e)},${Math.round(122 + 86 * e)},${Math.round(130 + 125 * e)},${0.55 + 0.35 * e})`;
+      c.lineWidth = 2.4 + 0.8 * e;
+      c.stroke();
+      for (let n = 0; n < 2; n++) {
+        // Avant, une partie des informations se perd en route.
+        const u = (s * (0.16 + 0.1 * e) + n * 0.5 + i * 0.13) % 1;
+        const perdu = (1 - e) * Math.max(0, (u - 0.45) * 3.2);
+        const [x, y] = point(f, u);
+        c.beginPath();
+        c.arc(x, y + perdu * 26, 5.2, 0, 7);
+        c.fillStyle = `rgba(255,${e > 0.5 ? '255,255' : '190,150'},${Math.max(0, 1 - perdu) * Math.min(1, u * 9) * Math.min(1, (1 - u) * 9)})`;
+        c.fill();
+      }
+    });
+    if (visible && !document.hidden && !sansAnimation) id = requestAnimationFrame(image);
+  };
+  const lancer = () => { placer(); if (!id) { der = performance.now(); id = requestAnimationFrame(image); } };
+  const ranger = (n: number) => {
+    but = n;
+    zone.classList.toggle('ordre', !!n);
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.ordre) === n)));
+    lancer();
+  };
+  boutons.forEach((b) => b.addEventListener('click', () => { montre = true; ranger(Number(b.dataset.ordre)); }));
+  // Première apparition : le désordre se range seul, pour montrer la différence.
+  new IntersectionObserver(([v]) => {
+    visible = v.isIntersecting;
+    if (!visible) return;
+    lancer();
+    if (!montre) { montre = true; setTimeout(() => { if (but === 0) ranger(1); }, sansAnimation ? 0 : 2600); }
+  }, { threshold: 0.35 }).observe(zone);
+  new ResizeObserver(lancer).observe(zone);
+  addEventListener('visibilitychange', lancer);
+</script>
+
+<style>
+  .bascule { display: inline-flex; margin-top: 1.8rem; padding: 0.28rem; border-radius: 0.45rem; background: #1a2450; }
+  .bascule button { min-height: 2.75rem; padding: 0 1.2rem; border: 0; border-radius: 0.3rem; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .bascule [aria-pressed='true'] { background: var(--accent); color: var(--encre); }
+  .flux { position: relative; height: 35rem; margin-top: 2rem; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .noeud { position: absolute; translate: -50% -50%; padding: 0.7rem 1.05rem; border: 1px solid #44559a; border-radius: 0.3rem; background: #18224d; font-size: 1.02rem; font-weight: 560; white-space: nowrap; }
+  .moyeu { left: 50%; top: 50%; padding: 1.5rem 1.8rem; border: 0; background: #fff; color: var(--encre); font-size: 1.35rem; font-weight: 640; letter-spacing: -0.02em; opacity: 0; scale: 0.7; transition: opacity 0.6s, scale 0.8s cubic-bezier(0.2, 1.2, 0.4, 1); }
+  .ordre .moyeu { opacity: 1; scale: 1; }
+  @media (max-width: 61.99rem) { .flux { height: 32rem; } .noeud { padding: 0.5rem 0.6rem; font-size: 0.875rem; } .moyeu { padding: 1rem 0.8rem; font-size: 1.02rem; } }
+</style>

@@ -33,7 +33,7 @@ const questions = [
   <EntetePage sujet="Refonte de site WordPress à Nancy" titre="Gardez l’essentiel, changez le reste" texte="Votre site est lent, dépassé ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en reprenant ce qui vous est encore utile.">
     <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
   </EntetePage>
-  <section class="section haut"><div class="cadre duo">
+  <section class="section"><div class="cadre duo">
     <h2>Les signes qu’une refonte s’impose</h2>
     <ul class="lignes">{signes.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
@@ -60,7 +60,6 @@ const questions = [
   <AppelDevis titre="Montrez-nous votre site actuel" texte="Donnez son adresse et dites-nous ce qui vous gêne le plus. Nous partirons de là." href="/devis/?projet=site" />
 </Base>
 <style>
-  .haut { padding-top: 2rem; }
   .bande { background: var(--surface); }
   .liens { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.5rem; }
 </style>

@@ -1,0 +1,88 @@
+---
+// Le commerçant écrit son nom, coche ce qu'il lui faut et voit sa boutique se construire.
+import boutique from '../assets/ville/boutique.svg?raw';
+import { kits, options } from '../data/site';
+---
+<section class="section vitrine" id="kits">
+  <form class="cadre" action="/devis/">
+    <div>
+      <h2>Composez votre vitrine</h2>
+      <p class="chapo">Écrivez votre nom, cochez ce qu’il vous faut et regardez votre commerce prendre vie.</p>
+      <label class="nom">Le nom de votre commerce<input name="nom" maxlength="18" placeholder="Chez Vous" autocomplete="off" /></label>
+      <ul class="kits">
+        {kits.map((k, i) => (
+          <li><button type="button" data-avec={k.avec.join()} aria-pressed={i === 1 ? 'true' : 'false'}>
+            <b>{k.nom}</b><span class="prix">dès {k.prix}{k.suite && <small>{k.suite}</small>}</span><span>{k.detail}</span>
+          </button></li>
+        ))}
+      </ul>
+      <fieldset>
+        <legend>Ou choisissez élément par élément</legend>
+        {options.map((o) => <label><input type="checkbox" name="avec" value={o.id} checked={kits[1].avec.includes(o.id)} autocomplete="off" /> {o.nom}</label>)}
+      </fieldset>
+      <input type="hidden" name="projet" value="site" />
+      <button class="bouton">Demander ce kit</button>
+      <p class="precision">Prix de départ hors taxes. Le devis précise ce qui est compris pour votre projet.</p>
+    </div>
+    <div class="scene"><Fragment set:html={boutique} /></div>
+  </form>
+</section>
+
+<script>
+  import { kits } from '../data/site';
+  import { $, $$, sansAnimation } from '../scripts/webgl';
+  const form = $<HTMLFormElement>('.vitrine form');
+  const cases = $$<HTMLInputElement>('[name="avec"]', form);
+  const boutons = $$<HTMLButtonElement>('[data-avec]', form);
+  const champ = $<HTMLInputElement>('[name="nom"]', form);
+  const [enseigne, site, initiale] = ['#b-nom', '#b-site', '#b-init'].map((s) => $<SVGTextElement>(s, form));
+  $<SVGGElement>('#store', form).innerHTML = Array.from({ length: 12 }, (_, k) => `<path d="M${80 + k * 30} 392h30v24q-15 17-30 0z" fill="${k % 2 ? '#fff' : '#c2503d'}"/>`).join('');
+  const dessiner = () => {
+    const avec = cases.filter((c) => c.checked).map((c) => c.value);
+    $$('[data-o]', form).forEach((g) => g.classList.toggle('la', avec.includes(g.dataset.o!)));
+    const nom = champ.value.trim() || 'Chez Vous';
+    enseigne.textContent = site.textContent = nom;
+    initiale.textContent = nom[0].toUpperCase();
+    enseigne.setAttribute('font-size', String(Math.min(38, 640 / nom.length)));
+    site.setAttribute('font-size', String(Math.min(27, 230 / nom.length)));
+    const lumiere = avec.includes('site') ? '#ffe3a3' : avec.length ? '#c9b98f' : '#6a78ab';
+    $$('.vit', form).forEach((v) => v.setAttribute('fill', lumiere));
+    const kit = kits.find((k) => k.avec.join() === avec.join());
+    boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.avec === avec.join())));
+    $('.bouton', form).textContent = kit ? `Demander le ${kit.nom}` : 'Demander mon kit';
+  };
+  boutons.forEach((b) => b.addEventListener('click', () => {
+    const voulu = b.dataset.avec!.split(',');
+    cases.forEach((c, i) => setTimeout(() => { c.checked = voulu.includes(c.value); dessiner(); }, sansAnimation ? 0 : i * 110));
+  }));
+  form.addEventListener('input', dessiner);
+  addEventListener('pageshow', dessiner);
+</script>
+
+<style is:global>
+  .vitrine { background: var(--surface); }
+  .vitrine form { display: grid; gap: 2.5rem; align-items: center; }
+  .vitrine .nom { display: block; margin: 2rem 0 1.2rem; font-weight: 620; }
+  .vitrine .nom input { display: block; width: 100%; min-height: 3.3rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 2px solid var(--encre); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; font-weight: 600; }
+  .kits { display: grid; gap: 0.7rem; }
+  .kits button { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; width: 100%; padding: 1.05rem 1.3rem; border: 0; border-radius: 1.1rem; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .kits b { font: var(--graisse) 1.35rem/1.2 var(--titres); letter-spacing: -0.02em; }
+  .kits button > span:last-child { color: var(--texte-2); }
+  .kits .prix { grid-area: 1 / 2 / 3 / 3; align-self: center; text-align: right; font-weight: 700; font-size: 1.15rem; }
+  .kits small { display: block; font-size: 0.875rem; font-weight: 500; }
+  .kits [aria-pressed='true'] { background: var(--encre); color: #fff; }
+  .kits [aria-pressed='true'] > span:last-child { color: var(--texte-nuit); }
+  .vitrine fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 1.4rem 0 1.5rem; border: 0; }
+  .vitrine legend { margin-bottom: 0.6rem; font-weight: 620; }
+  .vitrine fieldset label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.8rem; padding: 0.2rem 1rem 0.2rem 0.8rem; border: 2px solid #6a7099; border-radius: 99px; font-weight: 600; cursor: pointer; }
+  .vitrine fieldset label:has(:checked) { border-color: var(--encre); background: #fff; }
+  .vitrine [type='checkbox'] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--encre); }
+  .precision { margin-top: 0.9rem; font-size: 1rem; color: var(--texte-2); }
+  .scene { overflow: hidden; border-radius: 1.8rem; background: linear-gradient(#232a6b, #6a4a8c 60%, #d98f7d); }
+  .scene svg { width: 100%; font-family: var(--titres); }
+  .scene .vit { transition: fill 0.5s; }
+  .scene .opt { opacity: 0; transform: translateY(16px) scale(0.94); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1); }
+  .scene .opt.la { opacity: 1; transform: none; }
+  @media (max-width: 30rem) { .kits button { padding-inline: 1rem; } .kits .prix { font-size: 1rem; } }
+  @media (min-width: 62rem) { .vitrine form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4rem; } .scene { position: sticky; top: calc(var(--entete) + 1.5rem); } }
+</style>

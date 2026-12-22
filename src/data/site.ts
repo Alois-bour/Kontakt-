@@ -1,5 +1,31 @@
 export const nom = 'Kontaktcom';
 
+/** Les deux entrées du site. */
+export const univers = [
+  { id: 'petites', href: '/petites-entreprises/', label: 'Petites entreprises' },
+  { id: 'pme', href: '/pme/', label: 'PME et organisations' },
+];
+
+/** Univers d'une page : il fixe ses couleurs, ses lettres et son illustration. */
+const parUnivers: Record<string, string> = {
+  '/petites-entreprises/': 'petites', '/sites-internet/': 'petites', '/refonte-site-wordpress/': 'petites',
+  '/pme/': 'pme', '/logiciels-metier/': 'pme', '/automatisation-devis-en-ligne/': 'pme',
+};
+export const universDe = (chemin: string) => parUnivers[chemin] ?? 'commun';
+
+/** Kits pour les petites entreprises. Prix hors taxes fixés par Kontaktcom. */
+export const options = [
+  { id: 'logo', nom: 'Logo' },
+  { id: 'textes', nom: 'Textes' },
+  { id: 'site', nom: 'Site internet' },
+  { id: 'maintenance', nom: 'Maintenance' },
+];
+export const kits = [
+  { nom: 'Kit Lancement', detail: 'Logo et textes', avec: ['logo', 'textes'], prix: '690 € HT', suite: '' },
+  { nom: 'Kit Vitrine', detail: 'Logo, textes et site internet', avec: ['logo', 'textes', 'site'], prix: '1 890 € HT', suite: '' },
+  { nom: 'Kit Vitrine suivie', detail: 'Le même, avec la maintenance mensuelle', avec: ['logo', 'textes', 'site', 'maintenance'], prix: '1 890 € HT', suite: '+ maintenance sur devis' },
+];
+
 export const navigation = [
   { href: '/sites-internet/', label: 'Sites internet' },
   { href: '/logiciels-metier/', label: 'Logiciels métier' },

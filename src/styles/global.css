@@ -1,22 +1,31 @@
 :root {
   --fond: #ffffff;
-  --surface: #f1f3f5;
-  --encre: #111d2e;
-  --nuit: #111d2e;
-  --nuit-2: #35445a;
-  --texte-2: #55606f;
-  --texte-nuit: #c3cedb;
-  --filet: #d5dae0;
-  --bord-champ: #64707f;
-  --focus: #2f6ea8;
-  --focus-nuit: #a9c3e2;
+  --surface: #eef0fb;
+  --encre: #171b40;
+  --nuit: #171c42;
+  --nuit-2: #3a4178;
+  --texte-2: #4a5076;
+  --texte-nuit: #cfd5f3;
+  --filet: #cfd4ec;
+  --bord-champ: #656b94;
+  --focus: #3b55c9;
+  --focus-nuit: #ffd98a;
+  --accent: #ffd98a;
   --erreur: #b91c1c;
-  --titres: 'Marcellus', Georgia, serif;
+  --marque: #ff6a3d;
+  --rayon: 0.6rem;
+  --texte: 'Instrument Sans Variable', system-ui, sans-serif;
+  --titres: var(--texte);
+  --graisse: 570;
+  --serre: -0.042em;
   --souple: cubic-bezier(0.2, 0.75, 0.2, 1);
   --entete: clamp(4.5rem, 6vw, 5.25rem);
   --gouttiere: clamp(1.25rem, 4.5vw, 4rem);
   --bloc: clamp(4.25rem, 8vw, 7.5rem);
 }
+/* Deux univers : la rue pour les petites entreprises, le quartier de verre pour les PME. */
+[data-univers='petites'] { --titres: 'Bricolage Grotesque Variable', system-ui, sans-serif; --graisse: 720; --serre: -0.045em; --rayon: 0.95rem; --surface: #eceefe; }
+[data-univers='pme'] { --nuit: #0d1433; --nuit-2: #33427c; --accent: #9fd0ff; --focus-nuit: #9fd0ff; --rayon: 0.3rem; --surface: #ebf1fb; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--entete) + 1rem); -webkit-text-size-adjust: 100%; }
@@ -24,7 +33,7 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--encre);
-  font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  font-family: var(--texte);
   font-size: 1.0625rem;
   line-height: 1.6;
 }
@@ -32,14 +41,14 @@ h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 svg, img { display: block; max-width: 100%; }
 h1, h2, h3 { line-height: 1.08; text-wrap: balance; overflow-wrap: break-word; }
-h1, h2, h3 { font-family: var(--titres); font-weight: 400; letter-spacing: -0.012em; }
+h1, h2, h3 { font-family: var(--titres); font-weight: var(--graisse); letter-spacing: var(--serre); }
 h1, .slogan { font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem); line-height: 1.05; }
-.slogan { font-family: var(--titres); letter-spacing: -0.012em; text-wrap: balance; }
+.slogan { font-family: var(--titres); font-weight: var(--graisse); letter-spacing: var(--serre); text-wrap: balance; }
 /* Titre principal affiché en petit au-dessus d'un slogan : il nomme le métier et la ville. */
 h1.sujet { margin-bottom: 1rem; font-family: inherit; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--texte-2); }
 .nuit h1.sujet { color: var(--texte-nuit); }
 h2 { font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.35rem); }
-h3 { font-size: 1.45rem; line-height: 1.25; }
+h3 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.025em; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -54,23 +63,15 @@ a:hover { text-decoration-thickness: 2px; }
 h2 + .chapo { margin-top: 1rem; }
 
 .bouton {
-  position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 3.4rem; padding: 0.8rem 2rem;
-  border: 1px solid var(--encre);
+  min-height: 3.3rem; padding: 0.75rem 1.7rem;
+  border: 0; border-radius: var(--rayon);
   background: var(--encre); color: #fff;
-  font: inherit; font-weight: 500; line-height: 1.2; text-decoration: none; cursor: pointer;
-  transition: color 0.35s, scale 0.2s var(--souple);
+  font: inherit; font-weight: 620; line-height: 1.2; text-decoration: none; cursor: pointer;
+  transition: background 0.25s, color 0.25s, scale 0.2s var(--souple);
 }
-.bouton:not(:disabled):active { scale: 0.97; }
-/* Au survol, un cercle clair monte et remplit le bouton. */
-.bouton::before {
-  content: ''; position: absolute; z-index: -1; left: -10%; top: 105%;
-  width: 120%; aspect-ratio: 1; border-radius: 50%; background: #fff;
-  transition: transform 0.6s var(--souple);
-}
-.nuit .bouton { background: #fff; border-color: #fff; color: var(--encre); }
-.nuit .bouton::before { background: #c9d8ea; }
+.bouton:not(:disabled):active { scale: 0.96; }
+.nuit .bouton, .mots .bouton { background: var(--accent); color: var(--encre); }
 
 /* Lien d'action isolé : zone tactile de 44 px, filet dessiné sous le texte */
 .lien {
@@ -79,8 +80,8 @@ h2 + .chapo { margin-top: 1rem; }
   transition: background-size 0.5s var(--souple);
 }
 @media (hover: hover) {
-  .bouton:not(:disabled):hover { color: var(--encre); }
-  .bouton:not(:disabled):hover::before { transform: translateY(-75%); }
+  .bouton:not(:disabled):hover { background: #333a78; }
+  .nuit .bouton:hover, .mots .bouton:hover { background: #fff; }
   .lien:hover { background-position: 100% calc(100% - 0.45rem); background-size: 0 1px; }
 }
 
@@ -88,6 +89,7 @@ h2 + .chapo { margin-top: 1rem; }
 .lignes { border-top: 1px solid var(--filet); }
 .lignes > * { position: relative; display: grid; gap: 0.4rem 2rem; padding-block: 1.4rem; }
 .lignes > *::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--filet); transform-origin: left; }
+.lignes h3 a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .lignes p { color: var(--texte-2); }
 .nuit .lignes { border-color: var(--nuit-2); }
 .nuit .lignes > *::after { background: var(--nuit-2); }

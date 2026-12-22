@@ -6,7 +6,7 @@ const mots = Astro.props.texte.split(' ');
 <p style={`--n:${mots.length}`}>{mots.map((m, i) => <><span style={`--i:${i}`}>{m}</span>{' '}</>)}</p>
 
 <style>
-  p { font-family: var(--titres); font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.75rem); line-height: 1.32; letter-spacing: -0.012em; }
+  p { font-family: var(--titres); font-weight: var(--graisse); font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.75rem); line-height: 1.32; letter-spacing: var(--serre); }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       p { view-timeline: --phrase; }

@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Ville from '../components/Ville.astro';
+import Vitrine from '../components/Vitrine.astro';
+import Projets from '../components/Projets.astro';
+import Questions from '../components/Questions.astro';
+import Pont from '../components/Pont.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+
+const questions = [
+  { q: 'Je n’ai ni logo ni textes, est-ce un problème ?', r: 'Non. Vous racontez votre métier, nous créons le logo et trouvons les mots.' },
+  { q: 'Je n’y connais rien en informatique, est-ce grave ?', r: 'Pas du tout. Nous nous occupons de la technique et de la mise en ligne. Si vous voulez modifier le site vous-même, nous vous formons et vous remettons un guide.' },
+  { q: 'Le prix du kit est-il définitif ?', r: 'C’est un prix de départ, hors taxes. Le devis précise ce qui est compris selon votre activité et le nombre de pages.' },
+  { q: 'Qui s’occupe du site une fois en ligne ?', r: 'Avec la maintenance mensuelle, c’est nous : mises à jour, sauvegardes, sécurité et petites modifications. Elle fait l’objet d’un devis.' },
+];
+---
+<Base service="Site internet pour commerçants, artisans et associations" titre="Site internet pour commerçants et artisans à Nancy" description="Commerçants, artisans, associations : logo, textes et site internet créés à Nancy par Kontaktcom. Composez votre kit en ligne, à partir de 690 € HT.">
+  <Ville vue="petites">
+    <div class="centre">
+      <h1 class="sujet">Site internet pour commerçants, artisans et associations à Nancy</h1>
+      <p class="slogan">Allumez votre vitrine en ligne.</p>
+      <p class="intro">Un logo, des textes, un site : nous nous occupons de tout, vous restez avec vos clients. Choisissez une boutique pour voir ce qu’elle y gagne.</p>
+      <a class="bouton" href="#kits">Composer ma vitrine</a>
+    </div>
+  </Ville>
+  <Vitrine />
+  <section class="section"><div class="cadre">
+    <h2>Dernières réalisations</h2>
+    <div class="vues"><Projets /></div>
+  </div></section>
+  <section class="section suite"><div class="cadre duo">
+    <h2>Pour aller plus loin</h2>
+    <ul class="lignes">
+      <li><h3><a href="/sites-internet/">Votre site internet</a></h3><p>Ce qu’il peut faire pour vous, étape par étape.</p></li>
+      <li><h3><a href="/refonte-site-wordpress/">Refaire un ancien site</a></h3><p>Garder l’essentiel, repartir sur une base plus légère.</p></li>
+      <li><h3><a href="/maintenance-site-internet/">La maintenance</a></h3><p>Votre site à jour, sauvegardé et protégé chaque mois.</p></li>
+    </ul>
+  </div></section>
+  <div class="bande"><Questions questions={questions} /></div>
+  <Pont vers="pme" />
+  <AppelDevis titre="Et si on éclairait la vôtre ?" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent." href="/devis/?projet=site" />
+</Base>
+<style>
+  .centre { padding: calc(var(--entete) + 1.1rem) var(--gouttiere) 0; text-align: center; }
+  .centre .slogan { font-size: clamp(2.45rem, 1.2rem + 4vw, 5.1rem); }
+  .intro { max-width: 44rem; margin: 0 auto 1.2rem; }
+  .vues { margin-top: 2.5rem; }
+  .suite { padding-top: 0; }
+  .bande { background: var(--surface); }
+  @media (min-width: 62rem) and (max-height: 56rem) { .centre { padding-top: calc(var(--entete) + 0.2rem); } .centre .slogan { margin-block: 0.4rem 0.6rem; font-size: clamp(2.5rem, 1.2rem + 3vw, 4.2rem); } }
+</style>

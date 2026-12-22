@@ -3,9 +3,10 @@ import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Comparateur from '../components/Comparateur.astro';
 import Etapes from '../components/Etapes.astro';
+import Vitrage from '../components/Vitrage.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
-import Maintenance from '../components/Maintenance.astro';
+import VeilleVerre from '../components/VeilleVerre.astro';
 
 const situations = [
   ['Les tableurs se multiplient', 'Et personne ne sait lequel est à jour. Réunissez tout dans un seul outil, avec des accès pour chacun.'],
@@ -38,25 +39,12 @@ const questions = [
     <ul class="lignes">{situations.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
   <Comparateur titre="Du tableur au bon outil" texte="Faites glisser la barre pour mettre de l’ordre." />
-  <section class="section"><div class="cadre duo">
-    <div>
-      <h2>Des outils pour tous les jours</h2>
-      <p class="chapo">Votre besoin n’est pas dans la liste ? C’est justement l’intérêt du sur-mesure.</p>
-      <ul class="liens">
-        <li><a class="lien" href="/automatisation-devis-en-ligne/">Automatisation et devis en ligne</a></li>
-        <li><a class="lien" href="/sites-internet/">Créer aussi votre site internet</a></li>
-      </ul>
-    </div>
-    <ul class="outils">{outils.map((o) => <li>{o}</li>)}</ul>
-  </div></section>
+  <Vitrage titre="Des outils pour tous les jours" texte="Votre besoin n’est pas dans la liste ? C’est justement l’intérêt du sur-mesure." vitres={outils}>
+    <a class="lien" href="/automatisation-devis-en-ligne/">Automatisation et devis en ligne</a>
+    <a class="lien" href="/sites-internet/">Créer aussi votre site internet</a>
+  </Vitrage>
   <Etapes titre="Un outil construit avec vous" etapes={etapes} />
-  <Maintenance titre="La maintenance de votre logiciel, mois après mois" texte="Vous comptez sur votre logiciel tous les jours. La maintenance mensuelle le garde à jour, sauvegardé et protégé." />
-  <div class="blanc"><Questions questions={questions} /></div>
+  <VeilleVerre titre="La maintenance de votre logiciel, mois après mois" texte="Vous comptez sur votre logiciel tous les jours. La maintenance mensuelle le garde à jour, sauvegardé et protégé." />
+  <Questions questions={questions} />
   <AppelDevis titre="Une tâche que vous ne supportez plus ?" texte="Racontez-nous comment elle se passe aujourd’hui. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
 </Base>
-<style>
-  .liens { display: grid; justify-items: start; margin-top: 1rem; }
-  .blanc { background: var(--surface); }
-  .outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2.5rem; align-content: start; }
-  .outils li { padding-block: 1.1rem; border-bottom: 1px solid var(--filet); font-family: var(--titres); font-weight: var(--graisse); font-size: var(--t-inter); line-height: 1.3; }
-</style>

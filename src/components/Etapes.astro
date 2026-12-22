@@ -1,11 +1,12 @@
 ---
-// Étapes d'un projet. Côté rue, un lampadaire s'allume à chaque étape ; ailleurs, un fil relie des numéros.
+// Étapes d'un projet. Côté rue, un lampadaire s'allume à chaque étape ; côté verre, un immeuble se construit ; ailleurs, un fil relie des numéros.
+import Chantier from './Chantier.astro';
 import { universDe } from '../data/site';
 interface Props { titre: string; etapes: { titre: string; texte: string }[] }
 const { titre, etapes } = Astro.props;
-const rue = universDe(Astro.url.pathname) === 'petites';
+const monde = universDe(Astro.url.pathname);
 ---
-{rue ? (
+{monde === 'petites' ? (
   <section class="nuit chemin">
     <div class="cadre">
       <h2>{titre}</h2>
@@ -18,7 +19,7 @@ const rue = universDe(Astro.url.pathname) === 'petites';
       ))}</ol>
     </div>
   </section>
-) : (
+) : monde === 'pme' ? <Chantier titre={titre} etapes={etapes} /> : (
   <section class="section etapes">
     <div class="cadre">
       <h2>{titre}</h2>

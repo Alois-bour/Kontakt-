@@ -15,7 +15,7 @@ interface Props { titre: string; description: string; /** Prestation décrite pa
 const { titre, description, service, parent, horsIndex = false } = Astro.props;
 const titreComplet = `${titre} | ${nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
-const image = new URL('/og.png', Astro.site).href;
+const image = new URL('/og.jpg', Astro.site).href;
 const accueil = new URL('/', Astro.site).href;
 const [rue, localite = ''] = (entreprise.adresse ?? '').split(', ');
 const [codePostal, ville] = localite.split(' ');

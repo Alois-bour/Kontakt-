@@ -1,0 +1,29 @@
+---
+// Du site à l'outil de suivi : la demande voyage seule.
+interface Props { titre: string; texte: string }
+const { titre, texte } = Astro.props;
+---
+<section class="section"><div class="cadre">
+  <div><h2>{titre}</h2><p class="chapo">{texte}</p></div>
+  <svg viewBox="0 0 560 220" aria-hidden="true">
+    <path d="M8 20h196v150H8zM8 40h196M18 30h.1M27 30h.1M36 30h.1M24 60h70M24 74h50M24 90h72v18H24zM24 116h72v18H24zM112 60h76v74h-76z" />
+    <path class="verre" d="M24 144h52v15H24z" /><path d="M24 144h52v15H24zM106 170v20M82 190h48" />
+    <path d="M356 20h196v150H356zM356 40h196M421 40v130M487 40v130M454 170v20M430 190h48" />
+    <path class="doux" d="M365 50h47v22h-47zM365 78h47v22h-47zM430 50h48v22h-48zM496 50h47v22h-47zM496 78h47v22h-47z" />
+    <path class="verre" d="M365 106h47v22h-47z" /><path d="M365 106h47v22h-47zM371 114h24M371 121h16" />
+    <path class="tiret" d="M76 152C190 152 236 186 282 152S340 117 365 117" /><circle class="point" r="5" />
+  </svg>
+</div></section>
+<style>
+  .cadre { display: grid; gap: 2.5rem; align-items: center; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: #33508f; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+  .doux { stroke-opacity: 0.35; }
+  .tiret { stroke-dasharray: 3 5; }
+  .verre { fill: #6fb1f2; fill-opacity: 0.42; stroke: none; }
+  .point { fill: #2f6fc4; stroke: #fff; stroke-width: 2; offset-path: path('M76 152C190 152 236 186 282 152S340 117 365 117'); offset-distance: 50%; }
+  @media (min-width: 60rem) { .cadre { grid-template-columns: 1fr 1.25fr; gap: 5rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) { .point { animation: voyager linear both; animation-timeline: view(); animation-range: cover 25% cover 65%; } }
+  }
+  @keyframes voyager { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+</style>

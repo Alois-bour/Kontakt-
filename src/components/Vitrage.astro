@@ -1,0 +1,21 @@
+---
+// Une façade de verre : une vitre par outil.
+interface Props { titre: string; texte: string; vitres: string[] }
+const { titre, texte, vitres } = Astro.props;
+---
+<section class="nuit"><div class="cadre">
+  <div class="tete"><div><h2>{titre}</h2><p class="chapo">{texte}</p></div><div class="liens"><slot /></div></div>
+  <ul>{vitres.map((v) => <li>{v}</li>)}</ul>
+</div></section>
+<style>
+  section { --ligne: rgb(159 208 255 / 0.38); padding-top: var(--bloc); background: linear-gradient(#0d1433, #1a2a63); }
+  .tete { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
+  .liens { display: grid; justify-items: start; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr)); border: solid var(--ligne); border-width: 1px 0 0 1px; }
+  li { display: flex; align-items: end; min-height: 8rem; padding: 1rem 1.1rem; border: solid var(--ligne); border-width: 0 1px 1px 0; font-size: var(--t-appui); font-weight: var(--graisse); line-height: 1.3; letter-spacing: -0.012em;
+    background: linear-gradient(118deg, rgb(159 208 255 / 0.03) 38%, rgb(191 224 255 / 0.065) 38% 52%, rgb(159 208 255 / 0.03) 52% 57%, rgb(191 224 255 / 0.05) 57% 61%, transparent 61%) 0 0 / 200% 200%; }
+  li:nth-child(3n + 2) { background-position: 60% 40%; background-color: rgb(159 208 255 / 0.07); }
+  li:nth-child(4n + 3) { background-position: 90% 20%; }
+  li:last-child { border-bottom-width: 1px; }
+  @media (min-width: 60rem) { .tete { grid-template-columns: 1.4fr 1fr; align-items: end; } ul { grid-template-columns: repeat(4, 1fr); } li { min-height: 11rem; padding: 1.3rem 1.4rem; } }
+</style>

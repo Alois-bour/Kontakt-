@@ -1,0 +1,54 @@
+---
+// Les services en coupe d'architecte : un étage de la tour par service, tous reliés par la même colonne.
+interface Etage { titre: string; texte: string; href?: string; scene: 'suivi' | 'courrier' | 'site' | 'machines' }
+export type Etages = Etage[];
+interface Props { titre: string; texte: string; etages: Etage[] }
+const { titre, texte, etages } = Astro.props;
+---
+<section class="nuit">
+  <div class="cadre">
+    <div class="dit"><h2>{titre}</h2><p class="chapo">{texte}</p><slot /></div>
+    <div class="tour">
+      <svg class="couronne" viewBox="0 0 700 92" aria-hidden="true"><path d="M40 91V58H660V91M90 58V34H420V58M350 34V2M344 14h12M340 24h20M470 58V44h60v14M560 58V48h50v10" /><path class="doux" d="M110 34v24M140 34v24M170 34v24M200 34v24M230 34v24M260 34v24M290 34v24M320 34v24M380 34v24M40 74H660" /></svg>
+      <ul>{etages.map((e) => (
+        <li>
+          <svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <rect class="lumiere" width="320" height="132" />
+            <path class="doux" d="M53 0v132M107 0v132M160 0v132M213 0v132M267 0v132M0 14H320" />
+            {e.scene === 'suivi' && <><path d="M28 131V94h92v37M52 94V88h28v6M44 56h44v32H44zM132 131v-22q0-15 14-15t14 15v22M134 104l-12-10" /><circle cx="146" cy="80" r="8" /><path d="M186 30h104v62H186zM221 30v62M255 30v62" /><path class="plein" d="M192 38h23v10h-23zM192 53h23v10h-23zM227 38h22v10h-22zM261 38h23v10h-23z" /><path d="M52 66h20M52 74h28" /></>}
+            {e.scene === 'courrier' && <><path d="M14 104H306M14 116H306M14 104a6 6 0 0 0 0 12M306 104a6 6 0 0 1 0 12" /><circle cx="60" cy="110" r="3" /><circle cx="160" cy="110" r="3" /><circle cx="260" cy="110" r="3" /><path d="M40 76h40v28H40zM40 76l20 16 20-16M240 72h34v32h-34zM248 82h18M248 90h18" /><path class="plein" d="M136 52h48v52h-48z" /><path d="M136 52h48v52h-48zM146 64h28M160 52V32M152 32h16M98 90h20l-6-5M118 90l-6 5M202 90h20l-6-5M222 90l-6 5M60 131v-15M260 131v-15" /></>}
+            {e.scene === 'site' && <><path class="plein" d="M40 28h150v84H40z" /><path d="M40 28h150v84H40zM40 42h150M48 35h.1M56 35h.1M64 35h.1M54 58h56M54 68h40M54 84h34v14H54zM126 56h50v42h-50zM190 70h36M226 70v61M115 112v19M95 131h40" /><circle cx="226" cy="70" r="3.500" /><path d="M250 131V96h46v35M258 96V84h30v12" /></>}
+            {e.scene === 'machines' && <><path d="M30 24h46v107H30zM84 24h46v107H84zM138 24h46v107h-46zM30 50h46M30 76h46M30 102h46M84 50h46M84 76h46M84 102h46M138 50h46M138 76h46M138 102h46" /><path class="plein" d="M36 31h8v5h-8zM90 57h8v5h-8zM144 31h8v5h-8zM36 83h8v5h-8zM144 83h8v5h-8zM90 109h8v5h-8z" /><path d="M222 131l14-86M250 131l-14-86M226 108h20M229 88h14M232 68h8" /><circle cx="272" cy="78" r="8" /><path d="M258 131v-26q0-15 14-15t14 15v26M262 98l-18-12" /></>}
+            <path class="colonne" d="M308 0V132" /><circle class="noeud" cx="308" cy="66" r="4" />
+          </svg>
+          <div><h3>{e.href ? <a href={e.href}>{e.titre}</a> : e.titre}</h3><p>{e.texte}</p></div>
+        </li>
+      ))}</ul>
+    </div>
+  </div>
+</section>
+<style>
+  section { --ligne: rgb(159 208 255 / 0.42); padding-block: var(--bloc) 0; background: linear-gradient(#0d1433, #16245a); overflow: hidden; }
+  .cadre { display: grid; gap: 3rem; }
+  svg { display: block; width: 100%; height: auto; fill: none; stroke: #bfe0ff; stroke-opacity: 0.75; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+  .doux { stroke-opacity: 0.22; }
+  .lumiere { fill: #9fd0ff; fill-opacity: 0.1; stroke: none; }
+  .plein { fill: #9fd0ff; fill-opacity: 0.45; stroke: none; }
+  .colonne { stroke: var(--accent); stroke-opacity: 0.9; }
+  .noeud { fill: var(--accent); stroke: none; }
+  ul { border: solid var(--ligne); border-width: 0 1px; }
+  li { position: relative; display: grid; border-top: 1px solid var(--ligne); transition: background 0.4s; }
+  li > div { padding: 1.2rem 1.5rem 1.4rem; }
+  h3 a { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 1px no-repeat; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  .dit :global(.lien) { margin-top: 1rem; }
+  li p { margin-top: 0.35rem; color: var(--texte-nuit); font-size: var(--t-ui); }
+  @media (hover: hover) { li:has(a):hover { background: rgb(159 208 255 / 0.08); } }
+  /* Étages de même hauteur : la colonne reste d'aplomb. */
+  @media (min-width: 48rem) { ul { display: grid; grid-auto-rows: 1fr; } li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; } li svg { height: 100%; border-right: 1px solid var(--ligne); } li > div { padding-inline: 1.9rem; } }
+  @media (min-width: 62rem) { .cadre { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 5rem; } .dit { padding-top: 5.5rem; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) { .lumiere, .plein { animation: allumer linear both; animation-timeline: view(); animation-range: cover 18% cover 38%; } }
+  }
+  @keyframes allumer { from { fill-opacity: 0; } }
+</style>

@@ -12,6 +12,12 @@ const besoins = [
   ['Remplacer un site dépassé', 'Votre activité a évolué, votre site non. La refonte garde ce qui vous sert et corrige le reste.'],
   ['Informer un large public', 'Actualités, démarches, documents : chacun trouve vite ce qu’il est venu chercher.'],
 ];
+const plus = [
+  ['Devis en ligne', 'Vos clients choisissent plusieurs produits, comme dans un panier, et vous envoient une demande complète.'],
+  ['Configurateur', 'Votre produit se décline en options ? Le client compose le sien, puis vous le soumet.'],
+  ['Refonte WordPress', 'Votre site est lent ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en gardant vos contenus.'],
+  ['Plusieurs langues', 'Vous travaillez avec des clients étrangers ? Votre site s’adresse à eux dans leur langue.'],
+];
 const soin = [
   ['Agréable sur téléphone', 'Textes lisibles, boutons faciles à toucher : vos pages s’adaptent à tous les écrans.'],
   ['Rapide', 'Une page lente se quitte avant d’être lue. Les vôtres vont à l’essentiel.'],
@@ -28,6 +34,7 @@ const questions = [
   { q: 'Combien coûte un site internet ?', r: 'Tout dépend du nombre de pages, des fonctionnalités et des contenus à créer. Décrivez votre projet : le devis indiquera précisément ce qui est compris.' },
   { q: 'Je n’ai ni textes ni logo, est-ce un problème ?', r: 'Non. Nous pouvons rédiger les textes et créer le logo. Indiquez ce dont vous disposez déjà, photos comprises, pour en tenir compte dans le devis.' },
   { q: 'Mon site peut-il être relié à mon logiciel ?', r: 'Oui, si le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },
+  { q: 'Pourrai-je modifier mon site moi-même ?', r: 'Oui, si vous le souhaitez. Nous vous remettons un guide et vous formons à la mise à jour de vos contenus.' },
   { q: 'Qui s’occupe du site une fois en ligne ?', r: 'Nous pouvons nous en charger avec une maintenance mensuelle : mises à jour, sauvegardes, sécurité et petites modifications. Précisez-le dans votre demande de devis.' },
   { q: 'Pouvez-vous garantir la première place sur Google ?', r: 'Non, et personne ne le peut. En revanche, un site bien construit et des textes clairs aident Google à comprendre ce que vous proposez.' },
 ];
@@ -46,6 +53,13 @@ const questions = [
       <li><h3>Logo</h3><p>Une identité facile à reconnaître, sur votre site comme sur vos autres supports.</p></li>
       <li><h3>Textes</h3><p>Vous racontez votre métier, nous trouvons les mots. Des textes clairs, écrits pour vos clients.</p></li>
     </ul>
+  </div></section>
+  <section class="section nuit"><div class="cadre duo">
+    <div>
+      <h2>Et si votre site travaillait davantage ?</h2>
+      <p class="chapo">Présenter votre activité, c’est la base. Il peut aussi préparer vos ventes.</p>
+    </div>
+    <ul class="lignes">{plus.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
   <Etapes titre="De la première idée à la mise en ligne" etapes={etapes} />
   <section class="section"><div class="cadre">

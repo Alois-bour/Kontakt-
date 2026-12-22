@@ -3,10 +3,10 @@
 Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
 
 - **Objectif principal** : obtenir des demandes de devis.
-- **Offres** : sites internet (avec création de logo et rédaction de textes si besoin), logiciels métier, et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications).
+- **Offres** : sites internet (logo, textes, devis en ligne, configurateur, refonte WordPress, multilingue, formation à la mise à jour), logiciels métier (dont automatisation), et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications).
 - **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
 - **Langue** : français uniquement (`lang="fr"`), vouvoiement.
-- **Ton** : direct et concret. Partir du problème du client, montrer le bénéfice, amener au devis. « Nous » pour Kontaktcom, phrases courtes, pas de jargon ni de promesse de résultat.
+- **Ton** : direct et concret. Partir du problème du client, montrer le bénéfice, amener au devis. « Nous » pour Kontaktcom (« je » uniquement dans la présentation d'Aloïs Bour sur l'accueil), phrases courtes, pas de jargon ni de promesse de résultat.
 - **Style** : moderne et tech. Design plat sans ombre ni dégradé, marine `#0F172A` et bleu `#0369A1`, police Plus Jakarta Sans, animations discrètes. Valeurs dans `src/styles/global.css`.
 
 ## Règle absolue : ne rien inventer

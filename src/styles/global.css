@@ -68,6 +68,8 @@ h2 + .chapo { margin-top: 1rem; }
 .lignes { border-top: 1px solid var(--filet); }
 .lignes > * { display: grid; gap: 0.4rem 2rem; padding-block: 1.4rem; border-bottom: 1px solid var(--filet); }
 .lignes p { color: var(--texte-2); }
+.nuit .lignes, .nuit .lignes > * { border-color: #334155; }
+.nuit .lignes p { color: var(--texte-nuit); }
 .duo { display: grid; gap: 2.5rem; }
 
 .evitement { position: absolute; left: 1rem; top: -5rem; z-index: 10; padding: 0.75rem 1rem; background: var(--nuit); color: #fff; }

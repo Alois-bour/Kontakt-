@@ -62,6 +62,16 @@ const clients = [
 
   <Maintenance titre="Et nous restons là après" texte="Un site ou un logiciel a besoin d’entretien. Avec la maintenance mensuelle, vous vous occupez de votre activité, nous nous occupons du reste." />
 
+  <section class="section qui">
+    <div class="cadre duo">
+      <h2>Qui est derrière Kontaktcom ?</h2>
+      <div>
+        <p class="presentation">Je suis Aloïs Bour. Je conçois des sites et des outils métier de bout en bout : besoin, design, développement, textes et référencement.</p>
+        <a class="lien" href="/devis/">Me présenter votre projet</a>
+      </div>
+    </div>
+  </section>
+
   <AppelDevis />
 </Base>
 <style>
@@ -76,7 +86,8 @@ const clients = [
   .offres p { margin: 1rem 0 2rem; color: var(--texte-2); max-width: 32rem; }
   .offres .nuit p { color: var(--texte-nuit); }
   .offres a { margin-top: auto; }
-  .projets { background: var(--surface); }
+  .projets, .qui { background: var(--surface); }
+  .presentation { margin-bottom: 1rem; font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); line-height: 1.4; }
   .projets .chapo { max-width: 44rem; }
   .projets ul { margin-block: 2rem; }
   .projets li { padding-block: 0.9rem; border-bottom: 1px solid var(--filet); font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }

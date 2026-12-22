@@ -43,6 +43,11 @@ export const entreprise: Record<
 
 export interface Realisation {
   nom: string;
+  /** Couleur relevée sur le site du client, et couleur du texte posé dessus. */
+  teinte: string;
+  sur: string;
+  /** Fichier dans src/assets/realisations. */
+  capture: string | null;
   url: string | null;
   /** Résumé affiché dans la liste de l'accueil. */
   secteur: string;
@@ -55,6 +60,9 @@ export const realisations: Realisation[] = [
   {
     // Activité et contenu : www.optimisepatrimoine.fr. Prestation confirmée par Kontaktcom.
     nom: 'Optimise Patrimoine',
+    teinte: '#d6b56e',
+    sur: '#111d2e',
+    capture: 'optimise-patrimoine.jpg',
     secteur: 'Conseil en gestion de patrimoine',
     url: 'https://www.optimisepatrimoine.fr/',
     activite: 'Cabinet de conseil en gestion de patrimoine, dans le secteur de Metz.',
@@ -63,6 +71,9 @@ export const realisations: Realisation[] = [
   {
     // Activité et contenu : www.bouillon-rousselet.fr. Prestation confirmée par Kontaktcom.
     nom: 'Le Bouillon Rousselet',
+    teinte: '#0f0d09',
+    sur: '#ffffff',
+    capture: null,
     secteur: 'Restaurant à Nancy',
     url: 'https://www.bouillon-rousselet.fr/',
     activite: 'Restaurant de cuisine française traditionnelle à Nancy.',
@@ -71,6 +82,9 @@ export const realisations: Realisation[] = [
   {
     // Source : www.ouvran.fr (accueil et mentions légales, « Création, développement : KONTAKTCOM »). Logo et textes confirmés par Kontaktcom.
     nom: 'Ouvran',
+    teinte: '#c91a08',
+    sur: '#ffffff',
+    capture: 'ouvran.jpg',
     secteur: 'Portes, fenêtres et menuiserie',
     url: 'https://www.ouvran.fr/',
     activite: 'Portes, fenêtres et menuiserie pour l’habitat et l’industrie, en Lorraine.',

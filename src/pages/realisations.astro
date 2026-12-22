@@ -2,34 +2,36 @@
 import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
 import ACompleter from '../components/ACompleter.astro';
+import Capture from '../components/Capture.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import { realisations } from '../data/site';
 ---
 <Base titre="Dernières réalisations de sites internet en Lorraine" description="Sites internet, logos et textes créés par Kontaktcom pour un restaurant à Nancy, un cabinet de gestion de patrimoine et un spécialiste des portes et fenêtres.">
   <EntetePage titre="Dernières réalisations" texte="Une sélection de projets menés par Kontaktcom. À chaque métier, un site qui lui ressemble." />
-  <div class="cadre projets">
-    {realisations.map((r) => (
-      <article>
+  {realisations.map((r) => (
+    <article style={`--teinte:${r.teinte};--sur:${r.sur}`}>
+      <div class="texte">
         <h2>{r.nom}</h2>
-        <div>
-          <dl>
-            <div><dt>Activité</dt><dd><ACompleter valeur={r.activite} quoi="activité du client" /></dd></div>
-            <div><dt>Notre intervention</dt><dd><ACompleter valeur={r.prestation} quoi="travail réalisé" /></dd></div>
-          </dl>
-          {r.url && <a class="lien" href={r.url}>Visiter {new URL(r.url).hostname.replace('www.', '')}</a>}
-        </div>
-      </article>
-    ))}
-  </div>
+        <p><ACompleter valeur={r.activite} quoi="activité du client" /></p>
+        <p><ACompleter valeur={r.prestation} quoi="travail réalisé" /></p>
+        {r.url && <a class="lien" href={r.url}>Visiter {new URL(r.url).hostname.replace('www.', '')}</a>}
+      </div>
+      <div class="vue"><Capture fichier={r.capture} nom={r.nom} sizes="(min-width: 60rem) 75vw, 110vw" /></div>
+    </article>
+  ))}
   <AppelDevis titre="Et si le prochain projet était le vôtre ?" />
 </Base>
 <style>
-  .projets { padding-bottom: var(--bloc); }
-  article { display: grid; gap: 1.5rem 4rem; padding-block: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--encre); }
-  h2 { font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.5rem); }
-  dl { display: grid; gap: 1.25rem; }
-  dt { font-weight: 620; }
-  dd { color: var(--texte-2); }
-  a { margin-top: 1rem; }
-  @media (min-width: 60rem) { article { grid-template-columns: 1.3fr 1fr; } }
+  article { display: grid; gap: 2rem; padding-top: clamp(2.5rem, 6vw, 5rem); overflow: hidden; background: var(--teinte); color: var(--sur); }
+  .texte { display: grid; align-content: start; justify-items: start; gap: 1rem; padding-inline: var(--gouttiere); }
+  h2 { font-size: clamp(2.4rem, 1.5rem + 2.6vw, 3.9rem); }
+  .vue { margin-left: var(--gouttiere); overflow: hidden; }
+  .vue :global(img) { width: 100%; height: auto; min-height: 14rem; object-fit: cover; object-position: left top; }
+  article :focus-visible { outline-color: currentColor; }
+  @media (min-width: 60rem) {
+    article { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; min-height: 36rem; padding-left: max(var(--gouttiere), (100vw - 80rem) / 2 + var(--gouttiere)); }
+    .texte { padding: 0 0 clamp(2.5rem, 6vw, 5rem); align-self: end; }
+    .vue { margin: 0; }
+    .vue :global(img) { height: 100%; }
+  }
 </style>

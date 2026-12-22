@@ -77,7 +77,10 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
     const champs = [...form.querySelectorAll<Champ>('[required]')];
     form.noValidate = true;
 
-    const demande = new URLSearchParams(location.search).get('projet');
+    const choix = new URLSearchParams(location.search);
+    const demande = choix.get('projet');
+    const profil = form.querySelector<HTMLSelectElement>('#profil')!;
+    if ([...profil.options].some((o) => o.value === choix.get('profil'))) profil.value = choix.get('profil')!;
     for (const radio of form.querySelectorAll<HTMLInputElement>('[name="projet"]')) {
       if (radio.value === demande) radio.checked = true;
     }

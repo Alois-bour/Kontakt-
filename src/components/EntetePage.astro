@@ -1,21 +1,16 @@
 ---
-interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string; cercle?: boolean }
-const { titre, sujet, texte, cercle = false } = Astro.props;
+interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string }
+const { titre, sujet, texte } = Astro.props;
 ---
-<div class:list={['entete', { cercle }]}><div class="cadre">
+<div><div class="cadre">
   {sujet ? <><h1 class="sujet">{sujet}</h1><p class="slogan">{titre}</p></> : <h1>{titre}</h1>}
   {texte && <p class="chapo">{texte}</p>}
   <slot />
 </div></div>
 <style>
   .cadre { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
-  .entete { position: relative; overflow: hidden; }
-  .cadre { position: relative; }
   h1:not(.sujet), .slogan { max-width: 17ch; animation: monter 0.9s var(--souple) backwards; }
   @keyframes monter { from { transform: translateY(1.5rem); opacity: 0; } }
-  /* Grand cercle au trait, qui sort de l'écran à droite */
-  .cercle::before { content: ''; position: absolute; right: -9vw; top: 50%; width: 36vw; aspect-ratio: 1; translate: 0 -50%; border: 1px solid var(--encre); border-radius: 50%; }
-  @media (max-width: 61.99rem) { .cercle::before { display: none; } }
   .chapo { margin-top: 1.5rem; }
   .cadre :global(.bouton) { margin-top: 2rem; }
 </style>

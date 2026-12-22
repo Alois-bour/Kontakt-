@@ -1,0 +1,31 @@
+---
+// Une boutique au trait : seuls le logo et les textes, ce que Kontaktcom crée, sont en couleur.
+const lames = Array.from({ length: 12 }, (_, i) => 66 + i * 22);
+const fenetres = [112, 198, 284];
+---
+<svg viewBox="30 0 420 420" aria-hidden="true">
+  <path d="M70 92V420M326 92V420M60 84H336M64 91H332M70 84L92 26H304L326 84M92 26l7-8H297l7 8M268 18V4h16v14" />
+  <path class="doux" d="M84 48H312M78 66H318" />
+  {fenetres.map((x) => <><rect class="jour" x={x - 17} y="112" width="34" height="56" /><path d={`M${x - 17} 112h34v56h-34zM${x} 112v56M${x - 17} 129h34M${x - 23} 173h46`} /><path class="doux" d={`M${x - 32} 112h11v56h-11zM${x + 21} 112h11v56h-11z`} /></>)}
+  <path d="M66 192H330V236H66zM72 198H324V230H72z" />
+  <path class="texte epais" d="M134 214H262" />
+  {lames.map((x, i) => <path class={i % 2 ? 'store' : undefined} d={`M${x} 236h22v20a11 8 0 0 1-22 0z`} />)}
+  <path d="M84 270V396H236V270M92 270V388H228V270M250 270V420M312 270V420M258 278H304V352H258zM258 362H304V410H258z" /><circle cx="298" cy="357" r="2" />
+  <path class="texte" d="M112 306H190M112 324H206M112 342H174" />
+  <path d="M326 208H378M326 200V216M362 208V222" />
+  <rect class="logo" x="338" y="222" width="48" height="48" rx="10" /><path class="signe" d="M352 235v22M368 235l-15 12 15 10" />
+  <path d="M352 420L366 322H414L428 420M362 350H418M357 392H423" /><path class="ardoise" d="M368 330H412L419 384H361z" />
+  <path class="craie" d="M376 344H404M374 356H408M373 368H398" />
+</svg>
+<style>
+  svg { display: block; height: auto; fill: none; stroke: #3a3f72; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .doux { stroke-opacity: 0.35; }
+  .jour { fill: #fff; fill-opacity: 0.55; stroke: none; }
+  .store { fill: #e9b7a6; fill-opacity: 0.55; }
+  .texte { stroke: #b9472f; stroke-width: 2; }
+  .epais { stroke-width: 3; }
+  .logo { fill: #ffd98a; }
+  .signe { stroke: #171b40; stroke-width: 3; }
+  .ardoise { fill: #232a5c; }
+  .craie { stroke: #fff; stroke-width: 1.6; }
+</style>

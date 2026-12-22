@@ -101,29 +101,29 @@ const produits = [
   .essai { background: var(--surface); }
   .boutique { display: grid; gap: 1.2rem; margin-top: 2.6rem; }
   .produits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.2rem; }
-  .produits li { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.9rem 0.9rem 1rem; border-radius: 1.2rem; background: #fff; text-align: center; }
-  .produits svg { width: 100%; height: 11.5rem; padding: 0.8rem; margin-bottom: 0.6rem; border-radius: 0.8rem; background: #ffe6b8; }
+  .produits li { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.9rem 0.9rem 1rem; border-radius: var(--rayon-grand); background: #fff; text-align: center; }
+  .produits svg { width: 100%; height: 11.5rem; padding: 0.8rem; margin-bottom: 0.6rem; border-radius: var(--rayon); background: #ffe6b8; }
   .produits li:nth-child(2) svg { background: #d5ecdf; }
   .produits li:nth-child(3) svg { background: #ffd9cf; }
-  .produits h3 { font-size: 1.25rem; }
-  .produits p { font-size: 1.15rem; font-weight: 640; }
+  .produits h3 { font-size: var(--t-appui); }
+  .produits p { font-size: var(--t-appui); font-weight: var(--demi); }
   .produits .bouton { width: 100%; margin-top: auto; min-height: 2.9rem; }
-  .panier { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.5rem; border-radius: 1.2rem; background: var(--nuit); color: #fff; }
+  .panier { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.5rem; border-radius: var(--rayon-grand); background: var(--nuit); color: #fff; }
   .panier :focus-visible { outline-color: var(--focus-nuit); }
   .articles li { display: grid; grid-template-columns: 1fr 2.75rem 1.6rem 2.75rem; align-items: center; padding-block: 0.3rem; border-bottom: 1px solid var(--nuit-2); text-align: center; }
   .articles span { text-align: left; }
-  .articles button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--nuit-2); color: #fff; font: inherit; font-size: 1.25rem; line-height: 1; cursor: pointer; }
+  .articles button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--nuit-2); color: #fff; font: inherit; font-size: var(--t-appui); line-height: 1; cursor: pointer; }
   .panier .vide { color: var(--texte-nuit); }
   .panier fieldset { display: grid; min-width: 0; border: 0; }
-  .panier legend { font-weight: 620; }
+  .panier legend { font-weight: var(--demi); }
   .panier label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
   .panier [type='radio'] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
-  .total { display: flex; justify-content: space-between; margin-top: auto; font-size: 1.15rem; }
-  .total b { font-size: 1.5rem; }
+  .total { display: flex; justify-content: space-between; margin-top: auto; font-size: var(--t-appui); }
+  .total b { font-size: var(--t-sous); }
   .panier .bouton { background: var(--accent); color: var(--encre); }
   .panier .bouton:disabled { background: var(--nuit-2); color: var(--texte-nuit); cursor: not-allowed; }
-  .panier .etat { font-size: 1rem; color: var(--texte-nuit); }
-  .mention { margin-top: 1rem; font-size: 1rem; color: var(--texte-2); }
+  .panier .etat { font-size: var(--t-ui); color: var(--texte-nuit); }
+  .mention { margin-top: 1rem; font-size: var(--t-ui); color: var(--texte-2); }
   .panier .etat { min-height: 3em; }
   .envol { position: fixed; z-index: 9; pointer-events: none; }
   @media (min-width: 62rem) { .boutique { grid-template-columns: minmax(0, 1fr) 21rem; } }

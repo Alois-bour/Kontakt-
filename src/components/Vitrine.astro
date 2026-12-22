@@ -71,27 +71,27 @@ import { kits, options } from '../data/site';
 <style is:global>
   .vitrine { background: var(--surface); }
   .vitrine form { display: grid; gap: 2.5rem; align-items: center; }
-  .vitrine .nom { display: block; margin: 2rem 0 1.2rem; font-weight: 620; }
-  .vitrine .nom input { display: block; width: 100%; min-height: 3.3rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 2px solid var(--encre); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; font-weight: 600; }
+  .vitrine .nom { display: block; margin: 2rem 0 1.2rem; font-weight: var(--demi); }
+  .vitrine .nom input { display: block; width: 100%; min-height: 3.3rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; font-weight: var(--demi); }
   .kits { display: grid; gap: 0.7rem; }
-  .kits button { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; width: 100%; padding: 1.05rem 1.3rem; border: 0; border-radius: 1.1rem; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.3s, color 0.3s; }
-  .kits b { font: var(--graisse) 1.35rem/1.2 var(--titres); letter-spacing: -0.02em; }
+  .kits button { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; width: 100%; padding: 1.05rem 1.3rem; border: 0; border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.3s, color 0.3s; }
+  .kits b { font: var(--graisse) var(--t-appui)/1.3 var(--titres); letter-spacing: -0.02em; }
   .kits button > span:last-child { color: var(--texte-2); }
-  .kits .prix { grid-area: 1 / 2 / 3 / 3; align-self: center; text-align: right; font-weight: 700; font-size: 1.15rem; }
-  .kits small { display: block; font-size: 0.875rem; font-weight: 500; }
+  .kits .prix { grid-area: 1 / 2 / 3 / 3; align-self: center; text-align: right; font-weight: var(--demi); font-size: var(--t-appui); }
+  .kits small { display: block; font-size: var(--t-note); font-weight: 500; }
   .kits [aria-pressed='true'] { background: var(--encre); color: #fff; }
   .kits [aria-pressed='true'] > span:last-child { color: var(--texte-nuit); }
   .vitrine fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 1.4rem 0 1.5rem; border: 0; }
-  .vitrine legend { margin-bottom: 0.6rem; font-weight: 620; }
-  .vitrine fieldset label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.8rem; padding: 0.2rem 1rem 0.2rem 0.8rem; border: 2px solid #6a7099; border-radius: 99px; font-weight: 600; cursor: pointer; }
+  .vitrine legend { margin-bottom: 0.6rem; font-weight: var(--demi); }
+  .vitrine fieldset label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.8rem; padding: 0.2rem 1rem 0.2rem 0.8rem; border: 1px solid var(--bord-champ); border-radius: 99px; font-weight: var(--demi); cursor: pointer; }
   .vitrine fieldset label:has(:checked) { border-color: var(--encre); background: #fff; }
   .vitrine [type='checkbox'] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--encre); }
-  .precision { margin-top: 0.9rem; font-size: 1rem; color: var(--texte-2); }
-  .scene { overflow: hidden; border-radius: 1.8rem; background: linear-gradient(#232a6b, #6a4a8c 60%, #d98f7d); }
+  .precision { margin-top: 0.9rem; font-size: var(--t-ui); color: var(--texte-2); }
+  .scene { overflow: hidden; border-radius: var(--rayon-grand); background: linear-gradient(#232a6b, #6a4a8c 60%, #d98f7d); }
   .scene svg { width: 100%; font-family: var(--titres); }
   .scene .vit { transition: fill 0.5s; }
   .scene .opt { opacity: 0; transform: translateY(16px) scale(0.94); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 1.3, 0.4, 1); }
   .scene .opt.la { opacity: 1; transform: none; }
-  @media (max-width: 30rem) { .kits button { padding-inline: 1rem; } .kits .prix { font-size: 1rem; } }
+  @media (max-width: 30rem) { .kits button { padding-inline: 1rem; } .kits .prix { font-size: var(--t-ui); } }
   @media (min-width: 62rem) { .vitrine form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4rem; } .scene { position: sticky; top: calc(var(--entete) + 1.5rem); } }
 </style>

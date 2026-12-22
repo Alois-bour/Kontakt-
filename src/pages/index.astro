@@ -54,16 +54,16 @@ import Maintenance from '../components/Maintenance.astro';
 </Base>
 <style>
   .choix { padding: calc(var(--entete) + 0.9rem) var(--gouttiere) 0; text-align: center; }
-  .choix > .slogan { margin: 0.5rem 0 0.6rem; font-size: clamp(2.2rem, 1.2rem + 3.3vw, 4.5rem); }
+  .choix > .slogan { margin: 0.5rem 0 0.6rem; font-size: var(--t-page); }
   .intro { max-width: 38rem; margin-inline: auto; }
   .portes { display: grid; grid-template-columns: 1fr 1fr; margin: clamp(1.4rem, 4svh, 3rem) calc(var(--gouttiere) * -1) 0; text-align: left; }
   .porte { padding-inline: var(--gouttiere); }
   .porte + .porte { padding-left: 10.5vw; }
-  .porte h2 { font-size: clamp(1.7rem, 2.7vw, 2.6rem); }
+  .porte h2 { font-size: var(--t-sous); }
   .porte p { max-width: 25rem; margin: 0.5rem 0 1rem; }
-  .rue-porte h2, .rue-porte .bouton { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-weight: 700; }
-  .rue-porte .bouton { border-radius: 0.95rem; }
-  .porte + .porte .bouton { border-radius: 0.3rem; background: #fff; }
+  .rue-porte h2, .rue-porte .bouton { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-weight: 600; }
+  .rue-porte .bouton { border-radius: 0.65rem; }
+  .porte + .porte .bouton { border-radius: 0.25rem; background: #fff; }
   @media (min-width: 62rem) and (max-height: 56rem) { .choix { padding-top: calc(var(--entete) + 0.6rem); } .intro { display: none; } .portes { margin-top: 1.4rem; } }
   @media (max-width: 61.99rem) {
     .choix { padding-top: calc(var(--entete) + 1rem); text-align: left; }
@@ -75,7 +75,7 @@ import Maintenance from '../components/Maintenance.astro';
   .offres { display: grid; }
   .offres article { display: flex; flex-direction: column; align-items: flex-start; padding-block: clamp(2.75rem, 5vw, 4.5rem); }
   .offres article + article { border-top: 1px solid var(--filet); }
-  .offres h3 { font-size: clamp(2.1rem, 1.5rem + 1.8vw, 2.9rem); line-height: 1.1; }
+  .offres h3 { font-size: var(--t-section); line-height: 1.1; }
   .offres p { margin: 1.1rem 0 1.25rem; color: var(--texte-2); max-width: 28rem; }
   .offres a { margin-top: auto; }
   .tete { display: grid; gap: 1.25rem; justify-items: start; margin-bottom: clamp(2rem, 3.5vw, 3.25rem); }

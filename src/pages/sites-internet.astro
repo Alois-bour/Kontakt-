@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Aube from '../components/Aube.astro';
-import Devantures from '../components/Devantures.astro';
+import Devantures, { type Boutique } from '../components/Devantures.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import Projets from '../components/Projets.astro';
 import Veille from '../components/Veille.astro';
-import boutique from '../assets/ville/boutique.svg?raw';
+import Enseigne from '../components/Enseigne.astro';
 import { kits } from '../data/site';
 
 const kit = kits.find((k) => k.nom === 'Kit Vitrine')!;
@@ -18,12 +18,12 @@ const besoins = [
   ['Remplacer un site dépassé', 'Votre activité a évolué, votre site non. La refonte garde ce qui vous sert et corrige le reste.'],
   ['Informer un large public', 'Actualités, démarches, documents : chacun trouve vite ce qu’il est venu chercher.'],
 ];
-const plus = [
-  { titre: 'Vente en ligne', texte: 'Présentez vos produits, recevez les commandes et les paiements. Votre boutique reste ouverte quand vous fermez.', lien: { label: 'Vendre en ligne', href: '/site-e-commerce/' }, enseigne: '#a83c2c', mur: '#e3b98a', etage: 11.5 },
-  { titre: 'Devis en ligne', texte: 'Vos clients choisissent plusieurs produits, comme dans un panier, et vous envoient une demande complète.', lien: { label: 'Recevoir des devis en ligne', href: '/automatisation-devis-en-ligne/' }, enseigne: '#1f6b57', mur: '#b9a7c9', etage: 7.5 },
-  { titre: 'Configurateur', texte: 'Votre produit se décline en options ? Le client compose le sien, puis vous le soumet.', enseigne: '#2c4a9a', mur: '#d99f86', etage: 13 },
-  { titre: 'Refonte WordPress', texte: 'Votre site est lent ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en gardant vos contenus.', lien: { label: 'Refaire un site WordPress', href: '/refonte-site-wordpress/' }, enseigne: '#7a3565', mur: '#a9b4d6', etage: 8 },
-  { titre: 'Plusieurs langues', texte: 'Vous travaillez avec des clients étrangers ? Votre site s’adresse à eux dans leur langue.', enseigne: '#8a5410', mur: '#c9a58f', etage: 11 },
+const plus: Boutique[] = [
+  { titre: 'Vente en ligne', texte: 'Présentez vos produits, recevez les commandes et les paiements. Votre boutique reste ouverte quand vous fermez.', lien: { label: 'Vendre en ligne', href: '/site-e-commerce/' }, store: '#e08d78', facade: { etages: 2, baies: 2, toit: 'mansarde', eteintes: [1] } },
+  { titre: 'Devis en ligne', texte: 'Vos clients choisissent plusieurs produits, comme dans un panier, et vous envoient une demande complète.', lien: { label: 'Recevoir des devis en ligne', href: '/automatisation-devis-en-ligne/' }, store: '#86bda9', facade: { etages: 1, baies: 3, toit: 'pente', eteintes: [0] } },
+  { titre: 'Configurateur', texte: 'Votre produit se décline en options ? Le client compose le sien, puis vous le soumet.', store: '#93a9e4', facade: { etages: 2, baies: 3, toit: 'pente', eteintes: [2, 3] } },
+  { titre: 'Refonte WordPress', texte: 'Votre site est lent ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en gardant vos contenus.', lien: { label: 'Refaire un site WordPress', href: '/refonte-site-wordpress/' }, store: '#cf9ac0', facade: { etages: 1, baies: 2, toit: 'mansarde' } },
+  { titre: 'Plusieurs langues', texte: 'Vous travaillez avec des clients étrangers ? Votre site s’adresse à eux dans leur langue.', store: '#dcb07a', facade: { etages: 2, baies: 2, toit: 'pente', eteintes: [2] } },
 ];
 const soin = [
   ['Agréable sur téléphone', 'Textes lisibles, boutons faciles à toucher : vos pages s’adaptent à tous les écrans.'],
@@ -46,14 +46,6 @@ const questions = [
   { q: 'Qui s’occupe du site une fois en ligne ?', r: 'Nous pouvons nous en charger avec une maintenance mensuelle : mises à jour, sauvegardes, sécurité et petites modifications. Précisez-le dans votre demande de devis.' },
   { q: 'Pouvez-vous garantir la première place sur Google ?', r: 'Non, et personne ne le peut. En revanche, un site bien construit et des textes clairs aident Google à comprendre ce que vous proposez.' },
 ];
-// La boutique de la page « Petites entreprises », avec son enseigne et son ardoise seulement.
-const store = Array.from({ length: 12 }, (_, k) => `<path d="M${80 + k * 30} 392h30v24q-15 17-30 0z" fill="${k % 2 ? '#fff' : '#c2503d'}"/>`).join('');
-const dessin = boutique
-  .replace('viewBox="0 0 760 640" role="img" aria-label="Aperçu de votre commerce"', 'viewBox="36 40 580 540" aria-hidden="true"')
-  .replace('<g id="store"></g>', store)
-  .replace(/<g class="opt" data-o="(site|vente|maintenance)">.*?<\/g>(?=\s*<g class="opt"|<\/svg>)/gs, '')
-  .replace(/fill="#(4a5890|6a78ab)"/g, 'fill="#ffe3a3"')
-  .replace(/<path d="M0 560h760v80H0z".*?\/><path d="M0 560h760v9H0z".*?\/>/, '');
 ---
 <Base service="Création de site internet" titre="Création de site internet à Nancy" description="Création de sites internet et de sites e-commerce à Nancy, clairs, rapides et adaptés au mobile, avec logo et textes si besoin. Demandez un devis.">
   <Aube sujet="Création et refonte de site internet à Nancy" titre="Un site qui donne envie de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
@@ -67,9 +59,9 @@ const dessin = boutique
     <ul class="lignes">{besoins.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
   <section class="enseigne"><div class="cadre">
-    <div class="dessin"><Fragment set:html={dessin} /></div>
+    <div class="dessin"><Enseigne /></div>
     <div class="dit">
-      <h2>Pas de logo, pas de textes ? Nous nous en occupons.</h2>
+      <h2>Pas de logo, pas de textes&nbsp;? Nous nous en occupons.</h2>
       <ul>
         <li><h3>Logo</h3><p>Une identité facile à reconnaître, sur votre site comme sur vos autres supports.</p></li>
         <li><h3>Textes</h3><p>Vous racontez votre métier, nous trouvons les mots. Des textes clairs, écrits pour vos clients.</p></li>
@@ -94,24 +86,23 @@ const dessin = boutique
 </Base>
 <style>
   /* La page suit la fin d'une journée : chaque section est un peu plus tardive que la précédente. */
-  .enseigne { background: linear-gradient(#ffe3c9, #fbcdb4); overflow: hidden; }
+  .enseigne { background: linear-gradient(#fdf6f1, #f9e6dc); border-bottom: 1px solid #b9a3b4; overflow: hidden; }
   .enseigne .cadre { display: grid; gap: 1.5rem; padding-top: clamp(3rem, 6vw, 5.5rem); }
   .enseigne .dit { order: -1; padding-bottom: 1rem; }
   .enseigne ul { display: grid; gap: 1.6rem 2.5rem; margin-top: 2rem; }
   .enseigne ul p { margin-top: 0.4rem; color: #3a3559; }
   .enseigne .dessin { align-self: end; position: relative; }
-  .enseigne .dessin::after { content: ''; position: absolute; left: -100vw; right: -100vw; top: 96.2%; bottom: 0; background: #6d5a8c; }
-  .enseigne .dessin :global(svg) { position: relative; z-index: 1; width: 100%; max-width: 34rem; margin-inline: auto; font-family: var(--titres); }
-  .sites { background: linear-gradient(#ecd9ee, #cdb9e3); }
+  .enseigne .dessin :global(svg) { width: 100%; max-width: 27rem; margin-inline: auto; }
+  .sites { background: linear-gradient(#f7f2f9, #e9e2f3); }
   .vues { margin-top: 2.5rem; }
   .details { padding-bottom: var(--bloc); }
   .details ul { display: grid; gap: 2rem 2.5rem; margin-top: 2.5rem; }
   .details p { margin-top: 0.4rem; color: var(--texte-nuit); }
-  .questions { --texte-2: var(--texte-nuit); --filet: var(--nuit-2); border-top: 0.5rem solid #20265a; }
+  .questions { --texte-2: var(--texte-nuit); --filet: var(--nuit-2); border-top: 1px solid var(--nuit-2); }
   @media (min-width: 40rem) { .enseigne ul, .details ul { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 60rem) {
     .enseigne .cadre { grid-template-columns: 1fr 1.05fr; gap: 5rem; }
-    .enseigne .dit { order: 0; align-self: center; padding-bottom: 4rem; }
+    .enseigne .dit { order: 0; align-self: center; padding-bottom: 3.5rem; }
     .details ul { grid-template-columns: repeat(4, 1fr); }
   }
 </style>

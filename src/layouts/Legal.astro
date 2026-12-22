@@ -10,10 +10,10 @@ const { titre, description } = Astro.props;
 </Base>
 <style>
   .texte { max-width: 44rem; padding-block: clamp(2.5rem, 5vw, 4rem) var(--bloc); }
-  .texte :global(h2) { margin: 2.75rem 0 0.9rem; font-size: 1.75rem; }
+  .texte :global(h2) { margin: 2.75rem 0 0.9rem; font-size: var(--t-sous); }
   .texte :global(h2:first-child) { margin-top: 0; }
   .texte :global(p + p) { margin-top: 0.9rem; }
   .texte :global(ul) { list-style: disc; padding-left: 1.25rem; }
-  .texte :global(dt) { font-weight: 620; }
+  .texte :global(dt) { font-weight: var(--demi); }
   .texte :global(dd) { margin-bottom: 0.9rem; }
 </style>

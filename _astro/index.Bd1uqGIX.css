@@ -170,12 +170,16 @@ h3[data-astro-cid-7fewjbtt] {
 }
 
 .rue-porte[data-astro-cid-lcdefpme] .bouton[data-astro-cid-lcdefpme] {
+  font-weight: var(--demi);
+}
+
+.rue-porte[data-astro-cid-lcdefpme] .bouton[data-astro-cid-lcdefpme] {
   border-radius: .65rem;
 }
 
 .porte[data-astro-cid-lcdefpme] + .porte[data-astro-cid-lcdefpme] .bouton[data-astro-cid-lcdefpme] {
   border-radius: .25rem;
-  background: #fff;
+  background: #cfe4fb;
 }
 
 @media (width >= 62rem) and (height <= 56rem) {

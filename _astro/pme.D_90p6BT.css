@@ -1,26 +1,30 @@
 .bascule[data-astro-cid-syavctxe] {
   display: inline-flex;
   margin-top: 1.8rem;
-  padding: .28rem;
+  gap: .25rem;
+  padding: .2rem;
+  border: 1px solid #9fd0ff47;
   border-radius: var(--rayon-grand);
-  background: #1a2450;
 }
 
 .bascule[data-astro-cid-syavctxe] button[data-astro-cid-syavctxe] {
   min-height: 2.75rem;
-  padding: 0 1.2rem;
-  border: 0;
+  padding: 0 1.1rem;
+  border: 1px solid #0000;
   border-radius: var(--rayon);
   background: none;
-  color: #fff;
+  color: var(--texte-nuit);
   font: inherit;
-  font-weight: var(--demi);
+  font-size: var(--t-ui);
+  font-weight: var(--fine);
   cursor: pointer;
+  transition: background var(--vite), border-color var(--vite), color var(--vite);
 }
 
 .bascule[data-astro-cid-syavctxe] [data-astro-cid-syavctxe][aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--encre);
+  border-color: var(--accent);
+  background: #9fd0ff1f;
+  color: #fff;
 }
 
 .flux[data-astro-cid-syavctxe] {
@@ -113,11 +117,6 @@ canvas[data-astro-cid-syavctxe] {
   font-size: var(--t-inter);
 }
 
-.barre[data-astro-cid-bgvlfk2n] .bouton[data-astro-cid-bgvlfk2n] {
-  min-height: 2.75rem;
-  padding: .3rem 1.1rem;
-}
-
 .cols[data-astro-cid-bgvlfk2n] {
   display: grid;
   gap: 1px;
@@ -141,7 +140,6 @@ canvas[data-astro-cid-syavctxe] {
 .fiche[data-astro-cid-bgvlfk2n] {
   width: 100%;
   padding: .85rem 1rem;
-  position: relative;
   border: 1px solid #c3cee6;
   border-radius: var(--rayon);
   background: #fff;
@@ -149,25 +147,6 @@ canvas[data-astro-cid-syavctxe] {
   font: inherit;
   text-align: left;
   cursor: pointer;
-}
-
-.fiche[data-astro-cid-bgvlfk2n]:after {
-  content: "";
-  position: absolute;
-  right: .95rem;
-  top: 1.25rem;
-  width: .55rem;
-  height: .55rem;
-  border-radius: 50%;
-  background: #ff8a5c;
-}
-
-.fiche[data-astro-cid-bgvlfk2n][data-etat="1"]:after {
-  background: #4f9df5;
-}
-
-.fiche[data-astro-cid-bgvlfk2n][data-etat="2"]:after {
-  background: #35b083;
 }
 
 @media (hover: hover) {
@@ -178,7 +157,6 @@ canvas[data-astro-cid-syavctxe] {
 
 .fiche[data-astro-cid-bgvlfk2n] b[data-astro-cid-bgvlfk2n] {
   display: block;
-  padding-right: 1.2rem;
   font-weight: var(--demi);
 }
 

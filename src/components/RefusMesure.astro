@@ -20,6 +20,7 @@
     // 13 mois pour un refus ; une durée nulle efface le cookie.
     const duree = refuse() ? 0 : 395 * 24 * 3600;
     document.cookie = `refus-mesure=1; path=/; max-age=${duree}; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+    if (!refuse()) (window as Window & { mesurer?: () => void }).mesurer?.();
     afficher();
   });
   afficher();

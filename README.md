@@ -12,7 +12,36 @@ Site vitrine construit avec Astro. Les règles du projet sont dans [CLAUDE.md](C
 | `npm run build` | Construire le site dans `dist/` |
 | `npm run verifier:publication` | Après la construction, signaler tout ce qui empêche la mise en ligne |
 
-## Mise en ligne (o2switch, `https://kontaktcom.fr`)
+## Mise en ligne automatique
+
+Tout ce qui arrive sur `main` est publié sur `https://kontaktcom.fr` :
+
+1. GitHub contrôle les types, construit le site et vérifie qu'aucune information ne manque (`.github/workflows/publier.yml`). En cas d'échec, le site en ligne ne change pas.
+2. Le site construit est déposé dans la branche `production`. Ne pas la modifier à la main.
+3. Toutes les 5 minutes, l'hébergement o2switch installe la nouvelle version avec sa copie de `scripts/deployer.sh`.
+
+GitHub n'a aucun accès au serveur. Travailler sur une branche, puis fusionner la pull request pour publier.
+
+Dans le terminal du serveur :
+
+```bash
+~/kontaktcom-deploiement/deployer.sh          # installer tout de suite la dernière version
+~/kontaktcom-deploiement/deployer.sh retour   # remettre la version précédente
+tail ~/kontaktcom-deploiement/journal.txt     # voir les dernières installations
+```
+
+Après un `retour`, la version écartée n'est pas réinstallée. La prochaine publication reprend normalement. Si `scripts/deployer.sh` change dans le dépôt, il faut recopier le fichier sur le serveur.
+
+### Première installation sur le serveur
+
+```bash
+mkdir -p ~/kontaktcom-deploiement && cd ~/kontaktcom-deploiement
+curl -fsSL -o deployer.sh https://raw.githubusercontent.com/Alois-bour/Kontakt-/main/scripts/deployer.sh
+chmod 700 deployer.sh && ./deployer.sh
+(crontab -l 2>/dev/null | grep -v kontaktcom-deploiement; echo '*/5 * * * * $HOME/kontaktcom-deploiement/deployer.sh >> $HOME/kontaktcom-deploiement/journal.txt 2>&1') | crontab -
+```
+
+## Mise en ligne à la main et réglage du formulaire
 
 1. Compléter les informations légales dans `src/data/site.ts`.
 2. Lancer `npm run build`, puis `npm run verifier:publication` : aucune erreur ne doit rester.

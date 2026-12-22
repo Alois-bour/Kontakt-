@@ -42,6 +42,7 @@ Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent
 - JavaScript côté client seulement si nécessaire. Pas de framework d'interface ni de nouvelle dépendance sans justification.
 - Polices hébergées localement, images optimisées avec `astro:assets`.
 - Hébergement o2switch, domaine `https://kontaktcom.fr`. Le formulaire de devis passe par `public/devis.php` ; ses adresses e-mail sont réglées sur le serveur (voir README).
+- Tout ce qui arrive sur `main` est publié automatiquement (voir README). La branche `production` est générée : ne pas la modifier.
 - Aucun secret dans le dépôt, qui est public.
 
 ## Qualité attendue

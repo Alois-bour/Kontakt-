@@ -23,7 +23,7 @@ const liste = vedette ? [...realisations].sort((a, b) => Number(!!b.mobile) - Nu
   a { display: grid; gap: 0.2rem; padding: 1.5rem var(--marge) 0; text-decoration: none; }
   a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
   a:focus-visible { outline: 0; }
-  li:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  li:has(a:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
   b { justify-self: start; font-family: var(--titres); font-size: var(--t-inter); font-weight: var(--graisse); line-height: 1.15; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--net) var(--souple); }
   .vue, .mobile { overflow: hidden; border: 1px solid rgb(23 27 64 / 0.16); border-bottom: 0; background: #0e1230; box-shadow: 0 0.5rem 2.5rem -0.5rem rgb(23 27 64 / 0.28); }
   .vue { margin-inline: var(--marge); border-radius: 0.5rem 0.5rem 0 0; view-transition-class: capture; transition: transform var(--net) var(--souple); }

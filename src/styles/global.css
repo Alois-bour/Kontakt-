@@ -29,6 +29,7 @@
   /* Deux graisses : les titres, et ce qui se clique ou s'étiquette. */
   --graisse: 530;
   --demi: 560;
+  --fine: 500;
   --serre: -0.032em;
   /* Mouvement : une courbe, et trois durées. Appui et survol, changement d'état, panneau. */
   --souple: cubic-bezier(0.2, 0.75, 0.2, 1);
@@ -69,7 +70,7 @@ p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 ::selection { background: #ffd98a; color: #171b40; }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .nuit :focus-visible { outline-color: var(--focus-nuit); }
 
 .cadre { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--gouttiere); }
@@ -79,17 +80,19 @@ a:hover { text-decoration-thickness: 2px; }
 .nuit .chapo { color: var(--texte-nuit); }
 h2 + .chapo { margin-top: 1rem; }
 
+/* Deux niveaux : l'action principale est pleine, les autres (.discret) tiennent dans un filet. */
 .bouton {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 3rem; padding: 0.65rem 1.5rem;
-  border: 0; border-radius: var(--rayon);
+  min-height: 2.75rem; padding: 0.5rem 1.35rem;
+  border: 1px solid transparent; border-radius: var(--rayon);
   background: var(--encre); color: #fff;
-  font: inherit; font-weight: 620; line-height: 1.2; text-decoration: none; cursor: pointer;
-  transition: background var(--vite), color var(--vite), scale var(--vite) var(--souple);
+  font: inherit; font-size: var(--t-ui); font-weight: var(--fine); line-height: 1.2; letter-spacing: -0.005em; text-decoration: none; cursor: pointer;
+  transition: background var(--vite), border-color var(--vite), color var(--vite), scale var(--vite) var(--souple);
 }
-/* Tout ce qui se presse répond sous le doigt. */
-.bouton:not(:disabled):active, button:not(:disabled):active { scale: 0.97; }
 .nuit .bouton, .mots .bouton { background: var(--accent); color: var(--encre); }
+.bouton.discret { border-color: color-mix(in srgb, currentColor 38%, transparent); background: transparent; color: inherit; }
+/* Tout ce qui se presse répond sous le doigt. */
+.bouton:not(:disabled):active, button:not(:disabled):active { scale: 0.98; }
 
 /* Lien d'action isolé : zone tactile de 44 px, filet dessiné sous le texte */
 .lien {
@@ -98,8 +101,9 @@ h2 + .chapo { margin-top: 1rem; }
   transition: background-size var(--net) var(--souple);
 }
 @media (hover: hover) {
-  .bouton:not(:disabled):hover { background: #333a78; }
-  .nuit .bouton:hover, .mots .bouton:hover { background: #fff; }
+  .bouton:not(:disabled):hover { background: #2b3167; }
+  .nuit .bouton:not(:disabled):hover, .mots .bouton:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 72%, #fff); }
+  .bouton.discret:not(:disabled):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 7%, transparent); }
   .lien:hover { background-position: 100% calc(100% - 0.45rem); background-size: 0 1px; }
 }
 

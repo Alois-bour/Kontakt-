@@ -97,9 +97,9 @@ const droite = ['Devis', 'Planning', 'Stock', 'Suivi client'];
 </script>
 
 <style>
-  .bascule { display: inline-flex; margin-top: 1.8rem; padding: 0.28rem; border-radius: var(--rayon-grand); background: #1a2450; }
-  .bascule button { min-height: 2.75rem; padding: 0 1.2rem; border: 0; border-radius: var(--rayon); background: none; color: #fff; font: inherit; font-weight: var(--demi); cursor: pointer; }
-  .bascule [aria-pressed='true'] { background: var(--accent); color: var(--encre); }
+  .bascule { display: inline-flex; margin-top: 1.8rem; gap: 0.25rem; padding: 0.2rem; border: 1px solid rgb(159 208 255 / 0.28); border-radius: var(--rayon-grand); }
+  .bascule button { min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid transparent; border-radius: var(--rayon); background: none; color: var(--texte-nuit); font: inherit; font-size: var(--t-ui); font-weight: var(--fine); cursor: pointer; transition: background var(--vite), border-color var(--vite), color var(--vite); }
+  .bascule [aria-pressed='true'] { border-color: var(--accent); background: rgb(159 208 255 / 0.12); color: #fff; }
   .flux { position: relative; height: 35rem; margin-top: 2rem; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .noeud { position: absolute; translate: -50% -50%; padding: 0.7rem 1.05rem; border: 1px solid rgb(159 208 255 / 0.4); border-radius: var(--rayon); background: #18224d; font-size: var(--t-ui); font-weight: var(--demi); white-space: nowrap; }

@@ -6,20 +6,43 @@ import police from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sa
 import policeTitres from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
-import { nom } from '../data/site';
+import { entreprise, nom } from '../data/site';
 
-interface Props { titre: string; description: string }
-const { titre, description } = Astro.props;
+interface Props { titre: string; description: string; /** Prestation décrite par la page. */ service?: string }
+const { titre, description, service } = Astro.props;
 const titreComplet = `${titre} | ${nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL('/og.png', Astro.site).href;
-const organisation = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
+const accueil = new URL('/', Astro.site).href;
+const [rue, localite = ''] = (entreprise.adresse ?? '').split(', ');
+const [codePostal, ville] = localite.split(' ');
+// Uniquement des faits confirmés : ni avis, ni note, ni horaires, ni prix.
+const societe = {
+  '@type': 'ProfessionalService',
+  '@id': `${accueil}#kontaktcom`,
   name: nom,
-  url: new URL('/', Astro.site).href,
-  description: 'Création de sites internet et de logiciels métier',
+  url: accueil,
+  description: 'Création de sites internet et de logiciels métier à Nancy',
+  logo: new URL('/logo.png', Astro.site).href,
+  image,
+  email: entreprise.email,
+  telephone: entreprise.telephone?.replace(/^0/, '+33 '),
+  address: { '@type': 'PostalAddress', streetAddress: rue, postalCode: codePostal, addressLocality: ville, addressCountry: 'FR' },
+  founder: { '@type': 'Person', name: 'Aloïs Bour' },
+  knowsLanguage: 'fr',
 };
+const estAccueil = Astro.url.pathname === '/';
+const graphe = [
+  ...(estAccueil ? [societe, { '@type': 'WebSite', '@id': `${accueil}#site`, name: nom, url: accueil, inLanguage: 'fr', publisher: { '@id': societe['@id'] } }] : []),
+  ...(service ? [{ '@type': 'Service', name: service, serviceType: service, description, url: canonique, areaServed: { '@type': 'City', name: ville }, provider: { ...societe } }] : []),
+  ...(estAccueil ? [] : [{
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: accueil },
+      { '@type': 'ListItem', position: 2, name: titre, item: canonique },
+    ],
+  }]),
+];
 ---
 <!doctype html>
 <html lang="fr">
@@ -30,6 +53,7 @@ const organisation = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={policeTitres} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
@@ -45,9 +69,7 @@ const organisation = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Kontaktcom, création de sites internet et de logiciels métier" />
     <meta name="twitter:card" content="summary_large_image" />
-    {Astro.url.pathname === '/' && (
-      <script is:inline type="application/ld+json" set:html={JSON.stringify(organisation)} />
-    )}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe })} />
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>

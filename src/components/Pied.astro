@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { navigation, nom } from '../data/site';
+import { entreprise, navigation, nom } from '../data/site';
 const legal = [
   { href: '/mentions-legales/', label: 'Mentions légales' },
   { href: '/confidentialite/', label: 'Confidentialité' },
@@ -8,7 +8,12 @@ const legal = [
 ---
 <footer class="nuit">
   <div class="cadre">
-    <p><strong><Logo />{nom}</strong>Sites internet, logiciels métier et maintenance, à Nancy</p>
+    <div><p><strong><Logo />{nom}</strong>Sites internet, logiciels métier et maintenance, à Nancy</p>
+      <p class="contact">
+        {entreprise.telephone && <a href={`tel:+33${entreprise.telephone.replace(/\D/g, '').slice(1)}`}>{entreprise.telephone}</a>}
+        {entreprise.email && <a href={`mailto:${entreprise.email}`}>{entreprise.email}</a>}
+      </p>
+    </div>
     <nav aria-label="Pied de page">
       <ul>
         {[...navigation, { href: '/devis/', label: 'Devis' }, ...legal].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
@@ -21,6 +26,8 @@ const legal = [
   .cadre { display: grid; gap: 2rem; padding-block: 3rem; }
   p { color: var(--texte-nuit); }
   strong { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; color: #fff; font-family: var(--titres); font-size: 1.6rem; font-weight: 400; line-height: 1.2; }
+  .contact { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; }
+  .contact a { color: #fff; }
   ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 1.5rem; }
   a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
   a:hover { text-decoration: underline; }

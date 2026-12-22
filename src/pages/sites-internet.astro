@@ -39,12 +39,15 @@ const questions = [
   { q: 'Pouvez-vous garantir la première place sur Google ?', r: 'Non, et personne ne le peut. En revanche, un site bien construit et des textes clairs aident Google à comprendre ce que vous proposez.' },
 ];
 ---
-<Base titre="Création de site internet à Nancy" description="Création et refonte de sites internet à Nancy : un site clair, rapide et adapté au mobile, avec logo et textes si besoin. Demandez un devis à Kontaktcom.">
-  <EntetePage cercle titre="Un site qui donne envie de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
+<Base service="Création de site internet" titre="Création de site internet à Nancy" description="Création et refonte de sites internet à Nancy : un site clair, rapide et adapté au mobile, avec logo et textes si besoin. Demandez un devis à Kontaktcom.">
+  <EntetePage cercle sujet="Création et refonte de site internet à Nancy" titre="Un site qui donne envie de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
     <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
   </EntetePage>
   <section class="section bas"><div class="cadre duo">
+    <div>
     <h2>Quel rôle pour votre site ?</h2>
+    <a class="lien" href="/realisations/">Voir les sites déjà réalisés</a>
+    </div>
     <ul class="lignes">{besoins.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
   <section class="section complement"><div class="cadre duo">
@@ -58,15 +61,16 @@ const questions = [
     <div>
       <h2>Et si votre site travaillait davantage ?</h2>
       <p class="chapo">Présenter votre activité, c’est la base. Il peut aussi préparer vos ventes.</p>
+      <a class="lien" href="/logiciels-metier/">Le relier à un logiciel métier</a>
     </div>
     <ul class="lignes">{plus.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
-  <Etapes titre="De la première idée à la mise en ligne" etapes={etapes} />
+  <Etapes titre="Créer votre site, de l’idée à la mise en ligne" etapes={etapes} />
   <section class="section"><div class="cadre">
     <h2>Les détails qui font rester un visiteur</h2>
     <ul class="soin">{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
-  <Maintenance suite titre="Et après la mise en ligne ?" texte="Un site se surveille et s’entretient. Confiez-nous sa maintenance chaque mois, et gardez l’esprit libre." />
+  <Maintenance suite titre="La maintenance de votre site, mois après mois" texte="Un site se surveille et s’entretient. Confiez-nous sa maintenance chaque mois, et gardez l’esprit libre." />
   <div class="blanc"><Questions questions={questions} /></div>
   <AppelDevis titre="Votre prochain client vous cherche peut-être déjà" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent pour commencer." href="/devis/?projet=site" />
 </Base>

@@ -29,9 +29,9 @@ const questions = [
   { q: 'Que deviennent nos données actuelles ?', r: 'Elles peuvent souvent être reprises, selon leur format et leur qualité. Précisez où elles se trouvent aujourd’hui : tableur, logiciel ou papier.' },
 ];
 ---
-<Base titre="Logiciel métier sur mesure à Nancy" description="Trop de tableurs et de doubles saisies ? Kontaktcom, à Nancy, développe des logiciels métier sur mesure, adaptés à votre façon de travailler. Demandez un devis.">
+<Base service="Développement de logiciel métier sur mesure" titre="Logiciel métier sur mesure à Nancy" description="Trop de tableurs et de doubles saisies ? Kontaktcom, à Nancy, développe des logiciels métier sur mesure, adaptés à votre façon de travailler. Demandez un devis.">
   <div class="nuit">
-    <EntetePage titre="Et si votre logiciel s’adaptait enfin à vous ?" texte="Fichiers éparpillés, informations recopiées, dossiers introuvables : Kontaktcom développe un outil qui suit votre façon de travailler.">
+    <EntetePage sujet="Développement de logiciel métier sur mesure à Nancy" titre="Et si votre logiciel s’adaptait enfin à vous ?" texte="Fichiers éparpillés, informations recopiées, dossiers introuvables : Kontaktcom développe un outil qui suit votre façon de travailler.">
       <a class="bouton" href="/devis/?projet=logiciel">Demander un devis</a>
     </EntetePage>
   </div>
@@ -44,11 +44,12 @@ const questions = [
     <div>
       <h2>Des outils pour tous les jours</h2>
       <p class="chapo">Votre besoin n’est pas dans la liste ? C’est justement l’intérêt du sur-mesure.</p>
+      <a class="lien" href="/sites-internet/">Créer aussi votre site internet</a>
     </div>
     <ul class="outils">{outils.map((o) => <li>{o}</li>)}</ul>
   </div></section>
   <Etapes titre="Un outil construit avec vous" etapes={etapes} />
-  <Maintenance titre="Un outil suivi dans la durée" texte="Vous comptez sur votre logiciel tous les jours. La maintenance mensuelle le garde à jour, sauvegardé et protégé." />
+  <Maintenance titre="La maintenance de votre logiciel, mois après mois" texte="Vous comptez sur votre logiciel tous les jours. La maintenance mensuelle le garde à jour, sauvegardé et protégé." />
   <div class="blanc"><Questions questions={questions} /></div>
   <AppelDevis titre="Une tâche que vous ne supportez plus ?" texte="Racontez-nous comment elle se passe aujourd’hui. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
 </Base>

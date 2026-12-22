@@ -93,8 +93,8 @@ const services = [
   .lune { transform: translate(0, calc((1 - var(--heure)) * 330px)); }
   .shop { cursor: pointer; }
   .shop:focus-visible { outline: 0; }
-  .shop .cadre { max-width: none; padding: 0; fill: none; stroke: #fff; stroke-width: 0; transition: stroke-width 0.2s; }
-  .shop:hover .cadre, .shop:focus-visible .cadre, .shop.on .cadre { stroke-width: 5; }
+  .shop .contour { fill: none; stroke: #fff; stroke-width: 0; transition: stroke-width 0.2s; }
+  .shop:hover .contour, .shop:focus-visible .contour, .shop.on .contour { stroke-width: 5; }
   .gens { animation: marcher 34s var(--d) linear infinite alternate; }
   .figee .gens { animation-play-state: paused; }
   @keyframes marcher { from { transform: translateX(-90px); } to { transform: translateX(190px); } }

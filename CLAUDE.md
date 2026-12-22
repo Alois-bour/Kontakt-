@@ -28,6 +28,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 | Petites entreprises | `/petites-entreprises/` |
 | PME et organisations | `/pme/` |
 | Sites internet | `/sites-internet/` |
+| Site e-commerce | `/site-e-commerce/` |
 | Logiciels métier | `/logiciels-metier/` |
 | Automatisation et devis en ligne | `/automatisation-devis-en-ligne/` |
 | Refonte WordPress | `/refonte-site-wordpress/` |

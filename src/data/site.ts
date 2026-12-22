@@ -30,7 +30,7 @@ export const entreprise: Record<
   email: 'contact@kontaktcom.fr',
   telephone: '06 78 81 39 36',
   hebergeur: 'o2switch, 222 boulevard Gustave Flaubert, 63000 Clermont-Ferrand, 04 44 44 60 40',
-  dureeConservation: null,
+  dureeConservation: 'Les demandes de devis sont conservées trois ans après le dernier contact.',
 };
 
 export interface Realisation {

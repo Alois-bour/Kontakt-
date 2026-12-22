@@ -8,7 +8,7 @@ export const univers = [
 
 /** Univers d'une page : il fixe ses couleurs, ses lettres et son illustration. */
 const parUnivers: Record<string, string> = {
-  '/petites-entreprises/': 'petites', '/sites-internet/': 'petites', '/refonte-site-wordpress/': 'petites',
+  '/petites-entreprises/': 'petites', '/sites-internet/': 'petites', '/refonte-site-wordpress/': 'petites', '/site-e-commerce/': 'petites',
   '/pme/': 'pme', '/logiciels-metier/': 'pme', '/automatisation-devis-en-ligne/': 'pme',
 };
 export const universDe = (chemin: string) => parUnivers[chemin] ?? 'commun';
@@ -36,6 +36,7 @@ export const navigation = [
 
 /** Pages de service, reliées depuis les offres et le pied de page. */
 export const services = [
+  { href: '/site-e-commerce/', label: 'Site e-commerce' },
   { href: '/refonte-site-wordpress/', label: 'Refonte WordPress' },
   { href: '/automatisation-devis-en-ligne/', label: 'Automatisation et devis en ligne' },
   { href: '/maintenance-site-internet/', label: 'Maintenance' },

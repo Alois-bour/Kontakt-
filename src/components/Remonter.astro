@@ -1,0 +1,27 @@
+---
+// Bouton pour revenir en haut de la page.
+---
+<a class="remonter" href="#haut" aria-label="Remonter en haut de la page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
+</a>
+<script>
+  import { sansAnimation } from '../scripts/webgl';
+  document.querySelector('.remonter')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: sansAnimation ? 'instant' : 'smooth' });
+    // Le clavier et les lecteurs d'écran repartent aussi du haut.
+    document.querySelector<HTMLElement>('.evitement')?.focus({ preventScroll: true });
+    (document.activeElement as HTMLElement | null)?.blur();
+  });
+</script>
+<style>
+  .remonter { position: fixed; z-index: 4; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--rayon); background: #fff; color: #171b40; box-shadow: 0 0 0 1px var(--filet), 0 4px 14px rgb(13 20 51 / 0.18); transition: background 0.2s; }
+  svg { width: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (hover: hover) { .remonter:hover { background: var(--accent); } }
+  @supports (animation-timeline: scroll()) {
+    /* Absent en haut de page, il apparaît après un écran environ. */
+    .remonter { animation: arriver linear both !important; animation-timeline: scroll(root) !important; animation-range: 60vh 95vh !important; }
+  }
+  @keyframes arriver { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+  @media print { .remonter { display: none; } }
+</style>

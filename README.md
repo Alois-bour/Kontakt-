@@ -61,3 +61,15 @@ chmod 700 deployer.sh && ./deployer.sh
 5. Envoyer une vraie demande de test depuis le site et vérifier sa réception, courrier indésirable compris.
 
 Le formulaire est traité par `public/devis.php` (PHP 8.1 ou plus). Il ne fonctionne pas avec `npm run dev`, qui n'exécute pas PHP.
+
+## Mesure des visites (Matomo)
+
+Matomo est installé sur l'hébergement, dans le dossier `matomo` du domaine : `https://kontaktcom.fr/matomo/`. La publication du site ne touche pas à ce dossier. `src/components/Mesure.astro` envoie les pages vues au site numéro 1 ; le refus se trouve sur la page Confidentialité.
+
+La mesure se passe du consentement des visiteurs seulement si Matomo suit les règles de la CNIL :
+
+1. Dans Matomo, ouvrir **Administration > Vie privée > Conformité**, choisir **Tous les sites web**, cliquer sur **Enforce All Settings**, puis enregistrer.
+2. Ne pas activer les cartes de chaleur, l'enregistrement des sessions, le suivi des publicités, ni un autre outil de mesure.
+3. Garder Matomo à jour.
+
+Toute modification de ces réglages doit être reportée sur la page Confidentialité. Les demandes de devis se lisent dans les pages vues : `/devis/confirmation/` s'affiche après chaque envoi réussi.

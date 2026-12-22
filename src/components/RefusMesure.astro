@@ -1,0 +1,32 @@
+---
+// Refus de la mesure d'audience. Le choix est lu par Mesure.astro avant de charger Matomo.
+---
+<div class="refus" hidden>
+  <p role="status"></p>
+  <button class="bouton" type="button"></button>
+</div>
+<noscript><p>JavaScript est désactivé dans votre navigateur : vos visites ne sont pas mesurées.</p></noscript>
+
+<script>
+  const bloc = document.querySelector<HTMLElement>('.refus')!;
+  const etat = bloc.querySelector('p')!;
+  const bouton = bloc.querySelector('button')!;
+  const refuse = () => /(^|; )refus-mesure=1/.test(document.cookie);
+  const afficher = () => {
+    etat.textContent = refuse() ? 'Vos visites ne sont pas mesurées.' : 'Vos visites sont mesurées.';
+    bouton.textContent = refuse() ? 'Accepter la mesure' : 'Refuser la mesure';
+  };
+  bouton.addEventListener('click', () => {
+    // 13 mois pour un refus ; une durée nulle efface le cookie.
+    const duree = refuse() ? 0 : 395 * 24 * 3600;
+    document.cookie = `refus-mesure=1; path=/; max-age=${duree}; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+    afficher();
+  });
+  afficher();
+  bloc.hidden = false;
+</script>
+
+<style>
+  .refus { margin-block: 1.4rem; padding: 1.25rem; background: var(--surface); }
+  .refus p { margin-bottom: 0.9rem; font-weight: 600; }
+</style>

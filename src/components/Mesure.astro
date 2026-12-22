@@ -1,0 +1,23 @@
+---
+// Mesure d'audience avec Matomo, installé sur notre hébergement dans /matomo/ (réglages dans le README).
+// Sans cookie, et sans ce qui suit le « ? » des adresses : le lien vers le devis peut contenir le nom d'une activité.
+// Après un refus (page Confidentialité), Matomo n'est même pas chargé.
+---
+<script is:inline>
+  if (location.hostname === 'kontaktcom.fr' && !/(^|; )refus-mesure=1/.test(document.cookie)) {
+    const sansParametres = (adresse) => adresse.split(/[?#]/)[0];
+    window._paq = [
+      ['disableCookies'],
+      ['disableBrowserFeatureDetection'],
+      ['setCustomUrl', sansParametres(location.href)],
+      ['setReferrerUrl', sansParametres(document.referrer)],
+      ['setTrackerUrl', '/matomo/matomo.php'],
+      ['setSiteId', '1'],
+      ['trackPageView'],
+    ];
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = '/matomo/matomo.js';
+    document.head.append(s);
+  }
+</script>

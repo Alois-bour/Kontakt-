@@ -66,9 +66,8 @@ export interface Realisation {
   /** Ancre dans la page des réalisations. */
   id: string;
   nom: string;
-  /** Couleur relevée sur le site du client, et couleur du texte posé dessus. */
+  /** Couleur relevée sur le site du client : elle teinte légèrement son fond. */
   teinte: string;
-  sur: string;
   /** Fichier dans src/assets/realisations. Sans image, le nom du client sert d'affiche. */
   capture: string | null;
   /** Même site vu sur téléphone, dans le même dossier. */
@@ -89,7 +88,6 @@ export const realisations: Realisation[] = [
     id: 'optimise-patrimoine',
     nom: 'Optimise Patrimoine',
     teinte: '#d6b56e',
-    sur: '#111d2e',
     capture: 'optimise-patrimoine.jpg',
     secteur: 'Conseil en gestion de patrimoine',
     url: 'https://www.optimisepatrimoine.fr/',
@@ -101,7 +99,6 @@ export const realisations: Realisation[] = [
     id: 'le-bouillon-rousselet',
     nom: 'Le Bouillon Rousselet',
     teinte: '#0f0d09',
-    sur: '#ffffff',
     capture: 'le-bouillon-rousselet.jpg',
     page: 'Page « À propos »',
     secteur: 'Restaurant à Nancy',
@@ -114,7 +111,6 @@ export const realisations: Realisation[] = [
     id: 'ouvran',
     nom: 'Ouvran',
     teinte: '#c91a08',
-    sur: '#ffffff',
     capture: 'ouvran.jpg',
     mobile: 'ouvran-mobile.jpg',
     secteur: 'Portes, fenêtres et menuiserie',

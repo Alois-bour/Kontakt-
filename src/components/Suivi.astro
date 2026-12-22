@@ -57,19 +57,19 @@ const fiches = [['Refaire trois fenêtres', 'Demande du site', 0], ['Contrat à 
 
 <style>
   .essai { background: var(--surface); }
-  .outil { margin-top: 2.6rem; overflow: hidden; border: 1px solid #c3cee6; border-radius: 0.5rem; background: #fff; }
+  .outil { margin-top: 2.6rem; overflow: hidden; border: 1px solid #c3cee6; border-radius: var(--rayon-grand); background: #fff; }
   .barre { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.6rem; padding: 1rem 1.3rem; border-bottom: 1px solid #dbe2f1; }
-  .barre strong { margin-right: auto; font-size: 1.2rem; }
-  .barre span b { font-size: 1.3rem; }
+  .barre strong { margin-right: auto; font-size: var(--t-appui); }
+  .barre span b { font-size: var(--t-inter); }
   .barre .bouton { min-height: 2.75rem; padding: 0.3rem 1.1rem; }
   .cols { display: grid; gap: 1px; background: #dbe2f1; }
   .col { display: flex; flex-direction: column; gap: 0.6rem; min-height: 11rem; padding: 1rem; background: #f7f9fd; }
-  .col h3 { font-size: 1.05rem; letter-spacing: 0; }
-  .fiche { width: 100%; padding: 0.85rem 1rem; border: 1px solid #c3cee6; border-left: 0.35rem solid #ff8a5c; border-radius: 0.3rem; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .col h3 { font-size: var(--t-ui); letter-spacing: 0; }
+  .fiche { width: 100%; padding: 0.85rem 1rem; border: 1px solid #c3cee6; border-left: 3px solid #ff8a5c; border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   .fiche[data-etat='1'] { border-left-color: #4f9df5; }
   .fiche[data-etat='2'] { border-left-color: #35b083; }
-  .fiche b { display: block; font-weight: 640; }
-  .fiche span { font-size: 0.95rem; color: var(--texte-2); }
+  .fiche b { display: block; font-weight: var(--demi); }
+  .fiche span { font-size: var(--t-ui); color: var(--texte-2); }
   .etat { min-height: 1.6em; margin-top: 0.9rem; color: var(--texte-2); }
   @media (min-width: 48rem) { .cols { grid-template-columns: repeat(3, 1fr); } .col { min-height: 17rem; } }
 </style>

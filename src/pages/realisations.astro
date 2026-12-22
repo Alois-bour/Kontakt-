@@ -10,7 +10,7 @@ import { realisations } from '../data/site';
   <EntetePage titre="Dernières réalisations" texte="Une sélection de projets menés par Kontaktcom. À chaque métier, un site qui lui ressemble." />
   <div class="pile">
     {realisations.map((r, i) => (
-      <article id={r.id} style={`--teinte:${r.teinte};--sur:${r.sur};--plan:--plan-${i};--suivant:--plan-${i + 1}`}>
+      <article id={r.id} style={`--teinte:${r.teinte};--plan:--plan-${i};--suivant:--plan-${i + 1}`}>
         <div class="ecran">
           <div class="texte">
             <h2>{r.nom}</h2>
@@ -27,9 +27,9 @@ import { realisations } from '../data/site';
 </Base>
 <style>
   article { overflow: hidden; background: var(--nuit); }
-  .ecran { display: grid; gap: 2rem; padding-top: clamp(2.5rem, 6vw, 5rem); background: var(--teinte); color: var(--sur); }
+  .ecran { display: grid; gap: 2rem; padding-top: clamp(2.5rem, 6vw, 5rem); background: color-mix(in oklab, var(--teinte) 9%, #f8f8fc); }
   .texte { display: grid; align-content: start; justify-items: start; gap: 1rem; padding-inline: var(--gouttiere); }
-  h2 { font-size: clamp(2.4rem, 1.5rem + 2.6vw, 3.9rem); }
+  h2 { font-size: var(--t-page); }
   .vue { margin-left: var(--gouttiere); overflow: hidden; view-transition-class: capture; }
   .vue :global(img) { width: 100%; height: auto; min-height: 14rem; object-fit: cover; object-position: left top; }
   /* Seul le projet demandé prolonge l'image cliquée : les autres sont sous la pile. */

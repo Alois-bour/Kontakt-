@@ -142,11 +142,11 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
 <style>
   form { display: grid; gap: 2rem; padding: clamp(1.25rem, 4vw, 3rem); background: var(--surface); }
   fieldset { min-width: 0; border: 0; display: grid; gap: 1.5rem; }
-  legend { padding: 0; margin-bottom: 1.25rem; font-family: var(--titres); font-weight: var(--graisse); font-size: 1.85rem; line-height: 1.2; }
+  legend { padding: 0; margin-bottom: 1.25rem; font-family: var(--titres); font-weight: var(--graisse); font-size: var(--t-sous); line-height: 1.2; }
   .champ { min-width: 0; }
-  .champ > label, .etiquette { display: block; margin-bottom: 0.4rem; font-weight: 620; }
-  small { font-size: 0.95rem; font-weight: 400; color: var(--texte-2); }
-  .aide { color: var(--texte-2); font-size: 1rem; }
+  .champ > label, .etiquette { display: block; margin-bottom: 0.4rem; font-weight: var(--demi); }
+  small { font-size: var(--t-ui); font-weight: 400; color: var(--texte-2); }
+  .aide { color: var(--texte-2); font-size: var(--t-ui); }
   .champ .aide { margin-bottom: 0.5rem; }
   input:not([type='radio']), select, textarea { width: 100%; min-height: 3rem; padding: 0.65rem 0.8rem; font: inherit; color: inherit; background: #fff; border: 1px solid var(--bord-champ); }
   textarea { resize: vertical; }
@@ -156,9 +156,9 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   .choix input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--encre); }
   .paire { display: grid; gap: 1.5rem; }
   [aria-invalid] { border-color: var(--erreur) !important; }
-  .erreur { color: var(--erreur); font-weight: 560; }
+  .erreur { color: var(--erreur); font-weight: var(--demi); }
   .erreur:not(:empty) { margin-top: 0.4rem; }
-  .statut { font-weight: 600; }
+  .statut { font-weight: var(--demi); }
   .piege { display: none; }
   .bouton { justify-self: start; }
   .bouton:disabled { background: #e2e8f0; border-color: #e2e8f0; color: var(--texte-2); cursor: not-allowed; }

@@ -34,18 +34,18 @@ const menu = [{ href: '/', label: 'Accueil' }, ...univers, ...navigation, { href
   @keyframes teinter { from { opacity: 0; } }
   @media (max-height: 30rem) { header { position: static; } }
   .barre { display: flex; align-items: center; gap: 1.1rem; min-height: var(--entete); padding-inline: var(--gouttiere); }
-  .marque { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin-right: auto; font-size: 1.5rem; font-weight: 640; letter-spacing: -0.04em; line-height: 1; text-decoration: none; }
+  .marque { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; margin-right: auto; font-size: var(--t-sous); font-weight: var(--demi); letter-spacing: -0.04em; line-height: 1; text-decoration: none; }
   .large { display: none; align-items: center; gap: 1.6rem; }
   .choix { display: flex; padding: 0.28rem; border-radius: 99px; background: rgb(10 16 40 / 0.62); }
-  .choix a { display: flex; align-items: center; min-height: 2.5rem; padding: 0 1.1rem; border-radius: 99px; font-size: 1rem; font-weight: 600; text-decoration: none; transition: background 0.25s, color 0.25s; }
+  .choix a { display: flex; align-items: center; min-height: 2.5rem; padding: 0 1.1rem; border-radius: 99px; font-size: var(--t-ui); font-weight: var(--demi); text-decoration: none; transition: background 0.25s, color 0.25s; }
   .choix .ici { background: #fff; color: var(--encre); }
-  .simple { display: flex; align-items: center; min-height: 2.75rem; font-size: 1rem; font-weight: 560; text-decoration: none; }
-  .devis, .ouvrir, #menu button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 0; border-radius: 99px; font: inherit; font-size: 1rem; font-weight: 620; white-space: nowrap; text-decoration: none; cursor: pointer; }
+  .simple { display: flex; align-items: center; min-height: 2.75rem; font-size: var(--t-ui); font-weight: var(--demi); text-decoration: none; }
+  .devis, .ouvrir, #menu button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 0; border-radius: 99px; font: inherit; font-size: var(--t-ui); font-weight: var(--demi); white-space: nowrap; text-decoration: none; cursor: pointer; }
   .devis, #menu button { background: #fff; color: var(--encre); }
   .ouvrir { background: rgb(10 16 40 / 0.62); color: #fff; }
   header :focus-visible { outline-color: var(--focus-nuit); }
   #menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; overflow: auto; margin: 0; border: 0; padding: 1.6rem var(--gouttiere); background: var(--nuit); color: #fff; }
-  #menu a { display: block; padding-block: 0.75rem; font-size: 1.6rem; font-weight: 570; letter-spacing: -0.03em; line-height: 1.2; text-decoration: none; border-bottom: 1px solid var(--nuit-2); }
+  #menu a { display: block; padding-block: 0.75rem; font-size: var(--t-sous); font-weight: var(--demi); letter-spacing: -0.03em; line-height: 1.2; text-decoration: none; border-bottom: 1px solid var(--nuit-2); }
   #menu a[aria-current] { color: var(--focus-nuit); }
   #menu button { margin-top: 1.6rem; }
   /* Le menu descend comme un rideau, puis ses liens se posent l'un après l'autre. */
@@ -59,11 +59,11 @@ const menu = [{ href: '/', label: 'Accueil' }, ...univers, ...navigation, { href
   @media (hover: hover) { .choix a:not(.ici):hover { background: rgb(255 255 255 / 0.14); } .simple:hover { text-decoration: underline; } .devis:hover { background: var(--accent); } }
   @media (max-width: 30rem) {
     .barre { gap: 0.5rem; }
-    .marque { gap: 0.45rem; font-size: 1.2rem; }
+    .marque { gap: 0.45rem; font-size: var(--t-appui); }
     .marque :global(svg) { height: 1.2rem; }
-    .devis, .ouvrir { padding-inline: 0.8rem; font-size: 0.875rem; }
+    .devis, .ouvrir { padding-inline: 0.8rem; font-size: var(--t-note); }
   }
-  @media (max-width: 25.5rem) { .marque { font-size: 1.1rem; } .devis, .ouvrir { padding-inline: 0.7rem; font-size: 0.8125rem; } }
-  @media (max-width: 21.5rem) { .barre { gap: 0.35rem; padding-inline: 0.9rem; } .marque { gap: 0.3rem; font-size: 1rem; } .devis, .ouvrir { padding-inline: 0.55rem; } }
+  @media (max-width: 25.5rem) { .marque { font-size: var(--t-appui); } .devis, .ouvrir { padding-inline: 0.7rem; font-size: 0.8125rem; } }
+  @media (max-width: 21.5rem) { .barre { gap: 0.35rem; padding-inline: 0.9rem; } .marque { gap: 0.3rem; font-size: var(--t-ui); } .devis, .ouvrir { padding-inline: 0.55rem; } }
   @media (min-width: 66rem) { .large { display: flex; } .ouvrir, #menu { display: none; } }
 </style>

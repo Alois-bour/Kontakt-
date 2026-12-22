@@ -24,14 +24,14 @@ const dessin = rue
 </div>
 <style is:global>
   @property --heure { syntax: '<number>'; inherits: true; initial-value: 0.7; }
-  .aube { --heure: 0.12; position: relative; overflow: hidden; background: linear-gradient(color-mix(in oklab, #a9bdf6, #070b26 calc(var(--heure) * 100%)), color-mix(in oklab, #ddd0f0, #1a1f57 calc(var(--heure) * 90%)) 45%, color-mix(in oklab, #ffcfae, #4a2f6e calc(var(--heure) * 90%)) 80%); }
+  .aube { --heure: 0.12; position: relative; overflow: hidden; background: linear-gradient(color-mix(in oklab, #bccbf2, #070b26 calc(var(--heure) * 100%)), color-mix(in oklab, #e3dcf1, #1a1f57 calc(var(--heure) * 90%)) 45%, color-mix(in oklab, #f9dccb, #4a2f6e calc(var(--heure) * 90%)) 80%); }
   .aube .cadre { position: relative; z-index: 1; display: grid; gap: 1.5rem; padding-top: clamp(2rem, 4vw, 3.5rem); }
   .aube h1.sujet { color: var(--encre); }
-  .aube .slogan { max-width: 13ch; font-size: clamp(2.6rem, 1.4rem + 4.2vw, 5rem); }
+  .aube .slogan { max-width: 13ch; font-size: var(--t-page); }
   .aube .chapo { color: var(--encre); max-width: 30rem; }
   .aube .bouton { margin-top: 1.5rem; }
   .aube svg { position: relative; left: 50%; translate: -50% 0; width: max(100%, 1050px); max-width: none; margin-bottom: max(-2.6vw, -2.5rem); overflow: visible; font-family: var(--titres); }
-  .aube .mur { filter: brightness(calc(1.04 - 0.62 * var(--heure))) saturate(calc(1 - 0.18 * var(--heure))); }
+  .aube .mur { filter: brightness(calc(1.04 - 0.62 * var(--heure))) saturate(0.78); }
   .aube .lum { opacity: clamp(0, calc((var(--heure) - var(--s, 0.3)) * 9), 1); }
   .aube .refl { opacity: 0.2; }
   .aube .lune { opacity: 0; }

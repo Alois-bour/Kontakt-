@@ -78,8 +78,8 @@ const questions = [
   .bande { background: var(--surface); }
   .liens { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.5rem; }
   .kit { display: grid; gap: 1.5rem 3rem; align-items: center; justify-items: start; }
-  .prix { font-size: 1.2rem; }
-  .prix small { font-size: 0.9375rem; color: var(--texte-nuit); }
+  .prix { font-size: var(--t-appui); }
+  .prix small { font-size: var(--t-ui); color: var(--texte-nuit); }
   .prix b { display: block; font: var(--graisse) clamp(2.4rem, 4vw, 3.6rem)/1.1 var(--titres); letter-spacing: var(--serre); color: var(--accent); white-space: nowrap; }
   @media (min-width: 62rem) { .kit { grid-template-columns: 1fr auto auto; } }
 </style>

@@ -14,7 +14,7 @@ export const entreprise: Record<
   | 'raisonSociale'
   | 'statut'
   | 'adresse'
-  | 'siret'
+  | 'immatriculation'
   | 'directeurPublication'
   | 'email'
   | 'telephone'
@@ -22,10 +22,11 @@ export const entreprise: Record<
   | 'dureeConservation',
   string | null
 > = {
-  raisonSociale: null,
-  statut: null,
+  raisonSociale: 'Aloïs Bour, entrepreneur individuel (EI)',
+  statut: 'Entreprise individuelle',
   adresse: '30 rue Lazare Carnot, 54000 Nancy',
-  siret: null,
+  // SIREN vérifié dans l'annuaire officiel des entreprises. Le SIRET change avec l'adresse : ne pas l'afficher sans vérification.
+  immatriculation: 'SIREN 523 980 985, Registre national des entreprises',
   directeurPublication: 'Aloïs Bour',
   email: 'contact@kontaktcom.fr',
   telephone: '06 78 81 39 36',

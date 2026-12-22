@@ -7,10 +7,10 @@ import { entreprise as e, nom } from '../data/site';
   <h2>Éditeur du site</h2>
   <dl>
     <dt>Nom commercial</dt><dd>{nom}</dd>
-    <dt>Raison sociale</dt><dd><ACompleter valeur={e.raisonSociale} quoi="raison sociale ou nom de l’entrepreneur" /></dd>
+    <dt>Éditeur</dt><dd><ACompleter valeur={e.raisonSociale} quoi="raison sociale ou nom de l’entrepreneur" /></dd>
     <dt>Statut</dt><dd><ACompleter valeur={e.statut} quoi="forme juridique et, s’il y a lieu, capital social" /></dd>
     <dt>Adresse</dt><dd><ACompleter valeur={e.adresse} quoi="adresse du siège" /></dd>
-    <dt>Immatriculation</dt><dd><ACompleter valeur={e.siret} quoi="SIRET, registre et, s’il y a lieu, numéro de TVA" /></dd>
+    <dt>Immatriculation</dt><dd><ACompleter valeur={e.immatriculation} quoi="numéro et registre d’immatriculation" /></dd>
     <dt>E-mail</dt><dd><ACompleter valeur={e.email} quoi="adresse e-mail de contact" /></dd>
     <dt>Téléphone</dt><dd><ACompleter valeur={e.telephone} quoi="numéro de téléphone" /></dd>
   </dl>

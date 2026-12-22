@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Ville from '../components/Ville.astro';
 import Composer from '../components/Composer.astro';
 import Projets from '../components/Projets.astro';
-import Presentation from '../components/Presentation.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import Maintenance from '../components/Maintenance.astro';
 ---
@@ -51,16 +50,6 @@ import Maintenance from '../components/Maintenance.astro';
 
   <Maintenance suite titre="Et nous restons là après" texte="Un site ou un logiciel a besoin d’entretien. Avec la maintenance mensuelle, vous vous occupez de votre activité, nous nous occupons du reste." />
 
-  <section class="section qui">
-    <div class="cadre duo">
-      <h2 class="petit">Qui est derrière Kontaktcom ?</h2>
-      <div>
-        <Presentation texte="Je suis Aloïs Bour, indépendant depuis 2010. Votre site et vos outils de travail sont créés à Nancy, par une seule personne : besoin, design, développement, textes et référencement." />
-        <a class="lien" href="/devis/">Me présenter votre projet</a>
-      </div>
-    </div>
-  </section>
-
   <AppelDevis />
 </Base>
 <style>
@@ -90,9 +79,6 @@ import Maintenance from '../components/Maintenance.astro';
   .offres p { margin: 1.1rem 0 1.25rem; color: var(--texte-2); max-width: 28rem; }
   .offres a { margin-top: auto; }
   .tete { display: grid; gap: 1.25rem; justify-items: start; margin-bottom: clamp(2rem, 3.5vw, 3.25rem); }
-  .petit { font-size: 1.9rem; line-height: 1.25; }
-  .qui { padding-top: 0; }
-  .qui a { margin-top: 1.5rem; }
   @media (min-width: 48rem) {
     .offres { grid-template-columns: 1fr 1fr; }
     .offres article + article { border-top: 0; border-left: 1px solid var(--filet); padding-left: clamp(2rem, 4.4vw, 4rem); }

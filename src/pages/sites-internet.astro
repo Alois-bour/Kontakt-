@@ -14,6 +14,7 @@ const besoins = [
   ['Informer un large public', 'Actualités, démarches, documents : chacun trouve vite ce qu’il est venu chercher.'],
 ];
 const plus = [
+  ['Vente en ligne', 'Présentez vos produits, recevez les commandes et les paiements. Votre boutique reste ouverte quand vous fermez.'],
   ['Devis en ligne', 'Vos clients choisissent plusieurs produits, comme dans un panier, et vous envoient une demande complète.'],
   ['Configurateur', 'Votre produit se décline en options ? Le client compose le sien, puis vous le soumet.'],
   ['Refonte WordPress', 'Votre site est lent ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en gardant vos contenus.'],
@@ -34,17 +35,18 @@ const etapes = [
 const questions = [
   { q: 'Combien coûte un site internet ?', r: 'Tout dépend du nombre de pages, des fonctionnalités et des contenus à créer. Décrivez votre projet : le devis indiquera précisément ce qui est compris.' },
   { q: 'Je n’ai ni textes ni logo, est-ce un problème ?', r: 'Non. Nous pouvons rédiger les textes et créer le logo. Indiquez ce dont vous disposez déjà, photos comprises, pour en tenir compte dans le devis.' },
+  { q: 'Créez-vous des sites e-commerce ?', r: 'Oui. Nous créons des sites de vente en ligne, du catalogue au paiement. Indiquez le nombre de produits et vos modes de livraison ou de retrait dans votre demande.' },
   { q: 'Mon site peut-il être relié à mon logiciel ?', r: 'Oui, si le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },
   { q: 'Pourrai-je modifier mon site moi-même ?', r: 'Oui, si vous le souhaitez. Nous vous remettons un guide et vous formons à la mise à jour de vos contenus.' },
   { q: 'Qui s’occupe du site une fois en ligne ?', r: 'Nous pouvons nous en charger avec une maintenance mensuelle : mises à jour, sauvegardes, sécurité et petites modifications. Précisez-le dans votre demande de devis.' },
   { q: 'Pouvez-vous garantir la première place sur Google ?', r: 'Non, et personne ne le peut. En revanche, un site bien construit et des textes clairs aident Google à comprendre ce que vous proposez.' },
 ];
 ---
-<Base service="Création de site internet" titre="Création de site internet à Nancy" description="Création et refonte de sites internet à Nancy : un site clair, rapide et adapté au mobile, avec logo et textes si besoin. Demandez un devis à Kontaktcom.">
+<Base service="Création de site internet" titre="Création de site internet à Nancy" description="Création de sites internet et de sites e-commerce à Nancy, clairs, rapides et adaptés au mobile, avec logo et textes si besoin. Demandez un devis.">
   <EntetePage sujet="Création et refonte de site internet à Nancy" titre="Un site qui donne envie de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
     <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
   </EntetePage>
-  <section class="section bas"><div class="cadre duo">
+  <section class="section"><div class="cadre duo">
     <div>
     <h2>Quel rôle pour votre site ?</h2>
     <a class="lien" href="/realisations/">Voir les sites déjà réalisés</a>
@@ -85,7 +87,6 @@ const questions = [
 </Base>
 <style>
   .liens { display: grid; justify-items: start; margin-top: 1rem; }
-  .bas { padding-top: 2rem; }
   .vues { margin-top: 2.5rem; }
   .complement { padding-top: 0; }
   .blanc { background: var(--surface); }

@@ -12,5 +12,5 @@ if (fichier && !image) throw new Error(`Image introuvable : ${fichier}`);
   ? <Image src={image} alt={`Page d’accueil du site ${nom}`} widths={[640, 960, 1280, 1920]} sizes={sizes} loading={prioritaire ? 'eager' : 'lazy'} />
   : <p aria-hidden="true">{nom}</p>}
 <style>
-  p { font-family: var(--titres); font-size: clamp(5rem, 11vw, 10rem); line-height: 0.95; letter-spacing: -0.02em; }
+  p { font-family: var(--titres); font-weight: var(--graisse); font-size: clamp(4.1rem, 10vw, 9.5rem); line-height: 0.95; letter-spacing: -0.02em; }
 </style>

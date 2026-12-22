@@ -1,13 +1,13 @@
 ---
-import '@fontsource-variable/plus-jakarta-sans/index.css';
-import '@fontsource/marcellus/latin-400.css';
+import '@fontsource-variable/instrument-sans/index.css';
+import '@fontsource-variable/bricolage-grotesque/index.css';
 import '../styles/global.css';
 import '../styles/mouvement.css';
-import police from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
-import policeTitres from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
+import police from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
+import policeRue from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
-import { entreprise, nom } from '../data/site';
+import { entreprise, nom, universDe } from '../data/site';
 
 interface Props { titre: string; description: string; /** Prestation décrite par la page. */ service?: string; /** Page d'offre dont dépend cette page. */ parent?: { titre: string; href: string }; /** Page à tenir hors des moteurs de recherche. */ horsIndex?: boolean }
 const { titre, description, service, parent, horsIndex = false } = Astro.props;
@@ -23,7 +23,7 @@ const societe = {
   '@id': `${accueil}#kontaktcom`,
   name: nom,
   url: accueil,
-  description: 'Création de sites internet et de logiciels métier à Nancy',
+  description: 'Agence digitale à Nancy : création de sites internet et de logiciels métier',
   logo: new URL('/logo.png', Astro.site).href,
   image,
   email: entreprise.email,
@@ -32,6 +32,7 @@ const societe = {
   founder: { '@type': 'Person', name: 'Aloïs Bour' },
   knowsLanguage: 'fr',
 };
+const monde = universDe(Astro.url.pathname);
 const estAccueil = Astro.url.pathname === '/';
 const graphe = [
   ...(estAccueil ? [societe, { '@type': 'WebSite', '@id': `${accueil}#site`, name: nom, url: accueil, inLanguage: 'fr', publisher: { '@id': societe['@id'] } }] : []),
@@ -53,11 +54,11 @@ const graphe = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#171c42" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={policeTitres} as="font" type="font/woff2" crossorigin />
+    {monde === 'petites' && <link rel="preload" href={policeRue} as="font" type="font/woff2" crossorigin />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={nom} />
@@ -69,14 +70,24 @@ const graphe = [
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kontaktcom, création de sites internet et de logiciels métier" />
+    <meta property="og:image:alt" content="Kontaktcom, agence digitale à Nancy : boutiques et tours de verre au crépuscule" />
     <meta name="twitter:card" content="summary_large_image" />
     {graphe.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe })} />}
-    <script is:inline>for (const t of ['pageswap', 'pagereveal']) addEventListener(t, (e) => { const c = document.documentElement.classList; if (e.viewTransition) { c.add('passage'); e.viewTransition.finished.finally(() => c.remove('passage')); } });</script>
+    <script is:inline>
+      // Vers un univers, son quartier entre en scène derrière une lame.
+      addEventListener('pageswap', (e) => { if (e.viewTransition) document.documentElement.classList.add('passage'); });
+      addEventListener('pagereveal', (e) => {
+        if (!e.viewTransition) return;
+        const c = document.documentElement.classList;
+        const sens = { '/pme/': 'vers-tours', '/petites-entreprises/': 'vers-rue' }[location.pathname] ?? 'simple';
+        c.add('passage', sens);
+        e.viewTransition.finished.finally(() => c.remove('passage', sens));
+      });
+    </script>
     {/* Les pages du site se préparent au survol d'un lien. */}
     <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.php' } }] }, eagerness: 'moderate' }] })} />
   </head>
-  <body>
+  <body data-univers={monde}>
     <a class="evitement" href="#contenu">Aller au contenu</a>
     <Entete />
     <main id="contenu" tabindex="-1"><slot /></main>

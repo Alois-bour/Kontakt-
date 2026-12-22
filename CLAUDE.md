@@ -1,13 +1,15 @@
 # Kontaktcom : site vitrine
 
-Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
+Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et des logiciels métier. Dire « agence digitale » en rappelant « un seul interlocuteur » : ne pas laisser croire à une grande équipe.
 
 - **Objectif principal** : obtenir des demandes de devis.
-- **Offres** : sites internet (logo, textes, devis en ligne, configurateur, refonte WordPress, multilingue, formation à la mise à jour), logiciels métier (dont automatisation), et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications).
+- **Offres** : sites internet et sites de vente en ligne (logo, textes, devis en ligne, configurateur, refonte WordPress, multilingue, formation à la mise à jour), logiciels métier (dont automatisation), et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications).
 - **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
 - **Langue** : français uniquement (`lang="fr"`), vouvoiement.
 - **Ton** : direct et concret. Partir du problème du client, montrer le bénéfice, amener au devis. « Nous » pour Kontaktcom (« je » uniquement dans la présentation d'Aloïs Bour sur l'accueil), phrases courtes, pas de jargon ni de promesse de résultat.
-- **Style** : sobre et très élégant. Blanc, marine `#111D2E`, gris clair ; titres en Marcellus, textes en Plus Jakarta Sans ; filets fins, angles droits, sans ombre. Logo : un cercle et un carré qui se touchent. Accueil plein écran : une demande faite sur un site arrive dans un logiciel (exemple animé). La couleur ne vient que des clients : chaque réalisation s'affiche dans la teinte de son site. Animations soignées, en CSS natif (`animation-timeline`, View Transitions) et `src/scripts/mouvement.ts`, sans bibliothèque : le contenu reste visible sans elles, et `prefers-reduced-motion` les coupe. Valeurs dans `src/styles/global.css`.
+- **Style** : une seule ville au crépuscule, deux univers. **La rue** (petites entreprises) : boutiques illustrées, Bricolage Grotesque, ambre, angles doux. **Le quartier de verre** (PME, grandes entreprises, collectivités) : tours en 3D, Instrument Sans, bleu glacé, angles nets. Le reste du site : Instrument Sans, marine `#171C42`. Logo : un K orange `#FF6A3D`. L'univers d'une page est fixé par `universDe` dans `src/data/site.ts`, ses couleurs dans `src/styles/global.css`.
+- **Animations** : CSS natif, WebGL et TypeScript sans bibliothèque (`src/scripts/`). Le contenu reste dans le HTML et visible sans elles ; `prefers-reduced-motion` les coupe. La 3D s'efface devant une image fixe sans carte graphique ou si la machine est trop lente. Les images de `src/assets/ville/` reprennent ces scènes.
+- **Kits** : contenus et prix dans `src/data/site.ts`. Prix de départ hors taxes fixés par Kontaktcom ; la maintenance est sur devis.
 
 ## Règle absolue : ne rien inventer
 
@@ -22,7 +24,9 @@ Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
 
 | Page | URL |
 | --- | --- |
-| Accueil | `/` |
+| Accueil (choix de l'univers) | `/` |
+| Petites entreprises | `/petites-entreprises/` |
+| PME et organisations | `/pme/` |
 | Sites internet | `/sites-internet/` |
 | Logiciels métier | `/logiciels-metier/` |
 | Automatisation et devis en ligne | `/automatisation-devis-en-ligne/` |

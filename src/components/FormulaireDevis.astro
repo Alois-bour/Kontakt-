@@ -1,6 +1,7 @@
 ---
 const projets = [
   ['site', 'Un site internet'],
+  ['vente', 'Un site de vente en ligne'],
   ['logiciel', 'Un logiciel métier'],
   ['les-deux', 'Un site et un logiciel'],
   ['maintenance', 'Une maintenance'],
@@ -69,6 +70,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
 </form>
 
 <script>
+  import { kits, options } from '../data/site';
   const form = document.querySelector<HTMLFormElement>('form[method="post"]');
   if (form) {
     type Champ = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -81,6 +83,13 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
     const demande = choix.get('projet');
     const profil = form.querySelector<HTMLSelectElement>('#profil')!;
     if ([...profil.options].some((o) => o.value === choix.get('profil'))) profil.value = choix.get('profil')!;
+    // Kit composé sur la page des petites entreprises.
+    const avec = options.filter((o) => choix.getAll('avec').includes(o.id));
+    if (avec.length) {
+      const kit = kits.find((k) => k.avec.join() === avec.map((o) => o.id).join());
+      form.querySelector<HTMLTextAreaElement>('#besoin')!.value = `${kit?.nom ?? 'Kit sur mesure'} : ${avec.map((o) => o.nom.toLowerCase()).join(', ')}.\n\nMon activité : `;
+      form.querySelector<HTMLInputElement>('#structure')!.value = (choix.get('nom') ?? '').slice(0, 150);
+    }
     for (const radio of form.querySelectorAll<HTMLInputElement>('[name="projet"]')) {
       if (radio.value === demande) radio.checked = true;
     }
@@ -132,7 +141,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
 <style>
   form { display: grid; gap: 2rem; padding: clamp(1.25rem, 4vw, 3rem); background: var(--surface); }
   fieldset { min-width: 0; border: 0; display: grid; gap: 1.5rem; }
-  legend { padding: 0; margin-bottom: 1.25rem; font-family: var(--titres); font-size: 1.85rem; line-height: 1.2; }
+  legend { padding: 0; margin-bottom: 1.25rem; font-family: var(--titres); font-weight: var(--graisse); font-size: 1.85rem; line-height: 1.2; }
   .champ { min-width: 0; }
   .champ > label, .etiquette { display: block; margin-bottom: 0.4rem; font-weight: 620; }
   small { font-size: 0.95rem; font-weight: 400; color: var(--texte-2); }

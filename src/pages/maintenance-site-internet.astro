@@ -33,7 +33,7 @@ const questions = [
   <EntetePage sujet="Maintenance de site internet et de logiciel à Nancy" titre="Votre site suivi, votre esprit libre" texte="Mises à jour, sauvegardes, sécurité, petites modifications : chaque mois, nous nous en occupons pendant que vous travaillez.">
     <a class="bouton" href="/devis/?projet=maintenance">Demander un devis</a>
   </EntetePage>
-  <section class="section haut"><div class="cadre duo">
+  <section class="section"><div class="cadre duo">
     <h2>Ce qui est compris chaque mois</h2>
     <ul class="lignes">{contenu.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
@@ -59,7 +59,6 @@ const questions = [
   <AppelDevis titre="Confiez-nous l’entretien" texte="Donnez l’adresse de votre site ou décrivez votre logiciel. Dites-nous aussi ce qui vous inquiète aujourd’hui." href="/devis/?projet=maintenance" />
 </Base>
 <style>
-  .haut { padding-top: 2rem; }
   .bande { background: var(--surface); }
   .liens { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.5rem; }
 </style>

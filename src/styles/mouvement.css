@@ -8,6 +8,9 @@
   .passage header { view-transition-name: entete; }
   ::view-transition-old(root) { animation: partir 0.18s ease-in both; }
   ::view-transition-new(root) { animation: entrer 0.45s 0.08s var(--souple) both; }
+  .vers-tours::view-transition-old(root), .vers-rue::view-transition-old(root) { animation: none; }
+  .vers-tours::view-transition-new(root) { animation: lame-tours 0.8s cubic-bezier(0.7, 0, 0.15, 1) both; }
+  .vers-rue::view-transition-new(root) { animation: lame-rue 0.8s cubic-bezier(0.7, 0, 0.15, 1) both; }
   ::view-transition-group(.capture) { animation-duration: 0.6s; animation-timing-function: var(--souple); }
   ::view-transition-old(.capture):only-child { animation: partir 0.18s ease-in both; }
   ::view-transition-old(.capture), ::view-transition-new(.capture) { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
@@ -20,3 +23,5 @@
 @keyframes partir { to { opacity: 0; } }
 @keyframes entrer { from { opacity: 0; transform: translateY(1.25rem); } }
 @keyframes tracer-filet { from { transform: scaleX(0); } }
+@keyframes lame-tours { from { clip-path: polygon(112% 0, 112% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(0 0, 112% 0, 100% 100%, -12% 100%); } }
+@keyframes lame-rue { from { clip-path: polygon(0 0, 0 0, -12% 100%, -12% 100%); } to { clip-path: polygon(0 0, 112% 0, 100% 100%, -12% 100%); } }

@@ -1,0 +1,132 @@
+---
+// Premier écran : une seule ville au crépuscule. À gauche la rue commerçante, à droite le quartier de verre.
+import { Image } from 'astro:assets';
+import rue from '../assets/ville/rue.svg?raw';
+import quartier from '../assets/ville/tours.jpg';
+interface Props { vue: 'accueil' | 'petites' | 'pme' }
+const { vue } = Astro.props;
+const boutiques = {
+  Restaurant: 'Présentez votre carte et facilitez la réservation.',
+  Coiffure: 'Montrez vos coupes, vos horaires et comment vous joindre.',
+  Fleuriste: 'Vendez vos bouquets en ligne, même quand la boutique est fermée.',
+  Menuiserie: 'Vos clients composent leur fenêtre : dimensions, couleurs, options.',
+  Boulangerie: 'Horaires, spécialités, nouveautés : tout est à jour.',
+  Mairie: 'Informez les habitants et simplifiez leurs démarches.',
+  Librairie: 'Suivez votre stock sans refaire vos tableaux.',
+  Association: 'Suivez vos adhésions sans tableur.',
+  Cabinet: 'Réunissez vos dossiers dans un seul outil.',
+  Atelier: 'Suivez vos chantiers et vos devis au même endroit.',
+  Primeur: 'Annoncez les arrivages et les horaires du marché.',
+};
+const services = [
+  ['Direction', 'Vos chiffres clés sur un seul tableau de bord.'],
+  ['Commercial', 'Chaque demande suivie, du premier contact au devis.'],
+  ['Planning', 'Équipes et interventions sur le même planning.'],
+  ['Administratif', 'Les e-mails et les fichiers qui se répètent partent tout seuls.'],
+  ['Stock', 'Entrées, sorties et niveaux, à jour pour tous.'],
+];
+---
+<div class="ville" data-vue={vue}>
+  {vue !== 'petites' && (
+    <div class="plan tours">
+      <Image class="affiche" src={quartier} alt="" widths={[480, 800, 1200]} sizes="(min-width: 62rem) 62vw, 100vw" loading="eager" fetchpriority="low" />
+      <canvas class="verre" aria-hidden="true"></canvas>
+      <canvas class="liens" aria-hidden="true"></canvas>
+      {vue === 'pme' && <div class="services" role="group" aria-label="Les services de votre entreprise">{services.map(([n, t]) => <button class="plaque" type="button" data-texte={t}>{n}</button>)}</div>}
+      <div class="bulle" aria-live="polite"></div>
+    </div>
+  )}
+  {vue !== 'pme' && (
+    <div class="plan rue" data-textes={vue === 'petites' ? JSON.stringify(boutiques) : undefined}>
+      <Fragment set:html={vue === 'petites' ? rue : rue.replace(/<g class="shop".*?<\/g>/gs, '').replace('role="group" aria-label="Une rue commerçante"', 'aria-hidden="true"')} />
+      <div class="bulle" aria-live="polite"></div>
+    </div>
+  )}
+  {vue === 'accueil' && <div class="lame"></div>}
+  <div class="mots"><slot /></div>
+  {vue === 'petites' && <label class="heure">Jour <input type="range" min="0" max="100" value="70" autocomplete="off" aria-label="Heure de la journée" /> Nuit</label>}
+  <button class="pause" type="button" aria-label="Mettre les animations en pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z" /></svg></button>
+</div>
+
+<script>import '../scripts/ville';</script>
+
+<style is:global>
+  @property --heure { syntax: '<number>'; inherits: true; initial-value: 0.7; }
+  @property --coupe { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+  .ville { --coupe: 50%; position: relative; margin-top: calc(var(--entete) * -1); height: max(100svh, 43rem); overflow: hidden; isolation: isolate; background: #1c2350; color: #fff; transition: --coupe 0.6s var(--souple); }
+  .ville.vers-gauche { --coupe: 57%; }
+  .ville.vers-droite { --coupe: 43%; }
+  .ville .plan { position: absolute; inset: 0; }
+
+  /* Quartier de verre */
+  .tours { background: linear-gradient(#141b47, #35407c 45%, #8a6b97 78%, #4b4a86); }
+  .tours canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.9s; }
+  .tours.pret canvas { opacity: 1; }
+  .liens { pointer-events: none; }
+  .affiche { position: absolute; right: 0; bottom: 0; width: 100%; height: 62%; object-fit: cover; object-position: 50% 100%; mask: linear-gradient(transparent, #000 45%); transition: opacity 0.9s; }
+  .pret .affiche { opacity: 0; }
+  [data-vue='pme'] .tours::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0d1433e6 8%, #0d1433b0 34%, #0d143300 58%); }
+  .plaque { position: absolute; z-index: 2; left: 0; top: 0; min-height: 2.5rem; padding: 0.3rem 0.9rem; border: 1px solid #9fd0ff88; border-radius: 0.3rem; background: #0a1428d9; color: #fff; font: 600 0.95rem var(--texte); white-space: nowrap; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.5s 0.5s, background 0.2s, color 0.2s; }
+  .pret .plaque { opacity: 1; visibility: visible; }
+  /* Sans 3D, les services se rangent en bas de l'image. */
+  .fixe .services { position: absolute; z-index: 2; right: var(--gouttiere); bottom: 1.3rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; max-width: min(34rem, 72vw); }
+  .fixe .plaque { position: static; opacity: 1; visibility: visible; }
+  .ville .fixe .bulle { right: var(--gouttiere); bottom: 5rem; translate: none; }
+  .plaque.active, .plaque:hover { background: #fff; color: #0d1433; }
+  .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--encre); font-size: 1rem; line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+  .ville .bulle b { display: block; }
+  .ville .bulle.visible { opacity: 1; }
+
+  /* Rue commerçante : tout suit une seule variable, l'heure */
+  .rue { overflow: hidden; background: linear-gradient(color-mix(in oklab, #9fb6f2, #070b26 calc(var(--heure) * 108%)), color-mix(in oklab, #d9cbee, #1a1f57 calc(var(--heure) * 104%)) 38%, color-mix(in oklab, #ffcfae, #4a2f6e calc(var(--heure) * 100%)) 74%); }
+  .rue svg { position: absolute; left: 50%; bottom: 0; width: max(100%, 1500px); height: auto; max-width: none; translate: -50% 0; overflow: visible; font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; }
+  .rue svg * { pointer-events: none; }
+  .rue .shop, .rue .shop * { pointer-events: all; }
+  .rue .bulle { translate: -50% -100%; }
+  .p1 { transform: translateX(calc(var(--mx, 0) * -10px)); }
+  .p2 { transform: translateX(calc(var(--mx, 0) * -22px)); }
+  .p3 { transform: translateX(calc(var(--mx, 0) * -52px)); }
+  .mur { filter: brightness(calc(1.04 - 0.62 * var(--heure))) saturate(calc(1 - 0.18 * var(--heure))); }
+  .lum { opacity: clamp(0, calc((var(--heure) - var(--s, 0.3)) * 9), 1); }
+  .et { opacity: clamp(0, calc((var(--heure) - 0.45) * 2.4), 1); }
+  .refl { opacity: calc(0.1 + 0.5 * var(--heure)); }
+  .lune { transform: translate(0, calc((1 - var(--heure)) * 330px)); }
+  .shop { cursor: pointer; }
+  .shop:focus-visible { outline: 0; }
+  .shop .contour { fill: none; stroke: #fff; stroke-width: 0; transition: stroke-width 0.2s; }
+  .shop:hover .contour, .shop:focus-visible .contour, .shop.on .contour { stroke-width: 5; }
+  .gens { animation: marcher 34s var(--d) linear infinite alternate; }
+  .figee .gens { animation-play-state: paused; }
+  @keyframes marcher { from { transform: translateX(-90px); } to { transform: translateX(190px); } }
+
+  /* À l'accueil, une lame de lumière sépare les deux quartiers */
+  [data-vue='accueil'] .rue { clip-path: polygon(0 0, calc(var(--coupe) + 6%) 0, calc(var(--coupe) - 6%) 100%, 0 100%); }
+  .lame { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#fff0, #fff 30%, #ffd98a 70%, #fff0); clip-path: polygon(calc(var(--coupe) + 6%) 0, calc(var(--coupe) + 6% + 3px) 0, calc(var(--coupe) - 6% + 3px) 100%, calc(var(--coupe) - 6%) 100%); }
+
+  .heure { position: absolute; z-index: 4; right: var(--gouttiere); bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; padding: 0.2rem 1rem; border-radius: 99px; background: #0b1030cc; font-size: 0.95rem; white-space: nowrap; }
+  .heure input { width: 11rem; height: 2.6rem; accent-color: #ffd98a; }
+  .pause { position: absolute; z-index: 4; left: var(--gouttiere); bottom: 1.2rem; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: #0b1030cc; color: #fff; cursor: pointer; }
+  .pause svg { width: 1rem; fill: currentColor; }
+  .ville :focus-visible { outline-color: #fff; }
+
+  .mots { position: relative; z-index: 3; pointer-events: none; }
+  .mots a { pointer-events: auto; }
+  .mots h1.sujet { margin: 0; color: #fff; }
+  .mots .slogan { margin: 0.6rem 0 0.9rem; }
+
+  @media (min-width: 62rem) { .affiche { width: 62%; mask: linear-gradient(transparent, #000 45%), linear-gradient(90deg, transparent, #000 30%); mask-composite: intersect; } [data-vue='pme'] .affiche { height: 88%; } [data-vue='accueil'] .affiche { bottom: 0; height: 55%; } }
+  @media (max-width: 61.99rem) {
+    .affiche { height: 34%; }
+    .ville .fixe .bulle { bottom: 8.5rem; }
+    [data-vue='pme'].ville { height: max(100svh, 57rem); }
+    [data-vue='petites'].ville { height: max(100svh, 56rem); }
+    [data-vue='accueil'].ville { --coupe: 61%; height: 74rem; }
+    [data-vue='accueil'] .rue { clip-path: polygon(0 0, 100% 0, 100% calc(var(--coupe) - 3%), 0 calc(var(--coupe) + 3%)); }
+    [data-vue='accueil'] .rue svg { width: 1120px; bottom: calc(97% - var(--coupe)); }
+    .lame { display: none; }
+    [data-vue='pme'] .tours::after { background: linear-gradient(#0d1433cc 45%, #0d143300 62%); }
+    .heure { left: 5.5rem; }
+    .heure input { flex: 1; }
+    .plaque { padding: 0.2rem 0.55rem; font-size: 0.8125rem; }
+  }
+</style>

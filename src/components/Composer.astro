@@ -8,13 +8,13 @@ const profils = [
   ['Association', 'Associations', 'une association', 'Faites connaître vos actions et donnez envie de vous rejoindre.', 'Suivez vos adhésions sans tableur.'],
   ['Collectivité', 'Collectivités', 'une collectivité', 'Informez les habitants et simplifiez leurs démarches.', 'Suivez chaque demande, de sa réception à la réponse.'],
 ];
-const projets = [['site', 'un site internet'], ['logiciel', 'un logiciel métier'], ['les-deux', 'un site et un logiciel'], ['maintenance', 'une maintenance']];
+const projets = [['site', 'un site internet'], ['vente', 'un site de vente en ligne'], ['logiciel', 'un logiciel métier'], ['les-deux', 'un site et un logiciel'], ['maintenance', 'une maintenance']];
 // Toutes les réponses sont dans la page ; le choix affiche la bonne, sans JavaScript.
 const choisi = (nom: string, v: string) => `.composer:has([name="${nom}"] [value="${v}"]:checked)`;
 const regles = `@supports selector(:has(a)) {
   .reponses [data-profil], .reponses [data-projet] { display: none }
   ${profils.map(([v]) => `${choisi('profil', v)} [data-profil="${v}"]`).join(',')} { display: block }
-  ${['site', 'logiciel', 'maintenance'].flatMap((v) => [v, ...(v === 'maintenance' ? [] : ['les-deux'])].map((c) => `${choisi('projet', c)} [data-projet="${v}"]`)).join(',')} { display: block }
+  ${['site', 'logiciel', 'maintenance', 'vente'].flatMap((v) => [v, ...(['site', 'logiciel'].includes(v) ? ['les-deux'] : [])].map((c) => `${choisi('projet', c)} [data-projet="${v}"]`)).join(',')} { display: block }
 }`;
 ---
 <style is:inline set:html={regles}></style>
@@ -34,6 +34,7 @@ const regles = `@supports selector(:has(a)) {
             <p class="chapo" data-projet="logiciel">{logiciel}</p>
           </div>
         ))}
+        <p class="chapo" data-projet="vente">Vos produits, la commande et le paiement au même endroit : vous vendez aussi quand la boutique est fermée.</p>
         <p class="chapo" data-projet="maintenance">Mises à jour, sauvegardes, sécurité, petites modifications : chaque mois, nous nous en occupons.</p>
       </div>
       <button class="bouton">Demander ce devis</button>
@@ -43,14 +44,14 @@ const regles = `@supports selector(:has(a)) {
 
 <style>
   h2 { font-size: 1.45rem; color: var(--texte-nuit); }
-  .phrase { margin-top: 1.5rem; font-family: var(--titres); font-size: clamp(1.3rem, 6.9vw, 2.75rem); line-height: 1.3; letter-spacing: -0.012em; }
+  .phrase { margin-top: 1.5rem; font-family: var(--titres); font-weight: var(--graisse); font-size: clamp(1.3rem, 6.9vw, 2.75rem); line-height: 1.3; letter-spacing: var(--serre); }
   label { display: block; }
   select {
-    max-width: 100%; field-sizing: content; appearance: none; padding: 0 1em 0.04em 0; border: 0; border-bottom: 2px solid #6f8fb5; border-radius: 0; cursor: pointer;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9c3e2' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") right center / 0.55em no-repeat;
-    color: #fff; font: inherit; letter-spacing: inherit; transition: border-color 0.3s;
+    max-width: 100%; field-sizing: content; appearance: none; padding: 0 1em 0.04em 0; border: 0; border-bottom: 2px solid var(--accent); border-radius: 0; cursor: pointer;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd98a' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") right center / 0.55em no-repeat;
+    color: var(--accent); font: inherit; letter-spacing: inherit; transition: border-color 0.3s;
   }
-  option { background: #fff; color: var(--encre); font: 1.0625rem 'Plus Jakarta Sans Variable', system-ui, sans-serif; }
+  option { background: #fff; color: var(--encre); font: 1.0625rem var(--texte); }
   .reponses .chapo { color: var(--texte-nuit); animation: devoiler 0.65s var(--souple); }
   h3 { margin-bottom: 0.4rem; }
   @keyframes devoiler { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }

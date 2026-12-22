@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
-import { navigation } from '../data/site';
+import { navigation, univers } from '../data/site';
 ---
 <Base horsIndex titre="Page introuvable" description="Cette page n’existe pas ou a changé d’adresse.">
   <EntetePage titre="Le contact est rompu" sujet="Page introuvable (erreur 404)" texte="Cette page n’existe pas ou a changé d’adresse. Voici de quoi reprendre le fil.">
     <ul>
       <li><a class="lien" href="/">Accueil</a></li>
-      {navigation.map((l) => <li><a class="lien" href={l.href}>{l.label}</a></li>)}
+      {[...univers, ...navigation].map((l) => <li><a class="lien" href={l.href}>{l.label}</a></li>)}
       <li><a class="lien" href="/devis/">Demander un devis</a></li>
     </ul>
   </EntetePage>

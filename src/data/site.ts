@@ -27,7 +27,7 @@ export const entreprise: Record<
   adresse: '30 rue Lazare Carnot, 54000 Nancy',
   siret: null,
   directeurPublication: 'Aloïs Bour',
-  email: null,
+  email: 'contact@kontaktcom.fr',
   telephone: '06 78 81 39 36',
   hebergeur: 'o2switch, 222 boulevard Gustave Flaubert, 63000 Clermont-Ferrand, 04 44 44 60 40',
   dureeConservation: null,

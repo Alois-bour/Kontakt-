@@ -1,13 +1,13 @@
 ---
-// Réalisations de l'accueil : chaque client apporte sa couleur et son site.
+// Réalisations en aperçu : chaque client apporte sa couleur et son site.
 import { realisations } from '../data/site';
 import Capture from './Capture.astro';
 ---
-<ul>
-  {realisations.map((r) => (
+<ul class="projets">
+  {realisations.map((r, i) => (
     <li style={`--teinte:${r.teinte};--sur:${r.sur}`}>
-      <a href={r.url ?? '/realisations/'}><b>{r.nom}</b><span>{r.secteur}</span></a>
-      <div class="vue"><Capture fichier={r.capture} nom={r.nom} sizes="(min-width: 60rem) 60vw, 130vw" /></div>
+      <a href={`/realisations/#${r.id}`}><b>{r.nom}</b><span>{r.secteur}</span></a>
+      <div class="vue" data-devoiler={i} style={`view-transition-name:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} sizes="(min-width: 60rem) 60vw, 130vw" /></div>
     </li>
   ))}
 </ul>
@@ -19,9 +19,20 @@ import Capture from './Capture.astro';
   a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
   a:focus-visible { outline: 0; }
   li:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
-  b { font-family: var(--titres); font-size: clamp(1.8rem, 2.5vw, 2.25rem); font-weight: 400; line-height: 1.15; }
-  .vue { height: 15rem; margin-left: 1.75rem; overflow: hidden; }
-  .vue :global(img) { width: auto; max-width: none; height: 100%; transition: transform 0.9s var(--souple); }
-  @media (hover: hover) { li:hover .vue :global(img) { transform: translateX(-1.75rem); } }
-  @media (min-width: 60rem) { ul { grid-template-columns: repeat(3, 1fr); } .vue { height: 20rem; } }
+  b { justify-self: start; font-family: var(--titres); font-size: clamp(1.8rem, 2.5vw, 2.25rem); font-weight: 400; line-height: 1.15; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--souple); }
+  .vue { height: 15rem; margin-left: 1.75rem; overflow: hidden; view-transition-class: capture; transition: transform 0.7s var(--souple); }
+  .vue :global(img) { width: auto; max-width: none; height: 114%; }
+  li:has(a:focus-visible) b { background-size: 100% 1px; }
+  @media (hover: hover) {
+    li:hover b { background-size: 100% 1px; }
+    li:hover .vue { transform: translate(-0.9rem, -0.6rem); }
+  }
+  @media (min-width: 60rem) { ul { grid-template-columns: repeat(3, 1fr); } .vue { height: 21rem; margin-bottom: -0.6rem; } }
+  @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      ul { view-timeline: --projets; }
+      .vue :global(img) { animation: glisser linear both; animation-timeline: --projets; }
+    }
+  }
+  @keyframes glisser { to { transform: translateY(-12%); } }
 </style>

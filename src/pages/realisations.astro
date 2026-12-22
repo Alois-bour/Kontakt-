@@ -8,30 +8,51 @@ import { realisations } from '../data/site';
 ---
 <Base titre="Dernières réalisations de sites internet en Lorraine" description="Sites internet, logos et textes créés par Kontaktcom pour un restaurant à Nancy, un cabinet de gestion de patrimoine et un spécialiste des portes et fenêtres.">
   <EntetePage titre="Dernières réalisations" texte="Une sélection de projets menés par Kontaktcom. À chaque métier, un site qui lui ressemble." />
-  {realisations.map((r) => (
-    <article style={`--teinte:${r.teinte};--sur:${r.sur}`}>
-      <div class="texte">
-        <h2>{r.nom}</h2>
-        <p><ACompleter valeur={r.activite} quoi="activité du client" /></p>
-        <p><ACompleter valeur={r.prestation} quoi="travail réalisé" /></p>
-        {r.url && <a class="lien" href={r.url}>Visiter {new URL(r.url).hostname.replace('www.', '')}</a>}
-      </div>
-      <div class="vue"><Capture fichier={r.capture} nom={r.nom} sizes="(min-width: 60rem) 75vw, 110vw" /></div>
-    </article>
-  ))}
+  <div class="pile">
+    {realisations.map((r, i) => (
+      <article id={r.id} style={`--teinte:${r.teinte};--sur:${r.sur};--plan:--plan-${i};--suivant:--plan-${i + 1}`}>
+        <div class="ecran">
+          <div class="texte">
+            <h2>{r.nom}</h2>
+            <p><ACompleter valeur={r.activite} quoi="activité du client" /></p>
+            <p><ACompleter valeur={r.prestation} quoi="travail réalisé" /></p>
+            {r.url && <a class="lien" href={r.url}>Visiter {new URL(r.url).hostname.replace('www.', '')}</a>}
+          </div>
+          <div class="vue" data-devoiler="0" style={`--nom:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} prioritaire={i === 0} sizes="(min-width: 60rem) 75vw, 110vw" /></div>
+        </div>
+      </article>
+    ))}
+  </div>
   <AppelDevis titre="Et si le prochain projet était le vôtre ?" />
 </Base>
 <style>
-  article { display: grid; gap: 2rem; padding-top: clamp(2.5rem, 6vw, 5rem); overflow: hidden; background: var(--teinte); color: var(--sur); }
+  article { overflow: hidden; background: var(--nuit); }
+  .ecran { display: grid; gap: 2rem; padding-top: clamp(2.5rem, 6vw, 5rem); background: var(--teinte); color: var(--sur); }
   .texte { display: grid; align-content: start; justify-items: start; gap: 1rem; padding-inline: var(--gouttiere); }
   h2 { font-size: clamp(2.4rem, 1.5rem + 2.6vw, 3.9rem); }
-  .vue { margin-left: var(--gouttiere); overflow: hidden; }
+  .vue { margin-left: var(--gouttiere); overflow: hidden; view-transition-class: capture; }
   .vue :global(img) { width: 100%; height: auto; min-height: 14rem; object-fit: cover; object-position: left top; }
+  /* Seul le projet demandé prolonge l'image cliquée : les autres sont sous la pile. */
+  article:target .vue { view-transition-name: var(--nom); }
+  article { scroll-margin-top: -1rem; }
   article :focus-visible { outline-color: currentColor; }
   @media (min-width: 60rem) {
-    article { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; min-height: 36rem; padding-left: max(var(--gouttiere), (100vw - 80rem) / 2 + var(--gouttiere)); }
+    .ecran { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; min-height: 36rem; padding-left: max(var(--gouttiere), (100vw - 80rem) / 2 + var(--gouttiere)); }
     .texte { padding: 0 0 clamp(2.5rem, 6vw, 5rem); align-self: end; }
     .vue { margin: 0; }
     .vue :global(img) { height: 100%; }
   }
+  /* Grand écran : chaque réalisation reste en place pendant que la suivante la recouvre. */
+  @media (min-width: 60rem) and (min-height: 43rem) and (prefers-reduced-motion: no-preference) {
+    article { position: sticky; top: var(--entete); }
+    .ecran { height: calc(100svh - var(--entete)); max-height: 62rem; }
+    /* Au clavier, plus de superposition : l'élément actif n'est jamais caché. */
+    .pile:has(:focus-visible) article { position: static; }
+    @supports (animation-timeline: view()) {
+      .pile { timeline-scope: --plan-0, --plan-1, --plan-2, --plan-3; }
+      article { view-timeline: var(--plan); }
+      article:not(:last-child) .ecran { animation: reculer linear both; animation-timeline: var(--suivant); animation-range: entry 0% entry 100%; }
+    }
+  }
+  @keyframes reculer { to { transform: scale(0.93); opacity: 0.45; } }
 </style>

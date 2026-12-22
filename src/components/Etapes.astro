@@ -5,7 +5,7 @@ const { titre, etapes } = Astro.props;
 <section class="section etapes">
   <div class="cadre">
     <h2>{titre}</h2>
-    <ol>{etapes.map((e) => <li><h3>{e.titre}</h3><p>{e.texte}</p></li>)}</ol>
+    <ol>{etapes.map((e, i) => <li style={`--i:${i}`}><h3>{e.titre}</h3><p>{e.texte}</p></li>)}</ol>
   </div>
 </section>
 <style>
@@ -13,9 +13,19 @@ const { titre, etapes } = Astro.props;
   ol { counter-reset: etape; display: grid; margin-top: 3rem; }
   li { counter-increment: etape; position: relative; padding: 0 0 2.25rem 3.75rem; }
   li::before { content: counter(etape); position: absolute; left: 0; top: -0.4rem; z-index: 1; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--nuit); color: #fff; font-family: var(--titres); font-size: 1.15rem; }
-  li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 1px; background: var(--filet); }
+  li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 1px; background: #a3adb9; }
   p { margin-top: 0.5rem; color: var(--texte-2); }
+  li:not(:last-child)::after { transform-origin: left top; }
+  /* Le fil relie les étapes dans l'ordre, au rythme du défilement. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      ol { view-timeline: --etapes; }
+      li::after { --debut: calc(22% + var(--i) * 9%); animation: relier linear both; animation-timeline: --etapes; animation-range: cover var(--debut) cover calc(var(--debut) + 9%); }
+    }
+  }
+  @keyframes relier { from { transform: scale(var(--x, 1), var(--y, 0)); } }
   @media (min-width: 60rem) {
+    li { --x: 0; --y: 1; }
     ol { grid-template-columns: repeat(4, 1fr); }
     li { padding: 3.75rem 2rem 0 0; }
     li::before { top: 0; }

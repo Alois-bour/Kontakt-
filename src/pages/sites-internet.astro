@@ -4,6 +4,7 @@ import EntetePage from '../components/EntetePage.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
+import Projets from '../components/Projets.astro';
 import Maintenance from '../components/Maintenance.astro';
 
 const besoins = [
@@ -57,6 +58,10 @@ const questions = [
       <li><h3>Textes</h3><p>Vous racontez votre métier, nous trouvons les mots. Des textes clairs, écrits pour vos clients.</p></li>
     </ul>
   </div></section>
+  <section class="section complement"><div class="cadre">
+    <h2>Des sites déjà en ligne</h2>
+    <div class="vues"><Projets /></div>
+  </div></section>
   <section class="section nuit"><div class="cadre duo">
     <div>
       <h2>Et si votre site travaillait davantage ?</h2>
@@ -81,6 +86,7 @@ const questions = [
 <style>
   .liens { display: grid; justify-items: start; margin-top: 1rem; }
   .bas { padding-top: 2rem; }
+  .vues { margin-top: 2.5rem; }
   .complement { padding-top: 0; }
   .blanc { background: var(--surface); }
   .soin { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.5rem 4rem; margin-top: 3rem; }

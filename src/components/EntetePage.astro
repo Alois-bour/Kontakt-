@@ -1,16 +1,21 @@
 ---
 interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string }
 const { titre, sujet, texte } = Astro.props;
+const Titre = sujet ? 'p' : 'h1';
 ---
-<div><div class="cadre">
-  {sujet ? <><h1 class="sujet">{sujet}</h1><p class="slogan">{titre}</p></> : <h1>{titre}</h1>}
+<div class="cadre">
+  {sujet && <h1 class="sujet">{sujet}</h1>}
+  <Titre class="slogan">{titre.split(' ').map((m, i) => <><span class="mot"><span style={`--i:${i}`}>{m}</span></span>{' '}</>)}</Titre>
   {texte && <p class="chapo">{texte}</p>}
   <slot />
-</div></div>
+</div>
 <style>
   .cadre { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
-  h1:not(.sujet), .slogan { max-width: 17ch; animation: monter 0.9s var(--souple) backwards; }
-  @keyframes monter { from { transform: translateY(1.5rem); opacity: 0; } }
+  .slogan { max-width: 17ch; }
+  /* Chaque mot monte derrière un masque ; la marge laisse passer accents et jambages. */
+  .mot { display: inline-block; overflow: hidden; vertical-align: top; padding-block: 0.12em 0.16em; margin-block: -0.12em -0.16em; }
+  .mot span { display: inline-block; animation: monter 0.8s calc(var(--i) * 0.045s) var(--souple) backwards; }
+  @keyframes monter { from { transform: translateY(115%); } }
   .chapo { margin-top: 1.5rem; }
   .cadre :global(.bouton) { margin-top: 2rem; }
 </style>

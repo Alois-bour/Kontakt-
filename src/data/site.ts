@@ -42,11 +42,13 @@ export const entreprise: Record<
 };
 
 export interface Realisation {
+  /** Ancre dans la page des réalisations. */
+  id: string;
   nom: string;
   /** Couleur relevée sur le site du client, et couleur du texte posé dessus. */
   teinte: string;
   sur: string;
-  /** Fichier dans src/assets/realisations. */
+  /** Fichier dans src/assets/realisations. Sans image, le nom du client sert d'affiche. */
   capture: string | null;
   url: string | null;
   /** Résumé affiché dans la liste de l'accueil. */
@@ -59,6 +61,7 @@ export interface Realisation {
 export const realisations: Realisation[] = [
   {
     // Activité et contenu : www.optimisepatrimoine.fr. Prestation confirmée par Kontaktcom.
+    id: 'optimise-patrimoine',
     nom: 'Optimise Patrimoine',
     teinte: '#d6b56e',
     sur: '#111d2e',
@@ -70,6 +73,7 @@ export const realisations: Realisation[] = [
   },
   {
     // Activité et contenu : www.bouillon-rousselet.fr. Prestation confirmée par Kontaktcom.
+    id: 'le-bouillon-rousselet',
     nom: 'Le Bouillon Rousselet',
     teinte: '#0f0d09',
     sur: '#ffffff',
@@ -81,6 +85,7 @@ export const realisations: Realisation[] = [
   },
   {
     // Source : www.ouvran.fr (accueil et mentions légales, « Création, développement : KONTAKTCOM »). Logo et textes confirmés par Kontaktcom.
+    id: 'ouvran',
     nom: 'Ouvran',
     teinte: '#c91a08',
     sur: '#ffffff',

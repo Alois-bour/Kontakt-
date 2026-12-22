@@ -443,68 +443,42 @@ header[data-astro-cid-3axb2k7x] [data-astro-cid-3axb2k7x]:focus-visible {
     display: none;
   }
 }
-.ascenseur[data-astro-cid-un6f5zbc] {
+.remonter[data-astro-cid-6mmfg2tx] {
   position: fixed;
   z-index: 4;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
-  display: block;
-  padding: .3rem;
-  border-radius: .9rem;
-}
-
-.gaine[data-astro-cid-un6f5zbc] {
-  display: block;
-  position: relative;
-  width: 2.75rem;
-  height: 5.5rem;
-  border: 2px solid #fff;
-  border-radius: .7rem;
-  background: var(--nuit);
-  box-shadow: 0 0 0 1px var(--nuit-2);
-}
-
-.cabine[data-astro-cid-un6f5zbc] {
-  position: absolute;
-  inset: .2rem .2rem auto;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
   display: grid;
   place-items: center;
-  height: 2.1rem;
-  border-radius: .45rem;
-  background: var(--accent);
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--rayon);
+  background: #fff;
+  color: #171b40;
+  box-shadow: 0 0 0 1px var(--filet), 0 4px 14px #0d14332e;
+  transition: background .2s;
 }
 
-svg[data-astro-cid-un6f5zbc] {
-  width: 1.15rem;
+svg[data-astro-cid-6mmfg2tx] {
+  width: 1.35rem;
   fill: none;
-  stroke: #171b40;
-  stroke-width: 2.4px;
+  stroke: currentColor;
+  stroke-width: 2px;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.ascenseur[data-astro-cid-un6f5zbc]:focus-visible {
-  outline-color: var(--focus);
-}
-
 @media (hover: hover) {
-  .ascenseur[data-astro-cid-un6f5zbc]:hover .cabine[data-astro-cid-un6f5zbc] {
-    background: #fff;
+  .remonter[data-astro-cid-6mmfg2tx]:hover {
+    background: var(--accent);
   }
 }
 
 @supports (animation-timeline: scroll()) {
-  .ascenseur[data-astro-cid-un6f5zbc] {
+  .remonter[data-astro-cid-6mmfg2tx] {
     animation: linear both arriver !important;
     animation-timeline: scroll(root) !important;
     animation-range: 60vh 95vh !important;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .cabine[data-astro-cid-un6f5zbc] {
-      animation: linear both descendre;
-      animation-timeline: scroll(root);
-    }
   }
 }
 
@@ -520,14 +494,8 @@ svg[data-astro-cid-un6f5zbc] {
   }
 }
 
-@keyframes descendre {
-  to {
-    transform: translateY(2.75rem);
-  }
-}
-
 @media print {
-  .ascenseur[data-astro-cid-un6f5zbc] {
+  .remonter[data-astro-cid-6mmfg2tx] {
     display: none;
   }
 }

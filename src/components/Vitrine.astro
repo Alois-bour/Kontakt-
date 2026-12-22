@@ -20,7 +20,7 @@ import { kits, options } from '../data/site';
         <legend>Ou choisissez élément par élément</legend>
         {options.map((o) => <label><input type="checkbox" name="avec" value={o.id} checked={kits[1].avec.includes(o.id)} autocomplete="off" /> {o.nom}</label>)}
       </fieldset>
-      <input type="hidden" name="projet" value="site" />
+      <input type="hidden" name="projet" value="site" autocomplete="off" />
       <button class="bouton">Demander ce kit</button>
       <p class="precision">Prix de départ hors taxes. Le devis précise ce qui est compris pour votre projet.</p>
     </div>
@@ -35,7 +35,7 @@ import { kits, options } from '../data/site';
   const cases = $$<HTMLInputElement>('[name="avec"]', form);
   const boutons = $$<HTMLButtonElement>('[data-avec]', form);
   const champ = $<HTMLInputElement>('[name="nom"]', form);
-  const [enseigne, site, initiale] = ['#b-nom', '#b-site', '#b-init'].map((s) => $<SVGTextElement>(s, form));
+  const [enseigne, site, initiale, achat] = ['#b-nom', '#b-site', '#b-init', '#b-achat'].map((s) => $<SVGTextElement>(s, form));
   $<SVGGElement>('#store', form).innerHTML = Array.from({ length: 12 }, (_, k) => `<path d="M${80 + k * 30} 392h30v24q-15 17-30 0z" fill="${k % 2 ? '#fff' : '#c2503d'}"/>`).join('');
   const dessiner = () => {
     const avec = cases.filter((c) => c.checked).map((c) => c.value);
@@ -48,14 +48,23 @@ import { kits, options } from '../data/site';
     const lumiere = avec.includes('site') ? '#ffe3a3' : avec.length ? '#c9b98f' : '#6a78ab';
     $$('.vit', form).forEach((v) => v.setAttribute('fill', lumiere));
     const kit = kits.find((k) => k.avec.join() === avec.join());
+    $<HTMLInputElement>('[name="projet"]', form).value = avec.includes('vente') ? 'vente' : 'site';
     boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.avec === avec.join())));
+    achat.textContent = avec.includes('vente') ? 'Acheter' : 'Réserver';
     $('.bouton', form).textContent = kit ? `Demander le ${kit.nom}` : 'Demander mon kit';
   };
   boutons.forEach((b) => b.addEventListener('click', () => {
     const voulu = b.dataset.avec!.split(',');
     cases.forEach((c, i) => setTimeout(() => { c.checked = voulu.includes(c.value); dessiner(); }, sansAnimation ? 0 : i * 110));
   }));
-  form.addEventListener('input', dessiner);
+  form.addEventListener('input', (e) => {
+    // La vente en ligne a besoin d'un site : l'un entraîne l'autre.
+    const c = e.target as HTMLInputElement;
+    const autre = (id: string) => cases.find((x) => x.value === id)!;
+    if (c.value === 'vente' && c.checked) autre('site').checked = true;
+    if (c.value === 'site' && c.name === 'avec' && !c.checked) autre('vente').checked = false;
+    dessiner();
+  });
   addEventListener('pageshow', dessiner);
 </script>
 

@@ -3,7 +3,7 @@
 Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et des logiciels métier. Dire « agence digitale » en rappelant « un seul interlocuteur » : ne pas laisser croire à une grande équipe.
 
 - **Objectif principal** : obtenir des demandes de devis.
-- **Offres** : sites internet (logo, textes, devis en ligne, configurateur, refonte WordPress, multilingue, formation à la mise à jour), logiciels métier (dont automatisation), et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications).
+- **Offres** : sites internet et sites de vente en ligne (logo, textes, devis en ligne, configurateur, refonte WordPress, multilingue, formation à la mise à jour), logiciels métier (dont automatisation), et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications).
 - **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
 - **Langue** : français uniquement (`lang="fr"`), vouvoiement.
 - **Ton** : direct et concret. Partir du problème du client, montrer le bénéfice, amener au devis. « Nous » pour Kontaktcom (« je » uniquement dans la présentation d'Aloïs Bour sur l'accueil), phrases courtes, pas de jargon ni de promesse de résultat.

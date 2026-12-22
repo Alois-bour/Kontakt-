@@ -50,7 +50,7 @@ if (champ('site_perso', 200) !== '') {
     repondre(400, 'Envoi refusé.');
 }
 
-$projets = ['site' => 'Site internet', 'logiciel' => 'Logiciel métier', 'les-deux' => 'Site et logiciel', 'maintenance' => 'Maintenance', 'a-definir' => 'À définir'];
+$projets = ['site' => 'Site internet', 'vente' => 'Site de vente en ligne', 'logiciel' => 'Logiciel métier', 'les-deux' => 'Site et logiciel', 'maintenance' => 'Maintenance', 'a-definir' => 'À définir'];
 $projet = $projets[champ('projet', 20)] ?? '';
 $profil = champ('profil', 50);
 $besoin = champ('besoin', 5000, true);

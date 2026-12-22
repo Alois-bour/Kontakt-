@@ -1,15 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
+import Coupe, { type Etages } from '../components/Coupe.astro';
+import Liaison from '../components/Liaison.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 
-const taches = [
-  ['Envoyer des e-mails', 'Un message qui revient souvent peut partir seul, au bon moment.'],
-  ['Publier un contenu', 'Une information saisie une fois peut être publiée là où vous en avez besoin.'],
-  ['Récupérer des fichiers', 'Documents et données arrivent au bon endroit, sans téléchargement ni copie à la main.'],
-  ['Transmettre une demande', 'Un formulaire rempli sur le site peut arriver directement dans votre outil de suivi, si celui-ci le permet.'],
+const taches: Etages = [
+  { titre: 'Envoyer des e-mails', texte: 'Un message qui revient souvent peut partir seul, au bon moment.', scene: 'courrier' },
+  { titre: 'Publier un contenu', texte: 'Une information saisie une fois peut être publiée là où vous en avez besoin.', scene: 'site' },
+  { titre: 'Récupérer des fichiers', texte: 'Documents et données arrivent au bon endroit, sans téléchargement ni copie à la main.', scene: 'machines' },
+  { titre: 'Transmettre une demande', texte: 'Un formulaire rempli sur le site peut arriver directement dans votre outil de suivi, si celui-ci le permet.', scene: 'suivi' },
 ];
 const devis = [
   ['Demande de devis à plusieurs produits', 'Vos clients choisissent ce qui les intéresse, comme dans un panier. Vous recevez une demande complète, en une fois.'],
@@ -32,14 +34,9 @@ const questions = [
   <EntetePage sujet="Automatisation de tâches et devis en ligne à Nancy" titre="Ce qui se répète peut se faire tout seul" texte="Des demandes incomplètes, des e-mails à renvoyer, des fichiers à récupérer : confiez ces tâches à un outil, et gardez votre temps pour vos clients.">
     <a class="bouton" href="/devis/?projet=logiciel">Demander un devis</a>
   </EntetePage>
-  <section class="section"><div class="cadre duo">
-    <div>
-      <h2>Moins de tâches répétitives</h2>
-      <p class="chapo">Une tâche courte, répétée chaque jour, finit par prendre beaucoup de place.</p>
-      <a class="lien" href="/logiciels-metier/">Voir les logiciels métier</a>
-    </div>
-    <ul class="lignes">{taches.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
-  </div></section>
+  <Coupe titre="Moins de tâches répétitives" texte="Une tâche courte, répétée chaque jour, finit par prendre beaucoup de place." etages={taches}>
+    <a class="lien" href="/logiciels-metier/">Voir les logiciels métier</a>
+  </Coupe>
   <section class="section bande"><div class="cadre duo">
     <div>
       <h2>Des demandes de devis complètes</h2>
@@ -48,10 +45,7 @@ const questions = [
     </div>
     <ul class="lignes">{devis.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
-  <section class="section"><div class="cadre">
-    <h2>Votre site et vos outils, enfin reliés</h2>
-    <p class="chapo">Un visiteur compose sa demande sur votre site. Elle arrive dans votre outil de suivi. Vous la traitez, sans rien recopier.</p>
-  </div></section>
+  <Liaison titre="Votre site et vos outils, enfin reliés" texte="Un visiteur compose sa demande sur votre site. Elle arrive dans votre outil de suivi. Vous la traitez, sans rien recopier." />
   <Etapes titre="Commencer par une seule tâche" etapes={etapes} />
   <Questions questions={questions} />
   <AppelDevis titre="Quelle tâche aimeriez-vous ne plus faire ?" texte="Décrivez-la avec vos mots : qui la fait, quand, et avec quels outils. C’est tout ce qu’il faut pour commencer." href="/devis/?projet=logiciel" />

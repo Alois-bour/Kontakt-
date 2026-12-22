@@ -1,0 +1,43 @@
+---
+// Les étapes d'un logiciel, comme un immeuble : relevé, plan, chantier, mise en lumière.
+interface Props { titre: string; etapes: { titre: string; texte: string }[] }
+const { titre, etapes } = Astro.props;
+const dalles = [180, 154, 128, 102, 76, 50];
+---
+<section class="section">
+  <div class="cadre">
+    <h2>{titre}</h2>
+    <ol>{etapes.map((e, i) => (
+      <li>
+        <svg viewBox="0 0 220 208" aria-hidden="true">
+          {i === 0 && <><path d="M52 207l16-62 16 62M68 145v62M58 145h20M60 131h16v14H60zM76 135h9v6h-9" /><path class="tiret" d="M86 138H196" /><path d="M126 207v-20l14 5-14 5M196 207V122M192 130h8M192 146h8M192 162h8M192 178h8" /></>}
+          {i === 1 && <><path class="tiret" d="M70 207V50h80V207M70 180h80M70 154h80M70 128h80M70 102h80M70 76h80M97 50V207M123 50V207" /><path d="M46 50V207M41 50h10M41 207h10M70 32h80M70 27v10M150 27v10M62 207H158" /></>}
+          {i === 2 && <><path d="M70 207V102h80V207M70 180h80M70 154h80M70 128h80M97 102V207M123 102V207" /><path class="tiret" d="M70 102V50h80v52M70 76h80" /><path d="M178 207V14M186 207V22M178 14L62 28M178 14l34 12v10h-34M62 28H212M96 28v34M90 62h12v9H90M178 40l8 14-8 14 8 14-8 14 8 14-8 14 8 14-8 14 8 14-8 14 8 14" /><path class="verre" d="M70 180h27v27H70zM97 154h26v26H97z" /></>}
+          {i === 3 && <><path class="verre" d="M70 180h27v27H70zM97 154h26v26H97zM123 180h27v27h-27zM70 128h27v26H70zM123 128h27v26h-27zM97 102h26v26H97zM70 76h27v26H70zM123 76h27v26h-27zM97 50h26v26H97zM123 154h27v26h-27z" /><path d={`M70 207V50h80V207M97 50V207M123 50V207M80 50V38h44v12M102 38V12M98 22h8${dalles.map((y) => `M70 ${y}h80`).join('')}`} /><path class="doux" d="M20 207v-54h32v54M20 171h32M20 189h32M170 207v-78h32v78M170 147h32M170 165h32M170 183h32" /></>}
+        </svg>
+        <div><h3>{e.titre}</h3><p>{e.texte}</p></div>
+      </li>
+    ))}</ol>
+  </div>
+</section>
+<style>
+  section { background: linear-gradient(#f6f9fe, #e6eefa); overflow: hidden; }
+  ol { display: grid; gap: 1.75rem; margin-top: 2.5rem; }
+  li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; align-items: center; }
+  svg { display: block; width: 100%; height: auto; fill: none; stroke: #33508f; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+  .tiret { stroke-dasharray: 3 4; stroke-opacity: 0.7; }
+  .doux { stroke-opacity: 0.35; }
+  .verre { fill: #6fb1f2; fill-opacity: 0.42; stroke: none; }
+  p { margin-top: 0.35rem; color: var(--texte-2); }
+  @media (min-width: 60rem) {
+    ol { grid-template-columns: repeat(4, 1fr); gap: 0; }
+    li { grid-template-columns: 1fr; gap: 0; align-content: start; }
+    li svg { width: 13rem; margin-left: -1rem; }
+    /* Le sol : un seul trait sous les quatre dessins. */
+    li > div { padding: 1.4rem 2.5rem 0 0; border-top: 1px solid #33508f; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) { .verre { animation: eclairer linear both; animation-timeline: view(); animation-range: cover 25% cover 45%; } }
+  }
+  @keyframes eclairer { from { fill-opacity: 0; } }
+</style>

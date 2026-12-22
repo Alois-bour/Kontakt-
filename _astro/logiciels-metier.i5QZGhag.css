@@ -185,28 +185,167 @@ input[data-astro-cid-3zc6vimc]::-moz-range-thumb {
     top: 73%;
   }
 }
-.liens[data-astro-cid-ijvepwv7] {
+section[data-astro-cid-bh27u3gd] {
+  --ligne: #9fd0ff61;
+  padding-top: var(--bloc);
+  background: linear-gradient(#0d1433, #1a2a63);
+}
+
+.tete[data-astro-cid-bh27u3gd] {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.liens[data-astro-cid-bh27u3gd] {
   display: grid;
   justify-items: start;
+}
+
+ul[data-astro-cid-bh27u3gd] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr));
+  border: solid var(--ligne);
+  border-width: 1px 0 0 1px;
+}
+
+li[data-astro-cid-bh27u3gd] {
+  display: flex;
+  align-items: end;
+  min-height: 8rem;
+  padding: 1rem 1.1rem;
+  border: solid var(--ligne);
+  border-width: 0 1px 1px 0;
+  font-size: var(--t-appui);
+  font-weight: var(--graisse);
+  line-height: 1.3;
+  letter-spacing: -.012em;
+  background: linear-gradient(118deg, #9fd0ff08 38%, #bfe0ff11 38% 52%, #9fd0ff08 52% 57%, #bfe0ff0d 57% 61%, #0000 61%) 0 0 / 200% 200%;
+}
+
+li[data-astro-cid-bh27u3gd]:nth-child(3n+2) {
+  background-position: 60% 40%;
+  background-color: #9fd0ff12;
+}
+
+li[data-astro-cid-bh27u3gd]:nth-child(4n+3) {
+  background-position: 90% 20%;
+}
+
+li[data-astro-cid-bh27u3gd]:last-child {
+  border-bottom-width: 1px;
+}
+
+@media (width >= 60rem) {
+  .tete[data-astro-cid-bh27u3gd] {
+    grid-template-columns: 1.4fr 1fr;
+    align-items: end;
+  }
+
+  ul[data-astro-cid-bh27u3gd] {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  li[data-astro-cid-bh27u3gd] {
+    min-height: 11rem;
+    padding: 1.3rem 1.4rem;
+  }
+}
+section[data-astro-cid-nt5rjn25] {
+  background: linear-gradient(#0d1433, #16245a);
+  overflow: hidden;
+  padding-top: var(--bloc);
+}
+
+.cadre[data-astro-cid-nt5rjn25] {
+  display: grid;
+  gap: 3rem;
+}
+
+.lien[data-astro-cid-nt5rjn25] {
   margin-top: 1rem;
 }
 
-.blanc[data-astro-cid-ijvepwv7] {
-  background: var(--surface);
+.tour[data-astro-cid-nt5rjn25] {
+  width: min(100%, 21rem);
+  justify-self: center;
+  padding-right: 6rem;
 }
 
-.outils[data-astro-cid-ijvepwv7] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 0 2.5rem;
-  align-content: start;
+svg[data-astro-cid-nt5rjn25] {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: #bfe0ff;
+  stroke-opacity: .7;
 }
 
-.outils[data-astro-cid-ijvepwv7] li[data-astro-cid-ijvepwv7] {
-  padding-block: 1.1rem;
-  border-bottom: 1px solid var(--filet);
-  font-family: var(--titres);
-  font-weight: var(--graisse);
-  font-size: var(--t-inter);
-  line-height: 1.3;
+ol[data-astro-cid-nt5rjn25] {
+  border: solid #9fd0ff80;
+  border-width: 0 1px;
+}
+
+li[data-astro-cid-nt5rjn25] {
+  position: relative;
+  height: 1.55rem;
+  border-top: 1px solid #9fd0ff80;
+}
+
+i[data-astro-cid-nt5rjn25] {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, #0000 0 calc(12.5% - 1px), #0d1433e6 calc(12.5% - 1px) 12.5%), linear-gradient(90deg, #9fd0ff6b, #9fd0ff2e);
+}
+
+span[data-astro-cid-nt5rjn25] {
+  position: absolute;
+  left: calc(100% + .9rem);
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--texte-nuit);
+  font-size: .8125rem;
+}
+
+span[data-astro-cid-nt5rjn25]:before {
+  content: "";
+  position: absolute;
+  right: calc(100% + .25rem);
+  top: 50%;
+  width: .4rem;
+  height: 1px;
+  background: #9fd0ff99;
+}
+
+@media (width >= 60rem) {
+  .cadre[data-astro-cid-nt5rjn25] {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 5rem;
+  }
+
+  .dit[data-astro-cid-nt5rjn25] {
+    align-self: center;
+    padding-bottom: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    ol[data-astro-cid-nt5rjn25] {
+      view-timeline: --annee;
+    }
+
+    i[data-astro-cid-nt5rjn25] {
+      --d: calc(16% + (11 - var(--i)) * 2.4%);
+      animation: linear both allumer;
+      animation-timeline: --annee;
+      animation-range: cover var(--d) cover calc(var(--d) + 3%);
+    }
+  }
+}
+
+@keyframes allumer {
+  from {
+    opacity: .12;
+  }
 }

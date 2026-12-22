@@ -118,6 +118,13 @@ h3[data-astro-cid-7fewjbtt] {
     min-height: 7rem;
   }
 }
+.suite[data-astro-cid-qflxdjas] {
+  padding-top: 0;
+}
+
+.lien[data-astro-cid-qflxdjas] {
+  margin-top: 1rem;
+}
 .choix[data-astro-cid-lcdefpme] {
   padding: calc(var(--entete) + .9rem) var(--gouttiere) 0;
   text-align: center;

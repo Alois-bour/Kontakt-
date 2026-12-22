@@ -56,7 +56,7 @@ chmod 700 deployer.sh && ./deployer.sh
    ];
    ```
 
-   L'alias `contact@kontaktcom.fr` convient pour les deux lignes. Dans cPanel, vérifier que SPF et DKIM sont valides pour le domaine (« Email Deliverability »), sinon Gmail peut classer les demandes en courrier indésirable.
+   L'alias `contact@kontaktcom.fr` convient pour les deux lignes. Dans cPanel, vérifier que SPF et DKIM sont valides pour le domaine (« Email Deliverability »), sinon Gmail peut classer les demandes en courrier indésirable. Les e-mails partent par les relais d'o2switch : le SPF du domaine doit contenir `include:spf.jabatus.fr`.
 
 5. Envoyer une vraie demande de test depuis le site et vérifier sa réception, courrier indésirable compris.
 

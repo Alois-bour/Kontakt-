@@ -1,38 +1,38 @@
 ---
-// Liste des réalisations de l'accueil : chaque ligne se remplit au survol, ou au passage à l'écran sur mobile.
+// Réalisations en aperçu : chaque client apporte sa couleur et son site.
 import { realisations } from '../data/site';
+import Capture from './Capture.astro';
 ---
 <ul class="projets">
-  {realisations.map((r) => (
-    <li><a href={r.url ?? '/realisations/'}><b>{r.nom}</b><span>{r.secteur}</span><span>Site internet, logo et textes</span></a></li>
+  {realisations.map((r, i) => (
+    <li style={`--teinte:${r.teinte};--sur:${r.sur}`}>
+      <a href={`/realisations/#${r.id}`}><b>{r.nom}</b><span>{r.secteur}</span></a>
+      <div class="vue" data-devoiler={i} style={`view-transition-name:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} sizes="(min-width: 60rem) 60vw, 130vw" /></div>
+    </li>
   ))}
 </ul>
 
-<script>
-  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (matchMedia('(hover: none)').matches && !calme) {
-    // Une ligne est active quand elle croise le milieu de l'écran.
-    const obs = new IntersectionObserver(
-      (vues) => vues.forEach((v) => v.target.classList.toggle('actif', v.isIntersecting)),
-      { rootMargin: '-50% 0px -50% 0px' },
-    );
-    document.querySelectorAll('.projets a').forEach((a) => obs.observe(a));
-  }
-</script>
-
 <style>
-  li { border-top: 1px solid var(--filet); }
-  li:last-child { border-bottom: 1px solid var(--filet); }
-  a { position: relative; isolation: isolate; display: grid; gap: 0.25rem 2rem; align-items: baseline; padding-block: 1.6rem; color: var(--texte-2); text-decoration: none; transition: padding 0.6s var(--souple), color 0.4s; }
-  a::before { content: ''; position: absolute; z-index: -1; inset: -1px 0; background: var(--nuit); transform: scaleY(0); transform-origin: bottom; transition: transform 0.55s var(--souple); }
-  b { font-family: var(--titres); font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 400; line-height: 1.15; color: var(--encre); transition: color 0.4s; }
-  .actif, a:focus-visible { padding-inline: clamp(1.1rem, 2.4vw, 2.1rem); color: var(--texte-nuit); }
-  .actif::before, a:focus-visible::before { transform: none; }
-  .actif b, a:focus-visible b { color: #fff; }
+  ul { display: grid; gap: 1px; }
+  li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; overflow: hidden; background: var(--teinte); color: var(--sur); }
+  a { display: grid; gap: 0.3rem; padding: 1.75rem 1.75rem 0; text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  a:focus-visible { outline: 0; }
+  li:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  b { justify-self: start; font-family: var(--titres); font-size: clamp(1.8rem, 2.5vw, 2.25rem); font-weight: 400; line-height: 1.15; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--souple); }
+  .vue { height: 15rem; margin-left: 1.75rem; overflow: hidden; view-transition-class: capture; transition: transform 0.7s var(--souple); }
+  .vue :global(img) { width: auto; max-width: none; height: 114%; }
+  li:has(a:focus-visible) b { background-size: 100% 1px; }
   @media (hover: hover) {
-    a:hover { padding-inline: clamp(1.1rem, 2.4vw, 2.1rem); color: var(--texte-nuit); }
-    a:hover::before { transform: none; }
-    a:hover b { color: #fff; }
+    li:hover b { background-size: 100% 1px; }
+    li:hover .vue { transform: translate(-0.9rem, -0.6rem); }
   }
-  @media (min-width: 60rem) { a { grid-template-columns: 1.7fr 1.1fr auto; } }
+  @media (min-width: 60rem) { ul { grid-template-columns: repeat(3, 1fr); } .vue { height: 21rem; margin-bottom: -0.6rem; } }
+  @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      ul { view-timeline: --projets; }
+      .vue :global(img) { animation: glisser linear both; animation-timeline: --projets; }
+    }
+  }
+  @keyframes glisser { to { transform: translateY(-12%); } }
 </style>

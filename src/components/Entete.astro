@@ -15,15 +15,18 @@ const courant = (href: string) => (chemin === href ? 'page' : undefined);
   </div>
   <nav id="menu" popover aria-label="Menu mobile">
     <ul>
-      <li><a href="/" aria-current={courant('/')}>Accueil</a></li>
-      {navigation.map((l) => <li><a href={l.href} aria-current={courant(l.href)}>{l.label}</a></li>)}
-      <li><a href="/devis/" aria-current={courant('/devis/')}>Demander un devis</a></li>
+      <li style="--i:0"><a href="/" aria-current={courant('/')}>Accueil</a></li>
+      {navigation.map((l, i) => <li style={`--i:${i + 1}`}><a href={l.href} aria-current={courant(l.href)}>{l.label}</a></li>)}
+      <li style={`--i:${navigation.length + 1}`}><a href="/devis/" aria-current={courant('/devis/')}>Demander un devis</a></li>
     </ul>
     <button type="button" popovertarget="menu" popovertargetaction="hide">Fermer le menu</button>
   </nav>
 </header>
 <style>
-  header { background: var(--fond); border-bottom: 1px solid var(--filet); }
+  header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--filet); }
+  /* Le flou est posé sur un calque : sur l'en-tête, il décalerait le menu mobile. */
+  header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 0.88); backdrop-filter: blur(18px); }
+  @media (max-height: 30rem) { header { position: static; } }
   .barre { display: flex; align-items: center; gap: 1.25rem; min-height: var(--entete); }
   .marque { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin-right: auto; font-family: var(--titres); font-size: 1.6rem; letter-spacing: -0.012em; line-height: 1; text-decoration: none; }
   .barre .lien { font-size: 1rem; white-space: nowrap; }
@@ -36,6 +39,14 @@ const courant = (href: string) => (chemin === href ? 'page' : undefined);
   #menu a { display: block; padding-block: 0.9rem; font-family: var(--titres); font-size: 1.85rem; line-height: 1.2; text-decoration: none; border-bottom: 1px solid var(--nuit-2); }
   #menu a[aria-current] { color: var(--focus-nuit); }
   #menu button { margin-top: 2rem; }
+  /* Le menu descend comme un rideau, puis ses liens se posent l'un après l'autre. */
+  #menu { clip-path: inset(0 0 100% 0); transition: clip-path 0.5s var(--souple), display 0.5s allow-discrete, overlay 0.5s allow-discrete; }
+  #menu:popover-open { clip-path: inset(0); }
+  #menu li { transition: transform 0.6s calc(0.08s + var(--i) * 0.04s) var(--souple), opacity 0.4s calc(0.08s + var(--i) * 0.04s); }
+  @starting-style {
+    #menu:popover-open { clip-path: inset(0 0 100% 0); }
+    #menu:popover-open li { opacity: 0; transform: translateY(1.5rem); }
+  }
   #menu :focus-visible { outline-color: var(--focus-nuit); }
   @media (max-width: 30rem) {
     .barre { gap: 0.8rem; }

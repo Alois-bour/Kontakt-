@@ -4,6 +4,7 @@ import EntetePage from '../components/EntetePage.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
+import Projets from '../components/Projets.astro';
 import Maintenance from '../components/Maintenance.astro';
 
 const besoins = [
@@ -40,7 +41,7 @@ const questions = [
 ];
 ---
 <Base service="Création de site internet" titre="Création de site internet à Nancy" description="Création et refonte de sites internet à Nancy : un site clair, rapide et adapté au mobile, avec logo et textes si besoin. Demandez un devis à Kontaktcom.">
-  <EntetePage cercle sujet="Création et refonte de site internet à Nancy" titre="Un site qui donne envie de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
+  <EntetePage sujet="Création et refonte de site internet à Nancy" titre="Un site qui donne envie de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
     <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
   </EntetePage>
   <section class="section bas"><div class="cadre duo">
@@ -56,6 +57,10 @@ const questions = [
       <li><h3>Logo</h3><p>Une identité facile à reconnaître, sur votre site comme sur vos autres supports.</p></li>
       <li><h3>Textes</h3><p>Vous racontez votre métier, nous trouvons les mots. Des textes clairs, écrits pour vos clients.</p></li>
     </ul>
+  </div></section>
+  <section class="section complement"><div class="cadre">
+    <h2>Des sites déjà en ligne</h2>
+    <div class="vues"><Projets /></div>
   </div></section>
   <section class="section nuit"><div class="cadre duo">
     <div>
@@ -81,6 +86,7 @@ const questions = [
 <style>
   .liens { display: grid; justify-items: start; margin-top: 1rem; }
   .bas { padding-top: 2rem; }
+  .vues { margin-top: 2.5rem; }
   .complement { padding-top: 0; }
   .blanc { background: var(--surface); }
   .soin { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.5rem 4rem; margin-top: 3rem; }

@@ -5,4 +5,7 @@ export default defineConfig({
   site: 'https://kontaktcom.fr',
   trailingSlash: 'always',
   integrations: [sitemap()],
+  // La compression du CSS replie « animation-timeline » dans « animation », ce que les navigateurs refusent :
+  // les animations au défilement disparaîtraient. Le serveur compresse déjà les fichiers.
+  vite: { build: { cssMinify: false } },
 });

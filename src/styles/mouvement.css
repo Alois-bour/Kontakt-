@@ -1,0 +1,22 @@
+/* Couche de mouvement. Sans elle, ou dans un navigateur qui ne la comprend pas, tout reste affiché.
+   Deux principes : ce qui raconte se joue une fois (src/scripts/mouvement.ts), ce qui donne de la
+   profondeur suit le défilement (ici, en CSS seul). */
+@media (prefers-reduced-motion: no-preference) {
+  /* D'une page à l'autre : l'en-tête reste en place, le contenu se relaie. */
+  @view-transition { navigation: auto; }
+  /* Nommé seulement pendant le passage : en permanence, ce nom annulerait le flou de l'en-tête. */
+  .passage header { view-transition-name: entete; }
+  ::view-transition-old(root) { animation: partir 0.18s ease-in both; }
+  ::view-transition-new(root) { animation: entrer 0.45s 0.08s var(--souple) both; }
+  ::view-transition-group(.capture) { animation-duration: 0.6s; animation-timing-function: var(--souple); }
+  ::view-transition-old(.capture):only-child { animation: partir 0.18s ease-in both; }
+  ::view-transition-old(.capture), ::view-transition-new(.capture) { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+
+  @supports (animation-timeline: view()) {
+    /* Les filets des listes se tracent à l'arrivée. */
+    .lignes > *::after { animation: tracer-filet linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+  }
+}
+@keyframes partir { to { opacity: 0; } }
+@keyframes entrer { from { opacity: 0; transform: translateY(1.25rem); } }
+@keyframes tracer-filet { from { transform: scaleX(0); } }

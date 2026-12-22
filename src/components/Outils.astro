@@ -103,7 +103,7 @@ const droite = ['Devis', 'Planning', 'Stock', 'Suivi client'];
   .flux { position: relative; height: 35rem; margin-top: 2rem; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .noeud { position: absolute; translate: -50% -50%; padding: 0.7rem 1.05rem; border: 1px solid rgb(159 208 255 / 0.4); border-radius: var(--rayon); background: #18224d; font-size: var(--t-ui); font-weight: var(--demi); white-space: nowrap; }
-  .moyeu { left: 50%; top: 50%; padding: 1.2rem 1.6rem; border: 0; background: #fff; color: var(--encre); font-size: var(--t-inter); font-weight: var(--demi); letter-spacing: -0.02em; opacity: 0; scale: 0.7; transition: opacity 0.6s, scale 0.8s cubic-bezier(0.2, 1.2, 0.4, 1); }
+  .moyeu { left: 50%; top: 50%; padding: 1.2rem 1.6rem; border: 0; background: #fff; color: var(--encre); font-size: var(--t-inter); font-weight: var(--demi); letter-spacing: -0.02em; opacity: 0; scale: 0.94; transition: opacity var(--pose), scale var(--pose) var(--souple); }
   .ordre .moyeu { opacity: 1; scale: 1; }
   @media (max-width: 61.99rem) { .flux { height: 32rem; } .noeud { padding: 0.5rem 0.6rem; font-size: var(--t-note); } .moyeu { padding: 1rem 0.8rem; font-size: var(--t-ui); } }
 </style>

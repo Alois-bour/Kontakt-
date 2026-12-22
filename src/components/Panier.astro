@@ -1,9 +1,9 @@
 ---
 // Une boutique miniature à essayer : panier, quantités et retrait. Produits et prix d'exemple.
 const produits = [
-  { nom: 'Bouquet de saison', prix: 32, dessin: '<path d="M60 118 44 66m16 52 0-60m0 60 16-52" stroke="#2f7a5f" stroke-width="5" stroke-linecap="round"/><g fill="#e8536b"><circle cx="42" cy="52" r="17"/><circle cx="60" cy="38" r="18" fill="#ffb84d"/><circle cx="79" cy="53" r="17" fill="#8f7bea"/></g><path d="M40 84h40l-9 42H49z" fill="#fff"/><path d="M44 100h32" stroke="#e8536b" stroke-width="5"/>' },
-  { nom: 'Plante d’intérieur', prix: 24, dessin: '<path d="M60 92C36 88 26 66 30 44c20 4 30 20 30 48zm0 0c0-32 10-50 34-56 4 26-8 50-34 56zm0 0c-6-24-4-46 2-64 10 18 10 42-2 64z" fill="#2f7a5f"/><path d="M38 90h44l-6 36H44z" fill="#e0764f"/><path d="M35 86h50v10H35z" fill="#c8603c"/>' },
-  { nom: 'Bougie parfumée', prix: 18, dessin: '<path d="M60 22c10 12 9 24 0 27-9-3-10-15 0-27z" fill="#ffb84d"/><path d="M60 48v14" stroke="#171b40" stroke-width="4" stroke-linecap="round"/><path d="M36 60h48v66H36z" fill="#8f7bea"/><path d="M36 82h48v24H36z" fill="#fff"/><path d="M46 94h28" stroke="#8f7bea" stroke-width="5" stroke-linecap="round"/>' },
+  { nom: 'Bouquet de saison', prix: 32, dessin: '<path d="M52 88C50 70 46 62 42 56M60 88V46M68 88c2-16 6-24 12-30M54 74c-8 0-13-4-15-10M67 72c8 0 12-4 14-9"/><path class="teinte" d="M42 34c9 0 14 6 14 13s-6 12-14 12-14-5-14-12 5-13 14-13zM62 20c9 0 14 6 14 13s-6 12-14 12-14-5-14-12 5-13 14-13zM82 36c9 0 14 6 14 13s-6 12-14 12-14-5-14-12 5-13 14-13z"/><path d="M42 40a7 7 0 1 1-7 7M62 26a7 7 0 1 1-7 7M82 42a7 7 0 1 1-7 7M40 88h40l-8 38H48zM43 100h34"/>' },
+  { nom: 'Plante d’intérieur', prix: 24, dessin: '<path class="teinte" d="M60 92C36 88 26 66 30 44c20 4 30 20 30 48zm0 0c0-32 10-50 34-56 4 26-8 50-34 56zm0 0c-6-24-4-46 2-64 10 18 10 42-2 64z"/><path d="M60 92C54 74 44 58 34 48M60 92c6-22 16-40 30-52M60 92V34M35 92h50v9H35zM39 101h42l-6 27H45z"/>' },
+  { nom: 'Bougie parfumée', prix: 18, dessin: '<path class="teinte" d="M60 24c9 11 8 22 0 25-8-3-9-14 0-25z"/><path d="M60 36c4 5 3 10 0 12-3-2-4-7 0-12M60 49v13M38 62h44v66H38zM38 70h44M46 84h28v26H46zM52 93h16M52 100h10"/>' },
 ];
 ---
 <section class="section essai">
@@ -85,7 +85,7 @@ const produits = [
     copie.setAttribute('class', 'envol');
     Object.assign(copie.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
     document.body.append(copie);
-    copie.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${b.left - a.left}px,${b.top - a.top - 40}px) scale(0.25)`, opacity: 0.2 }], { duration: 600, easing: 'cubic-bezier(0.5,0,0.3,1)' }).finished.finally(() => copie.remove());
+    copie.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${b.left - a.left}px,${b.top - a.top - 40}px) scale(0.25)`, opacity: 0 }], { duration: 420, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' }).finished.finally(() => copie.remove());
   }));
   commander.addEventListener('click', () => {
     const livraison = $<HTMLInputElement>('[value="livraison"]', zone).checked;
@@ -100,14 +100,16 @@ const produits = [
 <style is:global>
   .essai { background: var(--surface); }
   .boutique { display: grid; gap: 1.2rem; margin-top: 2.6rem; }
-  .produits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.2rem; }
+  .produits { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1.2rem; }
   .produits li { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.9rem 0.9rem 1rem; border-radius: var(--rayon-grand); background: #fff; text-align: center; }
-  .produits svg { width: 100%; height: 11.5rem; padding: 0.8rem; margin-bottom: 0.6rem; border-radius: var(--rayon); background: #ffe6b8; }
-  .produits li:nth-child(2) svg { background: #d5ecdf; }
-  .produits li:nth-child(3) svg { background: #ffd9cf; }
+  .produits svg { width: 100%; height: 11.5rem; padding: 0.8rem; margin-bottom: 0.6rem; border-radius: var(--rayon); background: #fdf3e2; stroke: #3a3f72; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+  .produits .teinte, .envol .teinte { fill: #ffd98a; fill-opacity: 0.75; }
+  .produits li:nth-child(2) svg { background: #edf5f0; }
+  .produits li:nth-child(2) .teinte { fill: #9ccdb4; }
+  .produits li:nth-child(3) svg { background: #fbefec; }
   .produits h3 { font-size: var(--t-appui); }
   .produits p { font-size: var(--t-appui); font-weight: var(--demi); }
-  .produits .bouton { width: 100%; margin-top: auto; min-height: 2.9rem; }
+  .produits .bouton { width: 100%; margin-top: 0.6rem; min-height: 2.9rem; }
   .panier { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.5rem; border-radius: var(--rayon-grand); background: var(--nuit); color: #fff; }
   .panier :focus-visible { outline-color: var(--focus-nuit); }
   .articles li { display: grid; grid-template-columns: 1fr 2.75rem 1.6rem 2.75rem; align-items: center; padding-block: 0.3rem; border-bottom: 1px solid var(--nuit-2); text-align: center; }
@@ -119,12 +121,12 @@ const produits = [
   .panier label { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
   .panier [type='radio'] { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); }
   .total { display: flex; justify-content: space-between; margin-top: auto; font-size: var(--t-appui); }
-  .total b { font-size: var(--t-sous); }
+  .total b { font-size: var(--t-sous); font-variant-numeric: tabular-nums; }
   .panier .bouton { background: var(--accent); color: var(--encre); }
   .panier .bouton:disabled { background: var(--nuit-2); color: var(--texte-nuit); cursor: not-allowed; }
   .panier .etat { font-size: var(--t-ui); color: var(--texte-nuit); }
   .mention { margin-top: 1rem; font-size: var(--t-ui); color: var(--texte-2); }
   .panier .etat { min-height: 3em; }
-  .envol { position: fixed; z-index: 9; pointer-events: none; }
+  .envol { position: fixed; z-index: 9; pointer-events: none; stroke: #3a3f72; stroke-width: 1.1; }
   @media (min-width: 62rem) { .boutique { grid-template-columns: minmax(0, 1fr) 21rem; } }
 </style>

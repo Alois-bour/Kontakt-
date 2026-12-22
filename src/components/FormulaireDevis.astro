@@ -1,4 +1,5 @@
 ---
+import { entreprise } from '../data/site';
 const projets = [
   ['site', 'Un site internet'],
   ['vente', 'Un site de vente en ligne'],
@@ -66,7 +67,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
 
   <p class="aide">Ces informations servent uniquement à traiter votre demande. En savoir plus sur la <a href="/confidentialite/">confidentialité</a>.</p>
   <button class="bouton" type="submit">Envoyer la demande</button>
-  <p class="statut" role="status" tabindex="-1"></p>
+  <p class="statut" role="status" tabindex="-1" data-echec={`L’envoi n’a pas abouti. Votre saisie est conservée : vérifiez votre connexion, puis réessayez. Si le problème continue, écrivez à ${entreprise.email} ou appelez le ${entreprise.telephone}.`}></p>
 </form>
 
 <script>
@@ -130,7 +131,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
         location.assign('/devis/confirmation/');
         return;
       } catch {
-        statut.textContent = 'L’envoi n’a pas abouti. Votre saisie est conservée : vérifiez votre connexion, puis réessayez.';
+        statut.textContent = statut.dataset.echec!;
       }
       bouton.disabled = false;
       bouton.textContent = 'Envoyer la demande';
@@ -140,7 +141,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
 </script>
 
 <style>
-  form { display: grid; gap: 2rem; padding: clamp(1.25rem, 4vw, 3rem); background: var(--surface); }
+  form { display: grid; gap: 2rem; padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--rayon-grand); background: var(--surface); }
   fieldset { min-width: 0; border: 0; display: grid; gap: 1.5rem; }
   legend { padding: 0; margin-bottom: 1.25rem; font-family: var(--titres); font-weight: var(--graisse); font-size: var(--t-sous); line-height: 1.2; }
   .champ { min-width: 0; }
@@ -148,10 +149,10 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   small { font-size: var(--t-ui); font-weight: 400; color: var(--texte-2); }
   .aide { color: var(--texte-2); font-size: var(--t-ui); }
   .champ .aide { margin-bottom: 0.5rem; }
-  input:not([type='radio']), select, textarea { width: 100%; min-height: 3rem; padding: 0.65rem 0.8rem; font: inherit; color: inherit; background: #fff; border: 1px solid var(--bord-champ); }
+  input:not([type='radio']), select, textarea { width: 100%; min-height: 3rem; padding: 0.65rem 0.8rem; font: inherit; color: inherit; background: #fff; border: 1px solid var(--bord-champ); border-radius: var(--rayon); }
   textarea { resize: vertical; }
   .choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.6rem; }
-  .choix label { display: flex; align-items: center; gap: 0.65rem; min-height: 3rem; padding: 0.6rem 0.8rem; border: 1px solid var(--bord-champ); background: #fff; cursor: pointer; }
+  .choix label { display: flex; align-items: center; gap: 0.65rem; min-height: 3rem; padding: 0.6rem 0.8rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: #fff; cursor: pointer; }
   .choix label:has(:checked) { border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); }
   .choix input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--encre); }
   .paire { display: grid; gap: 1.5rem; }

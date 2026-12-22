@@ -41,7 +41,7 @@ const fiches = [['Refaire trois fenêtres', 'Demande du site', 0], ['Contrat à 
     poser(f);
     f.focus({ preventScroll: true });
     const apres = f.getBoundingClientRect();
-    if (!sansAnimation) f.animate([{ transform: `translate(${avant.x - apres.x}px,${avant.y - apres.y}px)`, zIndex: 2 }, { transform: 'none', zIndex: 2 }], { duration: 520, easing: 'cubic-bezier(0.2,0.8,0.2,1)' });
+    if (!sansAnimation) f.animate([{ transform: `translate(${avant.x - apres.x}px,${avant.y - apres.y}px)`, zIndex: 2 }, { transform: 'none', zIndex: 2 }], { duration: 280, easing: 'cubic-bezier(0.2, 0.75, 0.2, 1)' });
     dit.textContent = `${f.firstElementChild!.textContent}\u00a0: ${['nouvelle', 'en cours', 'terminée'][etat]}.`;
   });
   $('.bouton', outil).addEventListener('click', () => {
@@ -50,7 +50,7 @@ const fiches = [['Refaire trois fenêtres', 'Demande du site', 0], ['Contrat à 
     f.children[0].textContent = reserve[suivante++ % reserve.length];
     f.children[1].textContent = 'Demande du site';
     poser(f);
-    if (!sansAnimation) f.animate([{ transform: 'translateY(-40px) scale(0.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(0.2,1.2,0.4,1)' });
+    if (!sansAnimation) f.animate([{ transform: 'translateY(-12px) scale(0.96)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(0.2, 0.75, 0.2, 1)' });
     dit.textContent = 'Une demande arrive du site, sans aucune ressaisie.';
   });
 </script>
@@ -65,10 +65,13 @@ const fiches = [['Refaire trois fenêtres', 'Demande du site', 0], ['Contrat à 
   .cols { display: grid; gap: 1px; background: #dbe2f1; }
   .col { display: flex; flex-direction: column; gap: 0.6rem; min-height: 11rem; padding: 1rem; background: #f7f9fd; }
   .col h3 { font-size: var(--t-ui); letter-spacing: 0; }
-  .fiche { width: 100%; padding: 0.85rem 1rem; border: 1px solid #c3cee6; border-left: 3px solid #ff8a5c; border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .fiche[data-etat='1'] { border-left-color: #4f9df5; }
-  .fiche[data-etat='2'] { border-left-color: #35b083; }
-  .fiche b { display: block; font-weight: var(--demi); }
+  .fiche { width: 100%; padding: 0.85rem 1rem; position: relative; border: 1px solid #c3cee6; border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  /* Une pastille dit l'état, comme dans un vrai outil. */
+  .fiche::after { content: ''; position: absolute; right: 0.95rem; top: 1.25rem; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #ff8a5c; }
+  .fiche[data-etat='1']::after { background: #4f9df5; }
+  .fiche[data-etat='2']::after { background: #35b083; }
+  @media (hover: hover) { .fiche:hover { border-color: var(--bord-champ); } }
+  .fiche b { display: block; padding-right: 1.2rem; font-weight: var(--demi); }
   .fiche span { font-size: var(--t-ui); color: var(--texte-2); }
   .etat { min-height: 1.6em; margin-top: 0.9rem; color: var(--texte-2); }
   @media (min-width: 48rem) { .cols { grid-template-columns: repeat(3, 1fr); } .col { min-height: 17rem; } }

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Illustration from '../components/Illustration.astro';
 import AppelDevis from '../components/AppelDevis.astro';
+import Maintenance from '../components/Maintenance.astro';
 import { realisations } from '../data/site';
 
 const clients = [
@@ -58,6 +59,8 @@ const clients = [
       <a class="lien" href="/realisations/">Découvrir ces projets</a>
     </div>
   </section>
+
+  <Maintenance titre="Et nous restons là après" texte="Un site ou un logiciel a besoin d’entretien. Avec la maintenance mensuelle, vous vous occupez de votre activité, nous nous occupons du reste." />
 
   <AppelDevis />
 </Base>

@@ -4,6 +4,7 @@ import EntetePage from '../components/EntetePage.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
+import Maintenance from '../components/Maintenance.astro';
 
 const situations = [
   ['Les tableurs se multiplient', 'Et personne ne sait lequel est à jour. Réunissez tout dans un seul outil, avec des accès pour chacun.'],
@@ -22,6 +23,7 @@ const questions = [
   { q: 'Pourquoi ne pas prendre un logiciel existant ?', r: 'S’il répond bien à votre besoin, prenez-le. Le sur-mesure devient intéressant quand vous passez votre temps à contourner l’outil, ou à en utiliser plusieurs pour une seule tâche.' },
   { q: 'Combien coûte un logiciel sur mesure ?', r: 'Le prix dépend des fonctions, des types d’utilisateurs et des liens avec vos autres outils. Décrivez votre besoin : le devis sera établi sur cette base.' },
   { q: 'Peut-on commencer petit ?', r: 'Oui, et c’est souvent une bonne idée. On règle d’abord la tâche la plus pénible, puis on enrichit l’outil une fois qu’il est utilisé.' },
+  { q: 'Que se passe-t-il une fois le logiciel en service ?', r: 'Nous pouvons en assurer la maintenance chaque mois : mises à jour, sauvegardes, sécurité et petites modifications. Les nouvelles fonctions importantes font l’objet d’un devis.' },
   { q: 'Que deviennent nos données actuelles ?', r: 'Elles peuvent souvent être reprises, selon leur format et leur qualité. Précisez où elles se trouvent aujourd’hui : tableur, logiciel ou papier.' },
 ];
 ---
@@ -43,6 +45,7 @@ const questions = [
     </div>
     <ul class="outils">{outils.map((o) => <li>{o}</li>)}</ul>
   </div></section>
+  <Maintenance suite titre="Un outil suivi dans la durée" texte="Vous comptez sur votre logiciel tous les jours. La maintenance mensuelle le garde à jour, sauvegardé et protégé." />
   <div class="blanc"><Questions questions={questions} /></div>
   <AppelDevis titre="Une tâche que vous ne supportez plus ?" texte="Racontez-nous comment elle se passe aujourd’hui. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
 </Base>

@@ -7,7 +7,7 @@ const legal = [
 ---
 <footer class="nuit">
   <div class="cadre">
-    <p><strong>{nom}</strong><br />Sites internet et logiciels métier, à Nancy</p>
+    <p><strong>{nom}</strong><br />Sites internet, logiciels métier et maintenance, à Nancy</p>
     <nav aria-label="Pied de page">
       <ul>
         {[...navigation, { href: '/devis/', label: 'Devis' }, ...legal].map((l) => <li><a href={l.href}>{l.label}</a></li>)}

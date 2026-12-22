@@ -4,6 +4,7 @@ import EntetePage from '../components/EntetePage.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
+import Maintenance from '../components/Maintenance.astro';
 
 const besoins = [
   ['Vous lancer', 'Vous n’avez pas encore de site ? Dites clairement qui vous êtes, ce que vous proposez et comment vous joindre.'],
@@ -27,6 +28,7 @@ const questions = [
   { q: 'Combien coûte un site internet ?', r: 'Tout dépend du nombre de pages, des fonctionnalités et des contenus à créer. Décrivez votre projet : le devis indiquera précisément ce qui est compris.' },
   { q: 'Je n’ai ni textes ni logo, est-ce un problème ?', r: 'Non. Nous pouvons rédiger les textes et créer le logo. Indiquez ce dont vous disposez déjà, photos comprises, pour en tenir compte dans le devis.' },
   { q: 'Mon site peut-il être relié à mon logiciel ?', r: 'Oui, si le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },
+  { q: 'Qui s’occupe du site une fois en ligne ?', r: 'Nous pouvons nous en charger avec une maintenance mensuelle : mises à jour, sauvegardes, sécurité et petites modifications. Précisez-le dans votre demande de devis.' },
   { q: 'Pouvez-vous garantir la première place sur Google ?', r: 'Non, et personne ne le peut. En revanche, un site bien construit et des textes clairs aident Google à comprendre ce que vous proposez.' },
 ];
 ---
@@ -50,6 +52,7 @@ const questions = [
     <h2>Les détails qui font rester un visiteur</h2>
     <ul class="soin">{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
+  <Maintenance suite titre="Et après la mise en ligne ?" texte="Un site se surveille et s’entretient. Confiez-nous sa maintenance chaque mois, et gardez l’esprit libre." />
   <div class="blanc"><Questions questions={questions} /></div>
   <AppelDevis titre="Votre prochain client vous cherche peut-être déjà" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent pour commencer." href="/devis/?projet=site" />
 </Base>

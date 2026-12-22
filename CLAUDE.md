@@ -3,7 +3,7 @@
 Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
 
 - **Objectif principal** : obtenir des demandes de devis.
-- **Offres** : sites internet (avec création de logo et rédaction de textes si besoin) et logiciels métier.
+- **Offres** : sites internet (avec création de logo et rédaction de textes si besoin), logiciels métier, et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications).
 - **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
 - **Langue** : français uniquement (`lang="fr"`), vouvoiement.
 - **Ton** : direct et concret. Partir du problème du client, montrer le bénéfice, amener au devis. « Nous » pour Kontaktcom, phrases courtes, pas de jargon ni de promesse de résultat.

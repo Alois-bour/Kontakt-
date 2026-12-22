@@ -35,6 +35,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 | Maintenance | `/maintenance-site-internet/` |
 | Dernières réalisations | `/realisations/` |
 | Devis | `/devis/` |
+| Confirmation de devis (hors index) | `/devis/confirmation/` |
 | Mentions légales | `/mentions-legales/` |
 | Confidentialité | `/confidentialite/` |
 | Page introuvable (hors index) | `/404.html` |

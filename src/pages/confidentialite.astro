@@ -1,9 +1,10 @@
 ---
 import Legal from '../layouts/Legal.astro';
 import ACompleter from '../components/ACompleter.astro';
+import RefusMesure from '../components/RefusMesure.astro';
 import { entreprise as e } from '../data/site';
 ---
-<Legal titre="Confidentialité" description="Comment Kontaktcom utilise les données envoyées avec le formulaire de devis, et comment exercer vos droits.">
+<Legal titre="Confidentialité" description="Comment Kontaktcom utilise les données du formulaire de devis et mesure les visites, et comment exercer vos droits.">
   <h2>Responsable du traitement</h2>
   <p><ACompleter valeur={e.raisonSociale} quoi="raison sociale ou nom de l’entrepreneur" />, joignable à l’adresse <ACompleter valeur={e.email} quoi="adresse e-mail de contact" />.</p>
   <h2>Données collectées</h2>
@@ -21,5 +22,9 @@ import { entreprise as e } from '../data/site';
   <p>Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation de leur traitement ou leur portabilité. Écrivez à l’adresse indiquée en haut de cette page.</p>
   <p>Vous pouvez également adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
   <h2>Cookies et mesure d’audience</h2>
-  <p>Ce site ne dépose aucun cookie et n’utilise aucun traceur. Nous pouvons consulter des statistiques de visite établies par notre hébergeur à partir des journaux techniques du serveur, qui contiennent notamment les adresses IP.</p>
+  <p>Nous mesurons la fréquentation du site avec Matomo, un logiciel installé sur notre propre hébergement. Ces mesures servent uniquement à savoir quelles pages sont consultées et à améliorer le site. Elles ne sont ni transmises à d’autres entreprises, ni utilisées pour la publicité, ni rapprochées des demandes de devis. Ce traitement repose sur notre intérêt légitime à améliorer le site.</p>
+  <p>Matomo enregistre les pages vues, la date et l’heure, le site qui vous a mené ici, et le type d’appareil et de navigateur. Votre adresse IP est tronquée avant d’être enregistrée. Le contenu du formulaire de devis n’est pas transmis à Matomo. Le détail des visites est supprimé au bout de 25 mois au plus ; seules des statistiques globales sont conservées ensuite.</p>
+  <p>Cette mesure ne dépose aucun cookie. Vous pouvez la refuser ici. Votre refus est alors retenu par un cookie, pendant 13 mois au plus. Si votre navigateur l’efface plus tôt, il suffit de refuser à nouveau.</p>
+  <RefusMesure />
+  <p>Nous pouvons aussi consulter des statistiques de visite établies par notre hébergeur à partir des journaux techniques du serveur, qui contiennent notamment les adresses IP.</p>
 </Legal>

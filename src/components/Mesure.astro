@@ -1,0 +1,30 @@
+---
+// Mesure d'audience avec Matomo, installé sur notre hébergement dans /matomo/ (réglages dans le README).
+// Sans cookie, et sans ce qui suit le « ? » des adresses : le lien vers le devis peut contenir le nom d'une activité.
+// La politique de référent l'écarte aussi des en-têtes envoyés au serveur.
+// Après un refus (page Confidentialité), Matomo n'est même pas chargé.
+---
+<meta name="referrer" content="strict-origin" />
+<script is:inline>
+  // Appelée aussi par RefusMesure.astro quand le visiteur accepte à nouveau.
+  window.mesurer = () => {
+    const refuse = () => /(^|; )refus-mesure=1/.test(document.cookie);
+    if (location.hostname !== 'kontaktcom.fr' || window._paq || refuse()) return;
+    const sansParametres = (adresse) => adresse.split(/[?#]/)[0];
+    window._paq = [
+      ['disableCookies'],
+      ['disableBrowserFeatureDetection'],
+      ['setCustomUrl', sansParametres(location.href)],
+      ['setReferrerUrl', sansParametres(document.referrer)],
+      ['setTrackerUrl', '/matomo/matomo.php'],
+      ['setSiteId', '1'],
+      // Le visiteur a pu refuser pendant le chargement de Matomo.
+      [function () { if (!refuse()) this.trackPageView(); }],
+    ];
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = '/matomo/matomo.js';
+    document.head.append(s);
+  };
+  mesurer();
+</script>

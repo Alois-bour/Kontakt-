@@ -6,6 +6,7 @@ import '../styles/mouvement.css';
 import police from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import policeRue from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import Entete from '../components/Entete.astro';
+import Mesure from '../components/Mesure.astro';
 import Remonter from '../components/Remonter.astro';
 import Pied from '../components/Pied.astro';
 import { entreprise, nom, universDe } from '../data/site';
@@ -87,6 +88,7 @@ const graphe = [
     </script>
     {/* Les pages du site se préparent au survol d'un lien. */}
     <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*.php' } }] }, eagerness: 'moderate' }] })} />
+    <Mesure />
   </head>
   <body id="haut" data-univers={monde}>
     <a class="evitement" href="#contenu">Aller au contenu</a>

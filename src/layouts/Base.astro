@@ -6,7 +6,7 @@ import '../styles/mouvement.css';
 import police from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url';
 import policeRue from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import Entete from '../components/Entete.astro';
-import Ascenseur from '../components/Ascenseur.astro';
+import Remonter from '../components/Remonter.astro';
 import Pied from '../components/Pied.astro';
 import { entreprise, nom, universDe } from '../data/site';
 
@@ -93,7 +93,7 @@ const graphe = [
     <Entete />
     <main id="contenu" tabindex="-1"><slot /></main>
     <Pied />
-    <Ascenseur />
+    <Remonter />
     <script>import '../scripts/mouvement';</script>
   </body>
 </html>

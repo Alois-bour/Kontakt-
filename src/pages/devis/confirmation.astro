@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntetePage from '../../components/EntetePage.astro';
+import Etapes from '../../components/Etapes.astro';
+import Projets from '../../components/Projets.astro';
+import { entreprise as e } from '../../data/site';
+const etapes = [
+  { titre: 'Nous lisons', texte: 'Votre demande est étudiée par la personne qui suivra votre projet.' },
+  { titre: 'Nous échangeons', texte: 'Nous revenons vers vous pour préciser ce qui doit l’être.' },
+  { titre: 'Vous décidez', texte: 'Vous recevez un devis qui détaille ce qui est compris. Rien ne commence sans votre accord.' },
+];
+---
+<Base horsIndex titre="Demande envoyée" description="Votre demande de devis a bien été envoyée à Kontaktcom.">
+  <EntetePage sujet="Demande de devis envoyée" titre="Merci, le contact est établi" texte="Votre demande est partie. Nous vous répondrons à l’adresse e-mail que vous avez indiquée.">
+    <a class="bouton" href="/">Revenir à l’accueil</a>
+  </EntetePage>
+  <Etapes titre="Et maintenant ?" etapes={etapes} />
+  <section class="section"><div class="cadre duo">
+    <h2>Un oubli, une précision ?</h2>
+    <div>
+      <p class="chapo">Écrivez-nous ou appelez-nous, en rappelant votre nom. Pensez aussi à surveiller vos courriers indésirables : notre réponse pourrait s’y glisser.</p>
+      <ul>
+        <li><a class="lien" href={`mailto:${e.email}`}>{e.email}</a></li>
+        <li><a class="lien" href={`tel:+33${e.telephone!.replace(/\D/g, '').slice(1)}`}>{e.telephone}</a></li>
+      </ul>
+    </div>
+  </div></section>
+  <section class="section suite"><div class="cadre">
+    <h2>En attendant, faites un tour</h2>
+    <div class="vues"><Projets /></div>
+  </div></section>
+</Base>
+<style>
+  ul { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.4rem; font-size: 1.2rem; font-weight: 600; }
+  .suite { padding-top: 0; }
+  .vues { margin-top: 2.5rem; }
+</style>

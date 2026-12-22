@@ -127,7 +127,8 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
         const traitee = reponse.headers.get('Content-Type')?.includes('application/json');
         if (!reponse.ok || !traitee) throw new Error(String(reponse.status));
         form.reset();
-        statut.textContent = 'Votre demande a bien été envoyée. Merci.';
+        location.assign('/devis/confirmation/');
+        return;
       } catch {
         statut.textContent = 'L’envoi n’a pas abouti. Votre saisie est conservée : vérifiez votre connexion, puis réessayez.';
       }

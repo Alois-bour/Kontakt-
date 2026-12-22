@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://kontaktcom.fr',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.endsWith('/devis/confirmation/') })],
   // La compression du CSS replie « animation-timeline » dans « animation », ce que les navigateurs refusent :
   // les animations au défilement disparaîtraient. Le serveur compresse déjà les fichiers.
   vite: { build: { cssMinify: false } },

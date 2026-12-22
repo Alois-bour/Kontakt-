@@ -31,7 +31,6 @@ const societe = {
   email: entreprise.email,
   telephone: entreprise.telephone?.replace(/^0/, '+33 '),
   address: { '@type': 'PostalAddress', streetAddress: rue, postalCode: codePostal, addressLocality: ville, addressCountry: 'FR' },
-  founder: { '@type': 'Person', name: 'Aloïs Bour' },
   knowsLanguage: 'fr',
 };
 const monde = universDe(Astro.url.pathname);

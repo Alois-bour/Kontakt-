@@ -17,6 +17,8 @@
     window._paq = [
       ['disableCookies'],
       ['disableBrowserFeatureDetection'],
+      // En POST, la protection de l'hébergeur déposerait un cookie : tout passe en GET.
+      ['disableAlwaysUseSendBeacon'],
       ['setCustomUrl', sansParametres(location.href)],
       ['setReferrerUrl', sansParametres(document.referrer)],
       ['setTrackerUrl', '/matomo/matomo.php'],

@@ -11,14 +11,14 @@ const etapes = [
 ];
 ---
 <Base horsIndex titre="Demande envoyée" description="Votre demande de devis a bien été envoyée à Kontaktcom.">
-  <EntetePage sujet="Demande de devis envoyée" titre="Merci, le contact est établi" texte="Votre demande est partie. Nous vous répondrons à l’adresse e-mail que vous avez indiquée.">
+  <EntetePage sujet="Demande de devis envoyée" titre="Merci, le contact est établi" texte="Votre demande est partie. Un e-mail de confirmation vous est envoyé, puis nous vous répondrons à la même adresse.">
     <a class="bouton" href="/">Revenir à l’accueil</a>
   </EntetePage>
   <Etapes titre="Et maintenant ?" etapes={etapes} />
   <section class="section"><div class="cadre duo">
     <h2>Un oubli, une précision ?</h2>
     <div>
-      <p class="chapo">Écrivez-nous ou appelez-nous, en rappelant votre nom. Pensez aussi à surveiller vos courriers indésirables : notre réponse pourrait s’y glisser.</p>
+      <p class="chapo">Écrivez-nous ou appelez-nous, en rappelant votre nom. Pensez aussi à surveiller vos courriers indésirables : nos messages pourraient s’y glisser.</p>
       <ul>
         <li><a class="lien" href={`mailto:${e.email}`}>{e.email}</a></li>
         <li><a class="lien" href={`tel:+33${e.telephone!.replace(/\D/g, '').slice(1)}`}>{e.telephone}</a></li>

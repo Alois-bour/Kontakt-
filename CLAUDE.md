@@ -7,7 +7,7 @@ Site de Kontaktcom, qui crée des sites internet et des logiciels métier.
 - **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
 - **Langue** : français uniquement (`lang="fr"`), vouvoiement.
 - **Ton** : direct et concret. Partir du problème du client, montrer le bénéfice, amener au devis. « Nous » pour Kontaktcom (« je » uniquement dans la présentation d'Aloïs Bour sur l'accueil), phrases courtes, pas de jargon ni de promesse de résultat.
-- **Style** : sobre et très élégant. Blanc, marine `#111D2E`, gris clair ; titres en Marcellus, textes en Plus Jakarta Sans ; filets fins, angles droits, sans ombre. Signature : un cercle et un carré qui se touchent (logo, accueil plein écran). Animations soignées qui montrent le savoir-faire, coupées avec `prefers-reduced-motion`. Valeurs dans `src/styles/global.css`.
+- **Style** : sobre et très élégant. Blanc, marine `#111D2E`, gris clair ; titres en Marcellus, textes en Plus Jakarta Sans ; filets fins, angles droits, sans ombre. Logo : un cercle et un carré qui se touchent. Accueil plein écran : une demande faite sur un site arrive dans un logiciel (exemple animé). Animations soignées qui montrent le savoir-faire, coupées avec `prefers-reduced-motion`. Valeurs dans `src/styles/global.css`.
 
 ## Règle absolue : ne rien inventer
 

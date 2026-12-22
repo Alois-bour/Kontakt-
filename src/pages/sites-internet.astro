@@ -6,6 +6,9 @@ import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import Projets from '../components/Projets.astro';
 import Maintenance from '../components/Maintenance.astro';
+import { kits } from '../data/site';
+
+const kit = kits.find((k) => k.nom === 'Kit Vitrine')!;
 
 const besoins = [
   ['Vous lancer', 'Vous n’avez pas encore de site ? Dites clairement qui vous êtes, ce que vous proposez et comment vous joindre.'],
@@ -33,7 +36,7 @@ const etapes = [
   { titre: 'Mettre en ligne', texte: 'Nous faisons les dernières vérifications avec vous, puis le site est publié.' },
 ];
 const questions = [
-  { q: 'Combien coûte un site internet ?', r: 'Tout dépend du nombre de pages, des fonctionnalités et des contenus à créer. Décrivez votre projet : le devis indiquera précisément ce qui est compris.' },
+  { q: 'Combien coûte un site internet ?', r: `Le Kit Vitrine commence à ${kit.prix}, avec le logo, les textes et le site internet (TVA non applicable, article 293 B du CGI). Le devis dépend ensuite du nombre de pages et des fonctionnalités : il indique précisément ce qui est compris.` },
   { q: 'Je n’ai ni textes ni logo, est-ce un problème ?', r: 'Non. Nous pouvons rédiger les textes et créer le logo. Indiquez ce dont vous disposez déjà, photos comprises, pour en tenir compte dans le devis.' },
   { q: 'Créez-vous des sites e-commerce ?', r: 'Oui. Nous créons des sites de vente en ligne, du catalogue au paiement. Indiquez le nombre de produits et vos modes de livraison ou de retrait dans votre demande.' },
   { q: 'Mon site peut-il être relié à mon logiciel ?', r: 'Oui, si le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },

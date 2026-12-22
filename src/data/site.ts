@@ -22,10 +22,10 @@ export const options = [
   { id: 'maintenance', nom: 'Maintenance' },
 ];
 export const kits = [
-  { nom: 'Kit Lancement', detail: 'Logo et textes', avec: ['logo', 'textes'], prix: '690 €', suite: '' },
-  { nom: 'Kit Vitrine', detail: 'Logo, textes et site internet', avec: ['logo', 'textes', 'site'], prix: '1 890 €', suite: '' },
-  { nom: 'Kit Boutique en ligne', detail: 'Logo, textes et site de vente en ligne', avec: ['logo', 'textes', 'site', 'vente'], prix: '2 400 €', suite: '' },
-  { nom: 'Kit Vitrine suivie', detail: 'Le Kit Vitrine, avec la maintenance mensuelle', avec: ['logo', 'textes', 'site', 'maintenance'], prix: '1 890 €', suite: '+ maintenance sur devis' },
+  { nom: 'Kit Lancement', detail: 'Logo et textes', avec: ['logo', 'textes'], prix: '828 €', suite: '' },
+  { nom: 'Kit Vitrine', detail: 'Logo, textes et site internet', avec: ['logo', 'textes', 'site'], prix: '2 268 €', suite: '' },
+  { nom: 'Kit Boutique en ligne', detail: 'Logo, textes et site de vente en ligne', avec: ['logo', 'textes', 'site', 'vente'], prix: '2 880 €', suite: '' },
+  { nom: 'Kit Vitrine suivie', detail: 'Le Kit Vitrine, avec la maintenance mensuelle', avec: ['logo', 'textes', 'site', 'maintenance'], prix: '2 268 €', suite: '+ maintenance sur devis' },
 ];
 
 export const navigation = [

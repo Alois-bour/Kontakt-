@@ -1,5 +1,6 @@
 <?php
-// Reçoit le formulaire de devis et l'envoie par e-mail. Rien n'est enregistré sur le serveur.
+// Reçoit le formulaire de devis et l'envoie par e-mail, puis en accuse réception au client.
+// Aucune donnée du formulaire n'est enregistrée sur le serveur.
 // Réglages : fichier « kontaktcom-devis.php » placé à côté du dossier public, hors du dépôt (voir README).
 declare(strict_types=1);
 
@@ -30,6 +31,26 @@ if ($origine !== '') {
     if ($hote !== parse_url('http://' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) {
         repondre(403, 'Envoi refusé.');
     }
+}
+
+// Au plus 10 accusés de réception par heure, tous visiteurs confondus. Le compteur ne contient aucune donnée personnelle.
+function accuseAutorise(): bool
+{
+    $f = @fopen(sys_get_temp_dir() . '/kontaktcom-accuses-' . substr(sha1(__DIR__), 0, 12), 'c+');
+    if (!$f || !flock($f, LOCK_EX)) {
+        return false;
+    }
+    $heure = date('YmdH');
+    [$quand, $nombre] = array_pad(explode(' ', (string) stream_get_contents($f)), 2, '0');
+    $nombre = $quand === $heure ? (int) $nombre : 0;
+    $permis = $nombre < 10;
+    if ($permis) {
+        ftruncate($f, 0);
+        rewind($f);
+        fwrite($f, $heure . ' ' . ($nombre + 1));
+    }
+    fclose($f);
+    return $permis;
 }
 
 function champ(string $nom, int $max, bool $multiligne = false): string
@@ -102,6 +123,29 @@ if (!$envoye) {
     error_log('devis.php : échec de mail()');
     repondre(500, 'L’envoi n’a pas abouti.');
 }
+// Accusé de réception. Son texte est fixe : rien de ce que le visiteur a saisi n'y figure, pour
+// qu'un robot ne puisse pas s'en servir pour diffuser un message. Un échec ne gêne pas la demande.
+if (accuseAutorise()) {
+    $accuse = "Bonjour,\n\n"
+        . "Nous avons bien reçu votre demande de devis. Nous l'étudions et nous vous répondrons par e-mail.\n\n"
+        . "Un oubli, une précision ? Répondez simplement à ce message ou appelez le 06 78 81 39 36.\n\n"
+        . "Kontaktcom\nAgence digitale à Nancy\nhttps://kontaktcom.fr\n\n"
+        . "Vous n'avez rien demandé ? Quelqu'un a sans doute saisi votre adresse par erreur : ignorez ce message.\n";
+    mail(
+        $email,
+        mb_encode_mimeheader('Votre demande de devis est bien reçue', 'UTF-8', 'B'),
+        chunk_split(base64_encode($accuse)),
+        [
+            'From' => 'Kontaktcom <' . $expediteur . '>',
+            'MIME-Version' => '1.0',
+            'Content-Type' => 'text/plain; charset=UTF-8',
+            'Content-Transfer-Encoding' => 'base64',
+            'Auto-Submitted' => 'auto-replied',
+        ],
+        '-f' . $expediteur,
+    ) || error_log("devis.php : échec de l'accusé de réception");
+}
+
 // Sans JavaScript, le navigateur va lui-même à la page de confirmation.
 if (!str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
     header('Location: /devis/confirmation/', true, 303);

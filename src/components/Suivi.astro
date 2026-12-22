@@ -8,7 +8,7 @@ const fiches = [['Refaire trois fenêtres', 'Demande du site', 0], ['Contrat à 
     <h2>Essayez, c’est un vrai petit outil</h2>
     <p class="chapo">Cliquez sur une demande pour la faire avancer. Le vôtre reprendrait vos étapes et vos mots.</p>
     <div class="outil">
-      <div class="barre"><strong>Suivi des demandes</strong><span><b data-n="faire">4</b> à traiter</span><span><b data-n="fini">1</b> terminées</span><button class="bouton" type="button">Simuler une demande du site</button></div>
+      <div class="barre"><strong>Suivi des demandes</strong><span><b data-n="faire">4</b> à traiter</span><span><b data-n="fini">1</b> <span data-accord>terminée</span></span><button class="bouton" type="button">Simuler une demande du site</button></div>
       <div class="cols">{colonnes.map((t, i) => (
         <div class="col"><h3>{t}</h3>{fiches.filter((f) => f[2] === i).map(([titre, source]) => <button class="fiche" type="button" data-etat={i}><b>{titre}</b><span>{source}</span></button>)}</div>
       ))}</div>
@@ -29,6 +29,7 @@ const fiches = [['Refaire trois fenêtres', 'Demande du site', 0], ['Contrat à 
     col.insertBefore(f, col.querySelector('.fiche'));
     const finies = $$('.fiche[data-etat="2"]', outil).length;
     $('[data-n="fini"]', outil).textContent = String(finies);
+    $('[data-accord]', outil).textContent = finies > 1 ? 'terminées' : 'terminée';
     $('[data-n="faire"]', outil).textContent = String($$('.fiche', outil).length - finies);
   };
   outil.addEventListener('click', (e) => {

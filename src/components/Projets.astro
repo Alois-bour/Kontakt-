@@ -1,38 +1,44 @@
 ---
-// Réalisations en aperçu : chaque client apporte sa couleur et son site.
+// Réalisations en aperçu : chaque client apporte sa couleur, et son site s'affiche dans un écran.
 import { realisations } from '../data/site';
 import Capture from './Capture.astro';
+interface Props { /** Met en grand la première réalisation montrée aussi sur téléphone. */ vedette?: boolean }
+const { vedette = false } = Astro.props;
+const liste = vedette ? [...realisations].sort((a, b) => Number(!!b.mobile) - Number(!!a.mobile)) : realisations;
 ---
-<ul class="projets">
-  {realisations.map((r, i) => (
+<ul class:list={{ vedette }}>
+  {liste.map((r, i) => (
     <li style={`--teinte:${r.teinte};--sur:${r.sur}`}>
       <a href={`/realisations/#${r.id}`}><b>{r.nom}</b><span>{r.secteur}</span></a>
-      <div class="vue" data-devoiler={i} style={`view-transition-name:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} page={r.page} sizes="(min-width: 60rem) 60vw, 130vw" /></div>
+      <div class="vue" data-devoiler={i} style={`view-transition-name:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} page={r.page} sizes={vedette ? (i ? '(min-width: 60rem) 38vw, 90vw' : '(min-width: 60rem) 60vw, 90vw') : '(min-width: 60rem) 30vw, 90vw'} /></div>
+      {vedette && i === 0 && r.mobile && <div class="mobile"><Capture fichier={r.mobile} nom={`${r.nom} sur téléphone`} sizes="(min-width: 60rem) 16vw, 25vw" /></div>}
     </li>
   ))}
 </ul>
 
 <style>
-  ul { display: grid; gap: 1px; }
-  li { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; overflow: hidden; background: var(--teinte); color: var(--sur); }
-  a { display: grid; gap: 0.3rem; padding: 1.75rem 1.75rem 0; text-decoration: none; }
-  a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  ul { display: grid; gap: 1.25rem; }
+  li { --marge: clamp(1.1rem, 2vw, 1.75rem); position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; overflow: hidden; border-radius: var(--rayon); background: var(--teinte); color: var(--sur); }
+  a { display: grid; gap: 0.3rem; padding: 1.5rem var(--marge) 0; text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
   a:focus-visible { outline: 0; }
   li:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
-  b { justify-self: start; font-family: var(--titres); font-size: clamp(1.8rem, 2.5vw, 2.25rem); font-weight: var(--graisse); line-height: 1.15; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--souple); }
-  .vue { height: 15rem; margin-left: 1.75rem; overflow: hidden; view-transition-class: capture; transition: transform 0.7s var(--souple); }
-  .vue :global(img) { width: auto; max-width: none; height: 114%; }
+  b { justify-self: start; font-family: var(--titres); font-size: clamp(1.6rem, 2.1vw, 1.95rem); font-weight: var(--graisse); line-height: 1.15; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--souple); }
+  .vue, .mobile { overflow: hidden; border: 0.4rem solid #0e1230; border-bottom: 0; background: #0e1230; }
+  .vue { margin-inline: var(--marge); border-radius: 0.7rem 0.7rem 0 0; view-transition-class: capture; transition: transform 0.7s var(--souple); }
+  .vue :global(img) { width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; object-position: 50% 0; }
+  .mobile { position: absolute; z-index: 1; right: 5%; bottom: 0; width: 19%; border-radius: 1.5rem 1.5rem 0 0; box-shadow: 0 0 2.5rem #0009; transition: transform 0.7s var(--souple); }
+  .mobile :global(img) { width: 100%; height: auto; aspect-ratio: 0.56; object-fit: cover; object-position: 50% 0; }
   li:has(a:focus-visible) b { background-size: 100% 1px; }
   @media (hover: hover) {
     li:hover b { background-size: 100% 1px; }
-    li:hover .vue { transform: translate(-0.9rem, -0.6rem); }
+    li:hover .vue { transform: translateY(0.5rem); }
   }
-  @media (min-width: 60rem) { ul { grid-template-columns: repeat(3, 1fr); } .vue { height: 21rem; margin-bottom: -0.6rem; } }
-  @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      ul { view-timeline: --projets; }
-      .vue :global(img) { animation: glisser linear both; animation-timeline: --projets; }
-    }
+  @media (max-width: 47.99rem) { .mobile { right: 3%; width: 24%; border-width: 0.25rem; border-radius: 0.9rem 0.9rem 0 0; } }
+  @media (min-width: 60rem) {
+    ul { grid-template-columns: repeat(3, 1fr); }
+    .vedette { grid-template-columns: 1fr 1fr; }
+    .vedette li:first-child { grid-column: 1 / -1; }
+    .vedette li:first-child .vue { width: 82%; }
   }
-  @keyframes glisser { to { transform: translateY(-12%); } }
 </style>

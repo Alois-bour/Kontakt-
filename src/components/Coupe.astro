@@ -44,7 +44,8 @@ const { titre, texte, etages } = Astro.props;
   .dit :global(.lien) { margin-top: 1rem; }
   li p { margin-top: 0.35rem; color: var(--texte-nuit); font-size: var(--t-ui); }
   @media (hover: hover) { li:has(a):hover { background: rgb(159 208 255 / 0.08); } }
-  @media (min-width: 48rem) { li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; } li svg { height: 100%; border-right: 1px solid var(--ligne); } li > div { padding-inline: 1.9rem; } }
+  /* Étages de même hauteur : la colonne reste d'aplomb. */
+  @media (min-width: 48rem) { ul { display: grid; grid-auto-rows: 1fr; } li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; } li svg { height: 100%; border-right: 1px solid var(--ligne); } li > div { padding-inline: 1.9rem; } }
   @media (min-width: 62rem) { .cadre { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 5rem; } .dit { padding-top: 5.5rem; } }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) { .lumiere, .plein { animation: allumer linear both; animation-timeline: view(); animation-range: cover 18% cover 38%; } }

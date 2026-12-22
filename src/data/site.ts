@@ -71,6 +71,8 @@ export interface Realisation {
   sur: string;
   /** Fichier dans src/assets/realisations. Sans image, le nom du client sert d'affiche. */
   capture: string | null;
+  /** Page montrée sur l'image, si ce n'est pas l'accueil. */
+  page?: string;
   url: string | null;
   /** Résumé affiché dans la liste de l'accueil. */
   secteur: string;
@@ -98,7 +100,8 @@ export const realisations: Realisation[] = [
     nom: 'Le Bouillon Rousselet',
     teinte: '#0f0d09',
     sur: '#ffffff',
-    capture: null,
+    capture: 'le-bouillon-rousselet.jpg',
+    page: 'Page « À propos »',
     secteur: 'Restaurant à Nancy',
     url: 'https://www.bouillon-rousselet.fr/',
     activite: 'Restaurant de cuisine française traditionnelle à Nancy.',

@@ -18,7 +18,7 @@ import { realisations } from '../data/site';
             <p><ACompleter valeur={r.prestation} quoi="travail réalisé" /></p>
             {r.url && <a class="lien" href={r.url}>Visiter {new URL(r.url).hostname.replace('www.', '')}</a>}
           </div>
-          <div class="vue" data-devoiler="0" style={`--nom:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} prioritaire={i === 0} sizes="(min-width: 60rem) 75vw, 110vw" /></div>
+          <div class="vue" data-devoiler="0" style={`--nom:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} page={r.page} prioritaire={i === 0} sizes="(min-width: 60rem) 75vw, 110vw" /></div>
         </div>
       </article>
     ))}

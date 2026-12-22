@@ -7,7 +7,7 @@ import Capture from './Capture.astro';
   {realisations.map((r, i) => (
     <li style={`--teinte:${r.teinte};--sur:${r.sur}`}>
       <a href={`/realisations/#${r.id}`}><b>{r.nom}</b><span>{r.secteur}</span></a>
-      <div class="vue" data-devoiler={i} style={`view-transition-name:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} sizes="(min-width: 60rem) 60vw, 130vw" /></div>
+      <div class="vue" data-devoiler={i} style={`view-transition-name:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} page={r.page} sizes="(min-width: 60rem) 60vw, 130vw" /></div>
     </li>
   ))}
 </ul>

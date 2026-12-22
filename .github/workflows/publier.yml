@@ -1,0 +1,54 @@
+# Contrôle chaque pull request. Sur main, dépose aussi le site construit dans la branche « production »,
+# que l'hébergement vient lire (voir scripts/deployer.sh). Aucun accès au serveur n'est confié à GitHub.
+name: Contrôler et publier
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm run verifier:publication
+      - run: php -l public/devis.php
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true
+          retention-days: 5
+
+  publier:
+    needs: controler
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: production
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - run: bash scripts/deposer-production.sh

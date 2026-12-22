@@ -1,0 +1,79 @@
+export const nom = 'Kontaktcom';
+
+export const navigation = [
+  { href: '/sites-internet/', label: 'Sites internet' },
+  { href: '/logiciels-metier/', label: 'Logiciels métier' },
+  { href: '/realisations/', label: 'Dernières réalisations' },
+];
+
+/** Pages de service, reliées depuis les offres et le pied de page. */
+export const services = [
+  { href: '/refonte-site-wordpress/', label: 'Refonte WordPress' },
+  { href: '/automatisation-devis-en-ligne/', label: 'Automatisation et devis en ligne' },
+  { href: '/maintenance-site-internet/', label: 'Maintenance' },
+];
+
+/**
+ * Informations légales. `null` = non fournie : la page affiche « [À COMPLÉTER : …] ».
+ * Ne renseigner que des données confirmées.
+ */
+export const entreprise: Record<
+  | 'raisonSociale'
+  | 'statut'
+  | 'adresse'
+  | 'immatriculation'
+  | 'directeurPublication'
+  | 'email'
+  | 'telephone'
+  | 'hebergeur'
+  | 'dureeConservation',
+  string | null
+> = {
+  raisonSociale: 'Aloïs Bour, entrepreneur individuel (EI)',
+  statut: 'Entreprise individuelle',
+  adresse: '30 rue Lazare Carnot, 54000 Nancy',
+  // SIREN vérifié dans l'annuaire officiel des entreprises. Le SIRET change avec l'adresse : ne pas l'afficher sans vérification.
+  immatriculation: 'SIREN 523 980 985, Registre national des entreprises',
+  directeurPublication: 'Aloïs Bour',
+  email: 'contact@kontaktcom.fr',
+  telephone: '06 78 81 39 36',
+  hebergeur: 'o2switch, 222 boulevard Gustave Flaubert, 63000 Clermont-Ferrand, 04 44 44 60 40',
+  dureeConservation: 'Les demandes de devis sont conservées trois ans après le dernier contact.',
+};
+
+export interface Realisation {
+  nom: string;
+  url: string | null;
+  /** Résumé affiché dans la liste de l'accueil. */
+  secteur: string;
+  activite: string | null;
+  prestation: string | null;
+}
+
+/** Seules réalisations autorisées. `null` = information à confirmer par Kontaktcom. */
+export const realisations: Realisation[] = [
+  {
+    // Activité et contenu : www.optimisepatrimoine.fr. Prestation confirmée par Kontaktcom.
+    nom: 'Optimise Patrimoine',
+    secteur: 'Conseil en gestion de patrimoine',
+    url: 'https://www.optimisepatrimoine.fr/',
+    activite: 'Cabinet de conseil en gestion de patrimoine, dans le secteur de Metz.',
+    prestation: 'Création du site internet, du logo et des textes. Le site présente le cabinet, ses solutions et ses actualités, avec un formulaire de contact.',
+  },
+  {
+    // Activité et contenu : www.bouillon-rousselet.fr. Prestation confirmée par Kontaktcom.
+    nom: 'Le Bouillon Rousselet',
+    secteur: 'Restaurant à Nancy',
+    url: 'https://www.bouillon-rousselet.fr/',
+    activite: 'Restaurant de cuisine française traditionnelle à Nancy.',
+    prestation: 'Création du site internet, du logo et des textes. Le site présente le restaurant et sa carte, avec un accès à la réservation.',
+  },
+  {
+    // Source : www.ouvran.fr (accueil et mentions légales, « Création, développement : KONTAKTCOM »). Logo et textes confirmés par Kontaktcom.
+    nom: 'Ouvran',
+    secteur: 'Portes, fenêtres et menuiserie',
+    url: 'https://www.ouvran.fr/',
+    activite: 'Portes, fenêtres et menuiserie pour l’habitat et l’industrie, en Lorraine.',
+    prestation: 'Création du site internet, du logo et des textes. Le site comprend un espace pour les particuliers et un espace pour les professionnels.',
+  },
+];

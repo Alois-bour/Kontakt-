@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+import ACompleter from '../components/ACompleter.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+import { realisations } from '../data/site';
+---
+<Base titre="Dernières réalisations de sites internet en Lorraine" description="Sites internet, logos et textes créés par Kontaktcom pour un restaurant à Nancy, un cabinet de gestion de patrimoine et un spécialiste des portes et fenêtres.">
+  <EntetePage titre="Dernières réalisations" texte="Une sélection de projets menés par Kontaktcom. À chaque métier, un site qui lui ressemble." />
+  <div class="cadre projets">
+    {realisations.map((r) => (
+      <article>
+        <h2>{r.nom}</h2>
+        <div>
+          <dl>
+            <div><dt>Activité</dt><dd><ACompleter valeur={r.activite} quoi="activité du client" /></dd></div>
+            <div><dt>Notre intervention</dt><dd><ACompleter valeur={r.prestation} quoi="travail réalisé" /></dd></div>
+          </dl>
+          {r.url && <a class="lien" href={r.url}>Visiter {new URL(r.url).hostname.replace('www.', '')}</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+  <AppelDevis titre="Et si le prochain projet était le vôtre ?" />
+</Base>
+<style>
+  .projets { padding-bottom: var(--bloc); }
+  article { display: grid; gap: 1.5rem 4rem; padding-block: clamp(2rem, 5vw, 3.5rem); border-top: 1px solid var(--encre); }
+  h2 { font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.5rem); }
+  dl { display: grid; gap: 1.25rem; }
+  dt { font-weight: 620; }
+  dd { color: var(--texte-2); }
+  a { margin-top: 1rem; }
+  @media (min-width: 60rem) { article { grid-template-columns: 1.3fr 1fr; } }
+</style>

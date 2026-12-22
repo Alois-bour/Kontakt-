@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import { navigation, nom } from '../data/site';
+const chemin = Astro.url.pathname;
+const courant = (href: string) => (chemin === href ? 'page' : undefined);
+---
+<header>
+  <div class="cadre barre">
+    <a class="marque" href="/" aria-current={courant('/')}><Logo />{nom}</a>
+    <nav class="large" aria-label="Navigation principale">
+      <ul>{navigation.map((l) => <li><a href={l.href} aria-current={courant(l.href)}>{l.label}</a></li>)}</ul>
+    </nav>
+    <a class="lien" href="/devis/" aria-current={courant('/devis/')}>Demander un devis</a>
+    <button class="ouvrir" type="button" popovertarget="menu">Menu</button>
+  </div>
+  <nav id="menu" popover aria-label="Menu mobile">
+    <ul>
+      <li><a href="/" aria-current={courant('/')}>Accueil</a></li>
+      {navigation.map((l) => <li><a href={l.href} aria-current={courant(l.href)}>{l.label}</a></li>)}
+      <li><a href="/devis/" aria-current={courant('/devis/')}>Demander un devis</a></li>
+    </ul>
+    <button type="button" popovertarget="menu" popovertargetaction="hide">Fermer le menu</button>
+  </nav>
+</header>
+<style>
+  header { background: var(--fond); border-bottom: 1px solid var(--filet); }
+  .barre { display: flex; align-items: center; gap: 1.25rem; min-height: var(--entete); }
+  .marque { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; margin-right: auto; font-family: var(--titres); font-size: 1.6rem; letter-spacing: -0.012em; line-height: 1; text-decoration: none; }
+  .barre .lien { font-size: 1rem; white-space: nowrap; }
+  .large { display: none; }
+  .large ul { display: flex; gap: 2.25rem; }
+  .large a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1rem; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 0 1px no-repeat; transition: background-size 0.4s var(--souple); }
+  .large a:hover, .large a[aria-current] { background-size: 100% 1px; }
+  .ouvrir, #menu button { min-height: 2.75rem; padding: 0.4rem 0.9rem; font: inherit; font-weight: 500; background: none; color: inherit; border: 1px solid currentColor; cursor: pointer; }
+  #menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; overflow: auto; margin: 0; border: 0; padding: 2rem var(--gouttiere); background: var(--nuit); color: #fff; }
+  #menu a { display: block; padding-block: 0.9rem; font-family: var(--titres); font-size: 1.85rem; line-height: 1.2; text-decoration: none; border-bottom: 1px solid var(--nuit-2); }
+  #menu a[aria-current] { color: var(--focus-nuit); }
+  #menu button { margin-top: 2rem; }
+  #menu :focus-visible { outline-color: var(--focus-nuit); }
+  @media (max-width: 30rem) {
+    .barre { gap: 0.8rem; }
+    .marque { font-size: 1.3rem; gap: 0.5rem; }
+    .marque :global(svg) { width: 1.9rem; }
+    .barre .lien, .ouvrir { font-size: 0.9rem; }
+    .ouvrir { padding-inline: 0.65rem; }
+  }
+  @media (max-width: 24.9rem) { .marque :global(svg) { display: none; } }
+  @media (max-width: 21.5rem) { .barre .lien { font-size: 0.8125rem; } .ouvrir { padding-inline: 0.45rem; } .barre { gap: 0.55rem; } .marque { font-size: 1.1rem; } }
+  @media (min-width: 62rem) {
+    .large { display: block; margin-right: 1rem; }
+    .ouvrir, #menu { display: none; }
+  }
+</style>

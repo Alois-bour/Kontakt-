@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+import Etapes from '../components/Etapes.astro';
+import Questions from '../components/Questions.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+
+const taches = [
+  ['Envoyer des e-mails', 'Un message qui revient souvent peut partir seul, au bon moment.'],
+  ['Publier un contenu', 'Une information saisie une fois peut être publiée là où vous en avez besoin.'],
+  ['Récupérer des fichiers', 'Documents et données arrivent au bon endroit, sans téléchargement ni copie à la main.'],
+  ['Transmettre une demande', 'Un formulaire rempli sur le site peut arriver directement dans votre outil de suivi, si celui-ci le permet.'],
+];
+const devis = [
+  ['Demande de devis à plusieurs produits', 'Vos clients choisissent ce qui les intéresse, comme dans un panier. Vous recevez une demande complète, en une fois.'],
+  ['Configurateur', 'Dimensions, couleurs, options : le client compose son produit étape par étape, puis vous le soumet.'],
+];
+const etapes = [
+  { titre: 'Repérer', texte: 'Vous nous montrez la tâche qui revient sans cesse, ou la demande toujours incomplète.' },
+  { titre: 'Simplifier', texte: 'Nous gardons les étapes utiles et choisissons ensemble ce qui doit rester entre vos mains.' },
+  { titre: 'Construire', texte: 'Vous essayez l’outil pendant sa création, et nous l’ajustons selon vos retours.' },
+  { titre: 'Mettre en service', texte: 'Nous accompagnons la prise en main, sur votre site ou dans votre outil.' },
+];
+const questions = [
+  { q: 'Quelles tâches peut-on automatiser ?', r: 'Celles qui se répètent en suivant toujours les mêmes règles. Si une décision dépend de votre jugement, elle doit rester entre vos mains.' },
+  { q: 'Faut-il changer de logiciel ?', r: 'Pas forcément. Tout dépend de la façon dont vos outils actuels peuvent échanger des informations. Citez-les dans votre demande.' },
+  { q: 'Peut-on ajouter un devis en ligne à un site existant ?', r: 'Souvent oui, selon la façon dont le site est construit. Indiquez son adresse dans votre demande.' },
+  { q: 'Le devis en ligne affiche-t-il un prix ?', r: 'C’est vous qui décidez. Le visiteur peut simplement vous envoyer sa sélection, et vous lui répondez avec votre prix.' },
+];
+---
+<Base service="Automatisation de tâches et devis en ligne" parent={{ titre: 'Logiciels métier', href: '/logiciels-metier/' }} titre="Automatisation et devis en ligne à Nancy" description="Automatisez les tâches répétitives et recevez des demandes de devis complètes depuis votre site. Kontaktcom crée des outils sur mesure à Nancy.">
+  <div class="nuit">
+    <EntetePage sujet="Automatisation de tâches et devis en ligne à Nancy" titre="Ce qui se répète peut se faire tout seul" texte="Des demandes incomplètes, des e-mails à renvoyer, des fichiers à récupérer : confiez ces tâches à un outil, et gardez votre temps pour vos clients.">
+      <a class="bouton" href="/devis/?projet=logiciel">Demander un devis</a>
+    </EntetePage>
+  </div>
+  <section class="section"><div class="cadre duo">
+    <div>
+      <h2>Moins de tâches répétitives</h2>
+      <p class="chapo">Une tâche courte, répétée chaque jour, finit par prendre beaucoup de place.</p>
+      <a class="lien" href="/logiciels-metier/">Voir les logiciels métier</a>
+    </div>
+    <ul class="lignes">{taches.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <section class="section bande"><div class="cadre duo">
+    <div>
+      <h2>Des demandes de devis complètes</h2>
+      <p class="chapo">Votre client précise son besoin en ligne. Vous évitez les allers-retours avant de chiffrer.</p>
+      <a class="lien" href="/sites-internet/">Voir les sites internet</a>
+    </div>
+    <ul class="lignes">{devis.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <section class="section"><div class="cadre">
+    <h2>Votre site et vos outils, enfin reliés</h2>
+    <p class="chapo">Un visiteur compose sa demande sur votre site. Elle arrive dans votre outil de suivi. Vous la traitez, sans rien recopier.</p>
+  </div></section>
+  <Etapes titre="Commencer par une seule tâche" etapes={etapes} />
+  <Questions questions={questions} />
+  <AppelDevis titre="Quelle tâche aimeriez-vous ne plus faire ?" texte="Décrivez-la avec vos mots : qui la fait, quand, et avec quels outils. C’est tout ce qu’il faut pour commencer." href="/devis/?projet=logiciel" />
+</Base>
+<style>
+  .bande { background: var(--surface); }
+</style>

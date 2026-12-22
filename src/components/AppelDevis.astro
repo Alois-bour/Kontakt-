@@ -1,0 +1,59 @@
+---
+interface Props { titre?: string; texte?: string; href?: string; plein?: boolean }
+const {
+  titre = 'Parlons de votre projet',
+  texte = 'Dites-nous ce qui vous freine aujourd’hui et ce que vous aimeriez à la place. Quelques lignes suffisent pour commencer.',
+  href = '/devis/',
+  // Version plein écran : le carré marine grandit au défilement.
+  plein = false,
+} = Astro.props;
+---
+<div class:list={[{ plein }]}>
+  <section class="nuit section">
+    <div class="cadre">
+      <div>
+        <h2>{titre}</h2>
+        <p class="chapo">{texte}</p>
+      </div>
+      <a class="bouton" href={href}>Demander un devis</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  const plein = document.querySelector<HTMLElement>('.plein');
+  const carre = plein?.querySelector('section');
+  if (plein && carre && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let prevu = false;
+    const suivre = () => {
+      prevu = false;
+      const h = carre.offsetHeight;
+      const l = carre.offsetWidth;
+      const k = Math.min(1, Math.max(0, (h * 0.55 - plein.getBoundingClientRect().top) / (h * 1.1)));
+      const reste = 1 - k * k * (3 - 2 * k);
+      const cote = Math.min(l, h) * 0.17;
+      carre.style.setProperty('--x', `${(l / 2 - cote) * reste}px`);
+      carre.style.setProperty('--y', `${(h / 2 - cote) * reste}px`);
+      carre.style.setProperty('--v', String(Math.max(0, 1 - reste * 1.6)));
+    };
+    const demander = () => {
+      if (!prevu) { prevu = true; requestAnimationFrame(suivre); }
+    };
+    addEventListener('scroll', demander, { passive: true });
+    addEventListener('resize', demander);
+    demander();
+  }
+</script>
+
+<style>
+  .cadre { display: grid; gap: 2.25rem; justify-items: start; }
+  @media (min-width: 60rem) { .cadre { grid-template-columns: 1fr auto; align-items: end; } }
+  .plein section { display: grid; place-items: center; min-height: 100svh; text-align: center; clip-path: inset(var(--y, 0) var(--x, 0)); }
+  .plein .cadre { grid-template-columns: 1fr; justify-items: center; opacity: var(--v, 1); }
+  .plein h2 { font-size: clamp(2.75rem, 7.2vw, 7rem); line-height: 1.03; }
+  .plein .chapo { margin: 1.5rem auto 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .plein { height: 190vh; }
+    .plein section { position: sticky; top: 0; }
+  }
+</style>

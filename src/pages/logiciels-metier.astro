@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+import Comparateur from '../components/Comparateur.astro';
+import Etapes from '../components/Etapes.astro';
+import Questions from '../components/Questions.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+import Maintenance from '../components/Maintenance.astro';
+
+const situations = [
+  ['Les tableurs se multiplient', 'Et personne ne sait lequel est à jour. Réunissez tout dans un seul outil, avec des accès pour chacun.'],
+  ['Tout est saisi deux fois', 'Une information devrait être entrée une fois, puis réutilisée partout où vous en avez besoin.'],
+  ['Les mêmes tâches reviennent sans cesse', 'E-mails, publications, récupération de fichiers : ce qui se répète peut souvent se faire tout seul.'],
+  ['Il faut demander pour savoir', 'Où en est ce dossier ? La réponse s’affiche à l’écran, sans appel ni message.'],
+  ['Le logiciel impose ses règles', 'Écrans inutiles, mots qui ne sont pas les vôtres : le sur-mesure reprend vos étapes et votre vocabulaire.'],
+];
+const outils = ['Suivi de clients et de demandes', 'Planning et interventions', 'Gestion de stock', 'Gestion des adhérents', 'Portail pour vos clients ou usagers', 'Tableaux de bord', 'Automatisation de tâches', 'Devis et configurateurs'];
+const etapes = [
+  { titre: 'Observer', texte: 'Vous nous montrez comment vous travaillez et ce qui vous fait perdre du temps.' },
+  { titre: 'Définir', texte: 'Nous choisissons ensemble l’indispensable, et ce qui peut attendre.' },
+  { titre: 'Construire', texte: 'Vous essayez l’outil pendant sa création, et nous l’ajustons selon vos retours.' },
+  { titre: 'Mettre en service', texte: 'Nous reprenons les données utiles et accompagnons la prise en main.' },
+];
+const questions = [
+  { q: 'Pourquoi ne pas prendre un logiciel existant ?', r: 'S’il répond bien à votre besoin, prenez-le. Le sur-mesure devient intéressant quand vous passez votre temps à contourner l’outil, ou à en utiliser plusieurs pour une seule tâche.' },
+  { q: 'Combien coûte un logiciel sur mesure ?', r: 'Le prix dépend des fonctions, des types d’utilisateurs et des liens avec vos autres outils. Décrivez votre besoin : le devis sera établi sur cette base.' },
+  { q: 'Peut-on commencer petit ?', r: 'Oui, et c’est souvent une bonne idée. On règle d’abord la tâche la plus pénible, puis on enrichit l’outil une fois qu’il est utilisé.' },
+  { q: 'Que se passe-t-il une fois le logiciel en service ?', r: 'Nous pouvons en assurer la maintenance chaque mois : mises à jour, sauvegardes, sécurité et petites modifications. Les nouvelles fonctions importantes font l’objet d’un devis.' },
+  { q: 'Que deviennent nos données actuelles ?', r: 'Elles peuvent souvent être reprises, selon leur format et leur qualité. Précisez où elles se trouvent aujourd’hui : tableur, logiciel ou papier.' },
+];
+---
+<Base service="Développement de logiciel métier sur mesure" titre="Logiciel métier sur mesure à Nancy" description="Trop de tableurs et de doubles saisies ? Kontaktcom, à Nancy, développe des logiciels métier sur mesure, adaptés à votre façon de travailler. Demandez un devis.">
+  <div class="nuit">
+    <EntetePage sujet="Développement de logiciel métier sur mesure à Nancy" titre="Et si votre logiciel s’adaptait enfin à vous ?" texte="Fichiers éparpillés, informations recopiées, dossiers introuvables : Kontaktcom développe un outil qui suit votre façon de travailler.">
+      <a class="bouton" href="/devis/?projet=logiciel">Demander un devis</a>
+    </EntetePage>
+  </div>
+  <section class="section"><div class="cadre duo">
+    <h2>Cela vous rappelle quelque chose ?</h2>
+    <ul class="lignes">{situations.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <Comparateur titre="Du tableur au bon outil" texte="Faites glisser la barre pour mettre de l’ordre." />
+  <section class="section"><div class="cadre duo">
+    <div>
+      <h2>Des outils pour tous les jours</h2>
+      <p class="chapo">Votre besoin n’est pas dans la liste ? C’est justement l’intérêt du sur-mesure.</p>
+      <ul class="liens">
+        <li><a class="lien" href="/automatisation-devis-en-ligne/">Automatisation et devis en ligne</a></li>
+        <li><a class="lien" href="/sites-internet/">Créer aussi votre site internet</a></li>
+      </ul>
+    </div>
+    <ul class="outils">{outils.map((o) => <li>{o}</li>)}</ul>
+  </div></section>
+  <Etapes titre="Un outil construit avec vous" etapes={etapes} />
+  <Maintenance titre="La maintenance de votre logiciel, mois après mois" texte="Vous comptez sur votre logiciel tous les jours. La maintenance mensuelle le garde à jour, sauvegardé et protégé." />
+  <div class="blanc"><Questions questions={questions} /></div>
+  <AppelDevis titre="Une tâche que vous ne supportez plus ?" texte="Racontez-nous comment elle se passe aujourd’hui. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
+</Base>
+<style>
+  .liens { display: grid; justify-items: start; margin-top: 1rem; }
+  .blanc { background: var(--surface); }
+  .outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2.5rem; align-content: start; }
+  .outils li { padding-block: 1.1rem; border-bottom: 1px solid var(--filet); font-family: var(--titres); font-size: 1.45rem; line-height: 1.3; }
+</style>

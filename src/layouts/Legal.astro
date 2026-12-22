@@ -1,0 +1,19 @@
+---
+import Base from './Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+interface Props { titre: string; description: string }
+const { titre, description } = Astro.props;
+---
+<Base titre={titre} description={description}>
+  <EntetePage titre={titre} />
+  <div class="cadre"><div class="texte"><slot /></div></div>
+</Base>
+<style>
+  .texte { max-width: 44rem; padding-bottom: var(--bloc); }
+  .texte :global(h2) { margin: 2.75rem 0 0.9rem; font-size: 1.75rem; }
+  .texte :global(h2:first-child) { margin-top: 0; }
+  .texte :global(p + p) { margin-top: 0.9rem; }
+  .texte :global(ul) { list-style: disc; padding-left: 1.25rem; }
+  .texte :global(dt) { font-weight: 620; }
+  .texte :global(dd) { margin-bottom: 0.9rem; }
+</style>

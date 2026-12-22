@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Comparateur from '../components/Comparateur.astro';
+import Projets from '../components/Projets.astro';
+import Presentation from '../components/Presentation.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+import Maintenance from '../components/Maintenance.astro';
+
+const clients = [
+  ['Artisans', 'Montrez votre savoir-faire et recevez des demandes précises.'],
+  ['Commerçants', 'Donnez envie de pousser la porte : produits, horaires, nouveautés.'],
+  ['PME', 'Gagnez en visibilité et libérez vos équipes des tâches répétitives.'],
+  ['Grandes entreprises', 'Équipez un service d’un outil qui respecte ses propres règles.'],
+  ['Associations', 'Faites connaître vos actions et suivez vos adhésions sans tableur.'],
+  ['Collectivités', 'Informez les habitants et simplifiez leurs démarches.'],
+];
+---
+<Base titre="Création de sites internet et logiciels métier à Nancy" description="Kontaktcom crée votre site internet ou votre logiciel métier à Nancy : artisans, commerçants, PME, associations, collectivités. Demandez un devis.">
+  <Hero />
+
+  <section class="cadre offres" aria-labelledby="offres">
+    <h2 id="offres" class="invisible">Nos deux métiers</h2>
+    <article>
+      <h3>Sites internet</h3>
+      <p>Vos futurs clients vous cherchent en ligne. Donnez-leur une bonne raison de vous choisir, et un moyen simple de vous contacter.</p>
+      <a class="lien" href="/sites-internet/">Créer ou refaire mon site</a>
+    </article>
+    <article>
+      <h3>Logiciels métier</h3>
+      <p>Vous recopiez les mêmes informations d’un fichier à l’autre ? Passez à un outil conçu pour votre façon de travailler.</p>
+      <a class="lien" href="/logiciels-metier/">Simplifier mon organisation</a>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="cadre duo">
+      <div>
+        <h2>Votre métier d’abord</h2>
+        <p class="chapo">Un menuisier et une mairie n’ont ni le même public, ni les mêmes priorités. Votre projet part donc de votre quotidien.</p>
+      </div>
+      <ul class="lignes">{clients.map(([qui, quoi]) => <li><h3>{qui}</h3><p>{quoi}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <Comparateur titre="Du tableur au bon outil" texte="Faites glisser la barre pour mettre de l’ordre." />
+
+  <section class="section">
+    <div class="cadre">
+      <div class="tete">
+        <div>
+          <h2>Dernières réalisations</h2>
+          <p class="chapo">Un cabinet de gestion de patrimoine, un restaurant, un spécialiste des portes et fenêtres : trois métiers, trois sites.</p>
+        </div>
+        <a class="lien" href="/realisations/">Découvrir ces projets</a>
+      </div>
+      <Projets />
+    </div>
+  </section>
+
+  <Maintenance suite titre="Et nous restons là après" texte="Un site ou un logiciel a besoin d’entretien. Avec la maintenance mensuelle, vous vous occupez de votre activité, nous nous occupons du reste." />
+
+  <section class="section qui">
+    <div class="cadre duo">
+      <h2 class="petit">Qui est derrière Kontaktcom ?</h2>
+      <div>
+        <Presentation texte="Je suis Aloïs Bour, indépendant depuis 2010. Votre site et vos outils de travail sont créés à Nancy, par une seule personne : besoin, design, développement, textes et référencement." />
+        <a class="lien" href="/devis/">Me présenter votre projet</a>
+      </div>
+    </div>
+  </section>
+
+  <AppelDevis plein />
+</Base>
+<style>
+  .offres { display: grid; }
+  .offres article { display: flex; flex-direction: column; align-items: flex-start; padding-block: clamp(2.75rem, 5vw, 4.5rem); }
+  .offres article + article { border-top: 1px solid var(--filet); }
+  .offres h3 { font-size: clamp(2.1rem, 1.5rem + 1.8vw, 2.9rem); line-height: 1.1; }
+  .offres p { margin: 1.1rem 0 1.25rem; color: var(--texte-2); max-width: 28rem; }
+  .offres a { margin-top: auto; }
+  .offres + .section { border-top: 1px solid var(--filet); }
+  .tete { display: grid; gap: 1.25rem; justify-items: start; margin-bottom: clamp(2rem, 3.5vw, 3.25rem); }
+  .petit { font-size: 1.9rem; line-height: 1.25; }
+  .qui { padding-top: 0; }
+  .qui a { margin-top: 1.5rem; }
+  @media (min-width: 48rem) {
+    .offres { grid-template-columns: 1fr 1fr; }
+    .offres article + article { border-top: 0; border-left: 1px solid var(--filet); padding-left: clamp(2rem, 4.4vw, 4rem); }
+  }
+  @media (min-width: 60rem) { .tete { grid-template-columns: 1fr auto; align-items: end; } }
+</style>

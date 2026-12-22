@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/plus-jakarta-sans/index.css';
+import '@fontsource/marcellus/latin-400.css';
+import '../styles/global.css';
+import police from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import policeTitres from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
+import Entete from '../components/Entete.astro';
+import Pied from '../components/Pied.astro';
+import { entreprise, nom } from '../data/site';
+
+interface Props { titre: string; description: string; /** Prestation décrite par la page. */ service?: string; /** Page d'offre dont dépend cette page. */ parent?: { titre: string; href: string }; /** Page à tenir hors des moteurs de recherche. */ horsIndex?: boolean }
+const { titre, description, service, parent, horsIndex = false } = Astro.props;
+const titreComplet = `${titre} | ${nom}`;
+const canonique = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL('/og.png', Astro.site).href;
+const accueil = new URL('/', Astro.site).href;
+const [rue, localite = ''] = (entreprise.adresse ?? '').split(', ');
+const [codePostal, ville] = localite.split(' ');
+// Uniquement des faits confirmés : ni avis, ni note, ni horaires, ni prix.
+const societe = {
+  '@type': 'ProfessionalService',
+  '@id': `${accueil}#kontaktcom`,
+  name: nom,
+  url: accueil,
+  description: 'Création de sites internet et de logiciels métier à Nancy',
+  logo: new URL('/logo.png', Astro.site).href,
+  image,
+  email: entreprise.email,
+  telephone: entreprise.telephone?.replace(/^0/, '+33 '),
+  address: { '@type': 'PostalAddress', streetAddress: rue, postalCode: codePostal, addressLocality: ville, addressCountry: 'FR' },
+  founder: { '@type': 'Person', name: 'Aloïs Bour' },
+  knowsLanguage: 'fr',
+};
+const estAccueil = Astro.url.pathname === '/';
+const graphe = [
+  ...(estAccueil ? [societe, { '@type': 'WebSite', '@id': `${accueil}#site`, name: nom, url: accueil, inLanguage: 'fr', publisher: { '@id': societe['@id'] } }] : []),
+  ...(service ? [{ '@type': 'Service', name: service, serviceType: service, description, url: canonique, areaServed: { '@type': 'City', name: ville }, provider: { ...societe } }] : []),
+  ...(estAccueil || horsIndex ? [] : [{
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Accueil', item: accueil },
+      ...(parent ? [{ name: parent.titre, item: new URL(parent.href, Astro.site).href }] : []),
+      { name: titre, item: canonique },
+    ].map((e, i) => ({ '@type': 'ListItem', position: i + 1, ...e })),
+  }]),
+];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeTitres} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={nom} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    {horsIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonique} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kontaktcom, création de sites internet et de logiciels métier" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {graphe.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe })} />}
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <Entete />
+    <main id="contenu" tabindex="-1"><slot /></main>
+    <Pied />
+  </body>
+</html>
+<style>
+  main:focus { outline: none; }
+</style>

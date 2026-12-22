@@ -1,0 +1,88 @@
+---
+// Avant / après : des tableurs en désordre, puis un outil clair. Contenu d'exemple.
+interface Props { titre: string; texte: string }
+const { titre, texte } = Astro.props;
+const journee = [['Devis à envoyer', '10\u00a0h'], ['Client à rappeler', '11\u00a0h'], ['Chantier planifié', 'Confirmé'], ['Facture à éditer', 'Ce soir']];
+const planning = [['Lundi', '?', '10\u00a0h'], ['Mardi', 'à voir', ''], ['Jeudi', '?', 'à voir'], ['', '', '#REF!']];
+const copie = [['Client', 'Tél.', 'Suivi'], ['?', '', 'relancer'], ['', 'à voir', ''], ['doublon', '', '?']];
+---
+<section class="section bande">
+  <div class="cadre">
+    <h2>{titre}</h2>
+    <p class="chapo">{texte}</p>
+    <div class="comparateur">
+      <div class="face" aria-hidden="true">
+        <div class="tableur un"><b>planning_final_v3 (2).xls</b><div>{planning.flat().map((c) => <span>{c}</span>)}</div></div>
+        <div class="tableur deux"><b>copie de planning NE PAS TOUCHER.xls</b><div>{copie.flat().map((c) => <span>{c}</span>)}</div></div>
+        <p class="note trois">Qui a la bonne version&nbsp;?</p>
+        <p class="note quatre">Refaire le devis, encore</p>
+        <span class="repere">Avant</span>
+      </div>
+      <div class="face apres" aria-hidden="true">
+        <p class="jour">Aujourd’hui</p>
+        <ul>{journee.map(([t, d]) => <li>{t}<span>{d}</span></li>)}</ul>
+        <span class="repere">Après</span>
+      </div>
+      <div class="barre" aria-hidden="true"></div>
+      <input type="range" min="4" max="96" value="22" autocomplete="off" aria-label="Comparer avant et après" />
+    </div>
+  </div>
+</section>
+
+<script>
+  const bloc = document.querySelector<HTMLElement>('.comparateur');
+  const curseur = bloc?.querySelector('input');
+  if (bloc && curseur) {
+    const placer = (v: number) => bloc.style.setProperty('--p', `${v}%`);
+    let touche = false;
+    curseur.addEventListener('input', () => { touche = true; placer(curseur.valueAsNumber); });
+    // Première apparition : la barre se déplace seule, pour montrer qu'elle glisse.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      placer(80);
+      curseur.value = '80';
+      new IntersectionObserver((vues, obs) => {
+        if (!vues.some((v) => v.isIntersecting)) return;
+        obs.disconnect();
+        const debut = performance.now();
+        const image = (t: number) => {
+          if (touche) return;
+          const k = Math.min(1, Math.max(0, (t - debut) / 2000));
+          const v = 80 - 58 * k * k * (3 - 2 * k);
+          curseur.value = String(v);
+          placer(v);
+          if (k < 1) requestAnimationFrame(image);
+        };
+        requestAnimationFrame(image);
+      }, { threshold: 0.6 }).observe(bloc);
+    }
+  }
+</script>
+
+<style>
+  .bande { background: var(--surface); }
+  .comparateur { --p: 22%; position: relative; height: clamp(25rem, 38vw, 31rem); margin-top: 2.5rem; overflow: hidden; background: #fff; border: 1px solid #c9cfd6; }
+  .comparateur:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .face { position: absolute; inset: 0; }
+  .apres { padding: clamp(1.1rem, 3vw, 2.75rem); padding-left: 27%; background: var(--nuit); color: #fff; clip-path: inset(0 0 0 var(--p)); }
+  .repere { position: absolute; left: 1.1rem; bottom: 1.1rem; padding: 0.3rem 0.75rem; background: var(--encre); color: #fff; font-size: 0.875rem; }
+  .apres .repere { left: auto; right: 1.1rem; background: #fff; color: var(--encre); }
+  .tableur { position: absolute; border: 1px solid #9aa5b1; background: #fff; font-size: 0.8125rem; line-height: 1.3; }
+  .tableur b { display: block; padding: 0.45rem 0.6rem; border-bottom: 1px solid #9aa5b1; background: #e4e8ec; font-weight: 600; white-space: nowrap; }
+  .tableur div { display: grid; grid-template-columns: repeat(3, 5.4rem); }
+  .tableur span { height: 1.85rem; padding: 0.35rem 0.45rem; border: 1px solid #e0e4e8; border-width: 0 1px 1px 0; color: var(--texte-2); }
+  .un { left: 4%; top: 9%; rotate: -3deg; }
+  .deux { left: 41%; top: 26%; rotate: 2deg; }
+  .note { position: absolute; width: 10rem; padding: 0.75rem 1rem; background: #dde3ea; font-size: 0.95rem; line-height: 1.35; }
+  .trois { left: 7%; top: 60%; rotate: -2deg; }
+  .quatre { left: 55%; top: 68%; rotate: 3deg; }
+  .jour { margin-bottom: 1.1rem; font-family: var(--titres); font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.1; }
+  li { display: flex; justify-content: space-between; gap: 1rem; padding-block: clamp(0.8rem, 1.4vw, 1.2rem); border-top: 1px solid var(--nuit-2); font-size: clamp(0.95rem, 1.4vw, 1.125rem); }
+  li span { color: var(--texte-nuit); }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .barre { position: absolute; top: 0; bottom: 0; left: var(--p); width: 1px; background: #6f8fb5; }
+  .barre::after { content: ''; position: absolute; left: -1.5rem; top: calc(50% - 1.5rem); width: 3rem; height: 3rem; border: 1px solid var(--encre); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23111d2e' stroke-width='1.6'%3E%3Cpath d='M19 17l-7 7 7 7M29 17l7 7-7 7'/%3E%3C/svg%3E"); }
+  @media (max-width: 48rem) {
+    .deux { display: none; }
+    .barre::after { top: 73%; }
+  }
+</style>

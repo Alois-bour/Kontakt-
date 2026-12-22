@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+import Etapes from '../components/Etapes.astro';
+import Questions from '../components/Questions.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+
+const signes = [
+  ['Il est lent', 'Les pages mettent du temps à s’afficher, et vos visiteurs n’attendent pas toujours.'],
+  ['Vous n’osez plus y toucher', 'Changer une photo ou un texte devient une épreuve, par peur de tout casser.'],
+  ['Les extensions s’accumulent', 'Chacune demande des mises à jour, et plus personne ne sait à quoi elles servent toutes.'],
+  ['Il ne vous ressemble plus', 'Votre activité a changé, vos services aussi. Le site raconte encore l’ancienne histoire.'],
+];
+const garder = [
+  ['Vos contenus', 'Textes et images encore utiles sont repris. Le reste est réécrit ou retiré, avec votre accord.'],
+  ['Vos adresses de pages', 'Quand une adresse change, l’ancienne doit mener vers la nouvelle. C’est important pour vos visiteurs et pour Google.'],
+  ['Votre autonomie', 'Si vous souhaitez modifier le site vous-même, nous vous remettons un guide et nous vous formons.'],
+];
+const etapes = [
+  { titre: 'Faire le point', texte: 'Nous regardons avec vous ce qui fonctionne, ce qui bloque et ce qui manque.' },
+  { titre: 'Trier', texte: 'Nous listons les pages et les contenus à garder, à réécrire ou à retirer.' },
+  { titre: 'Reconstruire', texte: 'Le nouveau site est créé sur une base plus légère. Vous donnez votre avis et vous validez.' },
+  { titre: 'Basculer', texte: 'Après les dernières vérifications avec vous, le nouveau site remplace l’ancien.' },
+];
+const questions = [
+  { q: 'Faut-il forcément quitter WordPress ?', r: 'Non. WordPress convient à beaucoup de sites. Nous proposons d’en changer quand il est devenu trop lourd pour ce que vous en faites.' },
+  { q: 'Vais-je perdre ma place sur Google ?', r: 'Une refonte peut faire bouger vos positions, et personne ne peut promettre le contraire. Garder les bons contenus et rediriger les anciennes adresses limite ce risque.' },
+  { q: 'Mon site actuel reste-t-il en ligne pendant la refonte ?', r: 'Oui, le nouveau site se prépare à part. Il remplace l’ancien une fois que vous l’avez validé.' },
+  { q: 'Combien coûte une refonte ?', r: 'Cela dépend du nombre de pages, des fonctions à reprendre et des textes à écrire. Donnez l’adresse de votre site dans votre demande : le devis partira de l’existant.' },
+];
+---
+<Base service="Refonte de site WordPress" parent={{ titre: 'Sites internet', href: '/sites-internet/' }} titre="Refonte de site WordPress à Nancy" description="Site WordPress lent, dépassé ou difficile à modifier ? Kontaktcom le reconstruit à Nancy sur une base plus légère, en gardant vos contenus utiles.">
+  <EntetePage cercle sujet="Refonte de site WordPress à Nancy" titre="Gardez l’essentiel, changez le reste" texte="Votre site est lent, dépassé ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en reprenant ce qui vous est encore utile.">
+    <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
+  </EntetePage>
+  <section class="section haut"><div class="cadre duo">
+    <h2>Les signes qu’une refonte s’impose</h2>
+    <ul class="lignes">{signes.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <section class="section nuit"><div class="cadre duo">
+    <div>
+      <h2>Ce que nous préservons</h2>
+      <p class="chapo">Refaire un site ne veut pas dire repartir de zéro.</p>
+    </div>
+    <ul class="lignes">{garder.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <Etapes titre="Une refonte en quatre temps" etapes={etapes} />
+  <section class="section"><div class="cadre duo">
+    <h2>Et si vous en profitiez ?</h2>
+    <div>
+      <p class="chapo">Une refonte est le bon moment pour ajouter une demande de devis en ligne, un configurateur ou une autre langue.</p>
+      <ul class="liens">
+        <li><a class="lien" href="/automatisation-devis-en-ligne/">Recevoir des demandes de devis en ligne</a></li>
+        <li><a class="lien" href="/maintenance-site-internet/">Confier la maintenance du nouveau site</a></li>
+        <li><a class="lien" href="/realisations/">Voir les dernières réalisations</a></li>
+      </ul>
+    </div>
+  </div></section>
+  <div class="bande"><Questions questions={questions} /></div>
+  <AppelDevis titre="Montrez-nous votre site actuel" texte="Donnez son adresse et dites-nous ce qui vous gêne le plus. Nous partirons de là." href="/devis/?projet=site" />
+</Base>
+<style>
+  .haut { padding-top: 2rem; }
+  .bande { background: var(--surface); }
+  .liens { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.5rem; }
+</style>

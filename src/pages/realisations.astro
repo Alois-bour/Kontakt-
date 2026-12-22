@@ -6,7 +6,7 @@ import AppelDevis from '../components/AppelDevis.astro';
 import { realisations } from '../data/site';
 ---
 <Base titre="Dernières réalisations" description="Les dernières réalisations de Kontaktcom : Optimise Patrimoine, Le Bouillon Rousselet et Ouvran.">
-  <EntetePage titre="Dernières réalisations" texte="Une sélection de projets menés par Kontaktcom." />
+  <EntetePage titre="Dernières réalisations" texte="Une sélection de projets menés par Kontaktcom. À chaque métier, un site qui lui ressemble." />
   <div class="cadre projets">
     {realisations.map((r) => (
       <article>
@@ -21,7 +21,7 @@ import { realisations } from '../data/site';
       </article>
     ))}
   </div>
-  <AppelDevis titre="Et votre projet ?" />
+  <AppelDevis titre="Et si le prochain projet était le vôtre ?" />
 </Base>
 <style>
   .projets { padding-bottom: var(--bloc); }

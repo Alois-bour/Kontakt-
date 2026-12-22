@@ -6,52 +6,52 @@ import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 
 const besoins = [
-  ['Être présent en ligne', 'Un premier site qui dit clairement qui vous êtes, ce que vous faites et comment vous joindre.'],
-  ['Recevoir des demandes', 'Un parcours et un formulaire conçus pour obtenir des messages utiles, pas seulement des visites.'],
-  ['Remplacer un site vieillissant', 'Une refonte qui reprend vos contenus utiles et corrige ce qui gêne vos visiteurs.'],
-  ['Informer un public large', 'Une organisation simple pour des actualités, des démarches ou des documents nombreux.'],
+  ['Vous lancer', 'Vous n’avez pas encore de site ? Dites clairement qui vous êtes, ce que vous proposez et comment vous joindre.'],
+  ['Recevoir de vraies demandes', 'Un visiteur intéressé ne devrait pas avoir à chercher votre numéro. Chaque page le guide vers le contact.'],
+  ['Remplacer un site dépassé', 'Votre activité a évolué, votre site non. La refonte garde ce qui vous sert et corrige le reste.'],
+  ['Informer un large public', 'Actualités, démarches, documents : chacun trouve vite ce qu’il est venu chercher.'],
 ];
 const soin = [
-  ['Lisible sur tous les écrans', 'Les pages s’adaptent au téléphone, à la tablette et à l’ordinateur.'],
-  ['Rapide', 'Des pages légères, qui n’embarquent que le nécessaire.'],
-  ['Prêt pour les moteurs de recherche', 'Une structure, des titres et des descriptions compréhensibles par Google comme par vos visiteurs.'],
-  ['Accessible', 'Contrastes, navigation au clavier et formulaires étiquetés sont pris en compte dès la conception.'],
+  ['Agréable sur téléphone', 'Textes lisibles, boutons faciles à toucher : vos pages s’adaptent à tous les écrans.'],
+  ['Rapide', 'Une page lente se quitte avant d’être lue. Les vôtres vont à l’essentiel.'],
+  ['Clair pour Google', 'Titres, structure et descriptions aident les moteurs de recherche à comprendre votre activité.'],
+  ['Ouvert à tous', 'Contrastes, clavier, formulaires : l’accessibilité est prise en compte dès la conception.'],
 ];
 const etapes = [
-  { titre: 'Comprendre', texte: 'Votre activité, votre public et ce que le site doit provoquer.' },
-  { titre: 'Concevoir', texte: 'L’organisation des pages, puis leur apparence, que vous validez.' },
-  { titre: 'Développer', texte: 'La réalisation du site et l’intégration de vos contenus.' },
-  { titre: 'Mettre en ligne', texte: 'Les dernières vérifications avec vous, puis la publication.' },
+  { titre: 'Comprendre', texte: 'Vous nous parlez de votre activité, de vos clients et de ce que vous attendez du site.' },
+  { titre: 'Concevoir', texte: 'Nous organisons les pages et leur apparence. Vous donnez votre avis et vous validez.' },
+  { titre: 'Développer', texte: 'Nous construisons le site et mettons vos contenus en place.' },
+  { titre: 'Mettre en ligne', texte: 'Nous faisons les dernières vérifications avec vous, puis le site est publié.' },
 ];
 const questions = [
-  { q: 'Combien coûte un site internet ?', r: 'Le prix dépend du nombre de pages, des fonctionnalités et des contenus à produire. Le devis précise ce qui est compris pour votre projet.' },
-  { q: 'Faut-il avoir préparé les textes et les photos ?', r: 'Non. Kontaktcom peut rédiger les textes et créer le logo. Indiquez dans votre demande ce dont vous disposez déjà, photos comprises, pour en tenir compte dans le devis.' },
-  { q: 'Un site peut-il être relié à un logiciel ?', r: 'Oui, lorsque le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },
-  { q: 'Un bon référencement garantit-il la première place sur Google ?', r: 'Non. Un site bien construit aide les moteurs de recherche à le comprendre, mais personne ne peut garantir une position.' },
+  { q: 'Combien coûte un site internet ?', r: 'Tout dépend du nombre de pages, des fonctionnalités et des contenus à créer. Décrivez votre projet : le devis indiquera précisément ce qui est compris.' },
+  { q: 'Je n’ai ni textes ni logo, est-ce un problème ?', r: 'Non. Nous pouvons rédiger les textes et créer le logo. Indiquez ce dont vous disposez déjà, photos comprises, pour en tenir compte dans le devis.' },
+  { q: 'Mon site peut-il être relié à mon logiciel ?', r: 'Oui, si le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },
+  { q: 'Pouvez-vous garantir la première place sur Google ?', r: 'Non, et personne ne le peut. En revanche, un site bien construit et des textes clairs aident Google à comprendre ce que vous proposez.' },
 ];
 ---
-<Base titre="Création de sites internet" description="Création et refonte de sites internet rapides, accessibles et adaptés au mobile, pour les professionnels, associations et collectivités.">
-  <EntetePage titre="Un site internet qui donne envie de vous contacter" texte="Kontaktcom crée des sites clairs, rapides et adaptés à votre activité, de la première page à la refonte complète.">
+<Base titre="Création de site internet à Nancy" description="Création et refonte de sites internet à Nancy : un site clair, rapide et adapté au mobile, avec logo et textes si besoin. Demandez un devis à Kontaktcom.">
+  <EntetePage titre="Un site qui donne envie de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
     <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
   </EntetePage>
   <section class="section bas"><div class="cadre duo">
-    <h2>À quoi doit servir votre site ?</h2>
+    <h2>Quel rôle pour votre site ?</h2>
     <ul class="lignes">{besoins.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
   <section class="section complement"><div class="cadre duo">
-    <h2>Le logo et les textes aussi</h2>
+    <h2>Pas de logo, pas de textes ? Nous nous en occupons.</h2>
     <ul class="lignes">
-      <li><h3>Logo</h3><p>Kontaktcom peut créer votre logo, pour que le site et votre identité soient cohérents.</p></li>
-      <li><h3>Textes</h3><p>Kontaktcom peut rédiger les textes à partir de ce que vous nous dites de votre activité.</p></li>
+      <li><h3>Logo</h3><p>Une identité facile à reconnaître, sur votre site comme sur vos autres supports.</p></li>
+      <li><h3>Textes</h3><p>Vous racontez votre métier, nous trouvons les mots. Des textes clairs, écrits pour vos clients.</p></li>
     </ul>
   </div></section>
-  <Etapes titre="Le déroulement d’un projet" etapes={etapes} />
+  <Etapes titre="De la première idée à la mise en ligne" etapes={etapes} />
   <section class="section"><div class="cadre">
-    <h2>Ce à quoi nous faisons attention</h2>
+    <h2>Les détails qui font rester un visiteur</h2>
     <ul class="soin">{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
   <div class="blanc"><Questions questions={questions} /></div>
-  <AppelDevis titre="Un site à créer ou à refaire ?" href="/devis/?projet=site" />
+  <AppelDevis titre="Votre prochain client vous cherche peut-être déjà" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent pour commencer." href="/devis/?projet=site" />
 </Base>
 <style>
   .bas { padding-top: 2rem; }

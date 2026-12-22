@@ -6,45 +6,45 @@ import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 
 const situations = [
-  ['Des tableurs partout', 'Une seule source d’information, avec des accès définis pour chaque personne.'],
-  ['Des saisies en double', 'Une donnée entrée une fois, réutilisée là où elle est nécessaire.'],
-  ['Un suivi difficile', 'L’état de chaque dossier visible sans avoir à demander.'],
-  ['Un logiciel qui ne convient plus', 'Des écrans et un vocabulaire qui correspondent à votre métier.'],
+  ['Les tableurs se multiplient', 'Et personne ne sait lequel est à jour. Réunissez tout dans un seul outil, avec des accès pour chacun.'],
+  ['Tout est saisi deux fois', 'Une information devrait être entrée une fois, puis réutilisée partout où vous en avez besoin.'],
+  ['Il faut demander pour savoir', 'Où en est ce dossier ? La réponse s’affiche à l’écran, sans appel ni message.'],
+  ['Le logiciel impose ses règles', 'Écrans inutiles, mots qui ne sont pas les vôtres : le sur-mesure reprend vos étapes et votre vocabulaire.'],
 ];
 const outils = ['Suivi de clients et de demandes', 'Planning et interventions', 'Gestion de stock', 'Gestion des adhérents', 'Portail pour vos clients ou usagers', 'Tableaux de bord'];
 const etapes = [
-  { titre: 'Observer', texte: 'Comment vous travaillez aujourd’hui, et ce qui vous fait perdre du temps.' },
-  { titre: 'Définir', texte: 'Les fonctions indispensables, celles qui peuvent attendre et les écrans clés.' },
-  { titre: 'Construire', texte: 'Le développement, avec des versions à essayer pour ajuster l’outil.' },
-  { titre: 'Mettre en service', texte: 'La reprise des données utiles, la prise en main et l’ouverture aux utilisateurs.' },
+  { titre: 'Observer', texte: 'Vous nous montrez comment vous travaillez et ce qui vous fait perdre du temps.' },
+  { titre: 'Définir', texte: 'Nous choisissons ensemble l’indispensable, et ce qui peut attendre.' },
+  { titre: 'Construire', texte: 'Vous essayez l’outil pendant sa création, et nous l’ajustons selon vos retours.' },
+  { titre: 'Mettre en service', texte: 'Nous reprenons les données utiles et accompagnons la prise en main.' },
 ];
 const questions = [
-  { q: 'Pourquoi ne pas choisir un logiciel existant ?', r: 'S’il couvre bien votre besoin, c’est souvent le bon choix. Le sur-mesure devient intéressant quand vous devez contourner l’outil ou en cumuler plusieurs.' },
-  { q: 'Combien coûte un logiciel métier ?', r: 'Le prix dépend des fonctions, du nombre de profils d’utilisateurs et des liens avec d’autres outils. Le devis est établi à partir de votre besoin.' },
-  { q: 'Peut-on commencer petit ?', r: 'Oui. Il est possible de traiter d’abord la tâche la plus gênante, puis d’ajouter des fonctions une fois l’outil utilisé.' },
-  { q: 'Peut-on récupérer les données existantes ?', r: 'Cela dépend de leur format et de leur qualité. Précisez dans votre demande où elles se trouvent aujourd’hui : tableur, logiciel ou papier.' },
+  { q: 'Pourquoi ne pas prendre un logiciel existant ?', r: 'S’il répond bien à votre besoin, prenez-le. Le sur-mesure devient intéressant quand vous passez votre temps à contourner l’outil, ou à en utiliser plusieurs pour une seule tâche.' },
+  { q: 'Combien coûte un logiciel sur mesure ?', r: 'Le prix dépend des fonctions, des types d’utilisateurs et des liens avec vos autres outils. Décrivez votre besoin : le devis sera établi sur cette base.' },
+  { q: 'Peut-on commencer petit ?', r: 'Oui, et c’est souvent une bonne idée. On règle d’abord la tâche la plus pénible, puis on enrichit l’outil une fois qu’il est utilisé.' },
+  { q: 'Que deviennent nos données actuelles ?', r: 'Elles peuvent souvent être reprises, selon leur format et leur qualité. Précisez où elles se trouvent aujourd’hui : tableur, logiciel ou papier.' },
 ];
 ---
-<Base titre="Logiciels métier sur mesure" description="Développement de logiciels métier sur mesure : suivi, planning, stock, adhérents ou portail client, construits autour de votre façon de travailler.">
+<Base titre="Logiciel métier sur mesure à Nancy" description="Trop de tableurs et de doubles saisies ? Kontaktcom, à Nancy, développe des logiciels métier sur mesure, adaptés à votre façon de travailler. Demandez un devis.">
   <div class="nuit">
-    <EntetePage titre="Un logiciel qui suit votre façon de travailler" texte="Kontaktcom développe des outils sur mesure pour les tâches que les logiciels standards gèrent mal.">
+    <EntetePage titre="Et si votre logiciel s’adaptait enfin à vous ?" texte="Fichiers éparpillés, informations recopiées, dossiers introuvables : Kontaktcom développe un outil qui suit votre façon de travailler.">
       <a class="bouton" href="/devis/?projet=logiciel">Demander un devis</a>
     </EntetePage>
   </div>
   <section class="section"><div class="cadre duo">
-    <h2>Vous reconnaissez l’une de ces situations ?</h2>
+    <h2>Cela vous rappelle quelque chose ?</h2>
     <ul class="lignes">{situations.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
-  <Etapes titre="Le déroulement d’un projet" etapes={etapes} />
+  <Etapes titre="Un outil construit avec vous" etapes={etapes} />
   <section class="section"><div class="cadre duo">
     <div>
-      <h2>Quelques types d’outils</h2>
-      <p class="chapo">Des exemples pour situer votre besoin. Le vôtre peut être tout autre.</p>
+      <h2>Des outils pour tous les jours</h2>
+      <p class="chapo">Votre besoin n’est pas dans la liste ? C’est justement l’intérêt du sur-mesure.</p>
     </div>
     <ul class="outils">{outils.map((o) => <li>{o}</li>)}</ul>
   </div></section>
   <div class="blanc"><Questions questions={questions} /></div>
-  <AppelDevis titre="Une tâche à simplifier ?" texte="Racontez comment elle se passe aujourd’hui. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
+  <AppelDevis titre="Une tâche que vous ne supportez plus ?" texte="Racontez-nous comment elle se passe aujourd’hui. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
 </Base>
 <style>
   .blanc { background: var(--surface); }

@@ -5,19 +5,19 @@ import AppelDevis from '../components/AppelDevis.astro';
 import { realisations } from '../data/site';
 
 const clients = [
-  ['Artisans', 'Montrer votre savoir-faire et recevoir des demandes claires.'],
-  ['Commerçants', 'Présenter vos produits, vos horaires et vos services.'],
-  ['PME', 'Gagner en visibilité et simplifier la gestion quotidienne.'],
-  ['Grandes entreprises', 'Outiller un service ou un processus particulier.'],
-  ['Associations', 'Faire connaître vos actions et suivre vos adhésions.'],
-  ['Collectivités', 'Informer les habitants et faciliter leurs démarches.'],
+  ['Artisans', 'Montrez votre savoir-faire et recevez des demandes précises.'],
+  ['Commerçants', 'Donnez envie de pousser la porte : produits, horaires, nouveautés.'],
+  ['PME', 'Gagnez en visibilité et libérez vos équipes des tâches répétitives.'],
+  ['Grandes entreprises', 'Équipez un service d’un outil qui respecte ses propres règles.'],
+  ['Associations', 'Faites connaître vos actions et suivez vos adhésions sans tableur.'],
+  ['Collectivités', 'Informez les habitants et simplifiez leurs démarches.'],
 ];
 ---
-<Base titre="Création de sites internet et de logiciels métier" description="Kontaktcom crée des sites internet et des logiciels métier pour les artisans, commerçants, PME, grandes entreprises, associations et collectivités.">
+<Base titre="Création de sites internet et logiciels métier à Nancy" description="Kontaktcom, à Nancy, crée des sites internet et des logiciels métier pour les entreprises, associations et collectivités. Présentez votre projet et demandez un devis.">
   <div class="cadre accueil">
     <div>
-      <h1>Des sites internet et des logiciels faits pour votre métier</h1>
-      <p class="chapo">Kontaktcom conçoit le site qui vous fait connaître et l’outil qui vous aide à travailler. Séparément, ou reliés l’un à l’autre.</p>
+      <h1><span>Faites-vous</span> connaître. <span>Simplifiez-vous</span> le travail.</h1>
+      <p class="chapo">À Nancy, Kontaktcom crée votre site internet et développe vos logiciels métier. Vous parlez de votre activité, nous construisons l’outil qui lui correspond.</p>
       <p class="actions">
         <a class="bouton" href="/devis/">Demander un devis</a>
         <a class="bouton bouton--ligne" href="/realisations/">Voir les dernières réalisations</a>
@@ -30,21 +30,21 @@ const clients = [
     <h2 id="offres" class="invisible">Nos deux métiers</h2>
     <article>
       <h3>Sites internet</h3>
-      <p>Un site clair, rapide et lisible sur mobile, pensé pour que vos visiteurs trouvent l’information et vous contactent.</p>
-      <a class="lien" href="/sites-internet/">Découvrir la création de sites</a>
+      <p>Vos futurs clients vous cherchent en ligne. Donnez-leur une bonne raison de vous choisir, et un moyen simple de vous contacter.</p>
+      <a class="lien" href="/sites-internet/">Créer ou refaire mon site</a>
     </article>
     <article class="nuit">
       <h3>Logiciels métier</h3>
-      <p>Un outil construit autour de votre façon de travailler, pour remplacer les fichiers dispersés et les doubles saisies.</p>
-      <a class="lien" href="/logiciels-metier/">Découvrir les logiciels métier</a>
+      <p>Vous recopiez les mêmes informations d’un fichier à l’autre ? Passez à un outil conçu pour votre façon de travailler.</p>
+      <a class="lien" href="/logiciels-metier/">Simplifier mon organisation</a>
     </article>
   </section>
 
   <section class="section">
     <div class="cadre duo">
       <div>
-        <h2>À chaque structure ses besoins</h2>
-        <p class="chapo">Un artisan et une collectivité n’attendent pas la même chose. Le projet part de votre activité.</p>
+        <h2>Votre métier d’abord</h2>
+        <p class="chapo">Un menuisier et une mairie n’ont ni le même public, ni les mêmes priorités. Votre projet part donc de votre quotidien.</p>
       </div>
       <ul class="lignes">{clients.map(([qui, quoi]) => <li><h3>{qui}</h3><p>{quoi}</p></li>)}</ul>
     </div>
@@ -53,8 +53,9 @@ const clients = [
   <section class="section projets">
     <div class="cadre">
       <h2>Dernières réalisations</h2>
+      <p class="chapo">Un cabinet de gestion de patrimoine, un restaurant, un spécialiste des portes et fenêtres : trois métiers, trois sites.</p>
       <ul>{realisations.map((r) => <li>{r.nom}</li>)}</ul>
-      <a class="lien" href="/realisations/">Voir ces réalisations en détail</a>
+      <a class="lien" href="/realisations/">Découvrir ces projets</a>
     </div>
   </section>
 
@@ -62,6 +63,7 @@ const clients = [
 </Base>
 <style>
   .accueil { display: grid; gap: 3rem; align-items: center; padding-block: clamp(2.75rem, 6vw, 5.5rem); }
+  h1 span { white-space: nowrap; }
   .accueil .chapo { margin-top: 1.5rem; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
   .offres { display: grid; gap: 1rem; }
@@ -72,6 +74,7 @@ const clients = [
   .offres .nuit p { color: var(--texte-nuit); }
   .offres a { margin-top: auto; }
   .projets { background: var(--surface); }
+  .projets .chapo { max-width: 44rem; }
   .projets ul { margin-block: 2rem; }
   .projets li { padding-block: 0.9rem; border-bottom: 1px solid var(--filet); font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
   @media (min-width: 48rem) { .offres { grid-template-columns: 1fr 1fr; } }

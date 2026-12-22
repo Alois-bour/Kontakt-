@@ -8,7 +8,29 @@
         c.add('passage', sens);
         e.viewTransition.finished.finally(() => c.remove('passage', sens));
       });
-    </script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.php"}}]},"eagerness":"moderate"}]}</script><link rel="stylesheet" href="/_astro/Base.CkNkq9yy.css"><link rel="stylesheet" href="/_astro/pme.7BTQP5uc.css"><style>.etapes[data-astro-cid-p24uuw3d] {
+    </script><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.php"}}]},"eagerness":"moderate"}]}</script><meta name="referrer" content="strict-origin"><script>
+  // Appelée aussi par RefusMesure.astro quand le visiteur accepte à nouveau.
+  window.mesurer = () => {
+    const refuse = () => /(^|; )refus-mesure=1/.test(document.cookie);
+    if (location.hostname !== 'kontaktcom.fr' || window._paq || refuse()) return;
+    const sansParametres = (adresse) => adresse.split(/[?#]/)[0];
+    window._paq = [
+      ['disableCookies'],
+      ['disableBrowserFeatureDetection'],
+      ['setCustomUrl', sansParametres(location.href)],
+      ['setReferrerUrl', sansParametres(document.referrer)],
+      ['setTrackerUrl', '/matomo/matomo.php'],
+      ['setSiteId', '1'],
+      // Le visiteur a pu refuser pendant le chargement de Matomo.
+      [function () { if (!refuse()) this.trackPageView(); }],
+    ];
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = '/matomo/matomo.js';
+    document.head.append(s);
+  };
+  mesurer();
+</script><link rel="stylesheet" href="/_astro/Base.CkNkq9yy.css"><link rel="stylesheet" href="/_astro/pme.7BTQP5uc.css"><style>.etapes[data-astro-cid-p24uuw3d] {
   background: var(--surface);
 }
 

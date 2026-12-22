@@ -16,7 +16,7 @@ const produits = [
           <li data-nom={p.nom} data-prix={p.prix}>
             <svg viewBox="0 0 120 140" fill="none" aria-hidden="true" set:html={p.dessin} />
             <h3>{p.nom}</h3><p>{p.prix}{'\u00a0€'}</p>
-            <button class="bouton" type="button" aria-label={`Ajouter au panier : ${p.nom}`}>Ajouter</button>
+            <button class="bouton discret" type="button" aria-label={`Ajouter au panier : ${p.nom}`}>Ajouter</button>
           </li>
         ))}
       </ul>
@@ -109,12 +109,12 @@ const produits = [
   .produits li:nth-child(3) svg { background: #fbefec; }
   .produits h3 { font-size: var(--t-appui); }
   .produits p { font-size: var(--t-appui); font-weight: var(--demi); }
-  .produits .bouton { width: 100%; margin-top: 0.6rem; min-height: 2.9rem; }
+  .produits .bouton { width: 100%; margin-top: 0.6rem; }
   .panier { display: flex; flex-direction: column; gap: 0.9rem; padding: 1.5rem; border-radius: var(--rayon-grand); background: var(--nuit); color: #fff; }
   .panier :focus-visible { outline-color: var(--focus-nuit); }
   .articles li { display: grid; grid-template-columns: 1fr 2.75rem 1.6rem 2.75rem; align-items: center; padding-block: 0.3rem; border-bottom: 1px solid var(--nuit-2); text-align: center; }
   .articles span { text-align: left; }
-  .articles button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--nuit-2); color: #fff; font: inherit; font-size: var(--t-appui); line-height: 1; cursor: pointer; }
+  .articles button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: #fff; font: inherit; font-size: var(--t-appui); line-height: 1; cursor: pointer; }
   .panier .vide { color: var(--texte-nuit); }
   .panier fieldset { display: grid; min-width: 0; border: 0; }
   .panier legend { font-weight: var(--demi); }
@@ -123,7 +123,7 @@ const produits = [
   .total { display: flex; justify-content: space-between; margin-top: auto; font-size: var(--t-appui); }
   .total b { font-size: var(--t-sous); font-variant-numeric: tabular-nums; }
   .panier .bouton { background: var(--accent); color: var(--encre); }
-  .panier .bouton:disabled { background: var(--nuit-2); color: var(--texte-nuit); cursor: not-allowed; }
+  .panier .bouton:disabled { border-color: var(--nuit-2); background: none; color: var(--texte-nuit); cursor: not-allowed; }
   .panier .etat { font-size: var(--t-ui); color: var(--texte-nuit); }
   .mention { margin-top: 1rem; font-size: var(--t-ui); color: var(--texte-2); }
   .panier .etat { min-height: 3em; }

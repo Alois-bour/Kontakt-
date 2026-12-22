@@ -1,4 +1,5 @@
 ---
+import { kits } from '../data/site';
 import Base from '../layouts/Base.astro';
 import Ville from '../components/Ville.astro';
 import Vitrine from '../components/Vitrine.astro';
@@ -15,7 +16,7 @@ const questions = [
   { q: 'Qui s’occupe du site une fois en ligne ?', r: 'Avec la maintenance mensuelle, c’est nous : mises à jour, sauvegardes, sécurité et petites modifications. Elle fait l’objet d’un devis.' },
 ];
 ---
-<Base service="Site internet pour commerçants, artisans et associations" titre="Site internet pour commerçants et artisans à Nancy" description="Commerçants, artisans, associations : logo, textes, site internet ou vente en ligne, créés à Nancy. Composez votre kit avec Kontaktcom, à partir de 690 €.">
+<Base service="Site internet pour commerçants, artisans et associations" titre="Site internet pour commerçants et artisans à Nancy" description={`Commerçants, artisans, associations : logo, textes, site internet ou vente en ligne, créés à Nancy. Composez votre kit avec Kontaktcom, à partir de ${kits[0].prix}.`}>
   <Ville vue="petites">
     <div class="centre">
       <h1 class="sujet">Site internet pour commerçants, artisans et associations à Nancy</h1>

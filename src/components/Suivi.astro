@@ -8,7 +8,7 @@ const fiches = [['Refaire trois fenêtres', 'Demande du site', 0], ['Contrat à 
     <h2>Essayez, c’est un vrai petit outil</h2>
     <p class="chapo">Cliquez sur une demande pour la faire avancer. Le vôtre reprendrait vos étapes et vos mots.</p>
     <div class="outil">
-      <div class="barre"><strong>Suivi des demandes</strong><span><b data-n="faire">4</b> à traiter</span><span><b data-n="fini">1</b> <span data-accord>terminée</span></span><button class="bouton" type="button">Simuler une demande du site</button></div>
+      <div class="barre"><strong>Suivi des demandes</strong><span><b data-n="faire">4</b> à traiter</span><span><b data-n="fini">1</b> <span data-accord>terminée</span></span><button class="bouton discret" type="button">Simuler une demande du site</button></div>
       <div class="cols">{colonnes.map((t, i) => (
         <div class="col"><h3>{t}</h3>{fiches.filter((f) => f[2] === i).map(([titre, source]) => <button class="fiche" type="button" data-etat={i}><b>{titre}</b><span>{source}</span></button>)}</div>
       ))}</div>
@@ -61,17 +61,12 @@ const fiches = [['Refaire trois fenêtres', 'Demande du site', 0], ['Contrat à 
   .barre { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.6rem; padding: 1rem 1.3rem; border-bottom: 1px solid #dbe2f1; }
   .barre strong { margin-right: auto; font-size: var(--t-appui); }
   .barre span b { font-size: var(--t-inter); }
-  .barre .bouton { min-height: 2.75rem; padding: 0.3rem 1.1rem; }
   .cols { display: grid; gap: 1px; background: #dbe2f1; }
   .col { display: flex; flex-direction: column; gap: 0.6rem; min-height: 11rem; padding: 1rem; background: #f7f9fd; }
   .col h3 { font-size: var(--t-ui); letter-spacing: 0; }
-  .fiche { width: 100%; padding: 0.85rem 1rem; position: relative; border: 1px solid #c3cee6; border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  /* Une pastille dit l'état, comme dans un vrai outil. */
-  .fiche::after { content: ''; position: absolute; right: 0.95rem; top: 1.25rem; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #ff8a5c; }
-  .fiche[data-etat='1']::after { background: #4f9df5; }
-  .fiche[data-etat='2']::after { background: #35b083; }
+  .fiche { width: 100%; padding: 0.85rem 1rem; border: 1px solid #c3cee6; border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
   @media (hover: hover) { .fiche:hover { border-color: var(--bord-champ); } }
-  .fiche b { display: block; padding-right: 1.2rem; font-weight: var(--demi); }
+  .fiche b { display: block; font-weight: var(--demi); }
   .fiche span { font-size: var(--t-ui); color: var(--texte-2); }
   .etat { min-height: 1.6em; margin-top: 0.9rem; color: var(--texte-2); }
   @media (min-width: 48rem) { .cols { grid-template-columns: repeat(3, 1fr); } .col { min-height: 17rem; } }

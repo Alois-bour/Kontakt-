@@ -1,5 +1,5 @@
 h2[data-astro-cid-7fewjbtt] {
-  font-size: 1.45rem;
+  font-size: var(--t-inter);
   color: var(--texte-nuit);
 }
 
@@ -22,7 +22,7 @@ select[data-astro-cid-7fewjbtt] {
   appearance: none;
   padding: 0 1em .04em 0;
   border: 0;
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
   border-radius: 0;
   cursor: pointer;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd98a' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") 100% / .55em no-repeat;
@@ -106,7 +106,7 @@ h3[data-astro-cid-7fewjbtt] {
 
 @media (width >= 48rem) {
   .phrase[data-astro-cid-7fewjbtt] {
-    font-size: clamp(2.6rem, 5.6vw, 5rem);
+    font-size: clamp(2.3rem, 4.4vw, 3.9rem);
   }
 
   .suite[data-astro-cid-7fewjbtt] {
@@ -125,7 +125,7 @@ h3[data-astro-cid-7fewjbtt] {
 
 .choix[data-astro-cid-lcdefpme] > .slogan[data-astro-cid-lcdefpme] {
   margin: .5rem 0 .6rem;
-  font-size: clamp(2.2rem, 1.2rem + 3.3vw, 4.5rem);
+  font-size: var(--t-page);
 }
 
 .intro[data-astro-cid-lcdefpme] {
@@ -149,7 +149,7 @@ h3[data-astro-cid-7fewjbtt] {
 }
 
 .porte[data-astro-cid-lcdefpme] h2[data-astro-cid-lcdefpme] {
-  font-size: clamp(1.7rem, 2.7vw, 2.6rem);
+  font-size: var(--t-sous);
 }
 
 .porte[data-astro-cid-lcdefpme] p[data-astro-cid-lcdefpme] {
@@ -159,15 +159,15 @@ h3[data-astro-cid-7fewjbtt] {
 
 .rue-porte[data-astro-cid-lcdefpme] h2[data-astro-cid-lcdefpme], .rue-porte[data-astro-cid-lcdefpme] .bouton[data-astro-cid-lcdefpme] {
   font-family: Bricolage Grotesque Variable, system-ui, sans-serif;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .rue-porte[data-astro-cid-lcdefpme] .bouton[data-astro-cid-lcdefpme] {
-  border-radius: .95rem;
+  border-radius: .65rem;
 }
 
 .porte[data-astro-cid-lcdefpme] + .porte[data-astro-cid-lcdefpme] .bouton[data-astro-cid-lcdefpme] {
-  border-radius: .3rem;
+  border-radius: .25rem;
   background: #fff;
 }
 
@@ -229,7 +229,7 @@ h3[data-astro-cid-7fewjbtt] {
 }
 
 .offres[data-astro-cid-lcdefpme] h3[data-astro-cid-lcdefpme] {
-  font-size: clamp(2.1rem, 1.5rem + 1.8vw, 2.9rem);
+  font-size: var(--t-section);
   line-height: 1.1;
 }
 

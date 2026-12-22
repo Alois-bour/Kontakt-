@@ -13,14 +13,14 @@
   .affiche { position: absolute; right: 0; bottom: 0; width: 100%; height: 62%; object-fit: cover; object-position: 50% 100%; mask: linear-gradient(transparent, #000 45%); transition: opacity 0.9s; }
   .pret .affiche { opacity: 0; }
   [data-vue='pme'] .tours::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0d1433e6 8%, #0d1433b0 34%, #0d143300 58%); }
-  .plaque { position: absolute; z-index: 2; left: 0; top: 0; min-height: 2.5rem; padding: 0.3rem 0.9rem; border: 1px solid #9fd0ff88; border-radius: 0.3rem; background: #0a1428d9; color: #fff; font: 600 0.95rem var(--texte); white-space: nowrap; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.5s 0.5s, background 0.2s, color 0.2s; }
+  .plaque { position: absolute; z-index: 2; left: 0; top: 0; min-height: 2.5rem; padding: 0.3rem 0.9rem; border: 1px solid #9fd0ff88; border-radius: var(--rayon); background: #0a1428d9; color: #fff; font: var(--demi) 0.95rem var(--texte); white-space: nowrap; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.5s 0.5s, background 0.2s, color 0.2s; }
   .pret .plaque { opacity: 1; visibility: visible; }
   /* Sans 3D, les services se rangent en bas de l'image. */
   .fixe .services { position: absolute; z-index: 2; right: var(--gouttiere); bottom: 1.3rem; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; max-width: min(34rem, 72vw); }
   .fixe .plaque { position: static; opacity: 1; visibility: visible; }
   .ville .fixe .bulle { right: var(--gouttiere); bottom: 5rem; translate: none; }
   .plaque.active, .plaque:hover { background: #fff; color: #0d1433; }
-  .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--encre); font-size: 1rem; line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+  .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--encre); font-size: var(--t-ui); line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
   .ville .bulle b { display: block; }
   .ville .bulle.visible { opacity: 1; }
 
@@ -57,7 +57,7 @@
   [data-vue='accueil'] .rue { clip-path: polygon(0 0, calc(var(--coupe) + 6%) 0, calc(var(--coupe) - 6%) 100%, 0 100%); }
   .lame { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#fff0 23%, #fff 42%, #ffd98a 70%, #fff0); clip-path: polygon(calc(var(--coupe) + 6%) 0, calc(var(--coupe) + 6% + 3px) 0, calc(var(--coupe) - 6% + 3px) 100%, calc(var(--coupe) - 6%) 100%); }
 
-  .heure { position: absolute; z-index: 4; right: var(--gouttiere); bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; padding: 0.2rem 1rem; border-radius: 99px; background: #0b1030cc; font-size: 0.95rem; white-space: nowrap; }
+  .heure { position: absolute; z-index: 4; right: var(--gouttiere); bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; padding: 0.2rem 1rem; border-radius: 99px; background: #0b1030cc; font-size: var(--t-ui); white-space: nowrap; }
   .heure input { width: 11rem; height: 2.6rem; accent-color: #ffd98a; }
   .pause { position: absolute; z-index: 4; left: var(--gouttiere); bottom: 1.2rem; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: #0b1030cc; color: #fff; cursor: pointer; }
   .pause svg { width: 1rem; fill: currentColor; }

@@ -37,7 +37,7 @@
   padding: .3rem .75rem;
   background: var(--encre);
   color: #fff;
-  font-size: .875rem;
+  font-size: var(--t-note);
 }
 
 .apres[data-astro-cid-3zc6vimc] .repere[data-astro-cid-3zc6vimc] {
@@ -60,7 +60,7 @@
   padding: .45rem .6rem;
   border-bottom: 1px solid #9aa5b1;
   background: #e4e8ec;
-  font-weight: 600;
+  font-weight: var(--demi);
   white-space: nowrap;
 }
 
@@ -94,7 +94,7 @@
   width: 10rem;
   padding: .75rem 1rem;
   background: #dde3ea;
-  font-size: .95rem;
+  font-size: var(--t-ui);
   line-height: 1.35;
 }
 
@@ -114,7 +114,7 @@
   margin-bottom: 1.1rem;
   font-family: var(--titres);
   font-weight: var(--graisse);
-  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-size: var(--t-sous);
   line-height: 1.1;
 }
 
@@ -207,6 +207,6 @@ input[data-astro-cid-3zc6vimc]::-moz-range-thumb {
   border-bottom: 1px solid var(--filet);
   font-family: var(--titres);
   font-weight: var(--graisse);
-  font-size: 1.45rem;
+  font-size: var(--t-inter);
   line-height: 1.3;
 }

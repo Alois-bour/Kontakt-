@@ -1,0 +1,38 @@
+---
+// Liste des réalisations de l'accueil : chaque ligne se remplit au survol, ou au passage à l'écran sur mobile.
+import { realisations } from '../data/site';
+---
+<ul class="projets">
+  {realisations.map((r) => (
+    <li><a href={r.url ?? '/realisations/'}><b>{r.nom}</b><span>{r.secteur}</span><span>Site internet, logo et textes</span></a></li>
+  ))}
+</ul>
+
+<script>
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (matchMedia('(hover: none)').matches && !calme) {
+    // Une ligne est active quand elle croise le milieu de l'écran.
+    const obs = new IntersectionObserver(
+      (vues) => vues.forEach((v) => v.target.classList.toggle('actif', v.isIntersecting)),
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    document.querySelectorAll('.projets a').forEach((a) => obs.observe(a));
+  }
+</script>
+
+<style>
+  li { border-top: 1px solid var(--filet); }
+  li:last-child { border-bottom: 1px solid var(--filet); }
+  a { position: relative; isolation: isolate; display: grid; gap: 0.25rem 2rem; align-items: baseline; padding-block: 1.6rem; color: var(--texte-2); text-decoration: none; transition: padding 0.6s var(--souple), color 0.4s; }
+  a::before { content: ''; position: absolute; z-index: -1; inset: -1px 0; background: var(--nuit); transform: scaleY(0); transform-origin: bottom; transition: transform 0.55s var(--souple); }
+  b { font-family: var(--titres); font-size: clamp(1.9rem, 3.4vw, 3rem); font-weight: 400; line-height: 1.15; color: var(--encre); transition: color 0.4s; }
+  .actif, a:focus-visible { padding-inline: clamp(1.1rem, 2.4vw, 2.1rem); color: var(--texte-nuit); }
+  .actif::before, a:focus-visible::before { transform: none; }
+  .actif b, a:focus-visible b { color: #fff; }
+  @media (hover: hover) {
+    a:hover { padding-inline: clamp(1.1rem, 2.4vw, 2.1rem); color: var(--texte-nuit); }
+    a:hover::before { transform: none; }
+    a:hover b { color: #fff; }
+  }
+  @media (min-width: 60rem) { a { grid-template-columns: 1.7fr 1.1fr auto; } }
+</style>

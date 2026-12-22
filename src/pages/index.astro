@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Illustration from '../components/Illustration.astro';
+import Hero from '../components/Hero.astro';
+import Comparateur from '../components/Comparateur.astro';
+import Projets from '../components/Projets.astro';
+import Presentation from '../components/Presentation.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import Maintenance from '../components/Maintenance.astro';
-import { realisations } from '../data/site';
 
 const clients = [
   ['Artisans', 'Montrez votre savoir-faire et recevez des demandes précises.'],
@@ -15,17 +17,7 @@ const clients = [
 ];
 ---
 <Base titre="Création de sites internet et logiciels métier à Nancy" description="Kontaktcom, à Nancy, crée des sites internet et des logiciels métier pour les entreprises, associations et collectivités. Présentez votre projet et demandez un devis.">
-  <div class="cadre accueil">
-    <div>
-      <h1><span>Faites-vous</span> connaître. <span>Simplifiez-vous</span> <span>le travail.</span></h1>
-      <p class="chapo">À Nancy, Kontaktcom crée votre site internet et développe vos logiciels métier. Vous parlez de votre activité, nous construisons l’outil qui lui correspond.</p>
-      <p class="actions">
-        <a class="bouton" href="/devis/">Demander un devis</a>
-        <a class="bouton bouton--ligne" href="/realisations/">Voir les dernières réalisations</a>
-      </p>
-    </div>
-    <Illustration />
-  </div>
+  <Hero />
 
   <section class="cadre offres" aria-labelledby="offres">
     <h2 id="offres" class="invisible">Nos deux métiers</h2>
@@ -34,7 +26,7 @@ const clients = [
       <p>Vos futurs clients vous cherchent en ligne. Donnez-leur une bonne raison de vous choisir, et un moyen simple de vous contacter.</p>
       <a class="lien" href="/sites-internet/">Créer ou refaire mon site</a>
     </article>
-    <article class="nuit">
+    <article>
       <h3>Logiciels métier</h3>
       <p>Vous recopiez les mêmes informations d’un fichier à l’autre ? Passez à un outil conçu pour votre façon de travailler.</p>
       <a class="lien" href="/logiciels-metier/">Simplifier mon organisation</a>
@@ -51,46 +43,50 @@ const clients = [
     </div>
   </section>
 
-  <section class="section projets">
+  <Comparateur titre="Du tableur au bon outil" texte="Faites glisser la barre pour mettre de l’ordre." />
+
+  <section class="section">
     <div class="cadre">
-      <h2>Dernières réalisations</h2>
-      <p class="chapo">Un cabinet de gestion de patrimoine, un restaurant, un spécialiste des portes et fenêtres : trois métiers, trois sites.</p>
-      <ul>{realisations.map((r) => <li>{r.nom}</li>)}</ul>
-      <a class="lien" href="/realisations/">Découvrir ces projets</a>
+      <div class="tete">
+        <div>
+          <h2>Dernières réalisations</h2>
+          <p class="chapo">Un cabinet de gestion de patrimoine, un restaurant, un spécialiste des portes et fenêtres : trois métiers, trois sites.</p>
+        </div>
+        <a class="lien" href="/realisations/">Découvrir ces projets</a>
+      </div>
+      <Projets />
     </div>
   </section>
 
-  <Maintenance titre="Et nous restons là après" texte="Un site ou un logiciel a besoin d’entretien. Avec la maintenance mensuelle, vous vous occupez de votre activité, nous nous occupons du reste." />
+  <Maintenance suite titre="Et nous restons là après" texte="Un site ou un logiciel a besoin d’entretien. Avec la maintenance mensuelle, vous vous occupez de votre activité, nous nous occupons du reste." />
 
   <section class="section qui">
     <div class="cadre duo">
-      <h2>Qui est derrière Kontaktcom ?</h2>
+      <h2 class="petit">Qui est derrière Kontaktcom ?</h2>
       <div>
-        <p class="presentation">Je suis Aloïs Bour, indépendant depuis 2010. Je conçois des sites et des outils métier de bout en bout : besoin, design, développement, textes et référencement.</p>
+        <Presentation texte="Je suis Aloïs Bour, indépendant depuis 2010. Je conçois des sites et des outils métier de bout en bout : besoin, design, développement, textes et référencement." />
         <a class="lien" href="/devis/">Me présenter votre projet</a>
       </div>
     </div>
   </section>
 
-  <AppelDevis />
+  <AppelDevis plein />
 </Base>
 <style>
-  .accueil { display: grid; gap: 3rem; align-items: center; padding-block: clamp(2.75rem, 6vw, 5.5rem); }
-  h1 span { white-space: nowrap; }
-  .accueil .chapo { margin-top: 1.5rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .offres { display: grid; gap: 1rem; }
-  .offres article { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.75rem, 4vw, 3rem); border-radius: 0.75rem; background: var(--surface); }
-  .offres article.nuit { background: var(--nuit); }
-  .offres h3 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem); letter-spacing: -0.02em; }
-  .offres p { margin: 1rem 0 2rem; color: var(--texte-2); max-width: 32rem; }
-  .offres .nuit p { color: var(--texte-nuit); }
+  .offres { display: grid; }
+  .offres article { display: flex; flex-direction: column; align-items: flex-start; padding-block: clamp(2.75rem, 5vw, 4.5rem); }
+  .offres article + article { border-top: 1px solid var(--filet); }
+  .offres h3 { font-size: clamp(2.1rem, 1.5rem + 1.8vw, 2.9rem); line-height: 1.1; }
+  .offres p { margin: 1.1rem 0 1.25rem; color: var(--texte-2); max-width: 28rem; }
   .offres a { margin-top: auto; }
-  .projets, .qui { background: var(--surface); }
-  .presentation { margin-bottom: 1rem; font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); line-height: 1.4; }
-  .projets .chapo { max-width: 44rem; }
-  .projets ul { margin-block: 2rem; }
-  .projets li { padding-block: 0.9rem; border-bottom: 1px solid var(--filet); font-size: clamp(1.5rem, 1rem + 2.4vw, 2.75rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
-  @media (min-width: 48rem) { .offres { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 62rem) { .accueil { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 4rem; } }
+  .offres + .section { border-top: 1px solid var(--filet); }
+  .tete { display: grid; gap: 1.25rem; justify-items: start; margin-bottom: clamp(2rem, 3.5vw, 3.25rem); }
+  .petit { font-size: 1.9rem; line-height: 1.25; }
+  .qui { padding-top: 0; }
+  .qui a { margin-top: 1.5rem; }
+  @media (min-width: 48rem) {
+    .offres { grid-template-columns: 1fr 1fr; }
+    .offres article + article { border-top: 0; border-left: 1px solid var(--filet); padding-left: clamp(2rem, 4.4vw, 4rem); }
+  }
+  @media (min-width: 60rem) { .tete { grid-template-columns: 1fr auto; align-items: end; } }
 </style>

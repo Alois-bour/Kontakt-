@@ -1,7 +1,9 @@
 ---
 import '@fontsource-variable/plus-jakarta-sans/index.css';
+import '@fontsource/marcellus/latin-400.css';
 import '../styles/global.css';
 import police from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
+import policeTitres from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
 import { nom } from '../data/site';
@@ -26,9 +28,10 @@ const organisation = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={policeTitres} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={nom} />

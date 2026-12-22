@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
+import Comparateur from '../components/Comparateur.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
@@ -38,7 +39,7 @@ const questions = [
     <h2>Cela vous rappelle quelque chose ?</h2>
     <ul class="lignes">{situations.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
-  <Etapes titre="Un outil construit avec vous" etapes={etapes} />
+  <Comparateur titre="Du tableur au bon outil" texte="Faites glisser la barre pour mettre de l’ordre." />
   <section class="section"><div class="cadre duo">
     <div>
       <h2>Des outils pour tous les jours</h2>
@@ -46,12 +47,13 @@ const questions = [
     </div>
     <ul class="outils">{outils.map((o) => <li>{o}</li>)}</ul>
   </div></section>
-  <Maintenance suite titre="Un outil suivi dans la durée" texte="Vous comptez sur votre logiciel tous les jours. La maintenance mensuelle le garde à jour, sauvegardé et protégé." />
+  <Etapes titre="Un outil construit avec vous" etapes={etapes} />
+  <Maintenance titre="Un outil suivi dans la durée" texte="Vous comptez sur votre logiciel tous les jours. La maintenance mensuelle le garde à jour, sauvegardé et protégé." />
   <div class="blanc"><Questions questions={questions} /></div>
   <AppelDevis titre="Une tâche que vous ne supportez plus ?" texte="Racontez-nous comment elle se passe aujourd’hui. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
 </Base>
 <style>
   .blanc { background: var(--surface); }
   .outils { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2.5rem; align-content: start; }
-  .outils li { padding-block: 1.1rem; border-bottom: 1px solid var(--filet); font-size: 1.2rem; font-weight: 600; }
+  .outils li { padding-block: 1.1rem; border-bottom: 1px solid var(--filet); font-family: var(--titres); font-size: 1.45rem; line-height: 1.3; }
 </style>

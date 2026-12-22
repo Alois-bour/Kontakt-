@@ -37,6 +37,8 @@ export const entreprise: Record<
 export interface Realisation {
   nom: string;
   url: string | null;
+  /** Résumé affiché dans la liste de l'accueil. */
+  secteur: string;
   activite: string | null;
   prestation: string | null;
 }
@@ -46,6 +48,7 @@ export const realisations: Realisation[] = [
   {
     // Activité et contenu : www.optimisepatrimoine.fr. Prestation confirmée par Kontaktcom.
     nom: 'Optimise Patrimoine',
+    secteur: 'Conseil en gestion de patrimoine',
     url: 'https://www.optimisepatrimoine.fr/',
     activite: 'Cabinet de conseil en gestion de patrimoine, dans le secteur de Metz.',
     prestation: 'Création du site internet, du logo et des textes. Le site présente le cabinet, ses solutions et ses actualités, avec un formulaire de contact.',
@@ -53,6 +56,7 @@ export const realisations: Realisation[] = [
   {
     // Activité et contenu : www.bouillon-rousselet.fr. Prestation confirmée par Kontaktcom.
     nom: 'Le Bouillon Rousselet',
+    secteur: 'Restaurant à Nancy',
     url: 'https://www.bouillon-rousselet.fr/',
     activite: 'Restaurant de cuisine française traditionnelle à Nancy.',
     prestation: 'Création du site internet, du logo et des textes. Le site présente le restaurant et sa carte, avec un accès à la réservation.',
@@ -60,6 +64,7 @@ export const realisations: Realisation[] = [
   {
     // Source : www.ouvran.fr (accueil et mentions légales, « Création, développement : KONTAKTCOM »). Logo et textes confirmés par Kontaktcom.
     nom: 'Ouvran',
+    secteur: 'Portes, fenêtres et menuiserie',
     url: 'https://www.ouvran.fr/',
     activite: 'Portes, fenêtres et menuiserie pour l’habitat et l’industrie, en Lorraine.',
     prestation: 'Création du site internet, du logo et des textes. Le site comprend un espace pour les particuliers et un espace pour les professionnels.',

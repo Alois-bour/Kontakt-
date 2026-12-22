@@ -102,4 +102,9 @@ if (!$envoye) {
     error_log('devis.php : échec de mail()');
     repondre(500, 'L’envoi n’a pas abouti.');
 }
+// Sans JavaScript, le navigateur va lui-même à la page de confirmation.
+if (!str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
+    header('Location: /devis/confirmation/', true, 303);
+    exit;
+}
 repondre(200, 'Votre demande a bien été envoyée. Merci.');

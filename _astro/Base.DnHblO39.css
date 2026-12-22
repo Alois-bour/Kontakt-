@@ -76,7 +76,11 @@
   --graisse: 530;
   --demi: 560;
   --serre: -0.032em;
+  /* Mouvement : une courbe, et trois durées. Appui et survol, changement d'état, panneau. */
   --souple: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --vite: 0.15s;
+  --net: 0.25s;
+  --pose: 0.35s;
   --entete: clamp(4.5rem, 6vw, 5.25rem);
   --gouttiere: clamp(1.25rem, 4.5vw, 4rem);
   --bloc: clamp(4.25rem, 8vw, 7.5rem);
@@ -110,6 +114,7 @@ h3 { font-size: var(--t-inter); line-height: 1.25; letter-spacing: -0.018em; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
+::selection { background: #ffd98a; color: #171b40; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .nuit :focus-visible { outline-color: var(--focus-nuit); }
 
@@ -126,16 +131,17 @@ h2 + .chapo { margin-top: 1rem; }
   border: 0; border-radius: var(--rayon);
   background: var(--encre); color: #fff;
   font: inherit; font-weight: 620; line-height: 1.2; text-decoration: none; cursor: pointer;
-  transition: background 0.25s, color 0.25s, scale 0.2s var(--souple);
+  transition: background var(--vite), color var(--vite), scale var(--vite) var(--souple);
 }
-.bouton:not(:disabled):active { scale: 0.96; }
+/* Tout ce qui se presse répond sous le doigt. */
+.bouton:not(:disabled):active, button:not(:disabled):active { scale: 0.97; }
 .nuit .bouton, .mots .bouton { background: var(--accent); color: var(--encre); }
 
 /* Lien d'action isolé : zone tactile de 44 px, filet dessiné sous le texte */
 .lien {
   display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.45rem) / 100% 1px no-repeat;
-  transition: background-size 0.5s var(--souple);
+  transition: background-size var(--net) var(--souple);
 }
 @media (hover: hover) {
   .bouton:not(:disabled):hover { background: #333a78; }
@@ -175,13 +181,13 @@ h2 + .chapo { margin-top: 1rem; }
   @view-transition { navigation: auto; }
   /* Nommé seulement pendant le passage : en permanence, ce nom annulerait le flou de l'en-tête. */
   .passage header { view-transition-name: entete; }
-  ::view-transition-old(root) { animation: partir 0.18s ease-in both; }
-  ::view-transition-new(root) { animation: entrer 0.45s 0.08s var(--souple) both; }
+  ::view-transition-old(root) { animation: partir 0.12s ease-out both; }
+  ::view-transition-new(root) { animation: entrer var(--pose) var(--souple) both; }
   .vers-tours::view-transition-old(root), .vers-rue::view-transition-old(root) { animation: none; }
-  .vers-tours::view-transition-new(root) { animation: lame-tours 0.8s cubic-bezier(0.7, 0, 0.15, 1) both; }
-  .vers-rue::view-transition-new(root) { animation: lame-rue 0.8s cubic-bezier(0.7, 0, 0.15, 1) both; }
-  ::view-transition-group(.capture) { animation-duration: 0.6s; animation-timing-function: var(--souple); }
-  ::view-transition-old(.capture):only-child { animation: partir 0.18s ease-in both; }
+  .vers-tours::view-transition-new(root) { animation: lame-tours 0.6s cubic-bezier(0.7, 0, 0.15, 1) both; }
+  .vers-rue::view-transition-new(root) { animation: lame-rue 0.6s cubic-bezier(0.7, 0, 0.15, 1) both; }
+  ::view-transition-group(.capture) { animation-duration: 0.4s; animation-timing-function: var(--souple); }
+  ::view-transition-old(.capture):only-child { animation: partir 0.12s ease-out both; }
   ::view-transition-old(.capture), ::view-transition-new(.capture) { width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 
   @supports (animation-timeline: view()) {
@@ -190,7 +196,7 @@ h2 + .chapo { margin-top: 1rem; }
   }
 }
 @keyframes partir { to { opacity: 0; } }
-@keyframes entrer { from { opacity: 0; transform: translateY(1.25rem); } }
+@keyframes entrer { from { opacity: 0; transform: translateY(0.5rem); } }
 @keyframes tracer-filet { from { transform: scaleX(0); } }
 @keyframes lame-tours { from { clip-path: polygon(112% 0, 112% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(0 0, 112% 0, 100% 100%, -12% 100%); } }
 @keyframes lame-rue { from { clip-path: polygon(0 0, 0 0, -12% 100%, -12% 100%); } to { clip-path: polygon(0 0, 112% 0, 100% 100%, -12% 100%); } }
@@ -281,7 +287,7 @@ header[data-astro-cid-3axb2k7x]:before {
   font-size: var(--t-ui);
   font-weight: var(--demi);
   text-decoration: none;
-  transition: background .25s, color .25s;
+  transition: background var(--vite), color var(--vite);
 }
 
 .choix[data-astro-cid-3axb2k7x] .ici[data-astro-cid-3axb2k7x] {
@@ -363,25 +369,17 @@ header[data-astro-cid-3axb2k7x] [data-astro-cid-3axb2k7x]:focus-visible {
 
 #menu[data-astro-cid-3axb2k7x] {
   clip-path: inset(0 0 100%);
-  transition: clip-path .5s var(--souple), display .5s allow-discrete, overlay .5s allow-discrete;
+  transition: clip-path var(--net) var(--souple), display var(--net) allow-discrete, overlay var(--net) allow-discrete;
 }
 
 #menu[data-astro-cid-3axb2k7x]:popover-open {
   clip-path: inset(0);
-}
-
-#menu[data-astro-cid-3axb2k7x] li[data-astro-cid-3axb2k7x] {
-  transition: transform .6s calc(80ms + var(--i) * 40ms) var(--souple), opacity .4s calc(80ms + var(--i) * 40ms);
+  transition-duration: var(--pose);
 }
 
 @starting-style {
   #menu[data-astro-cid-3axb2k7x]:popover-open {
     clip-path: inset(0 0 100%);
-  }
-
-  #menu[data-astro-cid-3axb2k7x]:popover-open li[data-astro-cid-3axb2k7x] {
-    opacity: 0;
-    transform: translateY(1.5rem);
   }
 }
 

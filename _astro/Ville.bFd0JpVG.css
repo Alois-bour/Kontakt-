@@ -20,7 +20,7 @@
   .fixe .plaque { position: static; opacity: 1; visibility: visible; }
   .ville .fixe .bulle { right: var(--gouttiere); bottom: 5rem; translate: none; }
   .plaque.active, .plaque:hover { background: #fff; color: #0d1433; }
-  .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--encre); font-size: var(--t-ui); line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+  .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--encre); font-size: var(--t-ui); line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity var(--vite); pointer-events: none; }
   .ville .bulle b { display: block; }
   .ville .bulle.visible { opacity: 1; }
 

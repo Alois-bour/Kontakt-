@@ -29,7 +29,7 @@ select[data-astro-cid-7fewjbtt] {
   color: var(--accent);
   font: inherit;
   letter-spacing: inherit;
-  transition: border-color .3s;
+  transition: border-color var(--vite);
 }
 
 option[data-astro-cid-7fewjbtt] {
@@ -40,7 +40,7 @@ option[data-astro-cid-7fewjbtt] {
 
 .reponses[data-astro-cid-7fewjbtt] .chapo[data-astro-cid-7fewjbtt] {
   color: var(--texte-nuit);
-  animation: devoiler .65s var(--souple);
+  animation: devoiler var(--pose) var(--souple);
 }
 
 h3[data-astro-cid-7fewjbtt] {

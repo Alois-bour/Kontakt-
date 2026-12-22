@@ -96,6 +96,7 @@ if (vue === 'petites' && planRue) {
   const textes: Record<string, string> = JSON.parse(planRue.dataset.textes ?? '{}');
   const bulle = $('.bulle', planRue);
   const boutiques = $$<SVGGElement>('.shop', planRue);
+  const survol = matchMedia('(hover: hover)').matches;
   const dire = (g: SVGGElement) => {
     boutiques.forEach((b) => b.classList.toggle('on', b === g));
     const r = g.getBoundingClientRect();
@@ -103,8 +104,15 @@ if (vue === 'petites' && planRue) {
     const titre = document.createElement('b');
     titre.textContent = g.dataset.k ?? '';
     bulle.replaceChildren(titre, textes[g.dataset.k ?? ''] ?? '');
+    // Au doigt ou au clavier, la boutique choisie vient au centre. À la souris, la rue reste en place.
+    const milieu = r.left + r.width / 2 - h.left + planRue.scrollLeft;
+    let debut = planRue.scrollLeft;
+    if (!survol || g.matches(':focus-visible')) {
+      debut = Math.max(0, Math.min(planRue.scrollWidth - h.width, milieu - h.width / 2));
+      planRue.scrollTo({ left: debut, behavior: sansAnimation ? 'instant' : 'smooth' });
+    }
     const l = Math.min(145, h.width / 2 - 10);
-    bulle.style.left = `${Math.max(l + 8, Math.min(h.width - l - 8, r.left + r.width / 2 - h.left))}px`;
+    bulle.style.left = `${debut + Math.max(l + 8, Math.min(h.width - l - 8, milieu - debut))}px`;
     bulle.style.top = `${r.bottom - h.top - r.height * 0.36}px`;
     bulle.classList.add('visible');
   };

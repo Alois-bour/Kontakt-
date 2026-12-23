@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Propos from '../components/Propos.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Coupe, { type Etages } from '../components/Coupe.astro';
 import Liaison from '../components/Liaison.astro';
@@ -35,11 +34,10 @@ const questions = [
   <EntetePage sujet="Automatisation de tâches et devis en ligne à Nancy" titre="Ce qui se répète peut se faire tout seul" texte="Des demandes incomplètes, des e-mails à renvoyer, des fichiers à récupérer : confiez ces tâches à un outil, et gardez votre temps pour vos clients.">
     <a class="bouton" href="/devis/?projet=logiciel">Demander un devis</a>
   </EntetePage>
-  <Propos titre="Recopier n’est pas un métier." texte="Un outil peut trier, envoyer et prévenir à votre place. Vous gardez les décisions, et du temps pour vos clients." />
   <Coupe titre="Moins de tâches répétitives" texte="Une tâche courte, répétée chaque jour, finit par prendre beaucoup de place." etages={taches}>
     <a class="lien" href="/logiciels-metier/">Voir les logiciels métier</a>
   </Coupe>
-  <section class="section"><div class="cadre duo">
+  <section class="section bande"><div class="cadre duo">
     <div>
       <h2>Des demandes de devis complètes</h2>
       <p class="chapo">Votre client précise son besoin en ligne. Vous évitez les allers-retours avant de chiffrer.</p>
@@ -50,5 +48,8 @@ const questions = [
   <Liaison titre="Votre site et vos outils, enfin reliés" texte="Un visiteur compose sa demande sur votre site. Elle arrive dans votre outil de suivi. Vous la traitez, sans rien recopier." />
   <Etapes titre="Commencer par une seule tâche" etapes={etapes} />
   <Questions questions={questions} />
-  <AppelDevis titre="Une tâche de trop ?" texte="Décrivez-la avec vos mots : qui la fait, quand, et avec quels outils. C’est tout ce qu’il faut pour commencer." href="/devis/?projet=logiciel" />
+  <AppelDevis titre="Quelle tâche aimeriez-vous ne plus faire ?" texte="Décrivez-la avec vos mots : qui la fait, quand, et avec quels outils. C’est tout ce qu’il faut pour commencer." href="/devis/?projet=logiciel" />
 </Base>
+<style>
+  .bande { background: var(--surface); }
+</style>

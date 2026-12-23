@@ -6,7 +6,8 @@
 set -euo pipefail
 umask 022
 
-SOURCE=${SOURCE:-https://github.com/Alois-bour/Kontakt-.git}
+# « github-kontaktcom » est décrit dans ~/.ssh/config (voir README) : dépôt privé, clé en lecture seule.
+SOURCE=${SOURCE:-github-kontaktcom:Alois-bour/Kontakt-.git}
 PUBLIC=${PUBLIC:-$HOME/public_html}
 SUIVI=${SUIVI:-$HOME/kontaktcom-deploiement}
 DEPOT=$SUIVI/depot.git

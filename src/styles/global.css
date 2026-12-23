@@ -1,46 +1,41 @@
-/* Un seul style : la nuit sur toutes les pages, de grands titres fins, de l'espace, et une couleur d'accent. */
 :root {
-  color-scheme: dark;
-  --fond: #10132a;
-  --surface: #171b38;
-  /* Encre : texte posé sur une couleur claire ou sur l'accent. */
+  --fond: #ffffff;
+  --surface: #f3f4fb;
   --encre: #171b40;
-  --nuit: #10132a;
-  --nuit-2: #2c3158;
-  --texte-2: #b3b9dc;
-  --texte-nuit: #b3b9dc;
-  --filet: #2c3158;
-  --bord-champ: #757da8;
-  --focus: #ffd98a;
+  --nuit: #171c42;
+  --nuit-2: #3a4178;
+  --texte-2: #4a5076;
+  --texte-nuit: #cfd5f3;
+  --filet: #cfd4ec;
+  --bord-champ: #656b94;
+  --focus: #3b55c9;
   --focus-nuit: #ffd98a;
   --accent: #ffd98a;
-  --erreur: #ff9d94;
+  --erreur: #b91c1c;
   --marque: #ff6a3d;
-  /* Arrondis : commandes, panneaux, boutons. */
-  --rayon: 0.65rem;
-  --rayon-grand: 1rem;
-  --rayon-bouton: 99px;
-  /* Tailles : note, interface, texte appuyé, intertitre, sous-titre, titre de section, grande ligne, phrase forte, ville, titre de page, affiche. */
+  /* Arrondis : commandes, puis panneaux. Les capsules sont à 99px. */
+  --rayon: 0.5rem;
+  --rayon-grand: 0.75rem;
+  /* Tailles : note, interface, texte appuyé, intertitre, sous-titre, titre de section, titre de page. */
   --t-note: 0.875rem;
   --t-ui: 1rem;
   --t-appui: 1.1875rem;
   --t-inter: 1.3125rem;
   --t-sous: 1.625rem;
-  --t-section: clamp(2rem, 1.4rem + 2.2vw, 3.4rem);
-  --t-ligne: clamp(2rem, 1.2rem + 3.2vw, 4.2rem);
-  --t-propos: clamp(2.1rem, 1.2rem + 3.6vw, 4.6rem);
-  --t-ville: clamp(2.3rem, 1.4rem + 3.2vw, 4.5rem);
-  --t-page: clamp(2.7rem, 1.2rem + 5.4vw, 6.25rem);
+  --t-section: clamp(1.9rem, 1.45rem + 1.6vw, 2.75rem);
+  --t-page: clamp(2.3rem, 1.4rem + 2.7vw, 3.75rem);
+  /* Hauts de page de nuit : grand titre, puis très grand titre. */
+  --t-heros: clamp(2.7rem, 1.2rem + 5.4vw, 6.25rem);
   --t-affiche: clamp(3rem, 1.2rem + 6.9vw, 7.75rem);
   --texte: 'Instrument Sans Variable', system-ui, sans-serif;
   --titres: var(--texte);
   /* Lettres peintes sur les devantures. */
   --enseigne: 'Bricolage Grotesque Variable', system-ui, sans-serif;
   /* Deux graisses : les titres, et ce qui se clique ou s'étiquette. */
-  --graisse: 480;
+  --graisse: 530;
   --demi: 560;
   --fine: 500;
-  --serre: -0.04em;
+  --serre: -0.032em;
   /* Mouvement : une courbe, et trois durées. Appui et survol, changement d'état, panneau. */
   --souple: cubic-bezier(0.2, 0.75, 0.2, 1);
   --vite: 0.15s;
@@ -49,17 +44,17 @@
   --entete: clamp(4.5rem, 6vw, 5.25rem);
   --gouttiere: clamp(1.25rem, 4.5vw, 4rem);
   --bloc: clamp(4.25rem, 8vw, 7.5rem);
-  --air: clamp(6rem, 12vw, 12rem);
 }
-/* Le quartier de verre : bleu glacé et angles nets. La rue et le reste du site gardent l'ambre et les angles doux. */
-[data-univers='pme'] { --fond: #0c1230; --nuit: #0c1230; --surface: #131b40; --nuit-2: #27356a; --filet: #27356a; --texte-2: #afbde2; --texte-nuit: #afbde2; --accent: #9fd0ff; --focus: #9fd0ff; --focus-nuit: #9fd0ff; --rayon: 0.25rem; --rayon-grand: 0.4rem; --rayon-bouton: 0.25rem; }
+/* Deux univers : la rue pour les petites entreprises, le quartier de verre pour les PME. */
+[data-univers='petites'] { --titres: 'Bricolage Grotesque Variable', system-ui, sans-serif; --graisse: 600; --serre: -0.03em; --rayon: 0.65rem; --rayon-grand: 1rem; --surface: #f2f3fc; }
+[data-univers='pme'] { --nuit: #0d1433; --nuit-2: #33427c; --accent: #9fd0ff; --focus-nuit: #9fd0ff; --rayon: 0.25rem; --rayon-grand: 0.4rem; --surface: #f0f4fb; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--entete) + 1rem); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--fond);
-  color: #fff;
+  color: var(--encre);
   font-family: var(--texte);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -69,35 +64,37 @@ ul, ol { list-style: none; }
 svg, img { display: block; max-width: 100%; }
 h1, h2, h3 { line-height: 1.08; text-wrap: balance; overflow-wrap: break-word; }
 h1, h2, h3 { font-family: var(--titres); font-weight: var(--graisse); letter-spacing: var(--serre); }
-h1, .slogan { font-size: var(--t-page); line-height: 1; }
+h1, .slogan { font-size: var(--t-page); line-height: 1.08; }
 .slogan { font-family: var(--titres); font-weight: var(--graisse); letter-spacing: var(--serre); text-wrap: balance; }
 /* Titre principal affiché en petit au-dessus d'un slogan : il nomme le métier et la ville. */
 h1.sujet { margin-bottom: 1rem; font-family: inherit; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--texte-2); }
-h2 { font-size: var(--t-section); line-height: 1.08; }
-/* Petit intitulé au-dessus d'une liste ou d'images. */
-h2.intitule { font-size: var(--t-appui); line-height: 1.3; letter-spacing: -0.01em; color: var(--texte-2); }
+.nuit h1.sujet { color: var(--texte-nuit); }
+h2 { font-size: var(--t-section); line-height: 1.12; }
 h3 { font-size: var(--t-inter); line-height: 1.25; letter-spacing: -0.018em; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 ::selection { background: #ffd98a; color: #171b40; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.nuit :focus-visible { outline-color: var(--focus-nuit); }
 
-.cadre { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--gouttiere); }
+.cadre { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--gouttiere); }
 .section { padding-block: var(--bloc); }
 .nuit { background: var(--nuit); color: #fff; }
 .chapo { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--texte-2); max-width: 38rem; }
+.nuit .chapo { color: var(--texte-nuit); }
 h2 + .chapo { margin-top: 1rem; }
 
 /* Deux niveaux : l'action principale est pleine, les autres (.discret) tiennent dans un filet. */
 .bouton {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 2.75rem; padding: 0.5rem 1.35rem;
-  border: 1px solid transparent; border-radius: var(--rayon-bouton);
-  background: var(--accent); color: var(--encre);
+  border: 1px solid transparent; border-radius: var(--rayon);
+  background: var(--encre); color: #fff;
   font: inherit; font-size: var(--t-ui); font-weight: var(--fine); line-height: 1.2; letter-spacing: -0.005em; text-decoration: none; cursor: pointer;
   transition: background var(--vite), border-color var(--vite), color var(--vite), scale var(--vite) var(--souple);
 }
+.nuit .bouton, .mots .bouton { background: var(--accent); color: var(--encre); }
 .bouton.discret { border-color: color-mix(in srgb, currentColor 38%, transparent); background: transparent; color: inherit; }
 /* Tout ce qui se presse répond sous le doigt. */
 .bouton:not(:disabled):active, button:not(:disabled):active { scale: 0.98; }
@@ -109,11 +106,9 @@ h2 + .chapo { margin-top: 1rem; }
   transition: background-size var(--net) var(--souple);
 }
 @media (hover: hover) {
-  .bouton:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 72%, #fff); }
+  .bouton:not(:disabled):hover { background: #2b3167; }
+  .nuit .bouton:not(:disabled):hover, .mots .bouton:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 72%, #fff); }
   .bouton.discret:not(:disabled):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 7%, transparent); }
-  .grandes:hover h3 a { color: color-mix(in srgb, var(--texte-2) 62%, var(--fond)); }
-  .grandes > li:hover h3 a { color: var(--accent); }
-  .grandes > li:hover p { color: #fff; }
   .lien:hover { background-position: 100% calc(100% - 0.45rem); background-size: 0 1px; }
 }
 
@@ -123,22 +118,10 @@ h2 + .chapo { margin-top: 1rem; }
 .lignes > *::after { content: ''; position: absolute; inset: auto 0 0; height: 1px; background: var(--filet); transform-origin: left; }
 .lignes h3 a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .lignes p { color: var(--texte-2); }
-.lignes h3 { font-size: var(--t-sous); }
+.nuit .lignes { border-color: var(--nuit-2); }
+.nuit .lignes > *::after { background: var(--nuit-2); }
+.nuit .lignes p { color: var(--texte-nuit); }
 .duo { display: grid; gap: 2.5rem; }
-
-/* Grandes lignes à ouvrir : l'une s'allume, les autres s'effacent. */
-.grandes { border-top: 1px solid var(--filet); }
-.grandes > li { position: relative; display: grid; gap: 0.5rem 3rem; align-items: center; padding-block: clamp(1.4rem, 2.6vw, 2.4rem); border-bottom: 1px solid var(--filet); }
-.grandes h3 { font-size: var(--t-ligne); line-height: 1.05; letter-spacing: -0.045em; }
-.grandes h3 a { text-decoration: none; transition: color var(--net); }
-.grandes h3 a::after { content: ''; position: absolute; inset: 0; }
-.grandes p { max-width: 26rem; color: var(--texte-2); transition: color var(--net); }
-.intitule + .grandes, .intitule + .colonnes { margin-top: 1.5rem; }
-
-/* Idées courtes, côte à côte sous un filet. */
-.colonnes { display: grid; gap: 2.25rem 2.5rem; padding-top: 2rem; border-top: 1px solid var(--filet); }
-.colonnes p { margin-top: 0.5rem; color: var(--texte-2); }
-
 /* Action principale et action secondaire. */
 .agir { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
 
@@ -146,12 +129,9 @@ h2 + .chapo { margin-top: 1rem; }
 .evitement:focus { top: 1rem; }
 .invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-@media (min-width: 40rem) { .colonnes { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 48rem) {
-  .grandes > li { grid-template-columns: 1.7fr 1fr; }
   .lignes > * { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }
-@media (min-width: 60rem) { .colonnes { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 62rem) {
   .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 5rem; }
 }

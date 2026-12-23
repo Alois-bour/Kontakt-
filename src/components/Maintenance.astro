@@ -1,0 +1,24 @@
+---
+interface Props { titre: string; texte: string; suite?: boolean }
+const { titre, texte, suite = false } = Astro.props;
+const contenu = [
+  ['Mises à jour', 'Votre outil reste à jour, sans que vous ayez à y penser.'],
+  ['Sauvegardes', 'En cas de problème, une copie permet de revenir en arrière.'],
+  ['Sécurité', 'Les correctifs sont appliqués pour réduire les risques.'],
+  ['Petites modifications', 'Un texte, une photo, un horaire à changer\u00a0? Vous demandez, nous le faisons.'],
+];
+---
+<section class:list={['section', { suite }]}>
+  <div class="cadre duo">
+    <div>
+      <h2>{titre}</h2>
+      <p class="chapo">{texte}</p>
+      <a class="lien" href="/maintenance-site-internet/">Découvrir la maintenance</a>
+    </div>
+    <ul class="lignes">{contenu.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div>
+</section>
+<style>
+  .suite { padding-top: 0; }
+  .lien { margin-top: 1rem; }
+</style>

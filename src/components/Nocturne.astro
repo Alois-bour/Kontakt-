@@ -5,7 +5,7 @@ interface Props { titre: string; /** Sans sujet, le titre est le titre principal
 const { titre, sujet, texte, vue = 'rue' } = Astro.props;
 const Titre = sujet ? 'p' : 'h1';
 ---
-<div class:list={['nocturne', { large: vue !== 'rue' }]}>
+<div class:list={['nocturne', 'nuit', { large: vue !== 'rue' }]}>
   <div class="cadre">
     {sujet && <h1 class="sujet">{sujet}</h1>}
     <Titre class="slogan">{titre}</Titre>
@@ -17,7 +17,8 @@ const Titre = sujet ? 'p' : 'h1';
 </div>
 <style is:global>
   @property --feu { syntax: '<number>'; inherits: true; initial-value: 1; }
-  .nocturne { --feu: 1; position: relative; overflow: hidden; padding-top: clamp(4rem, 13vh, 9rem); background: linear-gradient(var(--nuit) 45%, #1d2147 80%, #2b2a57); }
+  .nocturne.nuit { --feu: 1; --nuit: #10132a; --texte-2: #b3b9dc; --texte-nuit: #b3b9dc; --bord-champ: #757da8; --focus: var(--focus-nuit); --titres: var(--texte); --graisse: 480; position: relative; overflow: hidden; padding-top: clamp(4rem, 13vh, 9rem); background: linear-gradient(var(--nuit) 45%, #1d2147 80%, #2b2a57); }
+  [data-univers='pme'] .nocturne.nuit { --nuit: #0c1230; --texte-2: #afbde2; --texte-nuit: #afbde2; }
   .nocturne .cadre { position: relative; z-index: 1; }
   .nocturne .chapo { margin-top: 1.5rem; }
   .nocturne .slogan { max-width: 13ch; font-size: var(--t-affiche); line-height: 0.98; letter-spacing: -0.055em; }
@@ -32,7 +33,7 @@ const Titre = sujet ? 'p' : 'h1';
   .nocturne .loin + .eteinte { fill: #1b2450; }
   .nocturne .glace { fill: #a9cdf5; }
   .large svg { margin-top: 2rem; }
-  .nocturne.large .slogan { max-width: 17ch; font-size: var(--t-page); }
+  .nocturne.large .slogan { max-width: 17ch; font-size: var(--t-heros); }
   .cote-rue, .cote-verre { transition: opacity var(--pose) var(--souple); }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {

@@ -5,11 +5,11 @@ interface Props { titre: string; description: string }
 const { titre, description } = Astro.props;
 ---
 <Base titre={titre} description={description}>
-  <EntetePage sobre titre={titre} />
+  <EntetePage titre={titre} />
   <div class="cadre"><div class="texte"><slot /></div></div>
 </Base>
 <style>
-  .texte { max-width: 44rem; padding-bottom: var(--air); }
+  .texte { max-width: 44rem; padding-block: clamp(2.5rem, 5vw, 4rem) var(--bloc); }
   .texte :global(h2) { margin: 2.75rem 0 0.9rem; font-size: var(--t-sous); }
   .texte :global(h2:first-child) { margin-top: 0; }
   .texte :global(p + p) { margin-top: 0.9rem; }

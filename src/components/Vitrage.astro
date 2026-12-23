@@ -8,7 +8,7 @@ const { titre, texte, vitres } = Astro.props;
   <ul>{vitres.map((v) => <li>{v}</li>)}</ul>
 </div></section>
 <style>
-  section { --ligne: rgb(159 208 255 / 0.38); padding-block: var(--bloc); }
+  section { --ligne: rgb(159 208 255 / 0.38); padding-top: var(--bloc); background: linear-gradient(#0d1433, #1a2a63); }
   .tete { display: grid; gap: 1.5rem; margin-bottom: 3rem; }
   .liens { display: grid; justify-items: start; }
   ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr)); border: solid var(--ligne); border-width: 1px 0 0 1px; }

@@ -2,14 +2,8 @@
 // Haut des pages intérieures : la rue pour les petites entreprises, les tours pour les PME, toute la ville ailleurs.
 import Nocturne from './Nocturne.astro';
 import { universDe } from '../data/site';
-interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string; /** Page de lecture : pas de dessin. */ sobre?: boolean }
-const { titre, sujet, texte, sobre = false } = Astro.props;
+interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string }
+const { titre, sujet, texte } = Astro.props;
 const vue = ({ petites: 'rue', pme: 'tours', commun: 'ville' } as const)[universDe(Astro.url.pathname)];
 ---
-{sobre
-  ? <div class="cadre"><h1>{titre}</h1></div>
-  : <Nocturne vue={vue} titre={titre} sujet={sujet} texte={texte}><slot /></Nocturne>}
-<style>
-  .cadre { padding-block: clamp(3.5rem, 11vh, 8rem) var(--bloc); }
-  h1 { letter-spacing: -0.05em; }
-</style>
+<Nocturne vue={vue} titre={titre} sujet={sujet} texte={texte}><slot /></Nocturne>

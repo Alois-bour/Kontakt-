@@ -34,9 +34,6 @@ const boutiques = {
   .ville { position: relative; margin-top: calc(var(--entete) * -1); height: max(100svh, 43rem); overflow: hidden; isolation: isolate; background: #1c2350; color: #fff; }
   .ville .plan { position: absolute; inset: 0; }
 
-  /* Le bas de la ville rejoint la nuit de la page. */
-  .ville::after { content: ''; position: absolute; inset: auto 0 0; z-index: 1; height: 6rem; background: linear-gradient(transparent, var(--fond)); pointer-events: none; }
-
   .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--encre); font-size: var(--t-ui); line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity var(--vite); pointer-events: none; }
   .ville .bulle b { display: block; }
   .ville .bulle.visible { opacity: 1; }
@@ -76,7 +73,7 @@ const boutiques = {
   .mots { position: relative; z-index: 3; pointer-events: none; }
   .mots a { pointer-events: auto; }
   .mots h1.sujet { margin: 0; color: #fff; }
-  .mots .slogan { margin: 0.6rem 0 0.9rem; font-size: var(--t-ville); line-height: 1.02; letter-spacing: -0.05em; }
+  .mots .slogan { margin: 0.6rem 0 0.9rem; }
 
   @media (max-width: 61.99rem) {
     .ville { height: max(100svh, 56rem); }

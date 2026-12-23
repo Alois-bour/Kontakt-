@@ -58,7 +58,7 @@ const etapes = [
   <Etapes titre="Un outil construit avec vous" etapes={etapes} />
   <section class="section"><div class="cadre">
     <h2>Dernières réalisations</h2>
-    <Projets />
+    <div class="vues"><Projets /></div>
   </div></section>
   <Pont vers="petites" />
   <AppelDevis titre="Posons la première pierre." texte="Racontez-nous la tâche qui vous coûte le plus de temps. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
@@ -78,7 +78,7 @@ const etapes = [
   @media (hover: hover) { .services label:hover { border-color: #fff; } }
   @media (min-width: 60rem) {
     :global(.nocturne:has(.duel)) { padding-top: clamp(2rem, 7vh, 6rem); }
-    .duel { grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .duel { grid-template-columns: 1fr 1.2fr; gap: 3rem; }
   }
   /* Écran large mais peu haut : la ville reste visible. */
   @media (min-width: 62rem) and (max-height: 46rem) {
@@ -86,4 +86,5 @@ const etapes = [
     :global(.nocturne.large:has(.duel) .slogan) { max-width: none; font-size: min(4.5vw, 4.4rem); }
     .duel { margin-top: 1.5rem; }
   }
+  .vues { margin-top: 2.5rem; }
 </style>

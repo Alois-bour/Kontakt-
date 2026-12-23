@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Propos from '../components/Propos.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Comparateur from '../components/Comparateur.astro';
 import Etapes from '../components/Etapes.astro';
@@ -35,7 +34,6 @@ const questions = [
   <EntetePage sujet="Développement de logiciel métier sur mesure à Nancy" titre="Et si votre logiciel s’adaptait enfin à vous ?" texte="Fichiers éparpillés, informations recopiées, dossiers introuvables : Kontaktcom développe un outil qui suit votre façon de travailler.">
     <a class="bouton" href="/devis/?projet=logiciel">Demander un devis</a>
   </EntetePage>
-  <Propos titre="Votre entreprise a sa façon de travailler. Aucun tableur ne la connaît." texte="Nous partons de vos étapes, de vos mots et de vos habitudes. L’outil se construit autour, avec vous, et ne garde que ce qui sert." />
   <section class="section"><div class="cadre duo">
     <h2>Cela vous rappelle quelque chose ?</h2>
     <ul class="lignes">{situations.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>

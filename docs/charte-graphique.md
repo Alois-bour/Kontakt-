@@ -43,6 +43,8 @@ Sur fond blanc, écrire les textes en `#10132C` et les précisions en `#4A5076`.
 
 **Confirmation de devis.** La même composition accueille le remerciement et la suite du projet. Sur ordinateur, une enveloppe et une coche orange confirment l’envoi. Les trois étapes restent lisibles sur fond blanc, avec le retour à l’accueil en action principale et un lien vers les réalisations.
 
+**E-mails de devis.** Reprendre le bandeau nuit, le monogramme et le titre bicolore. Placer la référence sous le titre. Dans le corps blanc, présenter les trois étapes au client et le besoin en premier à l’agence. Réserver le bouton orange à la réponse directe.
+
 **Pages pratiques.** Sur les pages légales et la page 404, le bandeau compact place le contenu utile immédiatement sous le titre. Il conserve le fond nuit et le trait orange, sans animation.
 
 **Corps de page.** Alterner blanc, surfaces pâles et sections nuit. Utiliser une action principale orange à texte sombre et des actions secondaires soulignées ou à filet. Garder les couleurs propres aux projets clients dans leurs captures.

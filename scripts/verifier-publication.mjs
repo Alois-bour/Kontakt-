@@ -1,8 +1,19 @@
 // À lancer après « npm run build » et avant toute mise en ligne.
+import { execFileSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 
-const fichiers = (await readdir('dist', { recursive: true })).filter((f) => f.endsWith('.html'));
+const tous = await readdir('dist', { recursive: true });
+const confirmation = 'devis/confirmation/index.php';
+const fichiers = tous.filter((f) => f.endsWith('.html') || f === confirmation);
 const problemes = [];
+const scriptsDevis = ['devis.php', 'emails-devis.php', 'recu-devis.php', confirmation];
+for (const script of scriptsDevis) {
+  if (!tous.includes(script)) problemes.push(`${script} manque dans dist`);
+  else if (process.env.GITHUB_ACTIONS) execFileSync('php', ['-l', `dist/${script}`]);
+}
+if (tous.includes('devis/confirmation/index.html')) {
+  problemes.push('La confirmation doit passer par le contrôle PHP du reçu.');
+}
 if (!fichiers.length) problemes.push('dist ne contient aucune page');
 
 for (const fichier of fichiers) {

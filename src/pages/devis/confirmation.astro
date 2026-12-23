@@ -25,6 +25,10 @@ const etapes = [
 ];
 ---
 <Base horsIndex titre="Demande envoyée" description="Votre demande de devis a bien été envoyée à Kontaktcom.">
+  <script is:inline>
+    // Ne pas conserver le ticket consommé dans la barre d’adresse.
+    if (location.search) history.replaceState(history.state, '', location.pathname + location.hash);
+  </script>
   <CadreDevis
     sujet="Demande de devis envoyée"
     titre="Merci pour"
@@ -34,6 +38,7 @@ const etapes = [
   >
     <EnvoiDevis slot="illustration" />
     <section class="suite-devis" aria-labelledby="titre-suite">
+      <p class="reference">Référence de votre demande <strong>KC-REFERENCE</strong></p>
       <h2 id="titre-suite">Et maintenant ?</h2>
       <ol>
         {etapes.map(({titre, texte, dessin, detail}) => (
@@ -65,6 +70,8 @@ const etapes = [
     padding: clamp(1.25rem, 3.2vw, 3rem);
     background: var(--fond); border-radius: var(--rayon-grand);
   }
+  .reference { display: flex; flex-wrap: wrap; gap: .25rem .75rem; justify-content: space-between; padding-bottom: 1rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--filet); color: var(--texte-2); font-size: var(--t-note); }
+  .reference strong { color: var(--encre); font-variant-numeric: tabular-nums; }
   #titre-suite { font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
   ol { margin-block: clamp(1.5rem, 2.6vw, 2.75rem); }
   li { position: relative; display: grid; grid-template-columns: auto 1fr; gap: clamp(.85rem, 1.5vw, 1.5rem); }

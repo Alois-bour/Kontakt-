@@ -28,7 +28,7 @@ const { titre, texte, etages } = Astro.props;
   </div>
 </section>
 <style>
-  section { --ligne: rgb(159 208 255 / 0.42); padding-block: var(--bloc) 0; background: linear-gradient(#0d1433, #16245a); overflow: hidden; }
+  section { --ligne: rgb(159 208 255 / 0.42); padding-block: var(--bloc) 0; background: linear-gradient(var(--kc-nuit), var(--kc-ciel)); overflow: hidden; }
   .cadre { display: grid; gap: 3rem; }
   svg { display: block; width: 100%; height: auto; fill: none; stroke: #bfe0ff; stroke-opacity: 0.75; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
   .doux { stroke-opacity: 0.22; }

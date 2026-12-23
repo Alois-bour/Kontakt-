@@ -27,13 +27,6 @@ const menu = [{ href: '/', label: 'Accueil' }, ...univers, ...navigation, { href
   header { position: sticky; top: 0; z-index: 5; color: var(--blanc); }
   /* Le flou est posé sur un calque : sur l'en-tête, il décalerait le menu mobile. */
   header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fond-entete); backdrop-filter: blur(18px); }
-  /* Sur la ville, l'en-tête est transparent et se teinte dès qu'on défile. */
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      :global(body:has(.ville)) header::before { animation: teinter linear both; animation-timeline: scroll(root); animation-range: 0 9rem; }
-    }
-  }
-  @keyframes teinter { from { opacity: 0; } }
   @media (max-height: 30rem) { header { position: static; } }
   .barre { display: flex; align-items: center; gap: 1.1rem; min-height: var(--entete); padding-inline: var(--gouttiere); }
   .marque { display: flex; flex-shrink: 0; align-items: center; gap: var(--ecart-logo); min-height: 2.75rem; margin-right: auto; font-size: var(--t-sous); font-weight: var(--graisse-logo); letter-spacing: var(--serre-logo); line-height: 1; text-decoration: none; }

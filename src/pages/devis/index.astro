@@ -1,12 +1,13 @@
 ---
+import EntetePage from '../../components/EntetePage.astro';
 import Base from '../../layouts/Base.astro';
 import FormulaireDevis from '../../components/FormulaireDevis.astro';
 import { entreprise as e } from '../../data/site';
 ---
 <Base titre="Devis pour un site internet ou un logiciel métier" description="Un site internet à créer, un logiciel à imaginer ? Décrivez votre projet avec vos mots et demandez un devis à Kontaktcom, à Nancy.">
+  <EntetePage compact sujet="Votre projet" titre="Demander un" accent="devis" />
   <div class="cadre">
     <div>
-      <h1>Demander un devis</h1>
       <p class="chapo">Pas besoin de cahier des charges. Expliquez votre projet avec vos mots, nous étudierons votre demande.</p>
       <div class="conseils">
       <h2>Pour un devis plus précis</h2>
@@ -27,9 +28,8 @@ import { entreprise as e } from '../../data/site';
 </Base>
 <style>
   .cadre { display: grid; gap: 3rem; padding-block: clamp(3rem, 6vw, 5rem) var(--bloc); }
-  h1 { font-size: var(--t-page); }
   h2 { margin-top: 2.5rem; font-size: var(--t-sous); }
-  .chapo { margin-top: 1.25rem; }
+  .chapo { margin-top: 0; }
   .direct { display: grid; justify-items: start; align-content: start; font-size: var(--t-appui); }
   .direct h2 { margin: 0 0 0.6rem; }
   li { padding-block: 0.7rem; border-bottom: 1px solid var(--filet); color: var(--texte-2); }

@@ -14,7 +14,7 @@ Le K se compose d’une verticale et de deux diagonales séparées. Conserver le
 | Onglet et petit format | [K seul](../public/favicon.svg) |
 | Navigation du site | [K vectoriel](../src/components/Logo.astro) suivi de Kontaktcom en texte, Instrument Sans 700 |
 
-## Couleurs de l’accueil
+## Couleurs du site
 
 | Rôle | Valeur | Usage |
 | --- | --- | --- |
@@ -27,12 +27,16 @@ Le K se compose d’une verticale et de deux diagonales séparées. Conserver le
 | Verre | `#A6D4FF` | Repère 02 et survol du parcours PME |
 | Focus | `#FFBD82` | Contour visible au clavier |
 
-Sur fond blanc, écrire les textes en `#171B40` et les précisions en `#4A5076`. Réserver l’orange vif aux éléments de marque et aux usages prévus sur fond sombre.
+Sur fond blanc, écrire les textes en `#10132C` et les précisions en `#4A5076`. Réserver l’orange vif aux éléments de marque et aux usages prévus sur fond sombre.
 
 ## Composition
 
 **Accueil.** Le titre « Sites internet. Logiciels métier. » tient sur deux lignes en Instrument Sans. Le texte précède les actions « Parlons de votre projet » et « Nos réalisations ». La tour marquée du K relie les petites façades orange aux tours de verre. Garder le dessin séparé du texte et les deux parcours visibles sous la scène.
 
-**Pages intérieures.** Les contenus restent sur fond blanc. La rue utilise des devantures au trait, des titres en Bricolage Grotesque, un accent ambre et des angles doux. Le quartier de verre emploie Instrument Sans, un bleu glacé et des angles nets. Réserver la perspective isométrique à l’accueil.
+**Pages commerciales.** Le même hero associe une accroche blanche et orange, une courte présentation et une scène isométrique. La rue se reconnaît aux devantures et aux stores orange. Le quartier de verre se distingue par ses tours bleu glacé. Les titres restent en Instrument Sans. Bricolage Grotesque est réservé aux enseignes illustrées.
+
+**Pages pratiques.** Sur le formulaire, sa confirmation, les pages légales et la page 404, le bandeau compact place le contenu utile immédiatement sous le titre. Il conserve le fond nuit et le trait orange, sans animation.
+
+**Corps de page.** Alterner blanc, surfaces pâles et sections nuit. Utiliser une action principale orange à texte sombre et des actions secondaires soulignées ou à filet. Garder les couleurs propres aux projets clients dans leurs captures.
 
 [Consulter les composants et les variables](design-system.md)

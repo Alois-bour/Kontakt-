@@ -56,8 +56,8 @@ const annee = new Date().getFullYear();
 <style>
   footer { --sol: color-mix(in srgb, var(--nuit) 42%, #04061a); border-top: 1px solid var(--nuit-2); }
   .haut { display: grid; gap: 3rem; padding-block: clamp(3rem, 6vw, 4.75rem) clamp(2rem, 4vw, 3rem); }
-  .marque { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 2.75rem; font-size: var(--t-sous); font-weight: var(--demi); letter-spacing: -0.04em; line-height: 1; text-decoration: none; }
-  .marque :global(svg) { height: 1.75rem; }
+  .marque { display: inline-flex; align-items: center; gap: var(--ecart-logo); min-height: 2.75rem; font-size: var(--t-sous); font-weight: var(--graisse-logo); letter-spacing: var(--serre-logo); line-height: 1; text-decoration: none; }
+  .marque :global(svg) { height: var(--hauteur-logo); }
   .identite p { max-width: 23rem; margin-block: 0.9rem 1.4rem; color: var(--texte-nuit); }
   address { display: grid; justify-items: start; font-style: normal; font-size: var(--t-appui); font-weight: var(--demi); }
   address a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }

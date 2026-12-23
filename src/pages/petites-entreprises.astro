@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroKontakt from '../components/HeroKontakt.astro';
 import Ville from '../components/Ville.astro';
 import Vitrine from '../components/Vitrine.astro';
 import Contenus from '../components/Contenus.astro';
@@ -17,15 +18,19 @@ const questions = [
 ];
 ---
 <Base service="Site internet pour commerçants, artisans et associations" titre="Site internet pour commerçants et artisans à Nancy" description="Commerçants, artisans, associations : logo, textes, site internet ou vente en ligne, créés à Nancy. Composez votre kit avec Kontaktcom et demandez un devis.">
-  <Ville>
-    <div class="centre">
-      <h1 class="sujet">Site internet pour commerçants, artisans et associations à Nancy</h1>
-      <p class="slogan">Allumez votre vitrine en ligne.</p>
-      <p class="intro">Un logo, des textes, un site : nous nous occupons de tout, vous restez avec vos clients. Choisissez une boutique pour voir ce qu’elle y gagne.</p>
-      <a class="bouton" href="#kits">Composer ma vitrine</a>
-    </div>
-  </Ville>
+  <HeroKontakt sujet="Petites entreprises · Nancy" titre="Allumez votre" accent="vitrine en ligne." texte="Artisans, commerçants, associations, nous créons votre logo, vos textes et votre site. Vous restez avec vos clients.">
+    <a class="bouton" href="#kits">Composer ma vitrine</a>
+    <a class="lien" href="#rue">Explorer la rue</a>
+  </HeroKontakt>
   <Vitrine />
+  <section id="rue" aria-labelledby="titre-rue">
+    <Ville>
+      <div class="centre">
+        <h2 id="titre-rue">À chaque métier, sa vitrine.</h2>
+        <p>Choisissez une boutique pour voir ce que son site peut faire.</p>
+      </div>
+    </Ville>
+  </section>
   <Contenus />
   <section class="section suite"><div class="cadre">
     <h2>Dernières réalisations</h2>
@@ -45,11 +50,9 @@ const questions = [
   <AppelDevis titre="Et si on éclairait la vôtre ?" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent." href="/devis/?projet=site" />
 </Base>
 <style>
-  .centre { padding: calc(var(--entete) + 1.1rem) var(--gouttiere) 0; text-align: center; }
-  .centre .slogan { font-size: var(--t-page); }
-  .intro { max-width: 44rem; margin: 0 auto 1.2rem; }
+  .centre { padding: 3rem var(--gouttiere) 0; text-align: center; text-shadow: 0 1px 5px var(--nuit); }
+  .centre p { margin-top: .75rem; }
   .vues { margin-top: 2.5rem; }
   .suite { padding-top: 0; }
   .bande { background: var(--surface); }
-  @media (min-width: 62rem) and (max-height: 56rem) { .centre { padding-top: calc(var(--entete) + 0.2rem); } .centre .slogan { margin-block: 0.4rem 0.6rem; } }
 </style>

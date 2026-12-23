@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nocturne from '../components/Nocturne.astro';
+import HeroKontakt from '../components/HeroKontakt.astro';
 import Outils from '../components/Outils.astro';
 import Suivi from '../components/Suivi.astro';
 import Etapes from '../components/Etapes.astro';
@@ -17,13 +17,11 @@ const services = [
   ['stock', 'Stock', 'Entrées, sorties et niveaux, à jour pour tous.'],
 ];
 // Le choix éclaire la tour du service et montre son texte, sans JavaScript.
-const choix = (v: string) => `.nocturne:has(.services [value="${v}"]:checked)`;
+const choix = (v: string) => `.kc:has(.services [value="${v}"]:checked)`;
 const regles = `@supports selector(:has(a)) {
   .services p { display: none }
   ${services.map(([v]) => `${choix(v)} .services .${v}`).join(',')} { display: block }
-  ${services.map(([v]) => `${choix(v)} .service.${v} .eteinte`).join(',')} { fill: #9fd0ff }
-  ${services.map(([v]) => `${choix(v)} .service.${v} .lum`).join(',')} { opacity: 1 }
-  ${services.map(([v]) => `${choix(v)} .service.${v} .pres`).join(',')} { stroke: #9fd0ff }
+  ${services.map(([v]) => `${choix(v)} .tour-${v} .vitres`).join(',')} { fill: var(--kc-action); opacity: 1 }
 }`;
 const etapes = [
   { titre: 'Observer', texte: 'Vous nous montrez comment vous travaillez et ce qui vous fait perdre du temps.' },
@@ -34,19 +32,17 @@ const etapes = [
 ---
 <Base service="Outils numériques et logiciels pour PME, grandes entreprises et collectivités" titre="Outils numériques pour PME et collectivités à Nancy" description="PME, grandes entreprises, collectivités : Kontaktcom relie vos outils à Nancy. Logiciel métier, automatisation et site qui alimente votre suivi.">
   <style is:inline set:html={regles}></style>
-  <Nocturne vue="tours" sujet="Outils numériques pour PME, grandes entreprises et collectivités à Nancy" titre="Des outils à la hauteur de votre entreprise.">
-    <div class="duel" slot="portes">
-      <div>
-        <p class="intro">Tableurs, doubles saisies, demandes perdues : nous construisons le logiciel qui suit votre façon de travailler, et le site qui l’alimente.</p>
-        <a class="bouton" href="#relier">Voir comment ça marche</a>
-      </div>
+  <HeroKontakt sujet="PME et organisations · Nancy" titre="Des outils pour" accent="votre entreprise." texte="Tableurs, doubles saisies, demandes perdues… Nous construisons le logiciel qui suit votre façon de travailler et le site qui l’alimente.">
+    <a class="bouton" href="#relier">Voir comment ça marche</a>
+    <a class="lien" href="/devis/?projet=logiciel">Parler de mon projet</a>
+    <div slot="suite" class="duel">
       <fieldset class="services">
         <legend>Ce qu’il change pour chaque service</legend>
         <div>{services.map(([v, n], i) => <label><input type="radio" name="service" value={v} checked={i === 0} autocomplete="off" />{n}</label>)}</div>
         <div class="dit" aria-live="polite">{services.map(([v, n, t]) => <p class={v}><span class="invisible">{n} : </span>{t}</p>)}</div>
       </fieldset>
     </div>
-  </Nocturne>
+  </HeroKontakt>
   <Outils />
   <Suivi />
   <Coupe titre="Ce que nous construisons" texte="Un seul interlocuteur suit votre projet, du premier échange à la mise en service." etages={[
@@ -64,27 +60,21 @@ const etapes = [
   <AppelDevis titre="Posons la première pierre." texte="Racontez-nous la tâche qui vous coûte le plus de temps. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
 </Base>
 <style>
-  .duel { display: grid; gap: 2rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
-  .intro { max-width: 31rem; margin-bottom: 1.4rem; color: var(--texte-2); }
+  .duel { max-width: var(--kc-largeur); margin: auto; padding: 1.6rem 0 2rem; border-top: 1px solid var(--kc-filet); }
+  .services { margin: 0; padding: 0; --accent: var(--kc-verre); --focus: var(--kc-focus); --texte-2: var(--kc-intro); }
   .services { min-width: 0; border: 0; }
   .services legend { margin-bottom: 0.8rem; padding: 0; font-weight: var(--demi); }
   .services div:not(.dit) { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .services label { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); font-size: var(--t-ui); font-weight: var(--fine); cursor: pointer; transition: background var(--vite), border-color var(--vite), color var(--vite); }
+  .services label { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--capsule); font-size: var(--t-ui); font-weight: var(--fine); cursor: pointer; transition: background var(--vite), border-color var(--vite), color var(--vite); }
   .services input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .services label:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
   .services label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
   .dit { min-height: 3.4rem; margin-top: 1rem; color: var(--texte-2); }
-  :global(.nocturne .service *) { transition: fill var(--pose), stroke var(--pose), opacity var(--pose); }
-  @media (hover: hover) { .services label:hover { border-color: #fff; } }
-  @media (min-width: 60rem) {
-    :global(.nocturne:has(.duel)) { padding-top: clamp(2rem, 7vh, 6rem); }
-    .duel { grid-template-columns: 1fr 1.2fr; gap: 3rem; }
-  }
-  /* Écran large mais peu haut : la ville reste visible. */
-  @media (min-width: 62rem) and (max-height: 46rem) {
-    :global(.nocturne:has(.duel)) { padding-top: 1.75rem; }
-    :global(.nocturne.large:has(.duel) .slogan) { max-width: none; font-size: min(4.5vw, 4.4rem); }
-    .duel { margin-top: 1.5rem; }
+  :global(.kc .vitres) { transition: fill var(--pose), opacity var(--pose); }
+  @media (hover: hover) { .services label:hover { border-color: var(--blanc); } }
+  @media (min-width: 65rem) {
+    .services { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
+    .dit { min-height: 0; margin: 0; }
   }
   .vues { margin-top: 2.5rem; }
 </style>

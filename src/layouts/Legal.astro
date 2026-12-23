@@ -5,7 +5,7 @@ interface Props { titre: string; description: string }
 const { titre, description } = Astro.props;
 ---
 <Base titre={titre} description={description}>
-  <EntetePage titre={titre} />
+  <EntetePage compact sujet="Kontaktcom" titre={titre} />
   <div class="cadre"><div class="texte"><slot /></div></div>
 </Base>
 <style>

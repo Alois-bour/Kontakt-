@@ -25,7 +25,7 @@ Le K se compose d’une verticale et de deux diagonales séparées. Conserver le
 | Lecture | `#FFFFFF` et `#C3CAE0` | Titre et introduction |
 | Rue | `#FF895C` | Repère 01 et survol du parcours petites entreprises |
 | Verre | `#A6D4FF` | Repère 02 et survol du parcours PME |
-| Focus | `#FFBD82` | Contour visible au clavier |
+| Focus et navigation active | `#FF7144` | Contour visible au clavier et état actif du menu, sur fond nuit |
 
 Sur fond blanc, écrire les textes en `#10132C` et les précisions en `#4A5076`. Réserver l’orange vif aux éléments de marque et aux usages prévus sur fond sombre.
 

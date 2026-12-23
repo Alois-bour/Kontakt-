@@ -34,14 +34,14 @@ const menu = [{ href: '/', label: 'Accueil' }, ...univers, ...navigation, { href
   .choix { display: flex; gap: 0.25rem; }
   .choix a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.85rem; font-size: var(--t-ui); font-weight: var(--fine); text-decoration: none; background: linear-gradient(currentColor, currentColor) 50% calc(100% - 0.5rem) / 0 1px no-repeat; transition: background-size var(--net) var(--souple); }
   /* Le quartier où l'on se trouve est souligné d'un trait de lumière. */
-  .choix .ici { background-image: linear-gradient(var(--accent), var(--accent)); background-size: calc(100% - 1.7rem) 1px; }
+  .choix .ici { background-image: linear-gradient(var(--menu-actif), var(--menu-actif)); background-size: calc(100% - 1.7rem) 1px; }
   .simple { display: flex; align-items: center; min-height: 2.75rem; font-size: var(--t-ui); font-weight: var(--fine); text-decoration: none; }
   .devis, .ouvrir, #menu button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.15rem; border: 1px solid rgb(255 255 255 / 0.5); border-radius: var(--capsule); background: none; color: var(--blanc); font: inherit; font-size: var(--t-ui); font-weight: var(--fine); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background var(--vite), border-color var(--vite), color var(--vite); }
   .ouvrir { border-color: transparent; }
   header :focus-visible { outline-color: var(--focus-nuit); }
   #menu { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; overflow: auto; margin: 0; border: 0; padding: 1.6rem var(--gouttiere); background: var(--nuit); color: var(--blanc); }
   #menu a { display: block; padding-block: 0.75rem; font-size: var(--t-sous); font-weight: var(--demi); letter-spacing: -0.03em; line-height: 1.2; text-decoration: none; border-bottom: 1px solid var(--nuit-2); }
-  #menu a[aria-current] { color: var(--focus-nuit); }
+  #menu a[aria-current], .choix a[aria-current], .simple[aria-current], .devis[aria-current] { color: var(--menu-actif); }
   #menu button { margin-top: 1.6rem; }
   /* Le menu descend comme un rideau, avec ses liens déjà en place. Il se referme plus vite qu'il ne s'ouvre. */
   #menu { clip-path: inset(0 0 100% 0); transition: clip-path var(--net) var(--souple), display var(--net) allow-discrete, overlay var(--net) allow-discrete; }

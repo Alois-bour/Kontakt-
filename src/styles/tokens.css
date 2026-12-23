@@ -74,7 +74,8 @@
   --kc-filet: #ffffff36;
   --kc-rue: #ff895c;
   --kc-verre: #a6d4ff;
-  --kc-focus: #ffbd82;
+  --kc-focus: var(--kc-action);
+  --menu-actif: var(--kc-action);
 
   /* Ville SVG */
   --ville-glace: #9ccaff;

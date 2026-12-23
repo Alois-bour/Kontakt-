@@ -13,7 +13,9 @@ const menu = [{ href: '/', label: 'Accueil' }, ...univers, ...navigation, { href
       <ul class="choix">{univers.map((l) => <li><a href={l.href} aria-current={courant(l.href)} class:list={{ ici: l.id === monde }}>{l.label}</a></li>)}</ul>
       <a class="simple" href="/realisations/" aria-current={courant('/realisations/')}>Réalisations</a>
     </nav>
-    <a class="devis" href="/devis/" aria-current={courant('/devis/')}>Demander un devis</a>
+    <a class="devis" href="/devis/" aria-current={courant('/devis/')} aria-label="Demander un devis">
+      <span class="long">Demander un devis</span><span class="court">Devis</span>
+    </a>
     <button class="ouvrir" type="button" popovertarget="menu">Menu</button>
   </div>
   <nav id="menu" popover aria-label="Menu mobile">
@@ -34,7 +36,7 @@ const menu = [{ href: '/', label: 'Accueil' }, ...univers, ...navigation, { href
   @keyframes teinter { from { opacity: 0; } }
   @media (max-height: 30rem) { header { position: static; } }
   .barre { display: flex; align-items: center; gap: 1.1rem; min-height: var(--entete); padding-inline: var(--gouttiere); }
-  .marque { display: flex; align-items: center; gap: var(--ecart-logo); min-height: 2.75rem; margin-right: auto; font-size: var(--t-sous); font-weight: var(--graisse-logo); letter-spacing: var(--serre-logo); line-height: 1; text-decoration: none; }
+  .marque { display: flex; flex-shrink: 0; align-items: center; gap: var(--ecart-logo); min-height: 2.75rem; margin-right: auto; font-size: var(--t-sous); font-weight: var(--graisse-logo); letter-spacing: var(--serre-logo); line-height: 1; text-decoration: none; }
   .large { display: none; align-items: center; gap: 1.6rem; }
   .choix { display: flex; gap: 0.25rem; }
   .choix a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.85rem; font-size: var(--t-ui); font-weight: var(--fine); text-decoration: none; background: linear-gradient(currentColor, currentColor) 50% calc(100% - 0.5rem) / 0 1px no-repeat; transition: background-size var(--net) var(--souple); }
@@ -55,6 +57,11 @@ const menu = [{ href: '/', label: 'Accueil' }, ...univers, ...navigation, { href
     #menu:popover-open { clip-path: inset(0 0 100% 0); }
   }
   @media (hover: hover) { .choix a:not(.ici):hover { background-size: calc(100% - 1.7rem) 1px; } .simple:hover { text-decoration: underline; } .devis:hover, #menu button:hover { border-color: var(--blanc); background: var(--blanc); color: var(--encre); } .ouvrir:hover { border-color: rgb(255 255 255 / 0.5); } }
+  .devis .court { display: none; }
+  @media (max-width: 34rem) {
+    .devis .long { display: none; }
+    .devis .court { display: inline; }
+  }
   @media (max-width: 30rem) {
     .barre { gap: 0.5rem; }
     .marque { gap: 0.45rem; font-size: var(--t-appui); }

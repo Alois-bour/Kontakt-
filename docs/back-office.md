@@ -1,8 +1,12 @@
 # L'administration du site
 
-Adresse : <https://kontaktcom.fr/gestion/>. Elle est installée sur le serveur o2switch et sert à gérer les **articles** et les **réalisations**. Les autres pages, le menu, le formulaire et les kits se modifient dans le code.
+Adresse : <https://kontaktcom.fr/gestion/>. Elle est installée sur le serveur o2switch et sert à suivre les **demandes de devis** et à gérer les **articles** et les **réalisations**. Les autres pages, le menu, le formulaire et les kits se modifient dans le code.
 
 ## S'en servir
+
+**Suivre une demande.** Chaque demande envoyée depuis le site arrive par e-mail, comme avant, et crée une fiche. Choisissez son état (à répondre, devis envoyé, gagnée, perdue), notez vos échanges et une date de relance : ce jour-là, la demande passe dans « À relancer ». « Répondre » ouvre votre messagerie. « Voir les e-mails dans Gmail » cherche la référence de la demande dans votre boîte. « Exporter pour Excel » donne toutes les fiches.
+
+**Garder le « Dernier contact » à jour.** La fiche s'efface trois ans après cette date, comme l'annonce la page Confidentialité. Si un client demande l'effacement de ses données, effacez sa fiche et ses e-mails, ainsi que les exports Excel que vous avez gardés.
 
 **Écrire un article.** « Nouvel article », puis remplissez les champs. « Enregistrer le brouillon » le garde ici, invisible sur le site, même incomplet. « Aperçu » montre la vraie page. « Publier » le met en ligne en 5 à 10 minutes. L'adresse de la page ne change plus après la création.
 
@@ -42,7 +46,7 @@ Le programme demande un mot de passe, la clé GitHub et, si vous le voulez, un c
 
 ### Où sont les secrets
 
-À côté du dossier public, jamais dedans ni dans le dépôt : `~/kontaktcom-gestion.php` (réglages, mot de passe haché) et `~/kontaktcom-gestion/` (sessions, essais de connexion, copies de lecture). Cinq mots de passe faux bloquent l'accès un quart d'heure. La session se ferme après quatre heures sans activité.
+À côté du dossier public, jamais dedans ni dans le dépôt : `~/kontaktcom-gestion.php` (réglages, mot de passe haché) et `~/kontaktcom-gestion/` (fiches des demandes, sessions, essais de connexion, copies de lecture). Cinq mots de passe faux bloquent l'accès un quart d'heure. La session se ferme après quatre heures sans activité.
 
 **En cas de doute**, supprimez la clé dans GitHub : plus rien ne peut être modifié. `rm ~/kontaktcom-gestion.php` ferme l'administration.
 
@@ -51,6 +55,7 @@ Le programme demande un mot de passe, la clé GitHub et, si vous le voulez, un c
 - `public/gestion/` : `acces.php` (connexion), `depot.php` (échanges avec GitHub), `contenus.php` (règles et aperçu), `vues.php` (écrans), `index.php` (pages), `installer.php`.
 - `src/pages/gestion/` : cadre et modèle d'aperçu en Astro, transformés en PHP par `scripts/preparer-gestion.mjs`. Garder les repères `KC-…`.
 - Contenus : `src/content/conseils/*.md`, `src/content/brouillons/*.md` (hors du site) et `src/content/realisations.json`.
+- Demandes : `demandes.php`, appelé aussi par `public/devis.php`. Une fiche par fichier dans `~/kontaktcom-gestion/demandes/`, jamais dans le dépôt. Une fiche impossible à écrire ne doit jamais empêcher l'e-mail de partir. La durée de conservation est écrite dans `demandes.php`, `src/data/site.ts` et la page Confidentialité.
 - Un champ d'article se change dans `contenus.php`, `vues.php` et `src/content.config.ts` ; un champ de réalisation, dans `contenus.php`, `vues.php` et `src/data/realisations.ts`.
 - La mise en forme de `src/data/texte.ts` est reproduite dans `contenus.php` pour l'aperçu : les modifier ensemble.
 - Toute donnée affichée passe par `h()`, tout envoi par `verifierJeton()`. Ne pas utiliser le code 429 : l'hébergeur le retient plus d'une minute.

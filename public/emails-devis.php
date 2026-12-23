@@ -91,7 +91,7 @@ function accuseClient(string $projet, string $reference): array
     return [$texte, gabarit("Votre demande $reference a bien été reçue. Découvrez la suite.", 'Merci pour', 'votre confiance.', $reference, $bloc, $note)];
 }
 
-function notificationAgence(array $lignes, string $besoin, string $reference): array
+function notificationAgence(array $lignes, string $besoin, string $reference, ?string $fiche = null): array
 {
     $texte = "Nouvelle demande de devis · $reference\n\n";
     $rangees = '';
@@ -101,12 +101,13 @@ function notificationAgence(array $lignes, string $besoin, string $reference): a
         $rangees .= '<tr><th class="champ" width="28%" align="left" valign="top" style="padding:10px 8px 10px 0;border-bottom:1px solid #cfd4ec;font-size:14px;font-weight:normal;color:#4a5076">' . html($intitule)
             . '</th><td class="valeur" valign="top" style="padding:10px 0;border-bottom:1px solid #cfd4ec;font-size:15px;font-weight:bold;word-break:break-word;overflow-wrap:anywhere">' . html($valeur) . '</td></tr>';
     }
-    $texte .= "\nBesoin exprimé :\n$besoin\n\nRépondre directement à ce message pour contacter le client.";
+    $texte .= "\nBesoin exprimé :\n$besoin\n\nRépondre directement à ce message pour contacter le client." . ($fiche ? "\n\nFiche de suivi : $fiche" : '');
     $bloc = '<h2 style="margin:0 0 10px;font-size:21px;letter-spacing:-.5px">Besoin exprimé</h2>'
         . '<div style="margin:0 0 24px;padding:16px;background:#f5f7fb;border-radius:8px;line-height:1.55;word-break:break-word;overflow-wrap:anywhere">' . nl2br(html($besoin)) . '</div>'
         . '<h2 style="margin:0 0 6px;font-size:21px;letter-spacing:-.5px">Détails de la demande</h2>'
         . '<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;table-layout:fixed">' . $rangees . '</table>'
-        . boutonCourriel($lignes['E-mail'], "Votre demande de devis $reference", 'Répondre au client');
+        . boutonCourriel($lignes['E-mail'], "Votre demande de devis $reference", 'Répondre au client')
+        . ($fiche ? '<p style="margin:18px 0 0"><a style="color:#10132c;text-decoration:underline" href="' . html($fiche) . '">Ouvrir la fiche de suivi</a></p>' : '');
     return [$texte, gabarit("Nouvelle demande $reference depuis le formulaire Kontaktcom.", 'Nouvelle demande', 'de devis.', $reference, $bloc,
         'La fonction « Répondre » de votre messagerie s’adresse directement au client.')];
 }

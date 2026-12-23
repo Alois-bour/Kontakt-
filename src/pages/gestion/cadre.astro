@@ -44,7 +44,21 @@ import Logo from '../../components/Logo.astro';
   .liste div > a { display: inline-flex; align-items: center; min-height: 2rem; font-weight: var(--demi); }
   .liste img { width: 8.5rem; height: 5rem; object-fit: cover; object-position: left top; border-radius: var(--rayon); background: var(--surface); }
   .liste form { display: flex; gap: 1.25rem; }
-  form[data-article], form[enctype], .entree form { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+  .onglets { display: flex; gap: 0 1.5rem; margin-top: 1.25rem; overflow-x: auto; }
+  .onglets a { flex: none; display: inline-flex; align-items: center; gap: 0.35rem; min-height: var(--cible); text-decoration: none; }
+  .onglets a[aria-current] { box-shadow: inset 0 -2px var(--marque); font-weight: var(--demi); }
+  .onglets + .liste { margin-top: 0.5rem; }
+  .rien { margin-top: 1.5rem; }
+  .retour + h1 { overflow-wrap: anywhere; }
+  .fiche { margin-top: 2rem; }
+  .fiche h2, form section h2 { font-size: var(--t-sous); }
+  .besoin { margin-top: 0.75rem; white-space: pre-line; overflow-wrap: anywhere; }
+  .fiche dl { margin-top: 1.5rem; border-top: 1px solid var(--filet); }
+  .fiche dl div { display: grid; grid-template-columns: minmax(5.5rem, 22%) minmax(0, 1fr); gap: 1rem; padding-block: 0.6rem; border-bottom: 1px solid var(--filet); }
+  .fiche dt { color: var(--texte-2); }
+  .fiche dd { overflow-wrap: anywhere; }
+  .suivi { margin-top: 0.75rem; color: var(--texte-2); }
+  form[data-article], form[data-fiche], form[enctype], .entree form { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
   fieldset { min-width: 0; display: grid; gap: 1.5rem; padding-block: 1.75rem; border: 0; border-top: 1px solid var(--filet); }
   legend { float: left; width: 100%; font-weight: var(--graisse); font-size: var(--t-sous); line-height: 1.2; }
   legend + * { clear: both; }

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Propos from '../components/Propos.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
@@ -33,6 +34,7 @@ const questions = [
   <EntetePage sujet="Refonte de site WordPress à Nancy" titre="Gardez l’essentiel, changez le reste" texte="Votre site est lent, dépassé ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en reprenant ce qui vous est encore utile.">
     <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
   </EntetePage>
+  <Propos titre="Un site ne vieillit pas d’un coup. Un jour, il ne vous ressemble plus." texte="Nous regardons ce qui fonctionne encore, ce qui vous gêne et ce qui manque. Ensuite seulement, nous reconstruisons." />
   <section class="section"><div class="cadre duo">
     <h2>Les signes qu’une refonte s’impose</h2>
     <ul class="lignes">{signes.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
@@ -56,10 +58,9 @@ const questions = [
       </ul>
     </div>
   </div></section>
-  <div class="bande"><Questions questions={questions} /></div>
+  <Questions questions={questions} />
   <AppelDevis titre="Montrez-nous votre site actuel" texte="Donnez son adresse et dites-nous ce qui vous gêne le plus. Nous partirons de là." href="/devis/?projet=site" />
 </Base>
 <style>
-  .bande { background: var(--surface); }
   .liens { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.5rem; }
 </style>

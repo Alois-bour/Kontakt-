@@ -4,7 +4,7 @@ import Ville from '../components/Ville.astro';
 import Composer from '../components/Composer.astro';
 import Projets from '../components/Projets.astro';
 import AppelDevis from '../components/AppelDevis.astro';
-import Maintenance from '../components/Maintenance.astro';
+import Propos from '../components/Propos.astro';
 ---
 <Base titre="Agence digitale à Nancy : sites internet et logiciels" description="Kontaktcom, agence digitale à Nancy, crée sites internet, sites e-commerce et logiciels métier pour artisans, commerçants et PME. Demandez un devis.">
   <Ville vue="accueil">
@@ -13,57 +13,43 @@ import Maintenance from '../components/Maintenance.astro';
       <p class="slogan">Plutôt boutique ou plutôt building ?</p>
       <p class="intro">Choisissez votre entrée. Derrière les deux, un seul interlocuteur crée vos sites et vos outils.</p>
       <div class="portes">
-        <div class="porte rue-porte"><h2>Petites entreprises</h2><p>Commerçants, artisans, créateurs, associations : soyez trouvé, et vendez en ligne.</p><a class="bouton" href="/petites-entreprises/">Entrer dans la rue</a></div>
+        <div class="porte"><h2>Petites entreprises</h2><p>Commerçants, artisans, créateurs, associations : soyez trouvé, et vendez en ligne.</p><a class="bouton" href="/petites-entreprises/">Entrer dans la rue</a></div>
         <div class="porte"><h2>PME et organisations</h2><p>Logiciels métier, automatisation, sites reliés à vos outils.</p><a class="bouton" href="/pme/">Visiter le quartier</a></div>
       </div>
     </div>
   </Ville>
 
-  <section class="cadre offres" aria-labelledby="offres">
-    <h2 id="offres" class="invisible">Nos deux métiers</h2>
-    <article>
-      <h3>Sites internet</h3>
-      <p>Vos futurs clients vous cherchent en ligne. Donnez-leur une bonne raison de vous choisir, et un moyen simple de vous contacter ou d’acheter.</p>
-      <a class="lien" href="/sites-internet/">Créer ou refaire mon site</a>
-    </article>
-    <article>
-      <h3>Logiciels métier</h3>
-      <p>Vous recopiez les mêmes informations d’un fichier à l’autre ? Passez à un outil conçu pour votre façon de travailler.</p>
-      <a class="lien" href="/logiciels-metier/">Simplifier mon organisation</a>
-    </article>
+  <Propos titre="Votre métier ne ressemble à aucun autre. Votre site devrait le montrer." texte="Un site qui donne envie de vous appeler. Un logiciel qui suit votre façon de travailler. Et un seul interlocuteur, du premier échange à la mise en ligne, puis après." />
+
+  <section class="cadre">
+    <h2 class="intitule">Nos métiers</h2>
+    <ul class="grandes">
+      <li><h3><a href="/sites-internet/">Sites internet</a></h3><p>On vous cherche déjà en ligne. Donnez une bonne raison de vous choisir, et un moyen simple de vous joindre.</p></li>
+      <li><h3><a href="/site-e-commerce/">Boutiques en ligne</a></h3><p>Vos produits se commandent et se paient, même quand le rideau est baissé.</p></li>
+      <li><h3><a href="/logiciels-metier/">Logiciels métier</a></h3><p>Ne recopiez plus d’un fichier à l’autre. Passez à un outil conçu pour votre façon de travailler.</p></li>
+      <li><h3><a href="/maintenance-site-internet/">Maintenance</a></h3><p>Mises à jour, sauvegardes, sécurité, petites modifications. Vous travaillez, nous veillons.</p></li>
+    </ul>
   </section>
 
   <Composer />
 
-  <section class="section">
-    <div class="cadre">
-      <div class="tete">
-        <div>
-          <h2>Dernières réalisations</h2>
-          <p class="chapo">Un cabinet de gestion de patrimoine, un restaurant, un spécialiste des portes et fenêtres : trois métiers, trois sites.</p>
-        </div>
-        <a class="lien" href="/realisations/">Découvrir ces projets</a>
-      </div>
-      <Projets />
-    </div>
+  <section class="cadre projets">
+    <h2 class="intitule">Trois métiers, trois sites</h2>
+    <Projets vedette />
+    <a class="lien" href="/realisations/">Découvrir ces projets</a>
   </section>
-
-  <Maintenance suite titre="Et nous restons là après" texte="Un site ou un logiciel a besoin d’entretien. Avec la maintenance mensuelle, vous vous occupez de votre activité, nous nous occupons du reste." />
 
   <AppelDevis />
 </Base>
 <style>
   .choix { padding: calc(var(--entete) + 0.9rem) var(--gouttiere) 0; text-align: center; }
-  .choix > .slogan { margin: 0.5rem 0 0.6rem; font-size: var(--t-page); }
+  .choix > .slogan { margin: 0.5rem 0 0.6rem; }
   .intro { max-width: 38rem; margin-inline: auto; }
   .portes { display: grid; grid-template-columns: 1fr 1fr; margin: clamp(1.4rem, 4svh, 3rem) calc(var(--gouttiere) * -1) 0; text-align: left; }
   .porte { padding-inline: var(--gouttiere); }
   .porte + .porte { padding-left: 10.5vw; }
   .porte h2 { font-size: var(--t-sous); }
   .porte p { max-width: 25rem; margin: 0.5rem 0 1rem; }
-  .rue-porte h2, .rue-porte .bouton { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-weight: 600; }
-  .rue-porte .bouton { font-weight: var(--demi); }
-  .rue-porte .bouton { border-radius: 0.65rem; }
   .porte + .porte .bouton { border-radius: 0.25rem; background: #cfe4fb; }
   @media (min-width: 62rem) and (max-height: 56rem) { .choix { padding-top: calc(var(--entete) + 0.6rem); } .intro { display: none; } .portes { margin-top: 1.4rem; } }
   @media (max-width: 61.99rem) {
@@ -73,16 +59,6 @@ import Maintenance from '../components/Maintenance.astro';
     .porte + .porte { position: absolute; top: 47.5rem; left: 0; right: 0; padding-left: var(--gouttiere); }
     .porte + .porte p { max-width: 17rem; }
   }
-  .offres { display: grid; }
-  .offres article { display: flex; flex-direction: column; align-items: flex-start; padding-block: clamp(2.75rem, 5vw, 4.5rem); }
-  .offres article + article { border-top: 1px solid var(--filet); }
-  .offres h3 { font-size: var(--t-section); line-height: 1.1; }
-  .offres p { margin: 1.1rem 0 1.25rem; color: var(--texte-2); max-width: 28rem; }
-  .offres a { margin-top: auto; }
-  .tete { display: grid; gap: 1.25rem; justify-items: start; margin-bottom: clamp(2rem, 3.5vw, 3.25rem); }
-  @media (min-width: 48rem) {
-    .offres { grid-template-columns: 1fr 1fr; }
-    .offres article + article { border-top: 0; border-left: 1px solid var(--filet); padding-left: clamp(2rem, 4.4vw, 4rem); }
-  }
-  @media (min-width: 60rem) { .tete { grid-template-columns: 1fr auto; align-items: end; } }
+  .projets { padding-block: var(--bloc); }
+  .projets .lien { margin-top: 2.5rem; }
 </style>

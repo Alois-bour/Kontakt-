@@ -36,7 +36,7 @@ const etapes = [
   <Etapes titre="Un outil construit avec vous" etapes={etapes} />
   <section class="section"><div class="cadre">
     <h2>Dernières réalisations</h2>
-    <div class="vues"><Projets /></div>
+    <Projets />
   </div></section>
   <Pont vers="petites" />
   <AppelDevis titre="Posons la première pierre." texte="Racontez-nous la tâche qui vous coûte le plus de temps. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
@@ -45,8 +45,6 @@ const etapes = [
   .gauche { padding: clamp(7rem, 17svh, 11rem) var(--gouttiere) 0; }
   .gauche > * { max-width: 46vw; }
   .gauche h1 { max-width: 30rem; }
-  .gauche .slogan { font-size: var(--t-page); }
   .gauche .intro { max-width: min(33rem, 35vw); margin-bottom: 1.4rem; color: #e3eaff; }
-  .vues { margin-top: 2.5rem; }
   @media (max-width: 61.99rem) { .gauche { padding-top: calc(var(--entete) + 1.5rem); } .gauche > *, .gauche .intro { max-width: none; } }
 </style>

@@ -212,10 +212,9 @@ h2 + .chapo { margin-top: 1rem; }
 @keyframes lame-tours { from { clip-path: polygon(112% 0, 112% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(0 0, 112% 0, 100% 100%, -12% 100%); } }
 @keyframes lame-rue { from { clip-path: polygon(0 0, 0 0, -12% 100%, -12% 100%); } to { clip-path: polygon(0 0, 112% 0, 100% 100%, -12% 100%); } }
 svg[data-astro-cid-f7espo7c] {
-  height: 1.5rem;
+  height: 1.12em;
   width: auto;
   flex: none;
-  fill: var(--marque);
 }
 header[data-astro-cid-3axb2k7x] {
   position: sticky;
@@ -266,12 +265,12 @@ header[data-astro-cid-3axb2k7x]:before {
 .marque[data-astro-cid-3axb2k7x] {
   display: flex;
   align-items: center;
-  gap: .6rem;
+  gap: .22em;
   min-height: 2.75rem;
   margin-right: auto;
   font-size: var(--t-sous);
-  font-weight: var(--demi);
-  letter-spacing: -.04em;
+  font-weight: 700;
+  letter-spacing: -.055em;
   line-height: 1;
   text-decoration: none;
 }

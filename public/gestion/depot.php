@@ -5,6 +5,8 @@ declare(strict_types=1);
 /** Message destiné à la personne connectée. */
 class Incident extends RuntimeException {}
 class Conflit extends Incident {}
+/** Article écrit dans une forme que l'administration ne sait pas relire sans risque. */
+class Illisible extends Incident {}
 
 final class Depot
 {

@@ -26,40 +26,41 @@ const CHAMPS_REALISATION = [
 
 function adresse(string $t): string
 {
-    $t = str_replace(['œ', 'Œ', 'æ'], ['oe', 'oe', 'ae'], $t);
-    $t = strtr(mb_strtolower($t), ['à' => 'a', 'â' => 'a', 'ä' => 'a', 'ç' => 'c', 'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e', 'î' => 'i', 'ï' => 'i', 'ô' => 'o', 'ö' => 'o', 'ù' => 'u', 'û' => 'u', 'ü' => 'u', 'ÿ' => 'y']);
+    $t = str_replace(['œ', 'Œ', 'æ', 'Æ'], ['oe', 'oe', 'ae', 'ae'], $t);
+    $t = strtr(mb_strtolower($t), ['à' => 'a', 'á' => 'a', 'â' => 'a', 'ã' => 'a', 'ä' => 'a', 'å' => 'a', 'ç' => 'c', 'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e', 'ì' => 'i', 'í' => 'i', 'î' => 'i', 'ï' => 'i', 'ñ' => 'n', 'ò' => 'o', 'ó' => 'o', 'ô' => 'o', 'õ' => 'o', 'ö' => 'o', 'ù' => 'u', 'ú' => 'u', 'û' => 'u', 'ü' => 'u', 'ý' => 'y', 'ÿ' => 'y']);
     return trim((string) preg_replace('/[^a-z0-9]+/', '-', $t), '-');
 }
 
-function saisie(string $nom, int $max, bool $lignes = false): string
+/** Texte envoyé, nettoyé mais jamais coupé : un texte trop long est refusé, puis rendu entier. */
+function saisie(string $nom, bool $lignes = false): string
 {
     $v = is_string($_POST[$nom] ?? null) ? $_POST[$nom] : '';
     if (!mb_check_encoding($v, 'UTF-8')) $v = '';
     $v = str_replace(["\r\n", "\r"], "\n", $v);
     $v = (string) preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '', $v);
     if (!$lignes) $v = (string) preg_replace('/\s*\n\s*/', ' ', $v);
-    return mb_substr(trim($v), 0, $max + 1);
+    return trim($v);
 }
 
 /* Articles */
 
 function lireArticle(string $source): array
 {
-    if (!preg_match('/^---\n(.*?)\n---\n(.*)$/s', str_replace("\r\n", "\n", $source), $m)) throw new Incident('Le début de cet article est illisible.');
+    if (!preg_match('/^---\n(.*?)\n---\n(.*)$/s', str_replace("\r\n", "\n", $source), $m)) throw new Illisible('Le début de cet article est illisible.');
     $a = array_fill_keys(array_keys(CHAMPS_ARTICLE), '');
     $groupe = '';
     foreach (explode("\n", $m[1]) as $ligne) {
         if (trim($ligne) === '') continue;
-        if (!preg_match('/^( {2})?([A-Za-z]+):(?: (.*))?$/', $ligne, $l)) throw new Incident('Une ligne de cet article est illisible : ' . mb_substr($ligne, 0, 60));
+        if (!preg_match('/^( {2})?([A-Za-z]+):(?: (.*))?$/', $ligne, $l)) throw new Illisible('Une ligne de cet article est illisible : ' . mb_substr($ligne, 0, 60));
         $valeur = trim($l[3] ?? '');
         if ($l[1] === '') $groupe = $valeur === '' ? "$l[2]_" : '';
         if ($l[1] === '' && $valeur === '') continue;
-        if ($valeur[0] === '"') $valeur = json_decode($valeur, true, 2, JSON_THROW_ON_ERROR);
+        if ($valeur[0] === '"') $valeur = json_decode($valeur, true, 2) ?? throw new Illisible("Le champ $l[2] est illisible.");
         elseif ($valeur[0] === "'") $valeur = str_replace("''", "'", substr($valeur, 1, -1));
-        elseif (in_array($valeur[0], ['|', '>', '[', '{', '&', '*'], true)) throw new Incident("Le champ $l[2] est écrit dans un format non prévu.");
+        elseif (in_array($valeur[0], ['|', '>', '[', '{', '&', '*'], true)) throw new Illisible("Le champ $l[2] est écrit dans un format non prévu.");
         $nom = ($l[1] === '' ? '' : $groupe) . $l[2];
         // Un champ inconnu serait perdu à l'enregistrement : mieux vaut s'arrêter.
-        if (!isset($a[$nom])) throw new Incident("Champ non prévu dans l’administration : $nom.");
+        if (!isset($a[$nom])) throw new Illisible("Champ non prévu dans l’administration : $nom.");
         $a[$nom] = (string) $valeur;
     }
     $a['corps'] = trim($m[2]);
@@ -85,12 +86,12 @@ function dateValable(string $d): bool
 }
 
 /** @return array<string,string> champ, puis message. Un brouillon peut rester incomplet. */
-function erreursArticle(array $a, bool $publier): array
+function erreursArticle(array $a, bool $publier, string $nom, array $articles): array
 {
     $e = [];
-    foreach (CHAMPS_ARTICLE as $nom => [$intitule, $max, $requis]) {
-        if (mb_strlen($a[$nom]) > $max) $e[$nom] = "Trop long : $max caractères au plus.";
-        elseif ($publier && $requis && $a[$nom] === '') $e[$nom] = 'À remplir avant de publier.';
+    foreach (CHAMPS_ARTICLE as $champ => [$intitule, $max, $requis]) {
+        if (mb_strlen($a[$champ]) > $max) $e[$champ] = "Trop long : $max caractères au plus.";
+        elseif ($publier && $requis && $a[$champ] === '') $e[$champ] = 'À remplir avant de publier.';
     }
     if ($a['titre'] === '') $e['titre'] = 'Donnez au moins un titre.';
     if ($a['theme'] !== '' && !isset(THEMES[$a['theme']])) $e['theme'] = 'Choisissez un thème.';
@@ -99,25 +100,69 @@ function erreursArticle(array $a, bool $publier): array
     if (isset($e['corps'])) return $e;
     if (preg_match('/<\/?[a-z!]/i', $a['corps'])) $e['corps'] = 'Le texte contient du code HTML (signe « < » suivi d’une lettre). Retirez-le.';
     elseif (str_contains($a['corps'], '![')) $e['corps'] = 'Les images ne sont pas prévues dans le texte d’un article.';
-    elseif ($publier && ($faux = liensAbsents($a['corps']))) $e['corps'] = 'Ces liens ne mènent à aucune page du site : ' . implode(', ', $faux);
-    if ($publier) foreach ($a as $nom => $v) if (str_contains($v, '[À COMPLÉTER')) $e[$nom] = 'Il reste un passage « [À COMPLÉTER] ».';
+    elseif ($publier && ($faux = liensAbsents($a['corps'], [$nom => $a['corps']] + $articles))) $e['corps'] = 'Ces liens ne mènent à aucune page du site, ou à une partie qui n’existe pas : ' . implode(', ', $faux);
+    elseif ($publier && ($perdues = partiesCitees("/conseils/$nom", ancres($a['corps']), array_diff_key($articles, [$nom => 1])))) $e['corps'] = 'D’autres articles mènent à une partie de celui-ci dont le titre a changé. Remettez ce titre, ou modifiez d’abord ces liens : ' . implode(', ', $perdues);
+    if ($publier) foreach ($a as $champ => $v) if (str_contains($v, '[À COMPLÉTER')) $e[$champ] = 'Il reste un passage « [À COMPLÉTER] ».';
     return $e;
 }
 
-/** Liens internes du texte qui ne correspondent à aucune page installée. */
-function liensAbsents(string $corps): array
+/** Texte des articles publiés, par nom. Un article illisible ici est ignoré : le contrôle avant publication le verra. */
+function textesPublies(Depot $depot): array
 {
-    preg_match_all('/\]\((\/[^)\s]*)/', $corps, $m);
-    return array_values(array_filter(array_unique($m[1]), function (string $lien) {
+    $textes = [];
+    foreach (array_keys($depot->fichiers()) as $chemin) {
+        if (!str_starts_with($chemin, ARTICLES)) continue;
+        try { $textes[basename($chemin, '.md')] = lireArticle((string) $depot->lire($chemin))['corps']; } catch (Illisible) {}
+    }
+    return $textes;
+}
+
+/** Ancres des parties d'un article, comme sur le site. */
+function ancres(string $corps): array { return array_column(rendre($corps)[1], 0); }
+
+/** Liens internes d'un texte : [lien, chemin sans barre finale, ancre]. */
+function liensInternes(string $corps): array
+{
+    preg_match_all('/\]\(([\/#][^)\s]*)/', $corps, $m);
+    return array_map(function (string $lien) {
         [$chemin, $ancre] = explode('#', $lien, 2) + [1 => ''];
-        $chemin = rawurldecode(explode('?', $chemin)[0]);
-        if (str_contains($chemin, '..')) return true;
-        $base = dossierPublic() . $chemin;
-        foreach ([rtrim($base, '/') . '/index.html', rtrim($base, '/') . '/index.php', $base] as $f) {
-            if (is_file($f)) return $ancre !== '' && !str_contains((string) file_get_contents($f), 'id="' . htmlspecialchars($ancre) . '"');
+        return [$lien, rtrim(rawurldecode(explode('?', $chemin)[0]), '/'), $ancre];
+    }, array_values(array_unique($m[1])));
+}
+
+/**
+ * Liens internes que le contrôle avant publication refuserait (scripts/verifier-publication.mjs : garder les mêmes règles).
+ * @param array<string,string> $articles  nom, puis texte des articles publiés, celui-ci compris
+ */
+function liensAbsents(string $corps, array $articles): array
+{
+    $faux = [];
+    foreach (liensInternes($corps) as [$lien, $chemin, $ancre]) {
+        if ($lien[0] === '#') $bon = in_array($ancre, ancres($corps), true);
+        // Les articles se lisent dans le dépôt : ils peuvent être plus récents que les pages installées.
+        elseif (preg_match('~^/conseils/([^/]+)$~', $chemin, $m)) $bon = isset($articles[$m[1]]) && ($ancre === '' || in_array($ancre, ancres($articles[$m[1]]), true));
+        else {
+            $bon = false;
+            $base = dossierPublic() . $chemin;
+            foreach (str_contains($chemin, '..') ? [] : ["$base/index.html", "$base/index.php", $base] as $f) {
+                if (!is_file($f)) continue;
+                $bon = $ancre === '' || str_contains((string) file_get_contents($f), 'id="' . htmlspecialchars($ancre) . '"');
+                break;
+            }
         }
-        return true;
-    }));
+        if (!$bon) $faux[] = $lien;
+    }
+    return $faux;
+}
+
+/** Liens des articles vers une partie de cette page qui n'existerait plus. */
+function partiesCitees(string $page, array $ancres, array $articles): array
+{
+    $perdues = [];
+    foreach ($articles as $corps) {
+        foreach (liensInternes($corps) as [$lien, $chemin, $ancre]) if ($chemin === $page && $ancre !== '' && !in_array($ancre, $ancres, true)) $perdues[] = $lien;
+    }
+    return array_values(array_unique($perdues));
 }
 
 /** Pages du site qui mènent à cet article par un lien écrit dans leur contenu. */
@@ -262,7 +307,8 @@ function rendre(string $texte): array
             }
             $html .= "<$genre>" . implode('', array_map(fn($p) => '<li>' . enLigne($p) . '</li>', $points)) . "</$genre>";
         } else {
-            $p = enLigne(implode("\n", $lignes));
+            // Deux espaces en fin de ligne : retour à la ligne demandé dans l'éditeur.
+            $p = str_replace("  \n", '<br>', enLigne(implode("\n", $lignes)));
             $html .= (preg_match('/^Sources?' . INSECABLE . ':/u', $p) ? '<p class="source">' : '<p>') . "$p</p>";
         }
     }

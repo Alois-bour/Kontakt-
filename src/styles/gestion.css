@@ -242,7 +242,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 
 /* Annonces */
 .annonces { position: fixed; inset: auto 0 1.25rem; z-index: 5; display: grid; justify-items: center; gap: 0.5rem; padding-inline: 1rem; pointer-events: none; }
-.avis { display: flex; align-items: center; gap: 1rem; max-width: 34rem; padding: 0.7rem 1.1rem; border-radius: var(--rayon-grand); background: var(--encre); color: #fff; box-shadow: var(--app-ombre-haute); pointer-events: auto; transition: translate 0.3s var(--souple), opacity 0.2s; }
+.avis { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.1rem; max-width: 34rem; padding: 0.7rem 1.1rem; border-radius: var(--rayon-grand); background: var(--encre); color: #fff; box-shadow: var(--app-ombre-haute); pointer-events: auto; transition: translate 0.3s var(--souple), opacity 0.2s; }
 .avis.part { translate: 0 0.75rem; opacity: 0; }
 @starting-style { .avis { translate: 0 1rem; opacity: 0; } }
 .avis button { flex: none; min-height: 2rem; padding: 0; border: 0; background: none; color: var(--kc-rue); font-weight: 600; cursor: pointer; }

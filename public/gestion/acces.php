@@ -80,22 +80,36 @@ function registre(callable $agir): mixed
     return $retour;
 }
 
+/** Appareil déjà connecté : un témoin signé, qui ne donne aucun accès mais échappe à la limite commune. */
+function signerAppareil(string $id): string { return "$id." . hash_hmac('sha256', "appareil $id", reglages()['mot_de_passe']); }
+function appareilConnu(): ?string
+{
+    $t = $_COOKIE['kc_appareil'] ?? null;
+    if (!is_string($t) || !preg_match('/\A([a-f0-9]{32})\.[a-f0-9]{64}\z/', $t, $m)) return null;
+    return hash_equals(signerAppareil($m[1]), $t) ? $m[1] : null;
+}
+
 /** Tente une connexion. Rend null si elle réussit, sinon le message à afficher. */
 function seConnecter(string $motDePasse, string $code): ?string
 {
-    $adresse = substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . reglages()['mot_de_passe']), 0, 16);
-    // L'essai est compté avant d'être vérifié, puis effacé s'il réussit.
-    $permis = registre(function (array &$d) use ($adresse) {
-        $ici = array_filter($d['echecs'], fn($e) => $e[1] === $adresse && $e[0] > time() - 900);
-        if (count($ici) >= ESSAIS_ADRESSE || count($d['echecs']) >= ESSAIS_TOTAL) return false;
-        $d['echecs'][] = [time(), $adresse];
-        return true;
-    });
-    if (!$permis) return 'Trop d’essais. Attendez un quart d’heure, puis réessayez.';
-    $bon = password_verify($motDePasse, reglages()['mot_de_passe']);
     $secret = reglages()['code'] ?? null;
+    $pas = $secret ? pasDuCode($secret, $code) : null;
+    $appareil = appareilConnu();
+    $adresse = substr(hash('sha256', ($appareil ?? $_SERVER['REMOTE_ADDR'] ?? '') . reglages()['mot_de_passe']), 0, 16);
+    // La limite commune freine une attaque venue de partout, sans enfermer dehors le propriétaire :
+    // un appareil déjà connecté, ou un code de téléphone juste, passe encore.
+    $reconnu = $appareil !== null || $pas !== null;
+    // L'essai est compté avant d'être vérifié, puis effacé s'il réussit.
+    $refus = registre(function (array &$d) use ($adresse, $reconnu) {
+        $ici = array_filter($d['echecs'], fn($e) => $e[1] === $adresse && $e[0] > time() - 900);
+        if (count($ici) >= ESSAIS_ADRESSE) return 'Trop d’essais. Attendez un quart d’heure, puis réessayez.';
+        if (!$reconnu && count($d['echecs']) >= ESSAIS_TOTAL) return 'Trop d’essais venus d’autres appareils. Connectez-vous depuis un appareil déjà utilisé, ou attendez une heure.';
+        $d['echecs'] = array_slice([...$d['echecs'], [time(), $adresse]], -500);
+        return null;
+    });
+    if ($refus !== null) return $refus;
+    $bon = password_verify($motDePasse, reglages()['mot_de_passe']);
     if ($secret) {
-        $pas = pasDuCode($secret, $code);
         // Un code ne sert qu'une fois.
         $bon = $bon && $pas !== null && registre(function (array &$d) use ($pas) {
             if ($pas <= ($d['pas'] ?? 0)) return false;
@@ -105,6 +119,7 @@ function seConnecter(string $motDePasse, string $code): ?string
     }
     if (!$bon) return $secret ? 'Mot de passe ou code incorrect.' : 'Mot de passe incorrect.';
     registre(function (array &$d) use ($adresse) { $d['echecs'] = array_values(array_filter($d['echecs'], fn($e) => $e[1] !== $adresse)); });
+    setcookie('kc_appareil', signerAppareil($appareil ?? bin2hex(random_bytes(16))), ['expires' => time() + 180 * 86400, 'path' => '/gestion/', 'secure' => enHttps(), 'httponly' => true, 'samesite' => 'Lax']);
     session_regenerate_id(true);
     $_SESSION = ['debut' => time(), 'vu' => time(), 'empreinte' => empreinte(), 'jeton' => bin2hex(random_bytes(24))];
     return null;

@@ -1,0 +1,66 @@
+---
+const lignes = Array.from({ length: 19 }, (_, i) => {
+  const x = -650 + i * 75;
+  return `M${x} 296l930 -330M${x} -34l930 330`;
+}).join('');
+---
+<svg class="parcours" viewBox="0 0 580 276" fill="none" stroke="var(--ville-contour)" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <path d={lignes} stroke="var(--ville-grille)" stroke-width=".75" />
+  <path d="M100 202v22l87 32 103-38v-35m0 35 103 38 87-32v-22" stroke="var(--ville-glace)" />
+  <g class="liaison" stroke="var(--kc-action)" stroke-width="3">
+    <path d="M100 202v22l87 32 103-38v-35" pathLength="1" />
+    <path d="M290 183v35l103 38 87-32v-22" pathLength="1" />
+  </g>
+  {[[100,192],[290,153],[480,192]].map(([x,y],i) =>
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M-78 0 0-28 78 0 0 28Z" fill="var(--ville-toit)" />
+      <path d="M-78 0 0 28 78 0v10L0 38-78 10Z" fill="var(--ville-ombre)" />
+      <path d="M0 28v10" />
+      <path d="M-58 13l38 14" stroke="var(--kc-action)" stroke-width="2"/>
+      <g class:list={['objet', 'objet-'+(i+1)]}>
+        {i === 0 && <g transform="translate(-59 -74) skewY(-14)">
+          <path d="M0 0l9-5h118v80l-9 5H0Z" fill="var(--ville-toit)"/>
+          <path d="M118 0l9-5" />
+          <rect width="118" height="80" rx="3" fill="var(--kc-nuit)" stroke="var(--ville-glace)"/>
+          <path d="M0 16h118M12 30h43m-43 9h30" stroke="var(--ville-glace)"/>
+          <path d="M10 8h1m6 0h1m6 0h1" stroke="var(--kc-action)" stroke-width="3"/>
+          <rect x="12" y="52" width="32" height="10" rx="5" stroke="none" fill="var(--kc-action)"/>
+          <rect x="65" y="25" width="43" height="44" rx="2" fill="var(--ville-toit)"/>
+          <path d="M68 64l12-16 7 8 9-17 10 25Z" stroke="var(--ville-glace)" />
+          <circle cx="77" cy="35" r="4" fill="var(--kc-action)" stroke="none"/>
+        </g>}
+        {i === 1 && <g transform="translate(-38 -103) skewY(-14)">
+          <rect x="-12" y="-8" width="77" height="108" rx="4" fill="var(--ville-toit)" />
+          <rect width="77" height="108" rx="4" fill="var(--ville-ouest-haut)" stroke="var(--ville-glace)"/>
+          <path d="M13 18h28" stroke="var(--kc-action)" stroke-width="5"/>
+          {[38,58,78].map(y=><g transform={`translate(12 ${y})`}>
+            <path d="M0 0l4 4 7-9" stroke="var(--kc-action)" stroke-width="2.5"/>
+            <path d="M20 0h31m-31 6h21" stroke="var(--ville-glace)" />
+          </g>)}
+          <path d="M58 91l7-21 34-32 9 10-34 32Z" fill="var(--kc-action)" stroke="var(--kc-nuit)"/>
+          <path d="M65 70l9 10M94 43l9 10" stroke="var(--kc-nuit)"/>
+        </g>}
+        {i === 2 && <g transform="translate(-51 -63) skewY(-14)">
+          <path d="M0 0l52-34 52 34v68H0Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/>
+          <rect x="15" y="-22" width="74" height="69" rx="3" fill="var(--ville-ouest-haut)" stroke="var(--ville-glace)"/>
+          <path d="M41 3l8 8L65-6" stroke="var(--kc-action)" stroke-width="4"/>
+          <path d="M0 0l52 37 52-37v68H0Z" fill="var(--kc-nuit)" stroke="var(--ville-glace)"/>
+          <path d="M0 68l43-37m18 0 43 37" stroke="var(--ville-glace)"/>
+        </g>}
+      </g>
+    </g>
+  )}
+</svg>
+<style>
+  .parcours { display: none; }
+  @media (min-width: 62rem) {
+    .parcours { display: block; width: 100%; margin-block: 1.75rem 1rem; mask-image: radial-gradient(ellipse 66% 64%, black 70%, transparent); }
+    .objet { transition: transform var(--pose) var(--souple); }
+    .liaison path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--pose) var(--souple); }
+    :global(.composition:has(form[data-etape="1"])) .objet-1,
+    :global(.composition:has(form[data-etape="2"])) .objet-2,
+    :global(.composition:has(form[data-etape="3"])) .objet-3 { transform: translateY(-9px); }
+    :global(.composition:has(form[data-etape="2"])) .liaison path:first-child,
+    :global(.composition:has(form[data-etape="3"])) .liaison path { stroke-dashoffset: 0; }
+  }
+</style>

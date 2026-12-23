@@ -39,7 +39,9 @@ Sur fond blanc, écrire les textes en `#10132C` et les précisions en `#4A5076`.
 
 **Autres services.** Les logiciels métier montrent un tableau de bord relié à ses données ; les sites internet, un écran et son téléphone ; le commerce, une boutique, le paiement et les colis ; la refonte, les deux états d'une interface ; la maintenance, la protection, les sauvegardes et le suivi. Garder la perspective isométrique, les surfaces bleu nuit, les contours bleus et les flux orange, sans texte décoratif.
 
-**Pages pratiques.** Sur le formulaire, sa confirmation, les pages légales et la page 404, le bandeau compact place le contenu utile immédiatement sous le titre. Il conserve le fond nuit et le trait orange, sans animation.
+**Demande de devis.** Sur fond nuit, le titre blanc et orange et la scène isométrique accompagnent un formulaire blanc. Le choix actif est signalé par une coche et un filet orange. Sur mobile, le dessin disparaît pour donner la priorité au formulaire.
+
+**Pages pratiques.** Sur la confirmation de devis, les pages légales et la page 404, le bandeau compact place le contenu utile immédiatement sous le titre. Il conserve le fond nuit et le trait orange, sans animation.
 
 **Corps de page.** Alterner blanc, surfaces pâles et sections nuit. Utiliser une action principale orange à texte sombre et des actions secondaires soulignées ou à filet. Garder les couleurs propres aux projets clients dans leurs captures.
 

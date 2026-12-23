@@ -21,7 +21,8 @@ Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne re�
 - **Actions** — le bouton orange utilise `--kc-action` et `--kc-encre`. Le lien secondaire est souligné. Le focus sur fond nuit utilise `--kc-focus` et la navigation active utilise `--menu-actif`. Ces deux tokens pointent vers `--kc-action` (orange de marque sur fond nuit), indépendamment de l’univers. Le focus sur fond clair conserve le token `--focus` pour garantir sa visibilité. Dans les sections claires, conserver `.bouton` et `.bouton.discret`.
 - [Quartier](../src/scripts/quartier.mjs) — le SVG est généré à la construction. Garder les coordonnées dans le générateur et les couleurs dans les tokens. Les éléments décoratifs ne portent aucune information indispensable.
 
-- [Formulaire de devis](../src/components/FormulaireDevis.astro) — trois étapes, pas plus. Le fil de progression est un trait, le rang est écrit (« Étape 2 sur 3 »). Une action pleine par étape, « Retour » en filet. L’aide du champ « besoin » s’adapte au projet choisi (`aides`).
+- [Formulaire de devis](../src/components/FormulaireDevis.astro) — trois étapes (projet, besoin, coordonnées). Le fil indique la progression et le rang reste annoncé avec la légende. Les six cartes sont des boutons radio natifs, avec icône, coche et fond `--devis-selection`. Une action pleine par étape, « Retour » en filet. L’aide s’adapte au choix du projet. Sans JavaScript, les trois groupes sont présentés ensemble.
+- [Parcours de devis](../src/components/ParcoursDevis.astro) — dès 62 rem, le dessin isométrique accompagne le formulaire sur fond nuit. Chaque étape révèle sa liaison à l’aide de `data-etape` et de CSS. Aucune animation en boucle. Sur petit écran, la présentation courte précède directement les choix.
 
 ### Variantes de page
 
@@ -38,7 +39,7 @@ Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne re�
 
 Les dessins restent décoratifs (`aria-hidden`), sans texte ni données réelles. Les chemins lumineux utilisent `.kc-trace` et les éléments qui apparaissent `.kc-rise`. Aucun JavaScript supplémentaire n'est nécessaire.
 
-Pour les pages utilitaires, utiliser `<EntetePage compact ... />` avec un titre court. Cette variante retire le dessin et la commande de pause. Les démonstrations interactives restent dans le contenu et utilisent les mêmes couleurs que le bandeau.
+Pour les autres pages utilitaires, utiliser `<EntetePage compact ... />` avec un titre court. Cette variante retire le dessin et la commande de pause. Les démonstrations interactives restent dans le contenu et utilisent les mêmes couleurs que le bandeau.
 
 ## Mouvement
 

@@ -66,6 +66,7 @@
   --kc-nuit: #10132c;
   --kc-horizon: #0a0e20;
   --kc-action: #ff7144;
+  --devis-selection: color-mix(in srgb, var(--kc-action) 9%, var(--fond));
   --kc-survol: #ff986e;
   --kc-encre: #101124;
   --kc-intro: #c3cae0;

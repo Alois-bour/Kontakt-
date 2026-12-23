@@ -1,39 +1,32 @@
 ---
-// Haut des pages intérieures : le quartier de leur univers, à la nuit tombée.
+// Haut des pages intérieures : la rue pour les petites entreprises, sinon une bande de ville sous le titre.
 import { Image } from 'astro:assets';
-import rue from '../assets/ville/rue.jpg';
+import Nocturne from './Nocturne.astro';
 import tours from '../assets/ville/tours.jpg';
 import ville from '../assets/ville/ville.jpg';
 import { universDe } from '../data/site';
-interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string }
-const { titre, sujet, texte } = Astro.props;
+interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string; /** Page de lecture : pas d'image. */ sobre?: boolean }
+const { titre, sujet, texte, sobre = false } = Astro.props;
 const Titre = sujet ? 'p' : 'h1';
 const monde = universDe(Astro.url.pathname);
-const image = { petites: rue, pme: tours }[monde] ?? ville;
 ---
-<div class="tete nuit">
-  <Image class="fond" src={image} alt="" widths={[640, 1000, 1400, 1900]} sizes="(min-width: 62rem) 66vw, 100vw" loading="eager" />
-  <div class="cadre">
-    {sujet && <h1 class="sujet">{sujet}</h1>}
-    <Titre class="slogan">{titre.split(' ').map((m, i) => <><span class="mot"><span style={`--i:${i}`}>{m}</span></span>{' '}</>)}</Titre>
-    {texte && <p class="chapo">{texte}</p>}
-    <slot />
+{monde === 'petites' && sujet ? <Nocturne titre={titre} sujet={sujet} texte={texte}><slot /></Nocturne> : (
+  <div class:list={['tete', { sobre }]}>
+    <div class="cadre">
+      {sujet && <h1 class="sujet">{sujet}</h1>}
+      <Titre class="slogan">{titre}</Titre>
+      {texte && <p class="chapo">{texte}</p>}
+      {Astro.slots.has('default') && <div class="agir"><slot /></div>}
+    </div>
+    {!sobre && <Image class="fond" src={monde === 'pme' ? tours : ville} alt="" widths={[640, 1000, 1400, 1900]} sizes="100vw" loading="eager" />}
   </div>
-</div>
+)}
 <style>
-  .tete { position: relative; overflow: hidden; }
-  .cadre { position: relative; padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2.5rem, 6vw, 5.5rem); }
-  .slogan { max-width: 15ch; font-size: var(--t-page); }
-  /* Chaque mot monte derrière un masque ; la marge laisse passer accents et jambages. */
-  .mot { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.12em 0.04em 0.16em 0; margin-block: -0.12em -0.16em; }
-  .mot span { display: inline-block; animation: monter 0.5s calc(var(--i) * 0.03s) var(--souple) backwards; }
-  @keyframes monter { from { transform: translateY(115%); } }
-  .chapo { margin-top: 1.4rem; max-width: 32rem; }
-  .cadre :global(.bouton) { margin-top: 1.9rem; }
-  .fond { display: block; width: 100%; height: 13rem; object-fit: cover; object-position: 60% 100%; }
-  @media (max-width: 61.99rem) { .tete { display: flex; flex-direction: column-reverse; } .cadre { padding-bottom: 1.5rem; } .fond { mask: linear-gradient(transparent, #000 35%); } }
-  @media (min-width: 62rem) {
-    .fond { position: absolute; right: 0; bottom: 0; width: 66%; height: 100%; object-position: 100% 100%; mask: linear-gradient(90deg, transparent, #000 48%); }
-    .chapo { max-width: 29rem; }
-  }
+  .tete { overflow: hidden; padding-top: clamp(3.5rem, 11vh, 8rem); }
+  .sobre { padding-bottom: var(--bloc); }
+  .cadre { position: relative; z-index: 1; }
+  .slogan { max-width: 15ch; letter-spacing: -0.05em; }
+  .chapo { margin-top: 1.5rem; }
+  /* La ville sort de la nuit et y retourne. */
+  .fond { width: 100%; height: clamp(15rem, 34vw, 34rem); margin-top: 0.5rem; object-fit: cover; object-position: 50% 82%; filter: brightness(0.8) saturate(0.75); mask: linear-gradient(transparent, #000 48% 72%, transparent); }
 </style>

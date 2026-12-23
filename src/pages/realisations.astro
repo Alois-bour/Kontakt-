@@ -26,18 +26,17 @@ import { realisations } from '../data/site';
   <AppelDevis titre="Et si le prochain projet était le vôtre ?" />
 </Base>
 <style>
-  article { overflow: hidden; background: var(--nuit); }
-  .ecran { display: grid; gap: 2rem; padding-top: clamp(2.5rem, 6vw, 5rem); background: color-mix(in oklab, var(--teinte) 9%, #f8f8fc); }
+  article { overflow: hidden; background: var(--fond); }
+  .ecran { display: grid; gap: 2rem; padding-top: clamp(2.5rem, 6vw, 5rem); background: color-mix(in oklab, var(--teinte) 7%, var(--surface)); }
   .texte { display: grid; align-content: start; justify-items: start; gap: 1rem; padding-inline: var(--gouttiere); }
-  h2 { font-size: var(--t-page); }
+  h2 { font-size: var(--t-propos); }
   .vue { margin-left: var(--gouttiere); overflow: hidden; view-transition-class: capture; }
   .vue :global(img) { width: 100%; height: auto; min-height: 14rem; object-fit: cover; object-position: left top; }
   /* Seul le projet demandé prolonge l'image cliquée : les autres sont sous la pile. */
   article:target .vue { view-transition-name: var(--nom); }
   article { scroll-margin-top: -1rem; }
-  article :focus-visible { outline-color: currentColor; }
   @media (min-width: 60rem) {
-    .ecran { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; min-height: 36rem; padding-left: max(var(--gouttiere), (100vw - 80rem) / 2 + var(--gouttiere)); }
+    .ecran { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; min-height: 36rem; padding-left: max(var(--gouttiere), (100vw - 90rem) / 2 + var(--gouttiere)); }
     .texte { padding: 0 0 clamp(2.5rem, 6vw, 5rem); align-self: end; }
     .vue { margin: 0; }
     .vue :global(img) { height: 100%; }

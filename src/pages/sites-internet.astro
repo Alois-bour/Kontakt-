@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nocturne from '../components/Nocturne.astro';
-import Capture from '../components/Capture.astro';
+import Propos from '../components/Propos.astro';
+import Projets from '../components/Projets.astro';
+import Prix from '../components/Prix.astro';
 import Questions from '../components/Questions.astro';
-import { entreprise, kits, realisations, suivi } from '../data/site';
+import AppelDevis from '../components/AppelDevis.astro';
+import { kits, suivi } from '../data/site';
 
 const kit = kits.find((k) => k.nom === 'Kit Vitrine')!;
-const tel = `tel:+33${entreprise.telephone!.replace(/\D/g, '').slice(1)}`;
 
 const services = [
   ['Site vitrine', 'Qui vous êtes, ce que vous faites, comment vous joindre. En français ou en plusieurs langues.', '/petites-entreprises/#kits'],
@@ -38,107 +40,37 @@ const questions = [
   { q: 'Pouvez-vous garantir la première place sur Google ?', r: 'Non, et personne ne le peut. En revanche, un site bien construit et des textes clairs aident Google à comprendre ce que vous proposez.' },
 ];
 ---
-<Base epure service="Création de site internet" titre="Création de site internet à Nancy" description="Création de sites internet et de sites e-commerce à Nancy, clairs, rapides et adaptés au mobile, avec logo et textes si besoin. Demandez un devis.">
+<Base service="Création de site internet" titre="Création de site internet à Nancy" description="Création de sites internet et de sites e-commerce à Nancy, clairs, rapides et adaptés au mobile, avec logo et textes si besoin. Demandez un devis.">
   <Nocturne sujet="Création et refonte de site internet à Nancy" titre="On vous cherche déjà. Allumez la lumière.">
     <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
     <a class="lien" href="#projets">Voir nos réalisations</a>
   </Nocturne>
-  <section class="cadre propos">
-    <h2>Un site n’est pas une brochure. C’est l’endroit où un inconnu décide de vous appeler.</h2>
-    <p>Alors nous allons droit au but : dire ce que vous faites, montrer que vous le faites bien, et rendre le contact évident. Du logo aux textes, du dessin au code, un seul interlocuteur s’occupe de tout.</p>
-  </section>
+  <Propos titre="Un site n’est pas une brochure. C’est l’endroit où un inconnu décide de vous appeler." texte="Alors nous allons droit au but : dire ce que vous faites, montrer que vous le faites bien, et rendre le contact évident. Du logo aux textes, du dessin au code, un seul interlocuteur s’occupe de tout." />
   <section class="cadre services">
-    <h2 class="titre">Ce que nous faisons</h2>
-    <ul>{services.map(([t, d, h]) => <li><h3><a href={h}>{t}</a></h3><p>{d}</p></li>)}</ul>
+    <h2 class="intitule">Ce que nous faisons</h2>
+    <ul class="grandes">{services.map(([t, d, h]) => <li><h3><a href={h}>{t}</a></h3><p>{d}</p></li>)}</ul>
     <a class="lien" href="/logiciels-metier/">Relier votre site à un logiciel métier</a>
   </section>
   <section class="cadre projets" id="projets">
-    <h2 class="titre">Trois métiers, trois sites</h2>
-    <ul>{realisations.map((r, i) => (
-      <li>
-        <div class="vue" data-devoiler="0"><Capture fichier={r.capture} nom={r.nom} page={r.page} sizes={i ? '(min-width: 60rem) 46vw, 92vw' : '92vw'} /></div>
-        <div class="nom"><h3><a href={`/realisations/#${r.id}`}>{r.nom}</a></h3><p>{r.secteur}</p></div>
-      </li>
-    ))}</ul>
+    <h2 class="intitule">Trois métiers, trois sites</h2>
+    <Projets vedette />
   </section>
-  <section class="cadre prix">
-    <p class="somme">dès {kit.prix}</p>
-    <div>
-      <h2>Le prix, avant même de nous appeler.</h2>
-      <p>Logo, textes et site de cinq pages au maximum. Le devis précise le reste avant de commencer.</p>
-      <small>TVA non applicable, article 293 B du CGI.</small>
-      <a class="lien" href="/petites-entreprises/#kits">Voir les kits</a>
-    </div>
+  <Prix montant={`dès ${kit.prix}`} titre="Le prix, avant même de nous appeler." texte="Logo, textes et site de cinq pages au maximum. Le devis précise le reste avant de commencer.">
+    <a class="lien" href="/petites-entreprises/#kits">Voir les kits</a>
+  </Prix>
+  <section class="cadre">
+    <h2 class="intitule">Le soin, dans chaque page</h2>
+    <ul class="colonnes">{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </section>
-  <section class="cadre colonnes">
-    <h2 class="titre">Le soin, dans chaque page</h2>
-    <ul>{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
-  </section>
-  <section class="cadre colonnes">
-    <h2 class="titre">De l’idée à la mise en ligne</h2>
-    <ol>{etapes.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  <section class="cadre etapes">
+    <h2 class="intitule">De l’idée à la mise en ligne</h2>
+    <ol class="colonnes">{etapes.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
   </section>
   <Questions questions={questions} />
-  <section class="cadre fin">
-    <h2>Racontez-nous votre métier.</h2>
-    <div class="agir"><a class="bouton" href="/devis/?projet=site">Demander un devis</a><a class="tel" href={tel}>{entreprise.telephone}</a></div>
-  </section>
+  <AppelDevis titre="Racontez-nous votre métier." texte="" href="/devis/?projet=site" />
 </Base>
 <style>
-  :global([data-epure] main .cadre) { max-width: 90rem; }
-  :global([data-epure] main .bouton) { border-radius: 99px; }
-  :global(.agir) { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
-  .titre { font-size: var(--t-appui); letter-spacing: -0.01em; color: var(--texte-2); }
-
-  .propos { display: grid; gap: 2rem; padding-block: var(--air); }
-  .propos h2 { max-width: 19ch; font-size: var(--t-propos); line-height: 1.06; }
-  .propos p { max-width: 34rem; font-size: var(--t-appui); color: var(--texte-2); }
-
-  .services ul { margin-block: 1.5rem; border-top: 1px solid var(--filet); }
-  .services li { position: relative; display: grid; gap: 0.5rem 3rem; align-items: center; padding-block: clamp(1.4rem, 2.6vw, 2.4rem); border-bottom: 1px solid var(--filet); }
-  .services h3 { font-size: var(--t-ligne); line-height: 1.05; letter-spacing: -0.045em; }
-  .services h3 a, .projets h3 a, .tel { text-decoration: none; transition: color var(--net); }
-  .services h3 a::after, .projets h3 a::after { content: ''; position: absolute; inset: 0; }
-  .services li p { max-width: 26rem; color: var(--texte-2); transition: color var(--net); }
-
+  .services .lien { margin-top: 1.5rem; }
   .projets { padding-top: var(--air); }
-  .projets ul { display: grid; gap: clamp(3rem, 6vw, 6rem) 2rem; margin-top: 2rem; }
-  .projets li { position: relative; }
-  .vue { overflow: hidden; border-radius: var(--rayon); }
-  .vue :global(img) { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; object-position: 50% 0; }
-  .nom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.25rem 2rem; margin-top: 1.25rem; }
-  .nom h3 { font-size: var(--t-sous); }
-  .nom p { color: var(--texte-2); }
-
-  .prix { display: grid; gap: 1.5rem; align-items: end; padding-block: var(--air); }
-  .somme { font-size: var(--t-prix); font-weight: var(--graisse); line-height: 0.95; letter-spacing: -0.06em; white-space: nowrap; color: var(--accent); }
-  .prix h2 { font-size: var(--t-sous); }
-  .prix div p { max-width: 27rem; margin-top: 0.8rem; color: var(--texte-2); }
-  .prix small { display: block; margin-block: 0.6rem; font-size: var(--t-note); color: var(--texte-2); }
-
-  .colonnes ul, .colonnes ol { display: grid; gap: 2.25rem 2.5rem; margin-top: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--filet); }
-  .colonnes li p { margin-top: 0.5rem; color: var(--texte-2); }
-  .colonnes + .colonnes { padding-top: var(--bloc); }
-
-  .fin { padding-block: var(--bloc) var(--air); }
-  .fin h2 { max-width: 11ch; font-size: var(--t-affiche); line-height: 0.98; letter-spacing: -0.055em; }
-  .tel { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--t-sous); font-weight: var(--fine); letter-spacing: -0.02em; }
-
-  @media (hover: hover) {
-    /* Une ligne s'allume, les autres s'effacent. */
-    .services ul:hover h3 a { color: #7d84b3; }
-    .services ul li:hover h3 a, .projets li:hover h3 a, .tel:hover { color: var(--accent); }
-    .services li:hover p { color: #fff; }
-  }
-  @media (min-width: 40rem) { .colonnes ul, .colonnes ol { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 48rem) { .services li { grid-template-columns: 1.7fr 1fr; } }
-  @media (min-width: 60rem) {
-    .propos { grid-template-columns: 2fr 1fr; align-items: end; gap: 4rem; }
-    .projets ul { grid-template-columns: 1fr 1fr; }
-    .projets li:first-child { grid-column: 1 / -1; }
-    .projets li:first-child :global(img) { aspect-ratio: 1.95; }
-    .projets li:nth-child(3) { margin-top: 7rem; }
-    .prix { grid-template-columns: 1.7fr 1fr; gap: 4rem; }
-    .colonnes ul, .colonnes ol { grid-template-columns: repeat(4, 1fr); }
-  }
+  .etapes { padding-top: var(--bloc); }
 </style>

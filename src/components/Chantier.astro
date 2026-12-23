@@ -21,20 +21,20 @@ const dalles = [180, 154, 128, 102, 76, 50];
   </div>
 </section>
 <style>
-  section { background: linear-gradient(#f6f9fe, #e6eefa); overflow: hidden; }
+  section { overflow: hidden; }
   ol { display: grid; gap: 1.75rem; margin-top: 2.5rem; }
   li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; align-items: center; }
-  svg { display: block; width: 100%; height: auto; fill: none; stroke: #33508f; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+  svg { display: block; width: 100%; height: auto; fill: none; stroke: #bfe0ff; stroke-opacity: 0.75; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
   .tiret { stroke-dasharray: 3 4; stroke-opacity: 0.7; }
   .doux { stroke-opacity: 0.35; }
-  .verre { fill: #6fb1f2; fill-opacity: 0.42; stroke: none; }
+  .verre { fill: #9fd0ff; fill-opacity: 0.45; stroke: none; }
   p { margin-top: 0.35rem; color: var(--texte-2); }
   @media (min-width: 60rem) {
     ol { grid-template-columns: repeat(4, 1fr); gap: 0; }
     li { grid-template-columns: 1fr; gap: 0; align-content: start; }
     li svg { width: 13rem; margin-left: -1rem; }
     /* Le sol : un seul trait sous les quatre dessins. */
-    li > div { padding: 1.4rem 2.5rem 0 0; border-top: 1px solid #33508f; }
+    li > div { padding: 1.4rem 2.5rem 0 0; border-top: 1px solid rgb(159 208 255 / 0.42); }
   }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) { .verre { animation: eclairer linear both; animation-timeline: view(); animation-range: cover 25% cover 45%; } }

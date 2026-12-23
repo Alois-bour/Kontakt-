@@ -12,18 +12,18 @@ const mois = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 
   </div>
 </div></section>
 <style>
-  section { background: linear-gradient(#0d1433, #16245a); overflow: hidden; padding-top: var(--bloc); }
+  section { overflow: hidden; padding-block: var(--bloc); }
   .cadre { display: grid; gap: 3rem; }
   .lien { margin-top: 1rem; }
   .tour { width: min(100%, 21rem); justify-self: center; padding-right: 6rem; }
   svg { display: block; width: 100%; height: auto; fill: none; stroke: #bfe0ff; stroke-opacity: 0.7; }
-  ol { border: solid rgb(159 208 255 / 0.5); border-width: 0 1px; }
+  ol { border: solid rgb(159 208 255 / 0.5); border-width: 0 1px 1px; }
   li { position: relative; height: 1.55rem; border-top: 1px solid rgb(159 208 255 / 0.5); }
   /* Huit vitres par étage. */
-  i { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), rgb(13 20 51 / 0.9) calc(12.5% - 1px) 12.5%), linear-gradient(90deg, rgb(159 208 255 / 0.42), rgb(159 208 255 / 0.18)); }
+  i { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), var(--fond) calc(12.5% - 1px) 12.5%), linear-gradient(90deg, rgb(159 208 255 / 0.42), rgb(159 208 255 / 0.18)); }
   span { position: absolute; left: calc(100% + 0.9rem); top: 50%; translate: 0 -50%; color: var(--texte-nuit); font-size: 0.8125rem; }
   span::before { content: ''; position: absolute; right: calc(100% + 0.25rem); top: 50%; width: 0.4rem; height: 1px; background: rgb(159 208 255 / 0.6); }
-  @media (min-width: 60rem) { .cadre { grid-template-columns: 1.3fr 1fr; gap: 5rem; } .dit { align-self: center; padding-bottom: 4rem; } }
+  @media (min-width: 60rem) { .cadre { grid-template-columns: 1.3fr 1fr; gap: 5rem; } .dit { align-self: center; } }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       ol { view-timeline: --annee; }

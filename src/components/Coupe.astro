@@ -28,7 +28,7 @@ const { titre, texte, etages } = Astro.props;
   </div>
 </section>
 <style>
-  section { --ligne: rgb(159 208 255 / 0.42); padding-block: var(--bloc) 0; background: linear-gradient(#0d1433, #16245a); overflow: hidden; }
+  section { --ligne: rgb(159 208 255 / 0.42); padding-block: var(--bloc); overflow: hidden; }
   .cadre { display: grid; gap: 3rem; }
   svg { display: block; width: 100%; height: auto; fill: none; stroke: #bfe0ff; stroke-opacity: 0.75; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
   .doux { stroke-opacity: 0.22; }
@@ -36,7 +36,7 @@ const { titre, texte, etages } = Astro.props;
   .plein { fill: #9fd0ff; fill-opacity: 0.45; stroke: none; }
   .colonne { stroke: var(--accent); stroke-opacity: 0.9; }
   .noeud { fill: var(--accent); stroke: none; }
-  ul { border: solid var(--ligne); border-width: 0 1px; }
+  ul { border: 1px solid var(--ligne); border-top: 0; }
   li { position: relative; display: grid; border-top: 1px solid var(--ligne); transition: background var(--vite); }
   li > div { padding: 1.2rem 1.5rem 1.4rem; }
   h3 a { text-decoration: none; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 1px no-repeat; }

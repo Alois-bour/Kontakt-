@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Propos from '../components/Propos.astro';
+import Prix from '../components/Prix.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Panier from '../components/Panier.astro';
 import Etapes from '../components/Etapes.astro';
@@ -39,6 +41,7 @@ const questions = [
   <EntetePage sujet="Création de site e-commerce à Nancy" titre="Votre boutique, ouverte même la nuit" texte="Vos clients choisissent, commandent et paient en ligne, quand cela leur convient. Vous préparez, ils retirent ou vous livrez.">
     <a class="bouton" href="/devis/?projet=vente">Demander un devis</a>
   </EntetePage>
+  <Propos titre="Le soir, vos clients ont le temps. Votre boutique, elle, est fermée." texte="Un site de vente prend le relais : le client choisit, commande et paie. Le lendemain, vous préparez. Rien de compliqué pour lui, ni pour vous." />
   <section class="section"><div class="cadre duo">
     <div>
       <h2>L’essentiel pour bien vendre</h2>
@@ -51,14 +54,9 @@ const questions = [
     <h2>À chacun sa façon de vendre</h2>
     <ul class="lignes">{pour.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
-  <section class="section nuit"><div class="cadre kit">
-    <div>
-      <h2>{kit.nom}</h2>
-      <p class="chapo">{kit.detail}. Le devis précise ce qui est compris selon vos produits.</p>
-    </div>
-    <p class="prix">dès <b>{kit.prix}</b><small>TVA non applicable, article 293 B du CGI</small></p>
-    <a class="bouton" href="/petites-entreprises/#kits">Composer mon kit</a>
-  </div></section>
+  <Prix montant={`dès ${kit.prix}`} titre={`${kit.nom}.`} texte="Logo, textes, site de vente et vingt produits mis en place. Le devis précise le reste avant de commencer.">
+    <a class="lien" href="/petites-entreprises/#kits">Composer mon kit</a>
+  </Prix>
   <Etapes titre="De l’étagère à la boutique en ligne" etapes={etapes} />
   <section class="section"><div class="cadre duo">
     <h2>Et après l’ouverture ?</h2>
@@ -71,16 +69,10 @@ const questions = [
       </ul>
     </div>
   </div></section>
-  <div class="bande"><Questions questions={questions} /></div>
+  <Questions questions={questions} />
   <Pont vers="pme" />
-  <AppelDevis titre="Que voulez-vous vendre ?" texte="Dites-nous quels produits, combien environ, et comment vous les remettez à vos clients. C’est assez pour commencer." href="/devis/?projet=vente" />
+  <AppelDevis titre="Parlez-nous de vos produits." texte="Lesquels, combien environ, et comment vous les remettez à vos clients. C’est assez pour commencer." href="/devis/?projet=vente" />
 </Base>
 <style>
-  .bande { background: var(--surface); }
   .liens { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.5rem; }
-  .kit { display: grid; gap: 1.5rem 3rem; align-items: center; justify-items: start; }
-  .prix { font-size: var(--t-appui); }
-  .prix small { font-size: var(--t-ui); color: var(--texte-nuit); }
-  .prix b { display: block; font: var(--graisse) clamp(2.4rem, 4vw, 3.6rem)/1.1 var(--titres); letter-spacing: var(--serre); color: var(--accent); white-space: nowrap; }
-  @media (min-width: 62rem) { .kit { grid-template-columns: 1fr auto auto; } }
 </style>

@@ -1,6 +1,8 @@
 ---
 import { suivi, suiviBoutique } from '../data/site';
 import Base from '../layouts/Base.astro';
+import Propos from '../components/Propos.astro';
+import Prix from '../components/Prix.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
@@ -35,10 +37,14 @@ const questions = [
   <EntetePage sujet="Maintenance de site internet et de logiciel à Nancy" titre="Votre site suivi, votre esprit libre" texte="Mises à jour, sauvegardes, sécurité, petites modifications : chaque mois, nous nous en occupons pendant que vous travaillez.">
     <a class="bouton" href="/devis/?projet=maintenance">Demander un devis</a>
   </EntetePage>
+  <Propos titre="Une devanture s’entretient. Un site aussi." texte="Ce travail ne se voit pas tant qu’il est fait. Nous le faisons chaque mois, et vous restez à votre métier." />
   <section class="section"><div class="cadre duo">
     <h2>Ce qui est compris chaque mois</h2>
     <ul class="lignes">{contenu.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
+  <Prix montant={suivi.replace(' par mois', '')} titre="Par mois, pour un site vitrine." texte={`${suiviBoutique} pour une boutique en ligne. Pour un site créé par Kontaktcom, hébergement et 30 minutes de modifications par mois compris, avec un engagement de douze mois.`}>
+    <a class="lien" href="/petites-entreprises/#kits">Voir les kits</a>
+  </Prix>
   <section class="section nuit"><div class="cadre duo">
     <div>
       <h2>Un site qu’on oublie finit par se voir</h2>
@@ -57,10 +63,9 @@ const questions = [
       </ul>
     </div>
   </div></section>
-  <div class="bande"><Questions questions={questions} /></div>
+  <Questions questions={questions} />
   <AppelDevis titre="Confiez-nous l’entretien" texte="Donnez l’adresse de votre site ou décrivez votre logiciel. Dites-nous aussi ce qui vous inquiète aujourd’hui." href="/devis/?projet=maintenance" />
 </Base>
 <style>
-  .bande { background: var(--surface); }
   .liens { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.5rem; }
 </style>

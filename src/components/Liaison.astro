@@ -16,11 +16,11 @@ const { titre, texte } = Astro.props;
 </div></section>
 <style>
   .cadre { display: grid; gap: 2.5rem; align-items: center; }
-  svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: #33508f; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: #bfe0ff; stroke-opacity: 0.75; stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
   .doux { stroke-opacity: 0.35; }
   .tiret { stroke-dasharray: 3 5; }
-  .verre { fill: #6fb1f2; fill-opacity: 0.42; stroke: none; }
-  .point { fill: #2f6fc4; stroke: #fff; stroke-width: 2; offset-path: path('M76 152C190 152 236 186 282 152S340 117 365 117'); offset-distance: 50%; }
+  .verre { fill: #9fd0ff; fill-opacity: 0.45; stroke: none; }
+  .point { fill: #fff; stroke: none; offset-path: path('M76 152C190 152 236 186 282 152S340 117 365 117'); offset-distance: 50%; }
   @media (min-width: 60rem) { .cadre { grid-template-columns: 1fr 1.25fr; gap: 5rem; } }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) { .point { animation: voyager linear both; animation-timeline: view(); animation-range: cover 25% cover 65%; } }

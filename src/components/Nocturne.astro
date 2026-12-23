@@ -1,8 +1,8 @@
 ---
 // Haut de page de nuit : les fenêtres de la rue s'allument à mesure que l'on descend.
 import rue from '../assets/ville/rue.svg?raw';
-interface Props { titre: string; sujet: string }
-const { titre, sujet } = Astro.props;
+interface Props { titre: string; sujet: string; texte?: string }
+const { titre, sujet, texte } = Astro.props;
 // Dessin seul : ni étoiles, ni boutiques cliquables.
 const dessin = rue
   .replace(/<g class="et">.*?<\/g>/s, '')
@@ -13,6 +13,7 @@ const dessin = rue
   <div class="cadre">
     <h1 class="sujet">{sujet}</h1>
     <p class="slogan">{titre}</p>
+    {texte && <p class="chapo">{texte}</p>}
     <div class="agir"><slot /></div>
   </div>
   <Fragment set:html={dessin} />
@@ -20,9 +21,10 @@ const dessin = rue
 <style is:global>
   @property --feu { syntax: '<number>'; inherits: true; initial-value: 1; }
   .nocturne { --feu: 1; position: relative; overflow: hidden; padding-top: clamp(4rem, 13vh, 9rem); background: linear-gradient(var(--nuit) 45%, #1d2147 80%, #2b2a57); }
-  .nocturne .cadre { position: relative; z-index: 1; max-width: 90rem; }
+  .nocturne .cadre { position: relative; z-index: 1; }
+  .nocturne .chapo { margin-top: 1.5rem; }
   .nocturne .slogan { max-width: 13ch; font-size: var(--t-affiche); line-height: 0.98; letter-spacing: -0.055em; }
-  .nocturne svg { position: relative; left: 50%; translate: -50% 0; width: max(100%, 1050px); max-width: none; margin-top: clamp(-2.5rem, -1.5vw, 0rem); margin-bottom: max(-3.5vw, -3.5rem); overflow: visible; font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; }
+  .nocturne svg { position: relative; left: 50%; translate: -50% 0; width: max(100%, 1050px); max-width: none; margin-top: clamp(-2.5rem, -1.5vw, 0rem); margin-bottom: max(-3.5vw, -3.5rem); overflow: visible; font-family: var(--enseigne); }
   .nocturne .mur { filter: brightness(0.3) saturate(0.55); }
   .nocturne .lum { opacity: clamp(0, calc((var(--feu) - var(--s, 0.3)) * 9), 1); }
   .nocturne .refl { opacity: 0.25; }

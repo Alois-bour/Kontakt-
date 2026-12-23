@@ -5,7 +5,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
 </a>
 <script>
-  import { sansAnimation } from '../scripts/webgl';
+  import { sansAnimation } from '../scripts/page';
   document.querySelector('.remonter')?.addEventListener('click', (e) => {
     e.preventDefault();
     scrollTo({ top: 0, behavior: sansAnimation ? 'instant' : 'smooth' });

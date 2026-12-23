@@ -7,7 +7,7 @@ export const univers = [
 ];
 
 /** Univers d'une page : il fixe ses couleurs, ses lettres et son illustration. */
-const parUnivers: Record<string, string> = {
+const parUnivers: Record<string, 'petites' | 'pme'> = {
   '/petites-entreprises/': 'petites', '/sites-internet/': 'petites', '/refonte-site-wordpress/': 'petites', '/site-e-commerce/': 'petites',
   '/pme/': 'pme', '/logiciels-metier/': 'pme', '/automatisation-devis-en-ligne/': 'pme',
 };

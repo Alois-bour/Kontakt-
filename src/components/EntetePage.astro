@@ -1,31 +1,15 @@
 ---
-// Haut des pages intérieures : la rue pour les petites entreprises, toute la ville pour les pages communes, les tours pour les PME.
-import { Image } from 'astro:assets';
+// Haut des pages intérieures : la rue pour les petites entreprises, les tours pour les PME, toute la ville ailleurs.
 import Nocturne from './Nocturne.astro';
-import tours from '../assets/ville/tours.jpg';
 import { universDe } from '../data/site';
-interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string; /** Page de lecture : pas d'image. */ sobre?: boolean }
+interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string; /** Page de lecture : pas de dessin. */ sobre?: boolean }
 const { titre, sujet, texte, sobre = false } = Astro.props;
-const Titre = sujet ? 'p' : 'h1';
-const monde = universDe(Astro.url.pathname);
+const vue = ({ petites: 'rue', pme: 'tours', commun: 'ville' } as const)[universDe(Astro.url.pathname)];
 ---
-{monde !== 'pme' && !sobre ? <Nocturne ville={monde !== 'petites'} titre={titre} sujet={sujet} texte={texte}><slot /></Nocturne> : (
-  <div class:list={['tete', { sobre }]}>
-    <div class="cadre">
-      {sujet && <h1 class="sujet">{sujet}</h1>}
-      <Titre class="slogan">{titre}</Titre>
-      {texte && <p class="chapo">{texte}</p>}
-      {Astro.slots.has('default') && <div class="agir"><slot /></div>}
-    </div>
-    {!sobre && <Image class="fond" src={tours} alt="" widths={[640, 1000, 1400, 1900]} sizes="100vw" loading="eager" />}
-  </div>
-)}
+{sobre
+  ? <div class="cadre"><h1>{titre}</h1></div>
+  : <Nocturne vue={vue} titre={titre} sujet={sujet} texte={texte}><slot /></Nocturne>}
 <style>
-  .tete { overflow: hidden; padding-top: clamp(3.5rem, 11vh, 8rem); }
-  .sobre { padding-bottom: var(--bloc); }
-  .cadre { position: relative; z-index: 1; }
-  .slogan { max-width: 15ch; letter-spacing: -0.05em; }
-  .chapo { margin-top: 1.5rem; }
-  /* La ville sort de la nuit et y retourne. */
-  .fond { width: 100%; height: clamp(15rem, 34vw, 34rem); margin-top: 0.5rem; object-fit: cover; object-position: 50% 82%; filter: brightness(0.8) saturate(0.75); mask: linear-gradient(transparent, #000 48% 72%, transparent); }
+  .cadre { padding-block: clamp(3.5rem, 11vh, 8rem) var(--bloc); }
+  h1 { letter-spacing: -0.05em; }
 </style>

@@ -7,7 +7,7 @@ import AppelDevis from '../components/AppelDevis.astro';
 import Propos from '../components/Propos.astro';
 ---
 <Base titre="Agence digitale à Nancy : sites internet et logiciels" description="Kontaktcom, agence digitale à Nancy, crée sites internet, sites e-commerce et logiciels métier pour artisans, commerçants et PME. Demandez un devis.">
-  <Nocturne ville sujet="Agence digitale à Nancy : création de sites internet et de logiciels métier" titre="Plutôt boutique ou plutôt building ?">
+  <Nocturne vue="ville" sujet="Agence digitale à Nancy : création de sites internet et de logiciels métier" titre="Plutôt boutique ou plutôt building ?">
     <div class="portes" slot="portes">
       <div class="porte"><h2>Petites entreprises</h2><p>Commerçants, artisans, associations. Soyez trouvé, vendez en ligne.</p><a class="bouton" href="/petites-entreprises/">Entrer dans la rue</a></div>
       <div class="porte verre"><h2>PME et organisations</h2><p>Logiciels métier, automatisation, sites reliés à vos outils.</p><a class="bouton" href="/pme/">Visiter le quartier</a></div>
@@ -44,14 +44,14 @@ import Propos from '../components/Propos.astro';
   .verre .bouton { border-radius: 0.25rem; background: #9fd0ff; }
   @media (min-width: 48rem) {
     :global(.nocturne:has(.portes)) { padding-top: clamp(2rem, 7vh, 6rem); }
-    :global(.nocturne:has(.portes) .slogan) { max-width: none; font-size: clamp(3rem, min(1rem + 6vw, 14svh), 7.25rem); }
+    :global(.nocturne.large:has(.portes) .slogan) { max-width: none; font-size: clamp(3rem, min(1rem + 6vw, 14svh), 7.25rem); }
     .portes { grid-template-columns: 1fr 1fr; }
     .verre { padding-left: var(--gouttiere); }
   }
   /* Écran large mais peu haut : le titre tient sur une ligne, la ville reste visible. */
   @media (min-width: 62rem) and (max-height: 46rem) {
     :global(.nocturne:has(.portes)) { padding-top: 1.75rem; }
-    :global(.nocturne:has(.portes) .slogan) { font-size: min(5.7vw, 5.4rem); }
+    :global(.nocturne.large:has(.portes) .slogan) { font-size: min(5.7vw, 5.4rem); }
     .portes { margin-top: 1.5rem; }
   }
   @media (hover: hover) {

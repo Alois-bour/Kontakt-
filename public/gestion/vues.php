@@ -9,7 +9,7 @@ function icone(string $n): string
 {
     static $d = [
         'accueil' => 'M4 20V10M10 20V4M16 20v-7M22 20H2', 'demandes' => 'M4 13h4l1.5 3h5L16 13h4M4 13l2.5-8h11L20 13v6H4z', 'articles' => 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', 'realisations' => 'M3 5h18v14H3zM3 9h18M7 13h5M7 16h3',
-        'site' => 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', 'sortir' => 'M14 4H5v16h9M10 12h11M17 8l4 4-4 4', 'chercher' => 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', 'plus' => 'M12 5v14M5 12h14',
+        'site' => 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', 'reglages' => 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5', 'sortir' => 'M14 4H5v16h9M10 12h11M17 8l4 4-4 4', 'chercher' => 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', 'plus' => 'M12 5v14M5 12h14',
         'repondre' => 'M10 6 4 12l6 6M4 12h10a6 6 0 0 1 6 6v1', 'telephone' => 'M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z', 'courriel' => 'M3 6h18v13H3zM3 7l9 7 9-7', 'export' => 'M12 4v11M7 10l5 5 5-5M4 20h16',
         'fermer' => 'M6 6l12 12M18 6 6 18', 'retour' => 'M15 5l-7 7 7 7', 'gras' => 'M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z', 'liste' => 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', 'etapes' => 'M10 6h10M10 12h10M10 18h10M4 4.5 5.5 4v5M4 14.5c.4-1 2.6-1 2.4.6-.1.9-2.4 2-2.4 3.4h2.6',
         'lien' => 'M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1-1', 'tableau' => 'M4 5h16v14H4zM4 10h16M4 14.5h16M11 10v9', 'exemple' => 'M5 5v14M10 8h9M10 12h9M10 16h5', 'source' => 'M7 4h10v16l-5-4-5 4z',
@@ -34,7 +34,7 @@ function cadre(string $titre, string $contenu, string $nonce, bool $menu = true)
             $liens .= "<a href=\"$lien\"" . (str_starts_with($ici, rtrim($cle, 's')) ? ' aria-current="page"' : '') . '>' . icone($cle) . "<span>$l</span>"
                 . ($cle === 'demandes' ? '<b id="attente"' . ($attente ? '' : ' hidden') . '>' . $attente . '<span class="invisible"> à traiter</span></b>' : '') . '</a>';
         }
-        $barre = '<nav class="menu" aria-label="Administration">' . $liens . '</nav><div class="pied"><div data-etat role="status"><p>Contrôle du site…</p></div><a href="/" target="_blank" rel="noopener">' . icone('site') . '<span>Voir le site</span></a>'
+        $barre = '<nav class="menu" aria-label="Administration">' . $liens . '</nav><div class="pied"><div data-etat role="status"><p>Contrôle du site…</p></div><a href="/gestion/?page=reglages"' . ($ici === 'reglages' ? ' aria-current="page"' : '') . '>' . icone('reglages') . '<span>Réglages</span></a><a href="/" target="_blank" rel="noopener">' . icone('site') . '<span>Voir le site</span></a>'
             . '<form method="post" action="/gestion/?page=deconnexion">' . jeton() . '<button>' . icone('sortir') . '<span>Se déconnecter</span></button></form></div>';
         $avis = $_SESSION['avis'] ?? null;
         $garde = $_SESSION['enregistre'] ?? '';
@@ -142,10 +142,10 @@ function vueDemandes(array $liste, ?array $ouverte, array $e = [], ?array $nouve
     return '<div class="ecran demandes"><header class="tete"><div><h1>Demandes</h1><p id="resume">' . mb_strtoupper(mb_substr($resume, 0, 1)) . mb_substr($resume, 1) . '</p>' . RESULTAT . '</div>'
         . '<label class="recherche">' . icone('chercher') . '<span class="invisible">Rechercher une demande</span><input type="search" id="recherche" placeholder="Nom, mot, date, montant…" autocomplete="off"></label>'
         . ($liste ? '<a class="rond" href="/gestion/?page=export" title="Exporter pour Excel">' . icone('export') . '<span class="invisible">Exporter pour Excel</span></a>' : '') . '<a class="bouton" href="/gestion/?page=nouvelle" data-ajouter>' . icone('plus') . 'Ajouter</a></header>'
-        . '<div class="tableau" data-jeton="' . h($_SESSION['jeton']) . '">' . $colonnes . '</div><aside class="volet" aria-label="Fiche de la demande"' . ($ouverte || $nouvelle ? '' : ' hidden') . '>' . ($ouverte ? voletDemande($ouverte, $e) : ($nouvelle ? voletNouvelle($nouvelle, $e) : '')) . '</aside></div>';
+        . '<div class="tableau" data-jeton="' . h($_SESSION['jeton']) . '">' . $colonnes . '</div><aside class="volet" aria-label="Fiche de la demande"' . ($ouverte || $nouvelle ? '' : ' hidden') . '>' . ($ouverte ? voletDemande($ouverte, $e, memeClient($ouverte, $liste)) : ($nouvelle ? voletNouvelle($nouvelle, $e) : '')) . '</aside></div>';
 }
 
-function voletDemande(array $d, array $e): string
+function voletDemande(array $d, array $e, array $autres = []): string
 {
     $l = $d['lignes'];
     $ref = h($d['reference']);
@@ -160,13 +160,17 @@ function voletDemande(array $d, array $e): string
     foreach (ETATS_DEMANDE as $cle => $nom) $etats .= '<label><input type="radio" name="etat" value="' . $cle . '"' . ($cle === $d['etat'] ? ' checked' : '') . "><span>$nom</span></label>";
     $rapides = '';
     foreach (['+1 day' => 'Demain', '+3 days' => 'Dans 3 jours', '+1 week' => 'Dans une semaine', '+1 month' => 'Dans un mois'] as $quand => $nom) $rapides .= '<button type="button" data-relance="' . date('Y-m-d', strtotime($quand)) . "\">$nom</button>";
-    $courriel = !isset($l['E-mail']) ? '' : 'mailto:' . str_replace('%40', '@', rawurlencode($l['E-mail'])) . '?subject=' . rawurlencode("Votre demande de devis $d[reference]");
+    $preferences = lirePreferences();
+    $reponses = '';
+    foreach (liensReponse($d, $preferences) as [$nom, $lien]) $reponses .= '<li><a data-repondre href="' . h($lien) . '"' . ($preferences['messagerie'] === 'gmail' ? ' target="_blank" rel="noopener noreferrer"' : '') . '>' . h($nom) . '</a></li>';
+    $dejaVu = '';
+    foreach ($autres as $a) $dejaVu .= '<li><a data-ouvrir href="/gestion/?page=demande&amp;ref=' . h($a['reference']) . '">' . h($a['lignes']['Projet'] ?? 'Demande') . '</a> ' . h(dateCourte(substr($a['recue'], 0, 10)) . ', ' . mb_strtolower(ETATS_DEMANDE[$a['etat']]) . ($a['montant'] !== '' ? ', ' . euros((float) $a['montant']) : '')) . '</li>';
     return '<div class="volet-tete"><div><h2 tabindex="-1">' . h($l['Nom']) . '</h2><p>' . h(($l['Structure'] ?? '') !== '' ? "$l[Structure], $ref" : $ref) . '</p></div><a class="rond" href="/gestion/?page=demandes" data-fermer-volet title="Fermer">' . icone('fermer') . '<span class="invisible">Fermer la fiche</span></a></div>'
         . '<div class="volet-corps">' . vueErreurs($e)
-        . '<div class="gestes">' . ($courriel ? '<a class="bouton" data-repondre href="' . h($courriel) . '">' . icone('repondre') . 'Répondre</a>' : '')
-        . (($l['Téléphone'] ?? '') !== '' ? '<a class="bouton' . ($courriel ? ' discret' : '') . '" data-repondre href="tel:' . h(preg_replace('/[^\d+]/', '', $l['Téléphone'])) . '">' . icone('telephone') . 'Appeler</a>' : '')
+        . '<div class="gestes">' . ($reponses ? '<details class="repondre"><summary class="bouton">' . icone('repondre') . 'Répondre</summary><ul>' . $reponses . '<li><a href="/gestion/?page=reglages#reponses">Modifier les modèles</a></li></ul></details>' : '')
+        . (($l['Téléphone'] ?? '') !== '' ? '<a class="bouton' . ($reponses ? ' discret' : '') . '" data-repondre href="tel:' . h(preg_replace('/[^\d+]/', '', $l['Téléphone'])) . '">' . icone('telephone') . 'Appeler</a>' : '')
         . '<a class="bouton discret" href="https://mail.google.com/mail/#search/' . $ref . '" target="_blank" rel="noopener noreferrer">' . icone('courriel') . 'Gmail</a></div>'
-        . '<section><h3>Son besoin</h3><p class="besoin">' . h($d['besoin'] ?: 'Pas encore décrit.') . "</p><dl>$details</dl></section>"
+        . '<section><h3>Son besoin</h3><p class="besoin">' . h($d['besoin'] ?: 'Pas encore décrit.') . "</p><dl>$details</dl></section>" . ($dejaVu ? "<section><h3>Ses autres demandes</h3><ul class=\"deja\">$dejaVu</ul></section>" : '')
         . "<form method=\"post\" action=\"/gestion/?page=demande&amp;ref=$ref\" data-fiche novalidate>" . jeton() . '<input type="hidden" name="version" value="' . h($d['version']) . '">'
         . '<fieldset><legend>Où en êtes-vous ?</legend><div class="segments">' . $etats . '</div></fieldset>'
         . '<div class="champ montant"><label for="montant">Montant du devis</label><span class="unite"><input id="montant" name="montant" inputmode="decimal" autocomplete="off" placeholder="2 500" value="' . h($d['montant'] === '' || isset($e['montant']) ? $d['montant'] : trim(str_replace('€', '', euros((float) $d['montant'])), " \u{00A0}")) . '"' . (isset($e['montant']) ? ' aria-invalid="true" aria-describedby="e-montant"' : '') . '><span aria-hidden="true">€</span></span>' . (isset($e['montant']) ? '<p class="erreur" id="e-montant">' . h($e['montant']) . '</p>' : '') . '<p class="aide">Visible par vous seul.</p></div>'
@@ -216,24 +220,44 @@ function repartition(string $titre, array $n): string
     return "<section class=\"panneau\"><h2>$titre</h2><ul class=\"barres\">$s</ul></section>";
 }
 
+/** Barres verticales, un mois par barre. @param array<string,array{0:int,1?:string,2?:int}> $mois  nombre, précision au survol, seconde colonne du tableau */
+function grapheMois(string $titre, array $mois, array $unite, array $colonnes): string
+{
+    $max = max(1, ...array_column($mois, 0));
+    $barres = $table = '';
+    foreach ($mois as $m => $v) {
+        [$an, $mm] = array_map('intval', explode('-', $m));
+        $barres .= '<li style="--h:' . round($v[0] / $max, 3) . '"><span class="info"><strong>' . nombre($v[0], ...$unite) . '</strong>' . ($v[1] ?? '') . '<br>' . MOIS_COURTS[$mm - 1] . " $an" . ($m === date('Y-m') ? ', en cours' : '') . '</span><b>' . ($v[0] ?: '') . '</b><i></i><span>' . MOIS_COURTS[$mm - 1] . ($mm === 1 ? "<br>$an" : '') . '</span></li>';
+        $table .= '<tr><th scope="row">' . MOIS_COURTS[$mm - 1] . " $an</th><td>$v[0]</td>" . (isset($colonnes[1]) ? '<td>' . ($v[2] ?? 0) . '</td>' : '') . '</tr>';
+    }
+    return "<section class=\"panneau large\"><h2>$titre <span>" . array_sum(array_column($mois, 0)) . '</span></h2><ol class="mois" aria-hidden="true">' . $barres . '</ol>'
+        . '<details><summary>Voir les chiffres</summary><table><thead><tr><th scope="col">Mois</th>' . implode('', array_map(fn($t) => "<th scope=\"col\">$t</th>", $colonnes)) . '</tr></thead><tbody>' . $table . '</tbody></table></details></section>';
+}
+
+/** Demandes à traiter, ce qui attend depuis le plus longtemps d'abord : [jours d'attente, quoi, demande]. */
+function aFaire(array $liste): array
+{
+    $faire = [];
+    foreach ($liste as $d) {
+        if (aRelancer($d)) $faire[] = [jours($d['relance'], date('Y-m-d')), texteRelance($d), $d];
+        elseif ($d['etat'] === 'a-repondre') {
+            $n = jours(substr($d['recue'], 0, 10), date('Y-m-d'));
+            $faire[] = [$n, $n === 0 ? 'Reçue aujourd’hui' : 'Attend une réponse depuis ' . nombre($n, 'jour', 'jours'), $d];
+        }
+    }
+    usort($faire, fn($a, $b) => $b[0] <=> $a[0]);
+    return $faire;
+}
+
 function vueAccueil(array $liste): string
 {
     $auj = date('Y-m-d');
     $semaine = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'][(int) date('w')];
     $tete = '<div class="ecran accueil"><header class="tete"><div><h1>Aujourd’hui</h1><p>' . $semaine . ' ' . dateCourte($auj) . '</p></div><a class="bouton" href="/gestion/?page=nouvelle">' . icone('plus') . 'Ajouter une demande</a></header>';
     if (!$liste) {
-        return $tete . '<section class="panneau"><h2>Votre première demande</h2><p>Les demandes envoyées depuis la page Devis de votre site arriveront ici, avec ce qu’il faut faire et vos chiffres. Vous pouvez aussi ajouter une demande reçue par téléphone ou par recommandation.</p></section></div>';
+        return $tete . '<section class="panneau"><h2>Votre première demande</h2><p>Les demandes envoyées depuis la page Devis de votre site arriveront ici, avec ce qu’il faut faire et vos chiffres. Vous pouvez aussi ajouter une demande reçue par téléphone ou par recommandation.</p></section>' . placeVisites() . '</div>';
     }
-    // À faire : ce qui attend depuis le plus longtemps d'abord.
-    $faire = [];
-    foreach ($liste as $d) {
-        if (aRelancer($d)) $faire[] = [jours($d['relance'], $auj), texteRelance($d), $d];
-        elseif ($d['etat'] === 'a-repondre') {
-            $n = jours(substr($d['recue'], 0, 10), $auj);
-            $faire[] = [$n, $n === 0 ? 'Reçue aujourd’hui' : 'Attend une réponse depuis ' . nombre($n, 'jour', 'jours'), $d];
-        }
-    }
-    usort($faire, fn($a, $b) => $b[0] <=> $a[0]);
+    $faire = aFaire($liste);
     $s = '';
     foreach (array_slice($faire, 0, 8) as [$n, $quoi, $d]) {
         $l = $d['lignes'];
@@ -256,18 +280,64 @@ function vueAccueil(array $liste): string
         . $chiffre('Devis gagnés', $decidees === 0 ? 'Aucune décision' : ($decidees < 10 ? "$g sur $decidees" : round($g / $decidees * 100) . "\u{00A0}%"), $decidees === 0 ? 'Classez vos demandes en gagnées ou perdues' : ($decidees < 10 ? 'demandes gagnées ou perdues' : "$g sur $decidees demandes décidées"))
         . $chiffre('Délai de réponse', $c['delai'] === null ? 'Pas encore connu' : delaiEnMots($c['delai']), $c['delai'] === null ? 'Passez une demande « En discussion » quand vous répondez' : ($c['reponses'] > 1 ? 'habituel, sur ' . $c['reponses'] . ' réponses' : 'pour une seule réponse')) . '</dl></section>';
 
-    $max = max(1, ...array_column($c['mois'], 'recues'));
-    $barres = $table = '';
-    foreach ($c['mois'] as $m => $v) {
-        [$an, $mm] = array_map('intval', explode('-', $m));
-        $gagnees = $v['gagnees'] ? ', dont ' . nombre($v['gagnees'], 'gagnée', 'gagnées') : '';
-        $barres .= '<li style="--h:' . round($v['recues'] / $max, 3) . '"><span class="info"><strong>' . nombre($v['recues'], 'demande', 'demandes') . "</strong>$gagnees<br>" . MOIS_COURTS[$mm - 1] . " $an" . ($m === date('Y-m') ? ', en cours' : '') . '</span><b>' . ($v['recues'] ?: '') . '</b><i></i><span>' . MOIS_COURTS[$mm - 1] . ($mm === 1 ? "<br>$an" : '') . '</span></li>';
-        $table .= '<tr><th scope="row">' . MOIS_COURTS[$mm - 1] . " $an</th><td>$v[recues]</td><td>$v[gagnees]</td></tr>";
-    }
-    $graphe = '<section class="panneau large"><h2>Demandes reçues par mois <span>' . $c['recues'] . '</span></h2><ol class="mois" aria-hidden="true">' . $barres . '</ol>'
-        . '<details><summary>Voir les chiffres</summary><table><thead><tr><th scope="col">Mois</th><th scope="col">Reçues</th><th scope="col">Gagnées depuis</th></tr></thead><tbody>' . $table . '</tbody></table></details></section>';
+    $mois = array_map(fn($v) => [$v['recues'], $v['gagnees'] ? ', dont ' . nombre($v['gagnees'], 'gagnée', 'gagnées') : '', $v['gagnees']], $c['mois']);
+    $graphe = grapheMois('Demandes reçues par mois', $mois, ['demande', 'demandes'], ['Reçues', 'Gagnées depuis']);
     return $tete . $aFaire . $chiffres . '<div class="graphes">' . $graphe . ($c['recues'] ? repartition('Par projet', $c['projets']) . repartition('Par profil', $c['profils']) : '')
-        . (count($c['origines']) > 1 ? repartition('Par origine', $c['origines']) : '') . ($c['raisons'] ? repartition('Pourquoi elles sont perdues', $c['raisons']) : '') . '</div><p class="aide">Les fiches effacées ne comptent plus dans ces chiffres.</p></div>';
+        . (count($c['origines']) > 1 ? repartition('Par origine', $c['origines']) : '') . ($c['raisons'] ? repartition('Pourquoi elles sont perdues', $c['raisons']) : '') . '</div><p class="aide">Les fiches effacées ne comptent plus dans ces chiffres.</p>' . placeVisites() . '</div>';
+}
+
+/** Visites du site : chargées après l'affichage, Matomo peut mettre plusieurs secondes à répondre. */
+function placeVisites(): string
+{
+    return '<section class="groupe visites" id="visites"><h2>Visites du site <span>12 derniers mois</span></h2>' . (lirePreferences()['matomo'] !== ''
+        ? '<div data-visites role="status"><p class="panneau">Lecture de Matomo…</p></div>'
+        : '<p class="panneau">Vos visites peuvent s’afficher ici, à côté de vos demandes. <a href="/gestion/?page=reglages#visites">Relier Matomo</a></p>') . '</section>';
+}
+
+function vueVisites(array $v): string
+{
+    $lu = date('G \h i', $v['lu']);
+    $note = '<p class="aide">' . (isset($v['souci']) ? h($v['souci']) . ' Derniers chiffres connus : ' . dateCourte(date('Y-m-d', $v['lu'])) . ", $lu. " : "Chiffres de $lu. ")
+        . 'Les visiteurs qui refusent la mesure ne sont pas comptés.</p>';
+    if (!$v['visites']) return '<p class="panneau">Matomo n’a encore compté aucune visite.</p>' . $note;
+    // Sous cent visites, un pourcentage tromperait.
+    $part = fn(int $n) => $v['visites'] < 100 ? "$n sur $v[visites] visites" : str_replace('.', ',', (string) round($n / $v['visites'] * 100, 1)) . "\u{00A0}% des visites";
+    $etape = fn(string $nom, int $n, string $detail) => "<li><span>$nom</span><strong>" . number_format($n, 0, ',', "\u{00A0}") . "</strong><span>$detail</span></li>";
+    $parcours = '<ol class="panneau parcours">' . $etape('Visites', $v['visites'], 'sur tout le site') . $etape('Page Devis ouverte', $v['devis'], $part($v['devis'])) . $etape('Demande envoyée', $v['envoyees'], $part($v['envoyees'])) . '</ol>';
+    $pages = [];
+    foreach (array_slice($v['pages'], 0, 8, true) as $chemin => $n) $pages[titrePage((string) $chemin)] = $n;
+    return $parcours . '<div class="graphes">' . grapheMois('Visites par mois', array_map(fn($n) => [$n], $v['mois']), ['visite', 'visites'], ['Visites'])
+        . ($v['provenances'] ? repartition('D’où viennent vos visiteurs', $v['provenances']) : '') . ($pages ? repartition('Pages les plus vues', $pages) : '') . '</div>' . $note;
+}
+
+/* Réglages */
+
+function vueReglages(array $p, array $e): string
+{
+    $modeles = '';
+    $vide = ['nom' => '', 'objet' => 'Votre demande de devis {référence}', 'texte' => ''];
+    foreach ([...$p['modeles'], ...(count($p['modeles']) < MODELES_MAX ? [$vide] : [])] as $k => $m) {
+        $neuf = $k === count($p['modeles']);
+        $modeles .= '<details' . (isset($e['modeles']) && ($m['nom'] === '') !== ($m['texte'] === '') ? ' open' : '') . '><summary>' . ($neuf ? 'Ajouter un modèle' : h($m['nom'] ?: 'Sans nom')) . '</summary><div class="modele">'
+            . "<div class=\"champ\"><label for=\"m$k-nom\">Nom</label><input id=\"m$k-nom\" name=\"modeles[$k][nom]\" type=\"text\" maxlength=\"60\" value=\"" . h($m['nom']) . '"></div>'
+            . "<div class=\"champ\"><label for=\"m$k-objet\">Objet de l’e-mail</label><input id=\"m$k-objet\" name=\"modeles[$k][objet]\" type=\"text\" maxlength=\"150\" value=\"" . h($m['objet']) . '"></div>'
+            . "<div class=\"champ\"><label for=\"m$k-texte\">Texte</label><textarea id=\"m$k-texte\" name=\"modeles[$k][texte]\" maxlength=\"1500\">" . h($m['texte']) . '</textarea></div></div></details>';
+    }
+    $matin = (int) @file_get_contents(dossierPrive() . '/matin');
+    $commande = '(crontab -l 2>/dev/null | grep -v gestion/matin.php; echo "3 8 * * 1-5 $(command -v php) $HOME/public_html/gestion/matin.php") | crontab -';
+    $choix = fn(string $v, string $nom, string $aide) => "<label class=\"choix\"><input type=\"radio\" name=\"messagerie\" value=\"$v\"" . ($p['messagerie'] === $v ? ' checked' : '') . "><span><b>$nom</b><span>$aide</span></span></label>";
+    return '<div class="ecran reglages-app"><header class="tete"><div><h1>Réglages</h1></div></header>' . ($e ? '<p class="alerte" role="alert">' . h(reset($e)) . '</p>' : '')
+        . '<section class="panneau" id="reponses"><h2>Répondre à un client</h2><form method="post" action="/gestion/?page=reglages">' . jeton()
+        . '<fieldset><legend>Ouvrir les réponses dans</legend>' . $choix('application', 'La messagerie de l’appareil', 'Mail, Outlook ou l’application choisie par défaut.') . $choix('gmail', 'Gmail', 'Dans un nouvel onglet du navigateur.') . '</fieldset>'
+        . '<fieldset><legend>Modèles</legend><p class="aide">Ils apparaissent sous « Répondre ». {nom}, {structure}, {projet} et {référence} sont remplacés par ceux du client. Videz un modèle pour le retirer.</p>' . $modeles . '</fieldset>'
+        . '<button class="bouton" name="faire" value="reponses">Enregistrer les réponses</button></form></section>'
+        . '<section class="panneau" id="visites"><h2>Visites du site</h2>' . ($p['matomo'] !== ''
+            ? '<p>Matomo est relié. L’accueil affiche des totaux, mis à jour chaque heure.</p><form method="post" action="/gestion/?page=reglages">' . jeton() . '<button class="bouton discret" name="faire" value="matomo-retirer">Retirer la clé</button></form>'
+            : '<p>Reliez Matomo avec une clé en lecture seule. Elle reste sur votre serveur et ne s’affiche plus ensuite.</p><form method="post" action="/gestion/?page=reglages" autocomplete="off">' . jeton()
+                . champ('cle', 'Clé Matomo', '', $e, 32, '32 lettres et chiffres. Créez-la avec un compte Matomo qui a seulement le droit de voir.', 'password') . '<button class="bouton" name="faire" value="matomo">Relier Matomo</button></form>') . '</section>'
+        . '<section class="panneau" id="matin"><h2>E-mail du matin</h2><p>' . ($matin > time() - 4 * 86400 ? 'Actif. Dernier contrôle le ' . dateCourte(date('Y-m-d', $matin)) . '.' : 'Pas encore actif.') . ' Du lundi au vendredi vers 8 h, vous recevez la liste des réponses et des relances à faire. Aucun e-mail si vous êtes à jour.</p>'
+        . '<p class="aide">Pour l’activer, copiez cette ligne dans le terminal du serveur :</p><div class="commande"><code>' . h($commande) . '</code><button type="button" class="bouton discret" data-copier="' . h($commande) . '">Copier</button></div></section>'
+        . '<section class="panneau"><h2>Sur votre téléphone</h2><p>Installez l’application sur l’écran d’accueil. Sur iPhone : bouton Partager, puis « Sur l’écran d’accueil ». Sur Android : menu du navigateur, puis « Installer l’application ».</p></section></div>';
 }
 
 /* Articles */

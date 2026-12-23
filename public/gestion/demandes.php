@@ -20,17 +20,7 @@ function fichierDemande(string $reference): string
     return dossierPrive('demandes') . "/$reference.json";
 }
 
-/** Écrit à part, puis met en place d'un coup : une coupure ne laisse pas de fiche abîmée. */
-function ecrireDemande(array $d): void
-{
-    $f = fichierDemande($d['reference']);
-    $neuf = $f . '.' . bin2hex(random_bytes(4));
-    $json = json_encode($d, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
-    if (file_put_contents($neuf, $json) !== strlen($json) || !chmod($neuf, 0600) || !rename($neuf, $f)) {
-        @unlink($neuf);
-        throw new RuntimeException('La fiche ne peut pas être écrite.');
-    }
-}
+function ecrireDemande(array $d): void { ecrireFichier(fichierDemande($d['reference']), $d); }
 
 /** Garde une demande reçue par le formulaire. Sans administration installée, rien n'est conservé. */
 function conserverDemande(string $reference, array $lignes, string $besoin): bool
@@ -89,6 +79,17 @@ function ajouterDemande(array $lignes, string $besoin, string $jour): string
     ecrireDemande(['reference' => $reference, 'recue' => date('c', $jour === date('Y-m-d') ? time() : strtotime("$jour 12:00")), 'etat' => 'a-repondre', 'relance' => '', 'contact' => $jour, 'notes' => '',
         'lignes' => array_filter($lignes, fn($v) => $v !== ''), 'besoin' => $besoin, 'suivi' => []]);
     return $reference;
+}
+
+/** Autres demandes de la même personne, reconnue à son adresse e-mail ou à son téléphone. */
+function memeClient(array $d, array $liste): array
+{
+    $email = mb_strtolower($d['lignes']['E-mail'] ?? '');
+    // Les neuf derniers chiffres : « 06 12… » et « +33 6 12… » sont le même numéro.
+    $tel = fn(array $x) => substr((string) preg_replace('/\D/', '', $x['lignes']['Téléphone'] ?? ''), -9);
+    $mien = $tel($d);
+    return array_values(array_filter($liste, fn($x) => $x['reference'] !== $d['reference']
+        && (($email !== '' && mb_strtolower($x['lignes']['E-mail'] ?? '') === $email) || (strlen($mien) === 9 && $tel($x) === $mien))));
 }
 
 /** « 2 500,50 € » devient « 2500.50 ». Rend null si ce n'est pas un montant. */

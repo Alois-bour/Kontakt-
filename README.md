@@ -95,6 +95,10 @@ Contre les robots, sans captcha : champ piège, refus des envois venus d'un autr
 
 Le formulaire est traité par `public/devis.php` (PHP 8.1 ou plus). Il ne fonctionne pas avec `npm run dev`, qui n'exécute pas PHP.
 
+Après acceptation du premier e-mail par le serveur de messagerie, le client reçoit un lien de redirection à usage unique, valable cinq minutes. Le dossier temporaire PHP contient uniquement la référence de la demande, supprimée à la lecture ou nettoyée lors d’un prochain envoi après expiration. En cas d’indisponibilité de ce dossier, le formulaire confirme directement l’envoi. Les deux modèles de `public/emails-devis.php` reprennent la référence dans leur objet et leurs versions texte et HTML. L’accusé client reste soumis à la limite horaire.
+
+La compilation remplace la maquette Astro de confirmation par `devis/confirmation/index.php`. En installation manuelle, supprimer l’ancien `devis/confirmation/index.html`. Pour tester la redirection, servir `dist/` avec PHP et une messagerie de test. L’accès direct, un rechargement ou un reçu expiré doivent ramener à `/devis/`.
+
 ## Mesure des visites (Matomo)
 
 Matomo est installé sur l'hébergement, dans le dossier `matomo` du domaine : `https://kontaktcom.fr/matomo/`. La publication du site ne touche pas à ce dossier. `src/components/Mesure.astro` envoie les pages vues au site numéro 1 ; le refus se trouve sur la page Confidentialité.

@@ -207,13 +207,22 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
     form.querySelectorAll<HTMLButtonElement>('.reprise').forEach((b) => b.addEventListener('click', () => aller(Number(b.dataset.vers))));
     addEventListener('popstate', (e) => afficher(e.state?.etape ?? 1));
     // Retour depuis la page de confirmation : le formulaire est vide, il repart du début.
-    addEventListener('pageshow', (e) => { if (e.persisted) afficher(1, false); });
+    const reactiverEnvoi = () => {
+      envoyer.disabled = false;
+      envoyer.textContent = 'Envoyer la demande';
+    };
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted || !envoyer.isConnected) return;
+      reactiverEnvoi();
+      afficher(1, false);
+    });
     history.replaceState({ etape: 1 }, '');
     afficher(1, false);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       // La touche Entrée fait avancer d'une étape avant d'envoyer.
+      if (envoyer.disabled) return;
       if (etape < 3) return avancer();
       statut.textContent = '';
       if (premiereErreur(champs)) return;
@@ -238,14 +247,21 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
           if (refus.consigne) consigne = `${refus.message} Votre saisie est conservée.`;
         }
         if (!reponse.ok || !traitee) throw new Error(String(reponse.status));
+        const resultat: { recu?: string; message?: string } = await reponse.json();
         form.reset();
-        location.assign('/devis/confirmation/');
+        if (resultat.recu && /^[a-f0-9]{48}$/.test(resultat.recu)) {
+          location.assign('/devis/confirmation/?recu=' + resultat.recu);
+        } else {
+          // L'envoi a réussi, mais le reçu temporaire n'a pas pu être créé.
+          form.replaceChildren(statut);
+          statut.textContent = resultat.message || 'Votre demande de devis a bien été envoyée.';
+          statut.focus();
+        }
         return;
       } catch {
         statut.textContent = consigne || statut.dataset.echec!;
       }
-      envoyer.disabled = false;
-      envoyer.textContent = 'Envoyer la demande';
+      reactiverEnvoi();
       statut.focus();
     });
   }

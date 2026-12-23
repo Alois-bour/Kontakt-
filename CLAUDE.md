@@ -60,6 +60,7 @@ Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent
 - JavaScript côté client seulement si nécessaire. Pas de framework d'interface ni de nouvelle dépendance sans justification.
 - Polices hébergées localement, images optimisées avec `astro:assets`.
 - Hébergement o2switch, domaine `https://kontaktcom.fr`. Le formulaire de devis passe par `public/devis.php` ; ses adresses e-mail sont réglées sur le serveur (voir README).
+- `npm run build` transforme la confirmation Astro en page PHP à usage unique. Conserver le repère `KC-REFERENCE`, le contrôle du reçu et l’absence de version HTML statique en production. Les deux e-mails de `public/emails-devis.php` partagent cette référence.
 - Tout ce qui arrive sur `main` est publié automatiquement (voir README). La branche `production` est générée : ne pas la modifier.
 - Le dépôt est privé ; n'y mettre aucun secret pour autant.
 

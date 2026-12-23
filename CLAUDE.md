@@ -18,7 +18,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 - **Skill Impeccable** (`.claude/skills/impeccable/`, version 4.13.20, source : github.com/pbakaus/impeccable) : consignes seules. Son programme (`scripts/`) et ses hooks ne sont volontairement pas installés : ne pas les télécharger sans accord, suivre le cas « Launcher unavailable » et contrôler avec Playwright et Lighthouse. Ce fichier tient lieu de PRODUCT.md et passe avant ses avis de style.
 - **Taste Skill** (`.claude/skills/design-taste-frontend/` et `taste-copywriting/`, version 2.6, source : github.com/Leonxlnx/taste-skill) : copie réduite, sans hook, scripts ni modèles. Sert à relire la composition, les dessins et les textes ; ce fichier passe avant.
 - **Kits** : contenus dans `src/data/site.ts`. **Aucun tarif sur le site**, ni dans le code : les prix se donnent dans le devis. Seuls restent les prix fictifs de la boutique d'essai (`Panier.astro`), signalés comme tels. Le Kit Lancement ne comprend pas de textes.
-- **Back-office** : Kontaktcom modifie les articles et les réalisations avec Pages CMS (`.pages.yml`, mode d'emploi dans `docs/back-office.md`). Ses enregistrements arrivent directement sur `main` : récupérer `main` avant de travailler et ne pas écraser ces contenus. Un champ se change à la fois dans `.pages.yml` et dans son schéma.
+- **Administration** : `/gestion/`, en PHP sur le serveur (`public/gestion/`, mode d'emploi dans `docs/back-office.md`). Kontaktcom y modifie les articles et les réalisations ; ses enregistrements arrivent directement sur `main` : récupérer `main` avant de travailler et ne pas écraser ces contenus. Les secrets restent sur le serveur, hors du dossier public. Un champ se change à la fois dans l'administration et dans son schéma.
 - **Conseils** : un fichier Markdown par article dans `src/content/conseils/`, mis en page par `src/layouts/Article.astro`. Répondre dès les premières lignes. Exemples inventés signalés « Exemple fictif ». La date de publication n'est pas affichée ; elle reste exacte dans les données pour les moteurs. Une vraie mise à jour s'affiche avec `relu`. Les seuls montants admis sont ceux d'une source officielle lue directement, citée avec sa date, en précisant que ce ne sont pas les tarifs de Kontaktcom.
 - **Territoire** : agence à Nancy, clients en Lorraine. Pas de page par ville sans contenu propre à cette ville ; ne pas écrire que Kontaktcom se déplace tant que ce n'est pas confirmé.
 
@@ -51,6 +51,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 | Confirmation de devis (hors index) | `/devis/confirmation/` |
 | Mentions légales | `/mentions-legales/` |
 | Confidentialité | `/confidentialite/` |
+| Administration (hors index, accès protégé) | `/gestion/` |
 | Page introuvable (hors index) | `/404.html` |
 
 Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent dans l'en-tête de toutes les pages et à la fin de chaque page commerciale.
@@ -76,5 +77,5 @@ Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent
 ## Méthode de travail
 
 - Proposer un plan et attendre la validation avant de coder une évolution importante.
-- Travailler sur une branche, puis ouvrir une pull request. Ne jamais pousser directement sur `main` ; seuls les enregistrements du back-office y vont sans pull request.
+- Travailler sur une branche, puis ouvrir une pull request. Ne jamais pousser directement sur `main` ; seuls les enregistrements de l'administration y vont sans pull request.
 - Avant la pull request : vérifier les types, construire le site, contrôler les pages sur mobile et ordinateur.

@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 
 /** Articles publiés, du plus récent au plus ancien, puis par ordre alphabétique. Ils s'écrivent dans src/content/conseils. */
-export const conseils = (await getCollection('conseils', ({ data }) => !data.brouillon))
+export const conseils = (await getCollection('conseils'))
   .map(({ id, data, rendered }) => {
     const html = rendered?.html ?? '';
     if (html.includes('__ASTRO_IMAGE_')) throw new Error(`Les images ne sont pas prévues dans le texte d'un article : ${id}`);

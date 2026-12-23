@@ -6,7 +6,7 @@ const tous = await readdir('dist', { recursive: true });
 const confirmation = 'devis/confirmation/index.php';
 const fichiers = tous.filter((f) => f.endsWith('.html') || f === confirmation);
 const problemes = [];
-const scriptsDevis = ['devis.php', 'emails-devis.php', 'recu-devis.php', confirmation];
+const scriptsDevis = ['devis.php', 'emails-devis.php', 'recu-devis.php', confirmation, ...['index', 'acces', 'depot', 'contenus', 'vues', 'installer', 'cadre', 'modele'].map((f) => `gestion/${f}.php`)];
 for (const script of scriptsDevis) {
   if (!tous.includes(script)) problemes.push(`${script} manque dans dist`);
   else if (process.env.GITHUB_ACTIONS) execFileSync('php', ['-l', `dist/${script}`]);
@@ -21,7 +21,7 @@ for (const fichier of fichiers) pages.set(fichier, await readFile(`dist/${fichie
 
 for (const [fichier, html] of pages) {
   for (const m of html.matchAll(/\[À COMPLÉTER[^\]]*\]/g)) problemes.push(`${fichier} : ${m[0]}`);
-  // Un article retiré ou un nom de client modifié dans le back-office ne doit pas laisser de lien cassé.
+  // Un article retiré ou un nom de client modifié dans l'administration ne doit pas laisser de lien cassé.
   for (const lien of new Set([...html.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)].map((m) => m[1]))) {
     if (!/^[/#]/.test(lien) || lien.startsWith('//')) continue;
     const [chemin, ancre] = lien.split('#');

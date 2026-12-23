@@ -16,9 +16,20 @@ if (tous.includes('devis/confirmation/index.html')) {
 }
 if (!fichiers.length) problemes.push('dist ne contient aucune page');
 
-for (const fichier of fichiers) {
-  const html = await readFile(`dist/${fichier}`, 'utf8');
+const pages = new Map();
+for (const fichier of fichiers) pages.set(fichier, await readFile(`dist/${fichier}`, 'utf8'));
+
+for (const [fichier, html] of pages) {
   for (const m of html.matchAll(/\[À COMPLÉTER[^\]]*\]/g)) problemes.push(`${fichier} : ${m[0]}`);
+  // Un article retiré ou un nom de client modifié dans le back-office ne doit pas laisser de lien cassé.
+  for (const lien of new Set([...html.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)].map((m) => m[1]))) {
+    if (!/^[/#]/.test(lien) || lien.startsWith('//')) continue;
+    const [chemin, ancre] = lien.split('#');
+    const cible = decodeURI(chemin.split('?')[0]).slice(1);
+    const page = chemin ? [`${cible}index.html`, `${cible}index.php`, cible].find((f) => tous.includes(f)) : fichier;
+    if (!page) problemes.push(`${fichier} : le lien ${lien} mène à une page absente`);
+    else if (ancre && !pages.get(page)?.includes(`id="${ancre}"`)) problemes.push(`${fichier} : le lien ${lien} mène à une partie absente`);
+  }
 }
 
 if (problemes.length) {

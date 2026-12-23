@@ -2,25 +2,17 @@
 import Base from './Base.astro';
 import EntetePage from '../components/EntetePage.astro';
 import AppelDevis from '../components/AppelDevis.astro';
-import { conseils, dateLongue } from '../data/conseils';
-interface Props {
-  /** Titre pour les moteurs de recherche. Le grand titre vient de la liste des conseils. */
-  titre: string;
-  description: string;
-  /** La réponse, en quelques phrases, avant le détail. */
-  bref: string;
-  /** Parties de l'article : ancre, puis intitulé. */
-  parties: [string, string][];
-  appel: { titre: string; texte: string; href: string };
-}
-const { titre, description, bref, parties, appel } = Astro.props;
-const article = conseils.find((c) => c.href === Astro.url.pathname);
-if (!article) throw new Error(`Article absent de src/data/conseils.ts : ${Astro.url.pathname}`);
+import { conseils, dateLongue, type Conseil } from '../data/conseils';
+import { composer } from '../data/texte';
+interface Props { article: Conseil }
+const { article } = Astro.props;
+const { titre, titreSeo = titre, description, bref, appel } = article;
+const { corps, parties } = composer(article.html);
 // Trois autres articles, ceux du même thème d'abord.
-const autres = conseils.filter((c) => c !== article).sort((a, b) => Number(b.theme === article.theme) - Number(a.theme === article.theme)).slice(0, 3);
+const autres = conseils.filter((c) => c.id !== article.id).sort((a, b) => Number(b.theme === article.theme) - Number(a.theme === article.theme)).slice(0, 3);
 ---
-<Base titre={titre} description={description} parent={{ titre: 'Conseils', href: '/conseils/' }} article={{ titre: article.titre, publie: article.publie, relu: article.relu }}>
-  <EntetePage compact sujet="Conseils" titre={article.titre} texte={article.resume} />
+<Base titre={titreSeo} description={description} parent={{ titre: 'Conseils', href: '/conseils/' }} article={{ titre, publie: article.publie, relu: article.relu }}>
+  <EntetePage compact sujet="Conseils" titre={titre} texte={article.resume} />
   <article class="cadre page">
     <div class="tete">
       {article.relu && <p class="date">Mis à jour le <time datetime={article.relu}>{dateLongue(article.relu)}</time></p>}
@@ -30,13 +22,13 @@ const autres = conseils.filter((c) => c !== article).sort((a, b) => Number(b.the
       <p>Dans cet article</p>
       <ol>{parties.map(([id, nom]) => <li><a href={`#${id}`}>{nom}</a></li>)}</ol>
     </nav>
-    <div class="corps"><slot /></div>
+    <div class="corps" set:html={corps} />
   </article>
   <section class="section autres"><div class="cadre duo">
     <div><h2>À lire aussi</h2><a class="lien" href="/conseils/">Tous les conseils</a></div>
     <ul class="lignes">{autres.map((c) => <li><h3><a href={c.href}>{c.titre}</a></h3><p>{c.resume}</p></li>)}</ul>
   </div></section>
-  <AppelDevis titre={appel.titre} texte={appel.texte} href={appel.href} />
+  <AppelDevis titre={appel.titre} texte={appel.texte} href={appel.projet ? `/devis/?projet=${appel.projet}` : '/devis/'} />
 </Base>
 <style>
   .page { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--bloc); }

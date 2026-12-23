@@ -1,5 +1,7 @@
 ---
-import { entreprise } from '../data/site';
+// Trois étapes quand JavaScript est disponible, une seule page sinon. Les données du script voyagent dans la page :
+// il n'a aucun fichier à charger, donc rien ne peut bloquer le visiteur à la première étape.
+import { entreprise, kits, options } from '../data/site';
 const projets = [
   ['site', 'Un site internet'],
   ['vente', 'Un site de vente en ligne'],
@@ -8,13 +10,23 @@ const projets = [
   ['maintenance', 'Une maintenance'],
   ['a-definir', 'Je ne sais pas encore'],
 ];
+// Ce qu'il est utile de raconter, selon le projet choisi.
+const aides = {
+  site: 'Votre activité, vos clients et ce que le site doit leur apporter. Dites aussi si vous avez déjà un site, un logo ou des photos.',
+  vente: 'Ce que vous vendez, le nombre de produits environ, et comment vous les remettez : envoi, livraison ou retrait.',
+  logiciel: 'La tâche à alléger, qui s’en occupe, et les fichiers ou logiciels utilisés aujourd’hui.',
+  'les-deux': 'Ce que le site doit montrer, la tâche à alléger et les outils que vous utilisez déjà.',
+  maintenance: 'L’adresse du site ou le nom du logiciel, qui l’a créé, et ce qui vous inquiète.',
+};
+const donnees = JSON.stringify({ aides, options: options.map(({ id, nom }) => [id, nom.toLowerCase()]), kits: kits.map(({ nom, avec }) => [nom, avec.join()]) });
 const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Association', 'Collectivité', 'Autre'];
 ---
-<form method="post" action="/devis.php">
-  <p>Les champs sont obligatoires, sauf mention « facultatif ».</p>
+<form method="post" action="/devis.php" data-donnees={donnees}>
+  <div class="fil" aria-hidden="true"><span></span><span></span><span></span></div>
+  <p class="regle">Les champs sont obligatoires, sauf mention « facultatif ».</p>
 
   <fieldset>
-    <legend>Votre projet</legend>
+    <legend tabindex="-1"><span class="rang">Étape 1 sur 3</span>Votre projet</legend>
     <div class="champ" role="radiogroup" aria-labelledby="l-projet" aria-describedby="e-projet">
       <span class="etiquette" id="l-projet">De quoi avez-vous besoin ?</span>
       <div class="choix">
@@ -30,6 +42,10 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
       </select>
       <p class="erreur" id="e-profil" data-message="Indiquez votre profil."></p>
     </div>
+  </fieldset>
+
+  <fieldset>
+    <legend tabindex="-1"><span class="rang">Étape 2 sur 3</span>Votre besoin</legend>
     <div class="champ">
       <label for="besoin">Décrivez votre besoin</label>
       <p class="aide" id="a-besoin">Parlez-nous de votre activité, de ce que vous voulez améliorer et de ce que vous utilisez déjà.</p>
@@ -43,7 +59,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   </fieldset>
 
   <fieldset>
-    <legend>Vos coordonnées</legend>
+    <legend tabindex="-1"><span class="rang">Étape 3 sur 3</span>Vos coordonnées</legend>
     <div class="paire">
       <div class="champ">
         <label for="nom">Nom et prénom</label>
@@ -65,34 +81,52 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
     <input id="site_perso" name="site_perso" tabindex="-1" autocomplete="off" />
   </div>
 
-  <p class="aide">Ces informations servent uniquement à traiter votre demande. En savoir plus sur la <a href="/confidentialite/">confidentialité</a>.</p>
-  <button class="bouton" type="submit">Envoyer la demande</button>
+  <section class="recap" aria-labelledby="l-recap" hidden>
+    <h2 id="l-recap">Votre demande</h2>
+    <dl></dl>
+    <div class="reprises">
+      <button class="reprise" type="button" data-vers="1">Modifier le projet</button>
+      <button class="reprise" type="button" data-vers="2">Modifier le besoin</button>
+    </div>
+  </section>
+
+  <p class="aide confidentialite">Ces informations servent uniquement à traiter votre demande. En savoir plus sur la <a href="/confidentialite/">confidentialité</a>.</p>
+  <div class="actions">
+    <button class="bouton suivant" type="button" hidden>Continuer</button>
+    <button class="bouton envoyer" type="submit">Envoyer la demande</button>
+    <button class="bouton discret retour" type="button" hidden>Retour</button>
+  </div>
   <p class="statut" role="status" tabindex="-1" data-echec={`L’envoi n’a pas abouti. Votre saisie est conservée : vérifiez votre connexion, puis réessayez. Si le problème continue, écrivez à ${entreprise.email}.`}></p>
 </form>
 
 <script>
-  import { kits, options } from '../data/site';
-  const form = document.querySelector<HTMLFormElement>('form[method="post"]');
+  const form = document.querySelector<HTMLFormElement>('form[data-donnees]');
   if (form) {
     type Champ = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
-    const bouton = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-    const statut = form.querySelector<HTMLElement>('.statut')!;
+    const $ = <T extends HTMLElement>(s: string) => form.querySelector<T>(s)!;
+    const donnees: { aides: Record<string, string>; options: [string, string][]; kits: [string, string][] } = JSON.parse(form.dataset.donnees!);
+    const envoyer = $<HTMLButtonElement>('.envoyer');
+    const suivant = $<HTMLButtonElement>('.suivant');
+    const retour = $<HTMLButtonElement>('.retour');
+    const statut = $('.statut');
+    const recap = $('.recap');
+    const besoin = $<HTMLTextAreaElement>('#besoin');
+    const profil = $<HTMLSelectElement>('#profil');
+    const etapes = [...form.querySelectorAll('fieldset')];
     const champs = [...form.querySelectorAll<Champ>('[required]')];
     form.noValidate = true;
 
+    /* Réponses apportées par le lien suivi : projet, profil, kit composé sur la page des petites entreprises. */
     const choix = new URLSearchParams(location.search);
-    const demande = choix.get('projet');
-    const profil = form.querySelector<HTMLSelectElement>('#profil')!;
     if ([...profil.options].some((o) => o.value === choix.get('profil'))) profil.value = choix.get('profil')!;
-    // Kit composé sur la page des petites entreprises.
-    const avec = options.filter((o) => choix.getAll('avec').includes(o.id));
+    const avec = donnees.options.filter(([id]) => choix.getAll('avec').includes(id));
     if (avec.length) {
-      const kit = kits.find((k) => k.avec.join() === avec.map((o) => o.id).join());
-      form.querySelector<HTMLTextAreaElement>('#besoin')!.value = `${kit?.nom ?? 'Kit sur mesure'} : ${avec.map((o) => o.nom.toLowerCase()).join(', ')}.\n\nMon activité : `;
-      form.querySelector<HTMLInputElement>('#structure')!.value = (choix.get('nom') ?? '').slice(0, 150);
+      const kit = donnees.kits.find(([, contenu]) => contenu === avec.map(([id]) => id).join());
+      besoin.value = `${kit?.[0] ?? 'Kit sur mesure'}\u00a0: ${avec.map(([, nom]) => nom).join(', ')}.\n\nMon activité\u00a0: `;
+      $<HTMLInputElement>('#structure').value = (choix.get('nom') ?? '').slice(0, 150);
     }
     for (const radio of form.querySelectorAll<HTMLInputElement>('[name="projet"]')) {
-      if (radio.value === demande) radio.checked = true;
+      if (radio.value === choix.get('projet')) radio.checked = true;
     }
 
     const controler = (champ: Champ) => {
@@ -110,14 +144,73 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
       if (champ.required && document.getElementById(`e-${champ.name}`)?.textContent) controler(champ);
     });
 
+    /* Étapes */
+    let etape = 1;
+    const aide = $('#a-besoin');
+    const aideCommune = aide.textContent!;
+    const resumer = () => {
+      const projet = form.querySelector<HTMLInputElement>('[name="projet"]:checked');
+      const lignes = [
+        ['Projet', projet?.nextElementSibling?.textContent],
+        ['Vous êtes', profil.value],
+        ['Besoin', besoin.value.trim()],
+        ['Budget', $<HTMLInputElement>('#budget').value.trim()],
+        ['Échéance', $<HTMLInputElement>('#echeance').value.trim()],
+      ];
+      $('.recap dl').replaceChildren(...lignes.filter(([, v]) => v).flatMap(([nom, v]) => {
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = nom!;
+        dd.textContent = v!;
+        return [dt, dd];
+      }));
+    };
+    const afficher = (n: number, deplacer = true) => {
+      etape = n;
+      form.dataset.etape = String(n);
+      etapes.forEach((f, i) => { f.hidden = i + 1 !== n; });
+      suivant.hidden = n === 3;
+      envoyer.hidden = n !== 3;
+      retour.hidden = n === 1;
+      recap.hidden = n !== 3;
+      statut.textContent = '';
+      if (n === 2) aide.textContent = donnees.aides[form.querySelector<HTMLInputElement>('[name="projet"]:checked')?.value ?? ''] ?? aideCommune;
+      if (n === 3) resumer();
+      if (!deplacer) return;
+      // Le titre de l'étape est annoncé, et le haut du formulaire revient à l'écran s'il en est sorti.
+      etapes[n - 1].querySelector('legend')!.focus({ preventScroll: true });
+      const haut = form.getBoundingClientRect().top;
+      if (haut < 0 || haut > innerHeight * 0.6) form.scrollIntoView({ block: 'start' });
+    };
+    // Le bouton « précédent » du navigateur revient à l'étape d'avant, sans quitter la page.
+    const aller = (n: number) => { history.pushState({ etape: n }, ''); afficher(n); };
+    const premiereErreur = (liste: Champ[]) => {
+      const invalide = liste.filter((c) => !controler(c))[0];
+      if (!invalide) return false;
+      const n = etapes.findIndex((f) => f.contains(invalide)) + 1;
+      if (n !== etape) aller(n);
+      invalide.focus();
+      return true;
+    };
+    const avancer = () => { if (!premiereErreur(champs.filter((c) => etapes[etape - 1].contains(c)))) aller(etape + 1); };
+    suivant.addEventListener('click', avancer);
+    retour.addEventListener('click', () => aller(etape - 1));
+    form.querySelectorAll<HTMLButtonElement>('.reprise').forEach((b) => b.addEventListener('click', () => aller(Number(b.dataset.vers))));
+    addEventListener('popstate', (e) => afficher(e.state?.etape ?? 1));
+    // Retour depuis la page de confirmation : le formulaire est vide, il repart du début.
+    addEventListener('pageshow', (e) => { if (e.persisted) afficher(1, false); });
+    history.replaceState({ etape: 1 }, '');
+    afficher(1, false);
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      // La touche Entrée fait avancer d'une étape avant d'envoyer.
+      if (etape < 3) return avancer();
       statut.textContent = '';
-      const invalides = champs.filter((c) => !controler(c));
-      if (invalides[0]) return invalides[0].focus();
+      if (premiereErreur(champs)) return;
 
-      bouton.disabled = true;
-      bouton.textContent = 'Envoi en cours…';
+      envoyer.disabled = true;
+      envoyer.textContent = 'Envoi en cours…';
       let consigne = '';
       try {
         // Temps passé sur la page : devis.php refuse un envoi plus rapide qu'une personne.
@@ -132,8 +225,8 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
         const traitee = reponse.headers.get('Content-Type')?.includes('application/json');
         // Envoi trop rapide ou limite atteinte : le serveur explique quoi faire.
         if (!reponse.ok && traitee) {
-          const retour: { message: string; consigne?: boolean } = await reponse.json();
-          if (retour.consigne) consigne = `${retour.message} Votre saisie est conservée.`;
+          const refus: { message: string; consigne?: boolean } = await reponse.json();
+          if (refus.consigne) consigne = `${refus.message} Votre saisie est conservée.`;
         }
         if (!reponse.ok || !traitee) throw new Error(String(reponse.status));
         form.reset();
@@ -142,8 +235,8 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
       } catch {
         statut.textContent = consigne || statut.dataset.echec!;
       }
-      bouton.disabled = false;
-      bouton.textContent = 'Envoyer la demande';
+      envoyer.disabled = false;
+      envoyer.textContent = 'Envoyer la demande';
       statut.focus();
     });
   }
@@ -170,6 +263,30 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   .erreur { color: var(--erreur); font-weight: var(--demi); }
   .erreur:not(:empty) { margin-top: 0.4rem; }
   .statut { font-weight: var(--demi); }
+  .statut:empty { display: none; }
+  [hidden] { display: none !important; }
+  legend:focus { outline: none; }
+  /* Une seule page sans JavaScript : ni fil, ni rang. */
+  .fil, .rang { display: none; }
+  form[data-etape] .fil { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+  .fil span { position: relative; height: 3px; overflow: hidden; border-radius: 2px; background: var(--filet); }
+  .fil span::before { content: ''; position: absolute; inset: 0; background: var(--marque); transform: scaleX(0); transform-origin: left; transition: transform var(--pose) var(--souple); }
+  form[data-etape='1'] .fil span:nth-child(-n + 1)::before, form[data-etape='2'] .fil span:nth-child(-n + 2)::before, form[data-etape='3'] .fil span::before { transform: none; }
+  form[data-etape] .rang { display: block; margin-bottom: 0.3rem; font-family: var(--texte); font-size: var(--t-ui); font-weight: var(--fine); letter-spacing: 0; color: var(--texte-2); }
+  form:is([data-etape='1'], [data-etape='2']) .confidentialite { display: none; }
+  form[data-etape] .regle { display: none; }
+  /* Avant même le script, seule la première étape est montrée : la page ne saute pas. */
+  @media (scripting: enabled) { form:not([data-etape]) :is(.regle, fieldset ~ fieldset, .confidentialite) { display: none; } }
+  form[data-etape] fieldset { animation: venir var(--net) var(--souple); }
+  @keyframes venir { from { opacity: 0; transform: translateY(0.5rem); } }
+  .recap { padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+  .recap h2 { font-size: var(--t-inter); }
+  .recap dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem 1.5rem; margin-top: 0.9rem; }
+  .recap :global(dt) { color: var(--texte-2); }
+  .recap :global(dd) { white-space: pre-line; overflow-wrap: anywhere; }
+  .reprises { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; }
+  .reprise { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; cursor: pointer; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .piege { display: none; }
   .bouton { justify-self: start; }
   .bouton:disabled { background: none; border-color: var(--filet); color: var(--texte-2); cursor: not-allowed; }

@@ -89,6 +89,8 @@ Le dépôt est privé : le serveur le lit avec une clé en lecture seule.
 
 5. Envoyer une vraie demande de test depuis le site et vérifier sa réception, courrier indésirable compris.
 
+Le formulaire se remplit en trois étapes (projet, besoin, coordonnées), ou en une seule page sans JavaScript. Son script est placé dans la page et ne dépend d'aucun autre fichier. Les champs envoyés sont les mêmes dans les deux cas.
+
 Contre les robots, sans captcha : champ piège, refus des envois venus d'un autre site ou partis en moins de 3 secondes, au plus 20 demandes et 10 accusés de réception par heure. Une demande envoyée sans JavaScript arrive avec la ligne « À vérifier ».
 
 Le formulaire est traité par `public/devis.php` (PHP 8.1 ou plus). Il ne fonctionne pas avec `npm run dev`, qui n'exécute pas PHP.

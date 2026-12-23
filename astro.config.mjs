@@ -9,5 +9,6 @@ export default defineConfig({
   integrations: [sitemap({ filter: (page) => !page.endsWith('/devis/confirmation/') })],
   // La compression du CSS replie « animation-timeline » dans « animation », ce que les navigateurs refusent :
   // les animations au défilement disparaîtraient. Le serveur compresse déjà les fichiers.
-  vite: { build: { cssMinify: false } },
+  // Les petits scripts sans dépendance sont placés dans la page : le formulaire de devis ne dépend d'aucun autre fichier.
+  vite: { build: { cssMinify: false, assetsInlineLimit: 8192 } },
 });

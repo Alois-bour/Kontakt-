@@ -23,15 +23,15 @@ Le K se compose d’une verticale et de deux diagonales séparées. Conserver le
 | Survol | `#FF986E` | Bouton de devis |
 | Nuit | `#10132C` → `#0A0E20` | Fond, avec un halo `#1A2544` derrière la ville |
 | Lecture | `#FFFFFF` et `#C3CAE0` | Titre et introduction |
-| Rue | `#FF895C` | Repère 01 et survol du parcours petites entreprises |
-| Verre | `#A6D4FF` | Repère 02 et survol du parcours PME |
+| Rue | `#FF895C` | Survol du parcours petites entreprises |
+| Verre | `#A6D4FF` | Survol du parcours PME |
 | Focus et navigation active | `#FF7144` | Contour visible au clavier et état actif du menu, sur fond nuit |
 
 Sur fond blanc, écrire les textes en `#10132C` et les précisions en `#4A5076`. Réserver l’orange vif aux éléments de marque et aux usages prévus sur fond sombre.
 
 ## Composition
 
-**Accueil.** Le titre « Sites internet. Logiciels métier. » tient sur deux lignes en Instrument Sans. Le texte précède les actions « Parlons de votre projet » et « Nos réalisations ». La tour marquée du K relie les petites façades orange aux tours de verre. Garder le dessin séparé du texte et les deux parcours visibles sous la scène.
+**Accueil.** Le titre « Sites internet. Logiciels métier. » tient sur deux lignes en Instrument Sans. Le texte précède les actions « Parlons de votre projet » et « Nos réalisations ». La tour marquée du K relie les petites façades orange aux tours de verre. Garder le dessin séparé du texte et les deux parcours visibles sous la scène, sans numéro devant.
 
 **Pages commerciales.** Le même hero associe une accroche blanche et orange, une courte présentation et une scène isométrique. La rue se reconnaît aux devantures et aux stores orange. Le quartier de verre se distingue par ses tours bleu glacé. Les titres restent en Instrument Sans. Bricolage Grotesque est réservé aux enseignes illustrées.
 

@@ -35,7 +35,11 @@ const questions = [
     <a class="bouton" href="/devis/?projet=logiciel">Demander un devis</a>
   </EntetePage>
   <section class="section"><div class="cadre duo">
-    <h2>Cela vous rappelle quelque chose ?</h2>
+    <div>
+      <h2>Cela vous rappelle quelque chose ?</h2>
+      <a class="lien" href="/conseils/pourquoi-logiciel-sur-mesure/">Pourquoi choisir le sur-mesure ?</a><br />
+      <a class="lien" href="/conseils/cout-logiciel-sur-mesure/">Combien coûte un logiciel sur mesure ?</a>
+    </div>
     <ul class="lignes">{situations.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
   <Comparateur titre="Du tableur au bon outil" texte="Faites glisser la barre pour mettre de l’ordre." />

@@ -40,8 +40,8 @@ const univers = universDe(Astro.url.pathname);
     </div>}
   </div>
   {accueil && <div class="kc-links">
-    <a href="/petites-entreprises/"><small>01</small> Petites entreprises <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-    <a href="/pme/"><small>02</small> PME et organisations <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a href="/petites-entreprises/">Petites entreprises <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a href="/pme/">PME et organisations <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </div>}
   <slot name="suite" />
 </section>
@@ -93,8 +93,6 @@ const univers = universDe(Astro.url.pathname);
   .kc-links{border-top:1px solid var(--kc-filet);min-height:var(--kc-bandeau)}
   .kc-links a{display:flex;align-items:center;gap:1rem;font-size:var(--kc-parcours);letter-spacing:var(--kc-serre-liens);font-weight:var(--fine);min-height:3rem;padding-right:2.5rem}
   .kc-links a+a{border-left:1px solid var(--kc-filet);padding:0 0 0 2.5rem}
-  .kc-links small{color:var(--kc-rue);font:var(--t-note) monospace}
-  .kc-links a+a small{color:var(--kc-verre)}
   .kc-links .kc-arrow{margin-left:auto}
   .kc-links a:hover{color:var(--kc-rue)}
   .kc-links a+a:hover{color:var(--kc-verre)}

@@ -1,5 +1,5 @@
 ---
 import HeroKontakt from './HeroKontakt.astro';
-interface Props { titre: string; accent?: string; sujet?: string; texte?: string; compact?: boolean }
+interface Props { titre: string; accent?: string; sujet?: string; texte?: string; compact?: boolean; scene?: 'automatisation' }
 ---
 <HeroKontakt {...Astro.props}><slot /></HeroKontakt>

@@ -131,7 +131,10 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
         // Une réponse qui n'est pas du JSON ne vient pas de devis.php : l'envoi n'a pas eu lieu.
         const traitee = reponse.headers.get('Content-Type')?.includes('application/json');
         // Envoi trop rapide ou limite atteinte : le serveur explique quoi faire.
-        if (reponse.status === 429 && traitee) consigne = `${(await reponse.json()).message} Votre saisie est conservée.`;
+        if (!reponse.ok && traitee) {
+          const retour: { message: string; consigne?: boolean } = await reponse.json();
+          if (retour.consigne) consigne = `${retour.message} Votre saisie est conservée.`;
+        }
         if (!reponse.ok || !traitee) throw new Error(String(reponse.status));
         form.reset();
         location.assign('/devis/confirmation/');

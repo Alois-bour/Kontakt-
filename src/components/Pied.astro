@@ -1,24 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { entreprise, nom } from '../data/site';
-const colonnes = [
-  { titre: 'Petites entreprises', href: '/petites-entreprises/', liens: [
-    { href: '/petites-entreprises/#kits', label: 'Kits' },
-    { href: '/sites-internet/', label: 'Sites internet' },
-    { href: '/site-e-commerce/', label: 'Site e-commerce' },
-    { href: '/refonte-site-wordpress/', label: 'Refonte WordPress' },
-  ] },
-  { titre: 'PME et organisations', href: '/pme/', liens: [
-    { href: '/logiciels-metier/', label: 'Logiciels métier' },
-    { href: '/automatisation-devis-en-ligne/', label: 'Automatisation et devis en ligne' },
-    { href: '/maintenance-site-internet/', label: 'Maintenance' },
-  ] },
-  { titre: 'Kontaktcom', href: '/', liens: [
-    { href: '/realisations/', label: 'Dernières réalisations' },
-    { href: '/conseils/', label: 'Conseils' },
-    { href: '/devis/', label: 'Demander un devis' },
-  ] },
-];
+import { entreprise, nom, plan } from '../data/site';
 const annee = new Date().getFullYear();
 ---
 <footer class="nuit">
@@ -31,7 +13,7 @@ const annee = new Date().getFullYear();
       </address>
     </div>
     <nav aria-label="Pied de page">
-      {colonnes.map((c) => (
+      {plan.map((c) => (
         <div>
           <a class="titre" href={c.href}>{c.titre}</a>
           <ul>{c.liens.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>

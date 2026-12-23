@@ -21,6 +21,8 @@ Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne re�
 - **Actions** — le bouton orange utilise `--kc-action` et `--kc-encre`. Le lien secondaire est souligné. Le focus sur fond nuit utilise `--kc-focus` et la navigation active utilise `--menu-actif`. Ces deux tokens pointent vers `--kc-action` (orange de marque sur fond nuit), indépendamment de l’univers. Le focus sur fond clair conserve le token `--focus` pour garantir sa visibilité. Dans les sections claires, conserver `.bouton` et `.bouton.discret`.
 - [Quartier](../src/scripts/quartier.mjs) — le SVG est généré à la construction. Garder les coordonnées dans le générateur et les couleurs dans les tokens. Les éléments décoratifs ne portent aucune information indispensable.
 
+- [Formulaire de devis](../src/components/FormulaireDevis.astro) — trois étapes, pas plus. Le fil de progression est un trait, le rang est écrit (« Étape 2 sur 3 »). Une action pleine par étape, « Retour » en filet. L’aide du champ « besoin » s’adapte au projet choisi (`aides`).
+
 ### Variantes de page
 
 `HeroKontakt` est commun aux 15 pages. L’accueil montre la ville et ses deux parcours. Les pages commerciales fournissent le début du titre dans `titre` et la suite orange dans `accent`. La scène est choisie par `universDe` par défaut. Pour une page métier, `scene="automatisation"` sélectionne le générateur dédié `src/scripts/automatisation.mjs` : formulaire, traitement et devis à valider, liés par des flux animés. Les scènes dédiées utilisent les mêmes tokens et commandes de pause. Le slot principal reçoit les actions et le slot `suite` accueille le sélecteur de services PME.

@@ -146,6 +146,7 @@
   --kc-nuit: #10132c;
   --kc-horizon: #0a0e20;
   --kc-action: #ff7144;
+  --devis-selection: color-mix(in srgb, var(--kc-action) 9%, var(--fond));
   --kc-survol: #ff986e;
   --kc-encre: #101124;
   --kc-intro: #c3cae0;
@@ -895,6 +896,138 @@ nav[data-astro-cid-f5dh2kh2] li[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2k
 main[data-astro-cid-hkbrpulz]:focus {
   outline: none;
 }
+@property --heure { syntax: '<number>'; inherits: true; initial-value: 0.7; }
+  .ville { position: relative; height: clamp(36rem, 75svh, 46rem); overflow: hidden; isolation: isolate; background: #1c2350; color: #fff; }
+  .ville .plan { position: absolute; inset: 0; }
+
+  .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--encre); font-size: var(--t-ui); line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity var(--vite); pointer-events: none; }
+  .ville .bulle b { display: block; }
+  .ville .bulle.visible { opacity: 1; }
+
+  /* Rue commerçante : tout suit une seule variable, l'heure */
+  .rue { overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(color-mix(in oklab, #9fb6f2, var(--kc-nuit) calc(var(--heure) * 108%)), color-mix(in oklab, #d9cbee, var(--kc-ciel) calc(var(--heure) * 104%)) 38%, color-mix(in oklab, #ffcfae, var(--kc-nuit) calc(var(--heure) * 100%)) 74%); }
+  /* Plus large que l'écran, la rue se fait glisser du doigt. Sur un écran peu haut, elle descend un peu : le drapeau de la mairie reste sous le bouton. */
+  .rue svg { position: absolute; left: 0; bottom: clamp(-3.5rem, 100svh - 56rem, 0rem); width: max(100%, 1500px); height: auto; max-width: none; overflow: visible; font-family: var(--enseigne); }
+  /* La dernière boutique dépasse du dessin : cette cale laisse glisser jusqu'à elle. */
+  .rue::after { content: ''; position: absolute; left: 0; bottom: 0; width: calc(max(100%, 1500px) * 1.12); height: 1px; pointer-events: none; }
+  .rue:focus { outline: 0; }
+  .rue svg * { pointer-events: none; }
+  .rue .shop, .rue .shop * { pointer-events: all; }
+  .rue .bulle { translate: -50% -100%; }
+  .p1 { transform: translateX(calc(var(--mx, 0) * -10px)); }
+  .p2 { transform: translateX(calc(var(--mx, 0) * -22px)); }
+  .p3 { transform: translateX(calc(var(--mx, 0) * -52px)); }
+  .mur { filter: brightness(calc(1.04 - 0.62 * var(--heure))) saturate(calc(1 - 0.18 * var(--heure))); }
+  .lum { opacity: clamp(0, calc((var(--heure) - var(--s, 0.3)) * 9), 1); }
+  .et { opacity: clamp(0, calc((var(--heure) - 0.45) * 2.4), 1); }
+  .refl { opacity: calc(0.1 + 0.5 * var(--heure)); }
+  .lune { transform: translate(0, calc((1 - var(--heure)) * 330px)); }
+  .shop { cursor: pointer; }
+  .ville .shop:focus-visible { outline: 0; }
+  .shop .contour { fill: none; stroke: #fff; stroke-width: 0; transition: stroke-width 0.2s; }
+  .shop:hover .contour, .shop:focus-visible .contour, .shop.on .contour { stroke-width: 5; }
+  .gens { animation: marcher 34s var(--d) linear infinite alternate; }
+  .figee .gens { animation-play-state: paused; }
+  @keyframes marcher { from { transform: translateX(-90px); } to { transform: translateX(190px); } }
+
+  .heure { position: absolute; z-index: 4; right: var(--gouttiere); bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 99px; background: #0b1030b3; font-size: var(--t-ui); white-space: nowrap; }
+  .heure input { width: 11rem; height: 2.6rem; accent-color: var(--marque); }
+  .pause { position: absolute; z-index: 4; left: var(--gouttiere); bottom: 1.2rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 50%; background: #0b103080; color: #fff; cursor: pointer; }
+  .pause svg { width: 0.8rem; fill: currentColor; }
+  .ville :focus-visible { outline-color: #fff; }
+
+  .mots { position: relative; z-index: 3; pointer-events: none; background: linear-gradient(var(--kc-horizon), transparent); padding-bottom: 4rem; }
+  .mots a { pointer-events: auto; }
+  .mots h1.sujet { margin: 0; color: #fff; }
+  .mots .slogan { margin: 0.6rem 0 0.9rem; }
+
+  @media (max-width: 61.99rem) {
+    .ville { height: 38rem; }
+    .heure { left: 5.5rem; }
+    .heure input { flex: 1; }
+  }.vitrine { background: var(--surface); }
+  .vitrine form { display: grid; gap: 2.5rem; align-items: center; }
+  .vitrine .nom { display: block; margin: 2rem 0 1.2rem; font-weight: var(--demi); }
+  .vitrine .nom input { display: block; width: 100%; min-height: 2.9rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; font-weight: var(--demi); }
+  .kits { display: grid; gap: 0.7rem; }
+  .kits button { display: grid; gap: 0.1rem; width: 100%; padding: 0.95rem 1.2rem; border: 1px solid var(--filet); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--vite), box-shadow var(--vite), scale var(--vite) var(--souple); }
+  .kits b { font: var(--graisse) var(--t-appui)/1.3 var(--titres); letter-spacing: -0.02em; }
+  .kits button > span:last-child { color: var(--texte-2); }
+  /* Le kit choisi se signale par son contour. */
+  .kits [aria-pressed='true'] { border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); }
+  @media (hover: hover) { .kits button:hover { border-color: var(--bord-champ); } .kits [aria-pressed='true']:hover { border-color: var(--encre); } }
+  .vitrine fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 1.4rem 0 1.5rem; border: 0; }
+  .vitrine legend { margin-bottom: 0.6rem; font-weight: var(--demi); }
+  .vitrine fieldset label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.2rem 1rem 0.2rem 0.8rem; border: 1px solid var(--bord-champ); border-radius: 99px; font-size: var(--t-ui); font-weight: var(--fine); cursor: pointer; }
+  .vitrine fieldset label:has(:checked) { border-color: var(--encre); background: #fff; }
+  .vitrine [type='checkbox'] { width: 1rem; height: 1rem; margin: 0; accent-color: var(--encre); }
+  .precision { margin-top: 0.9rem; font-size: var(--t-ui); color: var(--texte-2); }
+  .scene { overflow: hidden; border-radius: var(--rayon-grand); background: linear-gradient(var(--kc-horizon), var(--kc-ciel)); }
+  .scene svg { width: 100%; font-family: var(--titres); }
+  .scene .vit { stroke: none; fill-opacity: 0.9; transition: fill var(--net); }
+  .scene .doux { stroke-opacity: 0.35; }
+  .scene .opt { opacity: 0; transform: translateY(8px) scale(0.96); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity var(--net), transform var(--net) var(--souple); }
+  .scene .opt.la { opacity: 1; transform: none; }
+  @media (max-width: 30rem) { .kits button { padding-inline: 1rem; } }
+  @media (min-width: 62rem) { .vitrine form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4rem; } .scene { position: sticky; top: calc(var(--entete) + 1.5rem); } }.grille[data-astro-cid-dkc3bz2v] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2.75rem 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.detail[data-astro-cid-dkc3bz2v] {
+  margin-top: .35rem;
+  color: var(--texte-2);
+}
+
+.grille[data-astro-cid-dkc3bz2v] > li[data-astro-cid-dkc3bz2v] {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 0;
+}
+
+.grille[data-astro-cid-dkc3bz2v] ul[data-astro-cid-dkc3bz2v] {
+  margin-top: 1rem;
+  border-top: 1px solid var(--filet);
+}
+
+.grille[data-astro-cid-dkc3bz2v] ul[data-astro-cid-dkc3bz2v] li[data-astro-cid-dkc3bz2v] {
+  padding-block: .7rem;
+  border-bottom: 1px solid var(--filet);
+  font-size: var(--t-ui);
+  line-height: 1.45;
+  color: var(--texte-2);
+}
+
+.note[data-astro-cid-dkc3bz2v] {
+  max-width: 44rem;
+  margin-top: 2rem;
+  font-size: var(--t-ui);
+  color: var(--texte-2);
+}
+.centre[data-astro-cid-pvxntmjl] {
+  padding: 3rem var(--gouttiere) 0;
+  text-align: center;
+  text-shadow: 0 1px 5px var(--nuit);
+}
+
+.centre[data-astro-cid-pvxntmjl] p[data-astro-cid-pvxntmjl] {
+  margin-top: .75rem;
+}
+
+.vues[data-astro-cid-pvxntmjl] {
+  margin-top: 2.5rem;
+}
+
+.suite[data-astro-cid-pvxntmjl] {
+  padding-top: 0;
+}
+
+.bande[data-astro-cid-pvxntmjl] {
+  background: var(--surface);
+}
 .kc[data-astro-cid-y2oua2eg] {
   background: radial-gradient(ellipse at 75% 42%,var(--kc-ciel),transparent 48%),linear-gradient(var(--kc-nuit),var(--kc-horizon));
   color: var(--blanc);
@@ -1293,138 +1426,6 @@ main[data-astro-cid-hkbrpulz]:focus {
   .kc-suite[data-astro-cid-y2oua2eg] .bouton {
     font-size: var(--kc-bouton-mobile);
   }
-}
-@property --heure { syntax: '<number>'; inherits: true; initial-value: 0.7; }
-  .ville { position: relative; height: clamp(36rem, 75svh, 46rem); overflow: hidden; isolation: isolate; background: #1c2350; color: #fff; }
-  .ville .plan { position: absolute; inset: 0; }
-
-  .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--encre); font-size: var(--t-ui); line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity var(--vite); pointer-events: none; }
-  .ville .bulle b { display: block; }
-  .ville .bulle.visible { opacity: 1; }
-
-  /* Rue commerçante : tout suit une seule variable, l'heure */
-  .rue { overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(color-mix(in oklab, #9fb6f2, var(--kc-nuit) calc(var(--heure) * 108%)), color-mix(in oklab, #d9cbee, var(--kc-ciel) calc(var(--heure) * 104%)) 38%, color-mix(in oklab, #ffcfae, var(--kc-nuit) calc(var(--heure) * 100%)) 74%); }
-  /* Plus large que l'écran, la rue se fait glisser du doigt. Sur un écran peu haut, elle descend un peu : le drapeau de la mairie reste sous le bouton. */
-  .rue svg { position: absolute; left: 0; bottom: clamp(-3.5rem, 100svh - 56rem, 0rem); width: max(100%, 1500px); height: auto; max-width: none; overflow: visible; font-family: var(--enseigne); }
-  /* La dernière boutique dépasse du dessin : cette cale laisse glisser jusqu'à elle. */
-  .rue::after { content: ''; position: absolute; left: 0; bottom: 0; width: calc(max(100%, 1500px) * 1.12); height: 1px; pointer-events: none; }
-  .rue:focus { outline: 0; }
-  .rue svg * { pointer-events: none; }
-  .rue .shop, .rue .shop * { pointer-events: all; }
-  .rue .bulle { translate: -50% -100%; }
-  .p1 { transform: translateX(calc(var(--mx, 0) * -10px)); }
-  .p2 { transform: translateX(calc(var(--mx, 0) * -22px)); }
-  .p3 { transform: translateX(calc(var(--mx, 0) * -52px)); }
-  .mur { filter: brightness(calc(1.04 - 0.62 * var(--heure))) saturate(calc(1 - 0.18 * var(--heure))); }
-  .lum { opacity: clamp(0, calc((var(--heure) - var(--s, 0.3)) * 9), 1); }
-  .et { opacity: clamp(0, calc((var(--heure) - 0.45) * 2.4), 1); }
-  .refl { opacity: calc(0.1 + 0.5 * var(--heure)); }
-  .lune { transform: translate(0, calc((1 - var(--heure)) * 330px)); }
-  .shop { cursor: pointer; }
-  .ville .shop:focus-visible { outline: 0; }
-  .shop .contour { fill: none; stroke: #fff; stroke-width: 0; transition: stroke-width 0.2s; }
-  .shop:hover .contour, .shop:focus-visible .contour, .shop.on .contour { stroke-width: 5; }
-  .gens { animation: marcher 34s var(--d) linear infinite alternate; }
-  .figee .gens { animation-play-state: paused; }
-  @keyframes marcher { from { transform: translateX(-90px); } to { transform: translateX(190px); } }
-
-  .heure { position: absolute; z-index: 4; right: var(--gouttiere); bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 99px; background: #0b1030b3; font-size: var(--t-ui); white-space: nowrap; }
-  .heure input { width: 11rem; height: 2.6rem; accent-color: var(--marque); }
-  .pause { position: absolute; z-index: 4; left: var(--gouttiere); bottom: 1.2rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 50%; background: #0b103080; color: #fff; cursor: pointer; }
-  .pause svg { width: 0.8rem; fill: currentColor; }
-  .ville :focus-visible { outline-color: #fff; }
-
-  .mots { position: relative; z-index: 3; pointer-events: none; background: linear-gradient(var(--kc-horizon), transparent); padding-bottom: 4rem; }
-  .mots a { pointer-events: auto; }
-  .mots h1.sujet { margin: 0; color: #fff; }
-  .mots .slogan { margin: 0.6rem 0 0.9rem; }
-
-  @media (max-width: 61.99rem) {
-    .ville { height: 38rem; }
-    .heure { left: 5.5rem; }
-    .heure input { flex: 1; }
-  }.vitrine { background: var(--surface); }
-  .vitrine form { display: grid; gap: 2.5rem; align-items: center; }
-  .vitrine .nom { display: block; margin: 2rem 0 1.2rem; font-weight: var(--demi); }
-  .vitrine .nom input { display: block; width: 100%; min-height: 2.9rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; font-weight: var(--demi); }
-  .kits { display: grid; gap: 0.7rem; }
-  .kits button { display: grid; gap: 0.1rem; width: 100%; padding: 0.95rem 1.2rem; border: 1px solid var(--filet); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--vite), box-shadow var(--vite), scale var(--vite) var(--souple); }
-  .kits b { font: var(--graisse) var(--t-appui)/1.3 var(--titres); letter-spacing: -0.02em; }
-  .kits button > span:last-child { color: var(--texte-2); }
-  /* Le kit choisi se signale par son contour. */
-  .kits [aria-pressed='true'] { border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); }
-  @media (hover: hover) { .kits button:hover { border-color: var(--bord-champ); } .kits [aria-pressed='true']:hover { border-color: var(--encre); } }
-  .vitrine fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 1.4rem 0 1.5rem; border: 0; }
-  .vitrine legend { margin-bottom: 0.6rem; font-weight: var(--demi); }
-  .vitrine fieldset label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.2rem 1rem 0.2rem 0.8rem; border: 1px solid var(--bord-champ); border-radius: 99px; font-size: var(--t-ui); font-weight: var(--fine); cursor: pointer; }
-  .vitrine fieldset label:has(:checked) { border-color: var(--encre); background: #fff; }
-  .vitrine [type='checkbox'] { width: 1rem; height: 1rem; margin: 0; accent-color: var(--encre); }
-  .precision { margin-top: 0.9rem; font-size: var(--t-ui); color: var(--texte-2); }
-  .scene { overflow: hidden; border-radius: var(--rayon-grand); background: linear-gradient(var(--kc-horizon), var(--kc-ciel)); }
-  .scene svg { width: 100%; font-family: var(--titres); }
-  .scene .vit { stroke: none; fill-opacity: 0.9; transition: fill var(--net); }
-  .scene .doux { stroke-opacity: 0.35; }
-  .scene .opt { opacity: 0; transform: translateY(8px) scale(0.96); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity var(--net), transform var(--net) var(--souple); }
-  .scene .opt.la { opacity: 1; transform: none; }
-  @media (max-width: 30rem) { .kits button { padding-inline: 1rem; } }
-  @media (min-width: 62rem) { .vitrine form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4rem; } .scene { position: sticky; top: calc(var(--entete) + 1.5rem); } }.grille[data-astro-cid-dkc3bz2v] {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 2.75rem 2.5rem;
-  margin-top: 2.5rem;
-}
-
-.detail[data-astro-cid-dkc3bz2v] {
-  margin-top: .35rem;
-  color: var(--texte-2);
-}
-
-.grille[data-astro-cid-dkc3bz2v] > li[data-astro-cid-dkc3bz2v] {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 3;
-  row-gap: 0;
-}
-
-.grille[data-astro-cid-dkc3bz2v] ul[data-astro-cid-dkc3bz2v] {
-  margin-top: 1rem;
-  border-top: 1px solid var(--filet);
-}
-
-.grille[data-astro-cid-dkc3bz2v] ul[data-astro-cid-dkc3bz2v] li[data-astro-cid-dkc3bz2v] {
-  padding-block: .7rem;
-  border-bottom: 1px solid var(--filet);
-  font-size: var(--t-ui);
-  line-height: 1.45;
-  color: var(--texte-2);
-}
-
-.note[data-astro-cid-dkc3bz2v] {
-  max-width: 44rem;
-  margin-top: 2rem;
-  font-size: var(--t-ui);
-  color: var(--texte-2);
-}
-.centre[data-astro-cid-pvxntmjl] {
-  padding: 3rem var(--gouttiere) 0;
-  text-align: center;
-  text-shadow: 0 1px 5px var(--nuit);
-}
-
-.centre[data-astro-cid-pvxntmjl] p[data-astro-cid-pvxntmjl] {
-  margin-top: .75rem;
-}
-
-.vues[data-astro-cid-pvxntmjl] {
-  margin-top: 2.5rem;
-}
-
-.suite[data-astro-cid-pvxntmjl] {
-  padding-top: 0;
-}
-
-.bande[data-astro-cid-pvxntmjl] {
-  background: var(--surface);
 }
 .liste[data-astro-cid-ktoxrwm5] {
   border-top: 1px solid var(--filet);

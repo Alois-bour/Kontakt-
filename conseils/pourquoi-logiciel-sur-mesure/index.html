@@ -146,6 +146,7 @@
   --kc-nuit: #10132c;
   --kc-horizon: #0a0e20;
   --kc-action: #ff7144;
+  --devis-selection: color-mix(in srgb, var(--kc-action) 9%, var(--fond));
   --kc-survol: #ff986e;
   --kc-encre: #101124;
   --kc-intro: #c3cae0;
@@ -895,6 +896,183 @@ nav[data-astro-cid-f5dh2kh2] li[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2k
 main[data-astro-cid-hkbrpulz]:focus {
   outline: none;
 }
+.cadre[data-astro-cid-eduygsij] {
+  display: grid;
+  gap: 2.25rem;
+  justify-items: start;
+}
+
+@media (width >= 60rem) {
+  .cadre[data-astro-cid-eduygsij] {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+.page[data-astro-cid-bnohfldf] {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--bloc);
+}
+
+.sommaire[data-astro-cid-bnohfldf] p[data-astro-cid-bnohfldf] {
+  font-weight: var(--demi);
+}
+
+.sommaire[data-astro-cid-bnohfldf] ol[data-astro-cid-bnohfldf] {
+  margin-top: .6rem;
+  border-top: 1px solid var(--filet);
+}
+
+.sommaire[data-astro-cid-bnohfldf] a[data-astro-cid-bnohfldf] {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: .4rem;
+  border-bottom: 1px solid var(--filet);
+  font-size: var(--t-ui);
+  line-height: 1.35;
+  color: var(--texte-2);
+  text-decoration: none;
+}
+
+.autres[data-astro-cid-bnohfldf] {
+  background: var(--surface);
+}
+
+.tete[data-astro-cid-bnohfldf], .corps[data-astro-cid-bnohfldf] {
+  max-width: 44rem;
+  min-width: 0;
+}
+
+.corps[data-astro-cid-bnohfldf] > h2:first-child {
+  margin-top: 0;
+}
+
+.date[data-astro-cid-bnohfldf] {
+  font-size: var(--t-ui);
+  color: var(--texte-2);
+}
+
+.date[data-astro-cid-bnohfldf] + .bref[data-astro-cid-bnohfldf] {
+  margin-top: 1rem;
+}
+
+.bref[data-astro-cid-bnohfldf] {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--rayon-grand);
+  background: var(--surface);
+}
+
+.bref[data-astro-cid-bnohfldf] h2[data-astro-cid-bnohfldf] {
+  font-size: var(--t-inter);
+}
+
+.bref[data-astro-cid-bnohfldf] p[data-astro-cid-bnohfldf] {
+  margin-top: .5rem;
+  font-size: var(--t-appui);
+}
+
+.corps[data-astro-cid-bnohfldf] > h2 {
+  margin: 3.25rem 0 1rem;
+  font-size: var(--t-sous);
+}
+
+.corps[data-astro-cid-bnohfldf] > h3 {
+  margin: 2rem 0 .4rem;
+}
+
+.corps[data-astro-cid-bnohfldf] > p + p {
+  margin-top: 1rem;
+}
+
+.corps[data-astro-cid-bnohfldf] > ul, .corps[data-astro-cid-bnohfldf] > ol {
+  margin-block: 1rem;
+  padding-left: 1.35rem;
+  list-style: outside;
+}
+
+.corps[data-astro-cid-bnohfldf] > ol {
+  list-style: decimal;
+}
+
+.corps[data-astro-cid-bnohfldf] li + li {
+  margin-top: .5rem;
+}
+
+.corps[data-astro-cid-bnohfldf] li::marker {
+  color: var(--texte-2);
+}
+
+.corps[data-astro-cid-bnohfldf] > table {
+  width: 100%;
+  margin-block: 1.5rem;
+  border-collapse: collapse;
+  border-top: 1px solid var(--filet);
+}
+
+.corps[data-astro-cid-bnohfldf] caption {
+  padding-bottom: .75rem;
+  text-align: left;
+  font-weight: var(--demi);
+}
+
+.corps[data-astro-cid-bnohfldf] th, .corps[data-astro-cid-bnohfldf] td {
+  padding: .85rem 1rem .85rem 0;
+  border-bottom: 1px solid var(--filet);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.45;
+}
+
+.corps[data-astro-cid-bnohfldf] thead th {
+  font-size: var(--t-ui);
+  font-weight: var(--fine);
+  color: var(--texte-2);
+}
+
+.corps[data-astro-cid-bnohfldf] tbody th {
+  width: 42%;
+  font-weight: var(--demi);
+}
+
+.corps[data-astro-cid-bnohfldf] > .exemple {
+  margin-block: 1.75rem;
+  padding: .2rem 0 .2rem 1.5rem;
+  border-left: 1px solid var(--encre);
+}
+
+.corps[data-astro-cid-bnohfldf] .exemple p + p {
+  margin-top: .75rem;
+}
+
+.corps[data-astro-cid-bnohfldf] > .source {
+  font-size: var(--t-ui);
+  color: var(--texte-2);
+}
+
+@media (hover: hover) {
+  .sommaire[data-astro-cid-bnohfldf] a[data-astro-cid-bnohfldf]:hover {
+    color: var(--encre);
+  }
+}
+
+@media (width >= 62rem) {
+  .page[data-astro-cid-bnohfldf] {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 3.25rem 5rem;
+  }
+
+  .tete[data-astro-cid-bnohfldf], .corps[data-astro-cid-bnohfldf] {
+    grid-column: 2;
+  }
+
+  .sommaire[data-astro-cid-bnohfldf] {
+    grid-area: 1 / 1 / 3 / 2;
+    position: sticky;
+    top: calc(var(--entete) + 2rem);
+    align-self: start;
+  }
+}
 .kc[data-astro-cid-y2oua2eg] {
   background: radial-gradient(ellipse at 75% 42%,var(--kc-ciel),transparent 48%),linear-gradient(var(--kc-nuit),var(--kc-horizon));
   color: var(--blanc);
@@ -1292,183 +1470,6 @@ main[data-astro-cid-hkbrpulz]:focus {
 
   .kc-suite[data-astro-cid-y2oua2eg] .bouton {
     font-size: var(--kc-bouton-mobile);
-  }
-}
-.cadre[data-astro-cid-eduygsij] {
-  display: grid;
-  gap: 2.25rem;
-  justify-items: start;
-}
-
-@media (width >= 60rem) {
-  .cadre[data-astro-cid-eduygsij] {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-  }
-}
-.page[data-astro-cid-bnohfldf] {
-  display: grid;
-  gap: 2.5rem;
-  padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--bloc);
-}
-
-.sommaire[data-astro-cid-bnohfldf] p[data-astro-cid-bnohfldf] {
-  font-weight: var(--demi);
-}
-
-.sommaire[data-astro-cid-bnohfldf] ol[data-astro-cid-bnohfldf] {
-  margin-top: .6rem;
-  border-top: 1px solid var(--filet);
-}
-
-.sommaire[data-astro-cid-bnohfldf] a[data-astro-cid-bnohfldf] {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding-block: .4rem;
-  border-bottom: 1px solid var(--filet);
-  font-size: var(--t-ui);
-  line-height: 1.35;
-  color: var(--texte-2);
-  text-decoration: none;
-}
-
-.autres[data-astro-cid-bnohfldf] {
-  background: var(--surface);
-}
-
-.tete[data-astro-cid-bnohfldf], .corps[data-astro-cid-bnohfldf] {
-  max-width: 44rem;
-  min-width: 0;
-}
-
-.corps[data-astro-cid-bnohfldf] > h2:first-child {
-  margin-top: 0;
-}
-
-.date[data-astro-cid-bnohfldf] {
-  font-size: var(--t-ui);
-  color: var(--texte-2);
-}
-
-.date[data-astro-cid-bnohfldf] + .bref[data-astro-cid-bnohfldf] {
-  margin-top: 1rem;
-}
-
-.bref[data-astro-cid-bnohfldf] {
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border-radius: var(--rayon-grand);
-  background: var(--surface);
-}
-
-.bref[data-astro-cid-bnohfldf] h2[data-astro-cid-bnohfldf] {
-  font-size: var(--t-inter);
-}
-
-.bref[data-astro-cid-bnohfldf] p[data-astro-cid-bnohfldf] {
-  margin-top: .5rem;
-  font-size: var(--t-appui);
-}
-
-.corps[data-astro-cid-bnohfldf] > h2 {
-  margin: 3.25rem 0 1rem;
-  font-size: var(--t-sous);
-}
-
-.corps[data-astro-cid-bnohfldf] > h3 {
-  margin: 2rem 0 .4rem;
-}
-
-.corps[data-astro-cid-bnohfldf] > p + p {
-  margin-top: 1rem;
-}
-
-.corps[data-astro-cid-bnohfldf] > ul, .corps[data-astro-cid-bnohfldf] > ol {
-  margin-block: 1rem;
-  padding-left: 1.35rem;
-  list-style: outside;
-}
-
-.corps[data-astro-cid-bnohfldf] > ol {
-  list-style: decimal;
-}
-
-.corps[data-astro-cid-bnohfldf] li + li {
-  margin-top: .5rem;
-}
-
-.corps[data-astro-cid-bnohfldf] li::marker {
-  color: var(--texte-2);
-}
-
-.corps[data-astro-cid-bnohfldf] > table {
-  width: 100%;
-  margin-block: 1.5rem;
-  border-collapse: collapse;
-  border-top: 1px solid var(--filet);
-}
-
-.corps[data-astro-cid-bnohfldf] caption {
-  padding-bottom: .75rem;
-  text-align: left;
-  font-weight: var(--demi);
-}
-
-.corps[data-astro-cid-bnohfldf] th, .corps[data-astro-cid-bnohfldf] td {
-  padding: .85rem 1rem .85rem 0;
-  border-bottom: 1px solid var(--filet);
-  text-align: left;
-  vertical-align: top;
-  line-height: 1.45;
-}
-
-.corps[data-astro-cid-bnohfldf] thead th {
-  font-size: var(--t-ui);
-  font-weight: var(--fine);
-  color: var(--texte-2);
-}
-
-.corps[data-astro-cid-bnohfldf] tbody th {
-  width: 42%;
-  font-weight: var(--demi);
-}
-
-.corps[data-astro-cid-bnohfldf] > .exemple {
-  margin-block: 1.75rem;
-  padding: .2rem 0 .2rem 1.5rem;
-  border-left: 1px solid var(--encre);
-}
-
-.corps[data-astro-cid-bnohfldf] .exemple p + p {
-  margin-top: .75rem;
-}
-
-.corps[data-astro-cid-bnohfldf] > .source {
-  font-size: var(--t-ui);
-  color: var(--texte-2);
-}
-
-@media (hover: hover) {
-  .sommaire[data-astro-cid-bnohfldf] a[data-astro-cid-bnohfldf]:hover {
-    color: var(--encre);
-  }
-}
-
-@media (width >= 62rem) {
-  .page[data-astro-cid-bnohfldf] {
-    grid-template-columns: 17rem minmax(0, 1fr);
-    gap: 3.25rem 5rem;
-  }
-
-  .tete[data-astro-cid-bnohfldf], .corps[data-astro-cid-bnohfldf] {
-    grid-column: 2;
-  }
-
-  .sommaire[data-astro-cid-bnohfldf] {
-    grid-area: 1 / 1 / 3 / 2;
-    position: sticky;
-    top: calc(var(--entete) + 2rem);
-    align-self: start;
   }
 }
 </style></head><body id="haut" data-univers="commun" data-astro-cid-hkbrpulz><a class="evitement" href="#contenu" data-astro-cid-hkbrpulz>Aller au contenu</a><header data-astro-cid-3axb2k7x><div class="barre" data-astro-cid-3axb2k7x><a class="marque" href="/" data-astro-cid-3axb2k7x><svg viewBox="0 0 108 100" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z" data-astro-cid-f7espo7c></path></svg>Kontaktcom</a><nav class="large" aria-label="Navigation principale" data-astro-cid-3axb2k7x><ul class="choix" data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/petites-entreprises/" data-astro-cid-3axb2k7x>Petites entreprises</a></li><li data-astro-cid-3axb2k7x><a href="/pme/" data-astro-cid-3axb2k7x>PME et organisations</a></li></ul></nav><a class="devis" href="/devis/" aria-label="Demander un devis" data-astro-cid-3axb2k7x><span class="long" data-astro-cid-3axb2k7x>Demander un devis</span><span class="court" data-astro-cid-3axb2k7x>Devis</span></a><button class="ouvrir" type="button" popovertarget="menu" data-astro-cid-3axb2k7x><span class="mot" data-astro-cid-3axb2k7x><span class="fermee" data-astro-cid-3axb2k7x>Menu</span><span class="ouverte" data-astro-cid-3axb2k7x>Fermer</span></span><span class="traits" aria-hidden="true" data-astro-cid-3axb2k7x></span></button></div><nav id="menu" popover aria-label="Toutes les pages" data-astro-cid-3axb2k7x><div class="groupes" data-astro-cid-3axb2k7x><div data-astro-cid-3axb2k7x><a class="groupe" href="/petites-entreprises/" data-astro-cid-3axb2k7x>Petites entreprises</a><ul data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/petites-entreprises/#kits" data-astro-cid-3axb2k7x>Kits</a></li><li data-astro-cid-3axb2k7x><a href="/sites-internet/" data-astro-cid-3axb2k7x>Sites internet</a></li><li data-astro-cid-3axb2k7x><a href="/site-e-commerce/" data-astro-cid-3axb2k7x>Site e-commerce</a></li><li data-astro-cid-3axb2k7x><a href="/refonte-site-wordpress/" data-astro-cid-3axb2k7x>Refonte WordPress</a></li></ul></div><div data-astro-cid-3axb2k7x><a class="groupe" href="/pme/" data-astro-cid-3axb2k7x>PME et organisations</a><ul data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/logiciels-metier/" data-astro-cid-3axb2k7x>Logiciels métier</a></li><li data-astro-cid-3axb2k7x><a href="/automatisation-devis-en-ligne/" data-astro-cid-3axb2k7x>Automatisation et devis en ligne</a></li><li data-astro-cid-3axb2k7x><a href="/maintenance-site-internet/" data-astro-cid-3axb2k7x>Maintenance</a></li></ul></div><div data-astro-cid-3axb2k7x><a class="groupe" href="/" data-astro-cid-3axb2k7x>Accueil</a><ul data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/realisations/" data-astro-cid-3axb2k7x>Dernières réalisations</a></li><li data-astro-cid-3axb2k7x><a href="/conseils/" data-astro-cid-3axb2k7x>Conseils</a></li><li data-astro-cid-3axb2k7x><a href="/devis/" data-astro-cid-3axb2k7x>Demander un devis</a></li></ul></div></div><button type="button" popovertarget="menu" popovertargetaction="hide" data-astro-cid-3axb2k7x>Fermer le menu</button></nav></header><main id="contenu" tabindex="-1" data-astro-cid-hkbrpulz><section class="kc interieur compact" aria-labelledby="kc-titre" data-astro-cid-y2oua2eg><div class="kc-main" data-astro-cid-y2oua2eg><div class="kc-copy" data-astro-cid-y2oua2eg><p class="kc-tag" data-astro-cid-y2oua2eg>Conseils</p><h1 id="kc-titre" data-astro-cid-y2oua2eg>Pourquoi choisir un logiciel métier sur mesure ?</h1><p class="kc-intro" data-astro-cid-y2oua2eg>Les cas où un logiciel du marché suffit, ceux où le sur-mesure se justifie, et ce qu’il vous demande.</p><div class="kc-suite" data-astro-cid-y2oua2eg></div></div></div></section><script type="module">var e=document.querySelector(`.kc`),t=e?.querySelector(`.kc-pause`);if(e&&t){t.hidden=!1,t.onclick=()=>{let n=e.classList.toggle(`kc-stop`);t.setAttribute(`aria-label`,n?`Reprendre l’animation`:`Suspendre l’animation`)},new IntersectionObserver(([t])=>e.classList.toggle(`kc-away`,!t.isIntersecting)).observe(e);let n=e.querySelector(`.kc-sky`);e.onpointermove=t=>{if(t.pointerType!==`mouse`||e.classList.contains(`kc-stop`))return;let r=e.getBoundingClientRect();n.style.transform=`translate(`+((t.clientX-r.left)/r.width-.5)*24+`px,`+((t.clientY-r.top)/r.height-.5)*18+`px)`},e.onpointerleave=()=>n.style.transform=``}</script><article class="cadre page" data-astro-cid-bnohfldf><div class="tete" data-astro-cid-bnohfldf><div class="bref" data-astro-cid-bnohfldf><h2 data-astro-cid-bnohfldf>En bref</h2><p data-astro-cid-bnohfldf>Un logiciel du marché convient à la plupart des besoins courants. Le sur-mesure devient intéressant quand votre façon de travailler est différente, et que vous passez du temps à contourner vos outils. Il demande plus d’implication au départ : mieux vaut commencer par une seule tâche.</p></div></div><nav class="sommaire" aria-label="Dans cet article" data-astro-cid-bnohfldf><p data-astro-cid-bnohfldf>Dans cet article</p><ol data-astro-cid-bnohfldf><li data-astro-cid-bnohfldf><a href="#definition" data-astro-cid-bnohfldf>Ce qu’on appelle un logiciel sur mesure</a></li><li data-astro-cid-bnohfldf><a href="#marche" data-astro-cid-bnohfldf>Quand un logiciel du marché suffit</a></li><li data-astro-cid-bnohfldf><a href="#sur-mesure" data-astro-cid-bnohfldf>Quand le sur-mesure se justifie</a></li><li data-astro-cid-bnohfldf><a href="#exemple" data-astro-cid-bnohfldf>Un exemple : une entreprise de location de matériel</a></li><li data-astro-cid-bnohfldf><a href="#compromis" data-astro-cid-bnohfldf>Ce que vous gagnez, ce que cela demande</a></li><li data-astro-cid-bnohfldf><a href="#verifier" data-astro-cid-bnohfldf>Les questions à se poser avant</a></li><li data-astro-cid-bnohfldf><a href="#debut" data-astro-cid-bnohfldf>Commencer par une seule tâche</a></li></ol></nav><div class="corps" data-astro-cid-bnohfldf><h2 id="definition">Ce qu’on appelle un logiciel sur mesure</h2><p>Un logiciel sur mesure est conçu pour une entreprise précise. Il reprend ses étapes, ses règles et ses mots. On y accède souvent depuis un navigateur, comme un site internet, avec un compte pour chaque personne.</p><p>Il peut être très petit. Un écran qui réunit les demandes des clients et montre celles qui attendent une réponse est déjà un logiciel métier.</p><h2 id="marche">Quand un logiciel du marché suffit</h2><p>Pour la comptabilité, la paie ou la facturation, des logiciels existent depuis longtemps. Ils suivent la réglementation et des milliers d’entreprises les utilisent. Refaire ces outils pour vous seul aurait rarement du sens.</p><p>Un logiciel du marché est aussi un bon choix quand :</p><ul><li>vous pouvez adapter vos habitudes sans gêner vos clients ;</li><li>vous devez être équipé rapidement ;</li><li>vous n’êtes pas encore sûr de votre façon de travailler.</li></ul><p>Essayez-le avec de vrais dossiers pendant la période d’essai. C’est le meilleur moyen de voir ce qui manque.</p><h2 id="sur-mesure">Quand le sur-mesure se justifie</h2><ul><li><strong>Vous contournez l’outil tous les jours.</strong> Un tableur à côté du logiciel, des informations écrites dans la mauvaise case, des impressions à annoter.</li><li><strong>Vos règles sont particulières.</strong> Un calcul de prix, un ordre d’étapes ou une contrainte de planning qu’aucun logiciel ne prévoit.</li><li><strong>Vous payez pour des fonctions inutiles.</strong> Et celle dont vous avez besoin n’existe pas.</li><li><strong>Vos outils ne se parlent pas.</strong> Quelqu’un recopie les informations de l’un à l’autre.</li></ul><p>Le sur-mesure peut aussi compléter ce que vous avez déjà. Vous gardez votre logiciel de comptabilité, et un petit outil s’occupe de la partie qui vous est propre.</p><h2 id="exemple">Un exemple : une entreprise de location de matériel</h2><div class="exemple"><p><strong>Exemple fictif.</strong> Une entreprise loue du matériel de chantier. Son logiciel de facturation fonctionne bien. En revanche, rien ne lui dit quelle machine est disponible, en révision ou en retard de retour.</p><p>L’équipe tient donc un tableau au mur et s’appelle plusieurs fois par jour. Le tableau est juste le matin, beaucoup moins à midi.</p><p>Un outil sur mesure affiche l’état de chaque machine et prévient quand un retour prend du retard. La facturation, elle, ne change pas.</p></div><h2 id="compromis">Ce que vous gagnez, ce que cela demande</h2><table><caption>Avant de choisir le sur-mesure</caption><thead><tr><th scope="col">Vous gagnez</th><th scope="col">Cela vous demande</th></tr></thead><tbody><tr><td>Un outil qui suit vos étapes et votre vocabulaire</td><td>Du temps pour les expliquer</td></tr><tr><td>Seulement les fonctions utiles</td><td>De choisir, donc de renoncer à certaines idées</td></tr><tr><td>La possibilité de le faire évoluer</td><td>Un budget pour ces évolutions</td></tr><tr><td>Des échanges possibles avec vos autres outils</td><td>De vérifier que ces outils le permettent</td></tr><tr><td>Un interlocuteur qui connaît votre cas</td><td>De prévoir la suite s’il n’est plus disponible</td></tr></tbody></table><h2 id="verifier">Les questions à se poser avant</h2><ol><li>Quelle tâche voulons-nous supprimer ou raccourcir ?</li><li>Qui utilisera l’outil chaque semaine ?</li><li>Avons-nous essayé au moins un logiciel existant ?</li><li>Qui, chez nous, pourra répondre aux questions pendant le projet ?</li><li>Comment saurons-nous que l’outil a servi à quelque chose ?</li></ol><p>Si la première question reste sans réponse claire, attendez. Observez votre travail pendant deux semaines et notez ce qui vous agace. La réponse viendra de là.</p><h2 id="debut">Commencer par une seule tâche</h2><p>Un premier outil limité à une tâche se comprend vite et se corrige facilement. Votre équipe s’en sert, vous dit ce qui manque, et la suite se décide sur des faits.</p><p>Prévoyez dès le départ qui s’occupera des mises à jour et des sauvegardes, et comment vous pourrez récupérer vos données. <a href="/logiciels-metier/">Voir comment se déroule un projet de logiciel métier</a>.</p><p>Si vous partez de plusieurs tableurs, lisez aussi <a href="/conseils/remplacer-excel-outil-centralise/">comment les remplacer par un seul outil</a>.</p></div></article><section class="section autres" data-astro-cid-bnohfldf><div class="cadre duo" data-astro-cid-bnohfldf><div data-astro-cid-bnohfldf><h2 data-astro-cid-bnohfldf>À lire aussi</h2><a class="lien" href="/conseils/" data-astro-cid-bnohfldf>Tous les conseils</a></div><ul class="lignes" data-astro-cid-bnohfldf><li data-astro-cid-bnohfldf><h3 data-astro-cid-bnohfldf><a href="/conseils/cout-logiciel-sur-mesure/" data-astro-cid-bnohfldf>Combien coûte un logiciel de gestion sur mesure ?</a></h3><p data-astro-cid-bnohfldf>Ce qui fait varier le prix, et une méthode pour estimer votre budget à partir du temps perdu.</p></li><li data-astro-cid-bnohfldf><h3 data-astro-cid-bnohfldf><a href="/conseils/remplacer-excel-outil-centralise/" data-astro-cid-bnohfldf>Remplacer plusieurs fichiers Excel par un seul outil</a></h3><p data-astro-cid-bnohfldf>Reconnaître le moment où les tableurs freinent, choisir la solution et changer sans tout arrêter.</p></li><li data-astro-cid-bnohfldf><h3 data-astro-cid-bnohfldf><a href="/conseils/automatiser-gestion-devis/" data-astro-cid-bnohfldf>Automatiser la gestion de ses devis</a></h3><p data-astro-cid-bnohfldf>Ce qui peut se faire tout seul, ce qui doit rester entre vos mains, et par où commencer.</p></li></ul></div></section><section class="nuit section" data-astro-cid-eduygsij><div class="cadre" data-astro-cid-eduygsij><div data-astro-cid-eduygsij><h2 data-astro-cid-eduygsij>Vous hésitez entre les deux ?</h2><p class="chapo" data-astro-cid-eduygsij>Décrivez la tâche qui vous pose problème et les outils que vous utilisez. Si un logiciel existant vous suffit, nous vous le dirons.</p></div><a class="bouton" href="/devis/?projet=logiciel" data-astro-cid-eduygsij>Demander un devis</a></div></section></main><footer class="nuit" data-astro-cid-f5dh2kh2><div class="cadre haut" data-astro-cid-f5dh2kh2><div class="identite" data-astro-cid-f5dh2kh2><a class="marque" href="/" data-astro-cid-f5dh2kh2><svg viewBox="0 0 108 100" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z" data-astro-cid-f7espo7c></path></svg>Kontaktcom</a><p data-astro-cid-f5dh2kh2>Agence digitale à Nancy, depuis 2010. Sites internet, vente en ligne et logiciels métier, avec un seul interlocuteur.</p><address data-astro-cid-f5dh2kh2><a href="mailto:contact@kontaktcom.fr" data-astro-cid-f5dh2kh2>contact@kontaktcom.fr</a></address></div><nav aria-label="Pied de page" data-astro-cid-f5dh2kh2><div data-astro-cid-f5dh2kh2><a class="titre" href="/petites-entreprises/" data-astro-cid-f5dh2kh2>Petites entreprises</a><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/petites-entreprises/#kits" data-astro-cid-f5dh2kh2>Kits</a></li><li data-astro-cid-f5dh2kh2><a href="/sites-internet/" data-astro-cid-f5dh2kh2>Sites internet</a></li><li data-astro-cid-f5dh2kh2><a href="/site-e-commerce/" data-astro-cid-f5dh2kh2>Site e-commerce</a></li><li data-astro-cid-f5dh2kh2><a href="/refonte-site-wordpress/" data-astro-cid-f5dh2kh2>Refonte WordPress</a></li></ul></div><div data-astro-cid-f5dh2kh2><a class="titre" href="/pme/" data-astro-cid-f5dh2kh2>PME et organisations</a><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/logiciels-metier/" data-astro-cid-f5dh2kh2>Logiciels métier</a></li><li data-astro-cid-f5dh2kh2><a href="/automatisation-devis-en-ligne/" data-astro-cid-f5dh2kh2>Automatisation et devis en ligne</a></li><li data-astro-cid-f5dh2kh2><a href="/maintenance-site-internet/" data-astro-cid-f5dh2kh2>Maintenance</a></li></ul></div><div data-astro-cid-f5dh2kh2><a class="titre" href="/" data-astro-cid-f5dh2kh2>Kontaktcom</a><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/realisations/" data-astro-cid-f5dh2kh2>Dernières réalisations</a></li><li data-astro-cid-f5dh2kh2><a href="/conseils/" data-astro-cid-f5dh2kh2>Conseils</a></li><li data-astro-cid-f5dh2kh2><a href="/devis/" data-astro-cid-f5dh2kh2>Demander un devis</a></li></ul></div></nav></div><svg class="horizon" viewBox="0 0 1600 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" data-astro-cid-f5dh2kh2><path d="M-10 170V96l5 -18q1-4 5-4H38v-9h7v9H52q4 0 5 4L62 96V96l12 -18H98v-9h7v9H104L116 96V96l5 -18q1-4 5-4H138v-9h7v9H178q4 0 5 4L188 96V104l5 -18q1-4 5-4H236v-9h7v9H250q4 0 5 4L260 104V144h5V96l12 -18H285v-9h7v9H319L331 96V122l5 -18q1-4 5-4H379v-9h7v9H393q4 0 5 4L403 122V114l5 -18q1-4 5-4H419v-9h7v9H447q4 0 5 4L457 114V104L508 80v-22h2v22L561 104V144h5V104l5 -18q1-4 5-4H586v-9h7v9H622q4 0 5 4L632 104V114l5 -18q1-4 5-4H654v-9h7v9H694q4 0 5 4L704 114V96l12 -18H744v-9h7v9H752L764 96V122l5 -18q1-4 5-4H784v-9h7v9H820q4 0 5 4L830 122V144h5V81L879 81V110h6V68L949 68V110h6V83L999 69V110h6V68L1049 68V110h6V65L1119 79V110h6V36H1156v-20h2v20H1189V110h6V67L1259 53V110h6V52L1309 52V110h6V39L1367 39V110h6V40L1437 40V110h6V47L1495 47V110h6V92L1559 78V110h6V84L1609 84V110h6V170z" data-astro-cid-f5dh2kh2></path><path class="lumieres" d="M38 106h7v10h-7zM78 106h7v10h-7zM164 106h7v10h-7zM132 127h7v10h-7zM220 114h7v10h-7zM236 114h7v10h-7zM204 135h7v10h-7zM220 135h7v10h-7zM236 135h7v10h-7zM294 106h7v10h-7zM310 106h7v10h-7zM278 127h7v10h-7zM294 127h7v10h-7zM348 132h7v10h-7zM434 124h7v10h-7zM472 116h7v12h-7zM488 116h7v12h-7zM506 116h7v12h-7zM540 116h7v12h-7zM612 114h7v10h-7zM580 135h7v10h-7zM596 135h7v10h-7zM612 135h7v10h-7zM648 124h7v10h-7zM664 124h7v10h-7zM714 106h7v10h-7zM730 106h7v10h-7zM746 106h7v10h-7zM714 127h7v10h-7zM778 132h7v10h-7zM846 105h4v5h-4zM855 105h4v5h-4zM846 117h4v5h-4zM855 117h4v5h-4zM864 117h4v5h-4zM846 129h4v5h-4zM864 129h4v5h-4zM897 92h4v5h-4zM906 92h4v5h-4zM933 92h4v5h-4zM897 116h4v5h-4zM906 116h4v5h-4zM915 116h4v5h-4zM933 116h4v5h-4zM924 140h4v5h-4zM915 152h4v5h-4zM924 152h4v5h-4zM975 93h4v5h-4zM984 93h4v5h-4zM966 105h4v5h-4zM966 117h4v5h-4zM975 117h4v5h-4zM966 129h4v5h-4zM975 153h4v5h-4zM984 153h4v5h-4zM1034 92h4v5h-4zM1025 104h4v5h-4zM1016 140h4v5h-4zM1076 89h4v5h-4zM1085 89h4v5h-4zM1094 89h4v5h-4zM1103 89h4v5h-4zM1067 101h4v5h-4zM1085 101h4v5h-4zM1067 125h4v5h-4zM1076 125h4v5h-4zM1085 125h4v5h-4zM1103 125h4v5h-4zM1067 149h4v5h-4zM1103 149h4v5h-4zM1137 52h4v5h-4zM1155 52h4v5h-4zM1173 64h4v5h-4zM1137 76h4v5h-4zM1146 88h4v5h-4zM1155 88h4v5h-4zM1173 88h4v5h-4zM1137 100h4v5h-4zM1173 100h4v5h-4zM1164 112h4v5h-4zM1173 112h4v5h-4zM1146 124h4v5h-4zM1173 124h4v5h-4zM1146 136h4v5h-4zM1155 136h4v5h-4zM1173 136h4v5h-4zM1146 148h4v5h-4zM1155 148h4v5h-4zM1164 148h4v5h-4zM1225 77h4v5h-4zM1243 77h4v5h-4zM1207 89h4v5h-4zM1234 89h4v5h-4zM1243 89h4v5h-4zM1207 101h4v5h-4zM1234 113h4v5h-4zM1216 125h4v5h-4zM1225 149h4v5h-4zM1294 88h4v5h-4zM1294 100h4v5h-4zM1276 112h4v5h-4zM1294 124h4v5h-4zM1285 136h4v5h-4zM1276 148h4v5h-4zM1285 148h4v5h-4zM1334 99h4v5h-4zM1326 111h4v5h-4zM1334 123h4v5h-4zM1344 123h4v5h-4zM1326 135h4v5h-4zM1352 135h4v5h-4zM1326 147h4v5h-4zM1352 147h4v5h-4zM1403 64h4v5h-4zM1403 76h4v5h-4zM1421 76h4v5h-4zM1421 88h4v5h-4zM1385 100h4v5h-4zM1412 100h4v5h-4zM1385 112h4v5h-4zM1394 112h4v5h-4zM1403 112h4v5h-4zM1421 112h4v5h-4zM1385 124h4v5h-4zM1403 124h4v5h-4zM1421 124h4v5h-4zM1394 136h4v5h-4zM1403 136h4v5h-4zM1412 148h4v5h-4zM1421 148h4v5h-4zM1480 71h4v5h-4zM1480 83h4v5h-4zM1454 95h4v5h-4zM1472 95h4v5h-4zM1462 107h4v5h-4zM1472 107h4v5h-4zM1454 119h4v5h-4zM1462 119h4v5h-4zM1462 131h4v5h-4zM1454 143h4v5h-4zM1462 143h4v5h-4zM1528 102h4v5h-4zM1537 102h4v5h-4zM1546 102h4v5h-4zM1510 114h4v5h-4zM1546 114h4v5h-4zM1510 126h4v5h-4zM1519 126h4v5h-4zM1510 138h4v5h-4zM1519 138h4v5h-4zM1510 150h4v5h-4zM1576 108h4v5h-4zM1585 120h4v5h-4zM1594 120h4v5h-4zM1585 132h4v5h-4z" data-astro-cid-f5dh2kh2></path></svg><div class="base" data-astro-cid-f5dh2kh2><div class="cadre" data-astro-cid-f5dh2kh2><p data-astro-cid-f5dh2kh2>© 2026 Kontaktcom, Aloïs Bour EI</p><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/mentions-legales/" data-astro-cid-f5dh2kh2>Mentions légales</a></li><li data-astro-cid-f5dh2kh2><a href="/confidentialite/" data-astro-cid-f5dh2kh2>Confidentialité</a></li></ul></div></div></footer><a class="remonter" href="#haut" aria-label="Remonter en haut de la page" data-astro-cid-6mmfg2tx><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-6mmfg2tx><path d="M12 19V5m-6 6 6-6 6 6" data-astro-cid-6mmfg2tx></path></svg></a><script type="module">document.querySelector(`.remonter`)?.addEventListener(`click`,e=>{e.preventDefault(),scrollTo({top:0,behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`instant`:`smooth`}),document.querySelector(`.evitement`)?.focus({preventScroll:!0}),document.activeElement?.blur()});</script><script type="module">var e=[{clipPath:`inset(100% 0 0 0)`},{clipPath:`inset(0)`}],t=[{opacity:0,transform:`translateY(1.25rem)`},{opacity:1,transform:`none`}],n=e=>e.matches(`ul, ol`)||e.querySelector(`:scope > :is(h2, ul, ol)`)?[...e.children].flatMap(e.matches(`ul, ol`)?e=>[e]:n):[e];if(!matchMedia(`(prefers-reduced-motion: reduce)`).matches){let r=new Map,i=new IntersectionObserver(e=>{let t=0;for(let{isIntersecting:n,target:a}of e){if(!n)continue;let e=r.get(a);a.hasAttribute(`data-devoiler`)||e?.effect?.updateTiming({delay:Math.min(t++,5)*60}),e?.play(),r.delete(a),i.unobserve(a)}},{rootMargin:`0px 0px -8% 0px`}),a=(e,t,n)=>{for(let a of e.filter(e=>e.getBoundingClientRect().top>innerHeight)){let e=a.animate(t,{duration:600,delay:n(a),easing:`cubic-bezier(0.2, 0.75, 0.2, 1)`,fill:`backwards`});e.pause(),r.set(a,e),i.observe(a)}};a([...document.querySelectorAll(`[data-devoiler]`)],e,e=>Number(e.dataset.devoiler)*60),a([...document.querySelectorAll(`main :is(section, aside) .cadre`)].filter(e=>!e.closest(`.kc`)).flatMap(e=>[...e.children].flatMap(n)).filter(e=>!e.matches(`:has([data-devoiler]), script, style, input`)),t,()=>0),addEventListener(`beforeprint`,()=>r.forEach(e=>e.finish()))}</script></body></html>

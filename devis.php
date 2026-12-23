@@ -68,35 +68,8 @@ function champ(string $nom, int $max, bool $multiligne = false): string
     return mb_substr(trim((string) $v), 0, $max);
 }
 
-function html(string $v): string
-{
-    return htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-}
-
 require_once __DIR__ . '/emails-devis.php';
 require_once __DIR__ . '/recu-devis.php';
-
-// Envoie un e-mail en deux versions, texte et mise en forme : la messagerie choisit.
-function envoyer(string $a, string $expediteur, string $objet, string $texte, string $html, array $entetes): bool
-{
-    $limite = 'kontaktcom-' . bin2hex(random_bytes(12));
-    $corps = '';
-    foreach (['plain' => $texte, 'html' => $html] as $type => $contenu) {
-        $corps .= "--$limite\r\nContent-Type: text/$type; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
-            . chunk_split(base64_encode($contenu)) . "\r\n";
-    }
-    return mail(
-        $a,
-        mb_encode_mimeheader($objet, 'UTF-8', 'B'),
-        $corps . "--$limite--\r\n",
-        [
-            'From' => 'Kontaktcom <' . $expediteur . '>',
-            'MIME-Version' => '1.0',
-            'Content-Type' => 'multipart/alternative; boundary="' . $limite . '"',
-        ] + $entetes,
-        '-f' . $expediteur,
-    );
-}
 
 // Champ piège, invisible pour les visiteurs : rempli, il signale un robot.
 if (champ('site_perso', 200) !== '') {

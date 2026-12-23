@@ -34,7 +34,12 @@ function adresse(string $t): string
 /** Texte envoyé, nettoyé mais jamais coupé : un texte trop long est refusé, puis rendu entier. */
 function saisie(string $nom, bool $lignes = false): string
 {
-    $v = is_string($_POST[$nom] ?? null) ? $_POST[$nom] : '';
+    return nettoyer($_POST[$nom] ?? '', $lignes);
+}
+
+function nettoyer(mixed $v, bool $lignes = false): string
+{
+    if (!is_string($v)) $v = '';
     if (!mb_check_encoding($v, 'UTF-8')) $v = '';
     $v = str_replace(["\r\n", "\r"], "\n", $v);
     $v = (string) preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '', $v);

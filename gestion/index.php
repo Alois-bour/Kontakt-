@@ -1,7 +1,7 @@
 <?php
 // Administration du site : demandes de devis, articles et réalisations. Mode d'emploi et installation dans docs/back-office.md.
 declare(strict_types=1);
-foreach (['acces', 'depot', 'contenus', 'demandes', 'vues'] as $f) require_once __DIR__ . "/$f.php";
+foreach (['acces', 'depot', 'contenus', 'demandes', 'preferences', 'visites', 'vues'] as $f) require_once __DIR__ . "/$f.php";
 
 $nonce = base64_encode(random_bytes(16));
 header('Cache-Control: private, no-store, max-age=0');
@@ -73,6 +73,49 @@ try {
 
         case 'accueil':
             cadre('Accueil', vueAccueil(lireDemandes()), $nonce);
+
+        case 'visites':
+            session_write_close();
+            try { $rendreJson(['html' => vueVisites(lireVisites(lirePreferences()['matomo']))]); }
+            catch (Incident $i) { $rendreJson(['html' => '<p class="panneau">' . h($i->getMessage()) . ' <a href="/gestion/?page=reglages#visites">Ouvrir les réglages</a></p>']); }
+
+        case 'reglages':
+            $p = lirePreferences();
+            $e = [];
+            if ($methode === 'POST') {
+                $faire = $_POST['faire'] ?? '';
+                if ($faire === 'reponses') {
+                    $p['messagerie'] = ($_POST['messagerie'] ?? '') === 'gmail' ? 'gmail' : 'application';
+                    $p['modeles'] = [];
+                    foreach (is_array($_POST['modeles'] ?? null) ? array_slice($_POST['modeles'], 0, MODELES_MAX) : [] as $k => $m) {
+                        $m = is_array($m) ? $m : [];
+                        $un = ['nom' => nettoyer($m['nom'] ?? ''), 'objet' => nettoyer($m['objet'] ?? ''), 'texte' => nettoyer($m['texte'] ?? '', true)];
+                        // Un modèle vidé est retiré.
+                        if ($un['nom'] === '' && $un['texte'] === '') continue;
+                        if ($un['nom'] === '' || $un['texte'] === '') $e['modeles'] = 'Donnez un nom et un texte à chaque modèle, ou videz les deux pour le retirer.';
+                        if (mb_strlen($un['nom']) > 60 || mb_strlen($un['objet']) > 150 || mb_strlen($un['texte']) > 1500) $e['modeles'] = 'Un modèle est trop long : 1500 caractères au plus pour le texte.';
+                        $p['modeles'][] = $un;
+                    }
+                    if (!$e) { ecrirePreferences($p); $versPage('?page=reglages', 'Vos réponses sont enregistrées.'); }
+                } elseif ($faire === 'matomo') {
+                    $cle = nettoyer($_POST['cle'] ?? '');
+                    if (!preg_match('/\A[a-f0-9]{32}\z/', $cle)) $e['cle'] = 'Une clé Matomo compte 32 lettres et chiffres.';
+                    else {
+                        try { $v = calculerVisites($cle); } catch (Incident $i) { $e['cle'] = $i->getMessage(); }
+                    }
+                    if (!$e) {
+                        ecrireFichier(dossierPrive() . '/visites.json', $v);
+                        ecrirePreferences(['matomo' => $cle] + $p);
+                        $versPage('', 'Matomo est relié : vos visites s’affichent plus bas.');
+                    }
+                } elseif ($faire === 'matomo-retirer') {
+                    ecrirePreferences(['matomo' => ''] + $p);
+                    @unlink(dossierPrive() . '/visites.json');
+                    $versPage('?page=reglages', 'La clé Matomo est retirée d’ici. Supprimez-la aussi dans Matomo.');
+                }
+                if ($e) http_response_code(422);
+            }
+            cadre('Réglages', vueReglages($p, $e), $nonce);
 
         case 'nouvelle':
             $a = ['Projet' => 'À définir', 'Origine' => 'Téléphone', 'recue' => date('Y-m-d')];

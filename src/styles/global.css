@@ -44,12 +44,24 @@
 [data-univers='petites'] { --titres: 'Bricolage Grotesque Variable', system-ui, sans-serif; --graisse: 600; --serre: -0.03em; --rayon: 0.65rem; --rayon-grand: 1rem; --surface: #f2f3fc; }
 [data-univers='pme'] { --nuit: #0d1433; --nuit-2: #33427c; --accent: #9fd0ff; --focus-nuit: #9fd0ff; --rayon: 0.25rem; --rayon-grand: 0.4rem; --surface: #f0f4fb; }
 
+/* Style épuré : nuit sur toute la page, grands titres fins, une seule couleur d'accent. À l'essai sur « Sites internet ». */
+[data-epure] {
+  --fond: #10132a; --surface: #171b38; --nuit: #10132a; --nuit-2: #2c3158; --filet: #2c3158;
+  --encre-page: #fff; --texte-2: #b3b9dc; --texte-nuit: #b3b9dc; --focus: var(--focus-nuit);
+  --titres: var(--texte); --graisse: 480; --serre: -0.04em;
+  --t-affiche: clamp(3rem, 1.2rem + 6.9vw, 7.75rem);
+  --t-prix: clamp(3.2rem, 1rem + 9.5vw, 10rem);
+  --t-propos: clamp(2.1rem, 1.2rem + 3.6vw, 4.6rem);
+  --t-ligne: clamp(2rem, 1.2rem + 3.2vw, 4.2rem);
+  --air: clamp(6rem, 12vw, 12rem);
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--entete) + 1rem); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--fond);
-  color: var(--encre);
+  color: var(--encre-page, var(--encre));
   font-family: var(--texte);
   font-size: 1.0625rem;
   line-height: 1.6;
@@ -89,7 +101,7 @@ h2 + .chapo { margin-top: 1rem; }
   font: inherit; font-size: var(--t-ui); font-weight: var(--fine); line-height: 1.2; letter-spacing: -0.005em; text-decoration: none; cursor: pointer;
   transition: background var(--vite), border-color var(--vite), color var(--vite), scale var(--vite) var(--souple);
 }
-.nuit .bouton, .mots .bouton { background: var(--accent); color: var(--encre); }
+.nuit .bouton, .mots .bouton, [data-epure] main .bouton { background: var(--accent); color: var(--encre); }
 .bouton.discret { border-color: color-mix(in srgb, currentColor 38%, transparent); background: transparent; color: inherit; }
 /* Tout ce qui se presse répond sous le doigt. */
 .bouton:not(:disabled):active, button:not(:disabled):active { scale: 0.98; }
@@ -102,7 +114,7 @@ h2 + .chapo { margin-top: 1rem; }
 }
 @media (hover: hover) {
   .bouton:not(:disabled):hover { background: #2b3167; }
-  .nuit .bouton:not(:disabled):hover, .mots .bouton:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 72%, #fff); }
+  .nuit .bouton:not(:disabled):hover, .mots .bouton:not(:disabled):hover, [data-epure] main .bouton:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 72%, #fff); }
   .bouton.discret:not(:disabled):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 7%, transparent); }
   .lien:hover { background-position: 100% calc(100% - 0.45rem); background-size: 0 1px; }
 }

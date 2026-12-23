@@ -176,30 +176,107 @@ canvas[data-astro-cid-syavctxe] {
     min-height: 17rem;
   }
 }
-.gauche[data-astro-cid-cgqitbc3] {
-  padding: clamp(7rem, 17svh, 11rem) var(--gouttiere) 0;
+.duel[data-astro-cid-cgqitbc3] {
+  display: grid;
+  gap: 2rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
-.gauche[data-astro-cid-cgqitbc3] > [data-astro-cid-cgqitbc3] {
-  max-width: 46vw;
-}
-
-.gauche[data-astro-cid-cgqitbc3] h1[data-astro-cid-cgqitbc3] {
-  max-width: 30rem;
-}
-
-.gauche[data-astro-cid-cgqitbc3] .intro[data-astro-cid-cgqitbc3] {
-  max-width: min(33rem, 35vw);
+.intro[data-astro-cid-cgqitbc3] {
+  max-width: 31rem;
   margin-bottom: 1.4rem;
-  color: #e3eaff;
+  color: var(--texte-2);
 }
 
-@media (width <= 61.99rem) {
-  .gauche[data-astro-cid-cgqitbc3] {
-    padding-top: calc(var(--entete) + 1.5rem);
+.services[data-astro-cid-cgqitbc3] {
+  min-width: 0;
+  border: 0;
+}
+
+.services[data-astro-cid-cgqitbc3] legend[data-astro-cid-cgqitbc3] {
+  margin-bottom: .8rem;
+  padding: 0;
+  font-weight: var(--demi);
+}
+
+.services[data-astro-cid-cgqitbc3] div[data-astro-cid-cgqitbc3]:not(.dit) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.services[data-astro-cid-cgqitbc3] label[data-astro-cid-cgqitbc3] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .3rem 1rem;
+  border: 1px solid var(--bord-champ);
+  border-radius: var(--rayon);
+  font-size: var(--t-ui);
+  font-weight: var(--fine);
+  cursor: pointer;
+  transition: background var(--vite), border-color var(--vite), color var(--vite);
+}
+
+.services[data-astro-cid-cgqitbc3] input[data-astro-cid-cgqitbc3] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.services[data-astro-cid-cgqitbc3] label[data-astro-cid-cgqitbc3]:has(:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.services[data-astro-cid-cgqitbc3] label[data-astro-cid-cgqitbc3]:has(:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.dit[data-astro-cid-cgqitbc3] {
+  min-height: 3.4rem;
+  margin-top: 1rem;
+  color: var(--texte-2);
+}
+
+.nocturne .service * {
+  transition: fill var(--pose), stroke var(--pose), opacity var(--pose);
+}
+
+@media (hover: hover) {
+  .services[data-astro-cid-cgqitbc3] label[data-astro-cid-cgqitbc3]:hover {
+    border-color: #fff;
+  }
+}
+
+@media (width >= 60rem) {
+  .nocturne:has(.duel) {
+    padding-top: clamp(2rem, 7vh, 6rem);
   }
 
-  .gauche[data-astro-cid-cgqitbc3] > [data-astro-cid-cgqitbc3], .gauche[data-astro-cid-cgqitbc3] .intro[data-astro-cid-cgqitbc3] {
+  .duel[data-astro-cid-cgqitbc3] {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+@media (width >= 62rem) and (height <= 46rem) {
+  .nocturne:has(.duel) {
+    padding-top: 1.75rem;
+  }
+
+  .nocturne.large:has(.duel) .slogan {
     max-width: none;
+    font-size: min(4.5vw, 4.4rem);
+  }
+
+  .duel[data-astro-cid-cgqitbc3] {
+    margin-top: 1.5rem;
   }
 }

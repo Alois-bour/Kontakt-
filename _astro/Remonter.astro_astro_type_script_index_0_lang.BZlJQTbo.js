@@ -1,0 +1,1 @@
+import{i as e}from"./page.d3cfEJEr.js";document.querySelector(`.remonter`)?.addEventListener(`click`,t=>{t.preventDefault(),scrollTo({top:0,behavior:e?`instant`:`smooth`}),document.querySelector(`.evitement`)?.focus({preventScroll:!0}),document.activeElement?.blur()});

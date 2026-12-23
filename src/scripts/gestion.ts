@@ -1,141 +1,367 @@
-// Aide à la saisie dans l'administration. Tout reste utilisable sans ce script, sauf les boutons de mise en forme.
-const $ = <T extends Element>(s: string, dans: ParentNode = document) => dans.querySelector<T>(s);
-const form = $<HTMLFormElement>('form[data-article], form[data-fiche], form[enctype]');
-const corps = $<HTMLTextAreaElement>('#corps');
-let modifie = false;
+// Comportement de l'application d'administration.
+import { ouvrirEditeur } from './editeur';
 
-/* Sauvegarde du texte en cours dans ce navigateur, jusqu'à l'enregistrement. */
-const cle = form?.dataset.article ? `kc-gestion-${form.dataset.article}` : '';
-const lireChamps = () => JSON.stringify([...new FormData(form!)].filter(([n]) => n !== 'jeton' && n !== 'version'));
-const enregistre = $<HTMLElement>('[data-enregistre]')?.dataset.enregistre;
-if (enregistre) localStorage.removeItem(`kc-gestion-${enregistre}`);
+const $ = <T extends Element = HTMLElement>(s: string, dans: ParentNode = document) => dans.querySelector<T>(s);
+const $$ = <T extends Element = HTMLElement>(s: string, dans: ParentNode = document) => [...dans.querySelectorAll<T>(s)];
+
+/* Annonces en bas de l'écran */
+const annonces = $('.annonces');
+const partir = (a: HTMLElement, apres = 6000) => setTimeout(() => {
+  if (a.matches(':hover, :focus-within')) return void partir(a, 2000);
+  a.classList.add('part');
+  setTimeout(() => a.remove(), 300);
+}, apres);
+function annoncer(texte: string, geste?: [string, () => void]) {
+  const a = document.createElement('p');
+  a.className = 'avis';
+  a.append(texte);
+  if (geste) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = geste[0];
+    b.addEventListener('click', () => { a.remove(); geste[1](); });
+    a.append(b);
+  }
+  annonces?.replaceChildren(a);
+  partir(a, geste ? 9000 : 5000);
+  return a;
+}
+const recu = $('.avis');
+if (recu) partir(recu);
+
+/* Recherche instantanée : « / » y mène */
+const recherche = $<HTMLInputElement>('#recherche');
+const sansAccent = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const filtrer = () => {
+  const mots = sansAccent(recherche?.value ?? '').split(/\s+/).filter(Boolean);
+  for (const e of $$('[data-texte]')) { const t = sansAccent(e.dataset.texte!); e.hidden = !mots.every((m) => t.includes(m)); }
+  for (const g of $$('.groupe')) g.hidden = !$('li:not([hidden])', g);
+};
+recherche?.addEventListener('input', filtrer);
+addEventListener('keydown', (e) => {
+  if (e.key === '/' && recherche && !(e.target as Element).matches('input, textarea, select, [contenteditable]')) { e.preventDefault(); recherche.focus(); }
+});
+
+/* Demandes : le tableau et la fiche se mettent à jour sans recharger la page */
+const tableau = $('.tableau');
+const volet = $('.volet');
+if (tableau && volet) {
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  let file = Promise.resolve();
+  let enCours = 0;
+  let minuterie = 0;
+  const lire = async (url: string, corps?: FormData) => {
+    const r = await fetch(url, corps ? { method: 'POST', body: corps } : {});
+    const page = new DOMParser().parseFromString(await r.text(), 'text/html');
+    if (!$('.tableau', page)) { location.reload(); throw new Error('session'); }
+    return page;
+  };
+  /** Reprend le tableau, le résumé et les compteurs d'une page reçue. À attendre : la suite lit les nouvelles versions des cartes. */
+  const poser = async (page: Document, animer = true) => {
+    const faire = () => {
+      const hauts = $$('.colonne ul').map((u) => u.scrollTop);
+      tableau.replaceChildren(...$('.tableau', page)!.childNodes);
+      $$('.colonne ul').forEach((u, i) => { u.scrollTop = hauts[i] ?? 0; });
+      for (const s of ['#resume', '#attente']) { const a = $(s), b = $(s, page); if (a && b) { a.innerHTML = b.innerHTML; a.hidden = b.hidden; } }
+      filtrer();
+    };
+    if (!animer || !document.startViewTransition || calme.matches) return faire();
+    const t = document.startViewTransition(faire);
+    // Un geste rapide interrompt l'animation du précédent, ce n'est pas une erreur.
+    t.ready.catch(() => {});
+    t.finished.catch(() => {});
+    await t.updateCallbackDone;
+  };
+  const ouvrir = async (url: string, historique = true) => {
+    await terminer();
+    const page = await lire(url);
+    const neuf = $('.volet', page)!;
+    await poser(page, false);
+    volet.replaceChildren(...neuf.childNodes);
+    volet.hidden = neuf.hidden;
+    if (historique) history.pushState(null, '', url);
+    document.title = page.title;
+    brancher();
+    if (!volet.hidden) $('h2', volet)?.focus({ preventScroll: true });
+  };
+  const fermer = () => { const ref = $('.carte a[aria-current]')?.getAttribute('href'); ouvrir('/gestion/').then(() => $(`.carte a[href="${ref}"]`)?.focus()); };
+
+  /* Enregistrement automatique, un envoi à la fois : chacun part de la version laissée par le précédent. */
+  const sauver = () => {
+    clearTimeout(minuterie);
+    minuterie = 0;
+    const f = $<HTMLFormElement>('[data-fiche]');
+    const etat = $('.sauvegarde');
+    if (!f || !etat) return file;
+    enCours++;
+    etat.textContent = 'Enregistrement…';
+    file = file.then(async () => {
+      try {
+        const page = await lire(f.action, new FormData(f));
+        const souci = $('.alerte, .erreur', page);
+        if (souci) throw new Error($$('.erreur', page)[0]?.textContent ?? souci.textContent!);
+        await poser(page);
+        for (const s of ['[name=version]', '#contact']) { const a = $<HTMLInputElement>(s, f), b = $<HTMLInputElement>(s, page); if (a && b && document.activeElement !== a) a.value = b.value; }
+        $('.histoire', f)!.innerHTML = $('.histoire', page)!.innerHTML;
+        etat.textContent = 'Enregistré';
+      } catch (x) {
+        etat.textContent = 'Pas encore enregistré.';
+        annoncer(x instanceof TypeError ? 'Pas de connexion. Vos changements restent à l’écran.' : (x as Error).message, ['Réessayer', sauver]);
+      }
+      enCours--;
+    });
+    return file;
+  };
+  const terminer = () => (minuterie ? sauver() : file);
+  const relancer = (f: HTMLFormElement, date: string) => {
+    const c = $<HTMLInputElement>('#relance', f)!;
+    c.value = date;
+    c.setAttribute('value', date);
+    $$('[data-relance]', f).forEach((b) => b.setAttribute('aria-pressed', String(!!date && b.dataset.relance === date)));
+    sauver();
+  };
+  const proposerRelance = (faire: (date: string) => void) => {
+    const d = new Date(Date.now() + 7 * 864e5);
+    annoncer('Devis envoyé. Voulez-vous une relance dans une semaine ?', ['Oui', () => faire(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)]);
+  };
+  function brancher() {
+    const f = $<HTMLFormElement>('[data-fiche]');
+    if (!f) return;
+    const r = $<HTMLInputElement>('#relance', f)!.value;
+    $$('[data-relance]', f).forEach((b) => b.setAttribute('aria-pressed', String(!!r && b.dataset.relance === r)));
+    f.addEventListener('input', (e) => {
+      const c = e.target as HTMLInputElement;
+      if (c.name !== 'notes') return;
+      $('.sauvegarde', f)!.textContent = 'Modification en cours…';
+      clearTimeout(minuterie);
+      minuterie = window.setTimeout(sauver, 800);
+    });
+    f.addEventListener('change', (e) => {
+      const c = e.target as HTMLInputElement;
+      if (c.name === 'relance') return relancer(f, c.value);
+      sauver().then(() => { if (c.name === 'etat' && c.value === 'devis-envoye' && !$<HTMLInputElement>('#relance', f)!.value) proposerRelance((d) => relancer(f, d)); });
+    });
+    f.addEventListener('submit', async (e) => {
+      if ((e.submitter as HTMLButtonElement | null)?.value === 'supprimer') { clearTimeout(minuterie); minuterie = 0; return; }
+      e.preventDefault();
+      sauver();
+    });
+    f.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-relance]'); if (b) relancer(f, b.dataset.relance!); });
+  }
+  brancher();
+  document.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    const c = (e.target as Element).closest<HTMLElement>('.carte a, [data-fermer-volet], [data-copier]');
+    if (!c) return;
+    if (c.dataset.copier) return void navigator.clipboard?.writeText(c.dataset.copier).then(() => annoncer('Adresse copiée.'));
+    e.preventDefault();
+    if ('fermerVolet' in c.dataset) fermer(); else ouvrir(c.getAttribute('href')!);
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !volet.hidden) fermer(); });
+  addEventListener('popstate', () => { ouvrir(location.href, false); });
+  addEventListener('beforeunload', (e) => { if (minuterie || enCours) e.preventDefault(); });
+
+  /* Glisser une carte d'une colonne à l'autre. Au clavier et au doigt : les boutons d'état de la fiche. */
+  let tenue: HTMLElement | null = null;
+  const deplacer = async (ref: string, etat: string, champs: Record<string, string> = {}) => {
+    await terminer();
+    const carte = $(`.carte[data-ref="${ref}"]`)!;
+    const d = new FormData();
+    for (const [n, v] of Object.entries({ jeton: tableau.dataset.jeton!, version: carte.dataset.version!, faire: 'deplacer', etat, ...champs })) d.set(n, v);
+    const page = await lire(`/gestion/?page=demande&ref=${ref}`, d);
+    const souci = $('.alerte', page);
+    if (souci) annoncer(souci.textContent!);
+    const ouverte = $<HTMLFormElement>('[data-fiche]')?.action.includes(ref);
+    await poser(page);
+    if (ouverte) { volet.replaceChildren(...$('.volet', page)!.childNodes); brancher(); } else $$('.carte [aria-current]').forEach((a) => a.removeAttribute('aria-current'));
+    return !souci;
+  };
+  tableau.addEventListener('dragstart', (e) => {
+    tenue = (e.target as Element).closest<HTMLElement>('.carte');
+    if (!tenue) return;
+    e.dataTransfer!.effectAllowed = 'move';
+    e.dataTransfer!.setData('text/plain', tenue.dataset.ref!);
+    requestAnimationFrame(() => tenue?.classList.add('tenue'));
+  });
+  const viser = (c: Element | null) => $$('.colonne').forEach((x) => x.classList.toggle('cible', x === c));
+  tableau.addEventListener('dragover', (e) => {
+    if (!tenue) return;
+    const c = (e.target as Element).closest('.colonne');
+    viser(c?.contains(tenue) ? null : c);
+    if (c) e.preventDefault();
+  });
+  tableau.addEventListener('dragend', () => { tenue?.classList.remove('tenue'); tenue = null; viser(null); });
+  tableau.addEventListener('drop', async (e) => {
+    const colonne = (e.target as Element).closest<HTMLElement>('.colonne');
+    if (!tenue || !colonne) return;
+    e.preventDefault();
+    const { ref } = tenue.dataset as { ref: string };
+    const avant = tenue.closest<HTMLElement>('.colonne')!.dataset.colonne!;
+    const etat = colonne.dataset.colonne!;
+    if (avant === etat) return;
+    const nom = $('a', tenue)!.textContent;
+    // La carte change de place tout de suite ; la réponse du serveur confirme.
+    tenue.classList.remove('tenue');
+    $('ul', colonne)!.prepend(tenue);
+    if (!await deplacer(ref, etat)) return;
+    if (etat === 'devis-envoye' && !$(`.carte[data-ref="${ref}"] strong`)) proposerRelance((relance) => deplacer(ref, etat, { faire: 'relancer', relance }));
+    else annoncer(`${nom} : ${$('h2', colonne)!.firstChild!.textContent!.trim().toLowerCase()}.`, ['Annuler', () => deplacer(ref, avant)]);
+  });
+}
+
+/* Écriture d'un article, fiche d'un client */
+const form = $<HTMLFormElement>('.redaction');
+const corps = $<HTMLTextAreaElement>('#corps');
+let modifie = !!form && !!$('.alerte');
 if (form) {
+  const editeur = corps ? ouvrirEditeur(corps, annoncer) : null;
+  /* Sauvegarde du texte en cours dans ce navigateur, jusqu'à l'enregistrement. */
+  const cle = form.dataset.article ? `kc-gestion-${form.dataset.article}` : '';
+  const lireChamps = () => JSON.stringify([...new FormData(form)].filter(([n]) => n !== 'jeton' && n !== 'version'));
   const depart = lireChamps();
   const sauve = cle && localStorage.getItem(cle);
-  if (sauve && sauve !== depart) {
-    const avis = document.createElement('p');
-    avis.className = 'avis';
-    avis.setAttribute('role', 'status');
-    avis.append('Un texte non enregistré a été gardé dans ce navigateur. ');
-    for (const [nom, agir] of [['Le reprendre', () => {
+  if (sauve && sauve !== depart && !modifie) {
+    const a = annoncer('Vous aviez un texte non enregistré.', ['Le reprendre', () => {
       for (const [n, v] of JSON.parse(sauve) as [string, string][]) {
         const c = form.elements.namedItem(n);
         if (c instanceof HTMLInputElement || c instanceof HTMLTextAreaElement || c instanceof HTMLSelectElement) c.value = v;
       }
-      modifie = true;
-    }], ['L’oublier', () => localStorage.removeItem(cle)]] as const) {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'simple';
-      b.style.marginRight = '1rem';
-      b.textContent = nom;
-      b.addEventListener('click', () => { agir(); avis.remove(); });
-      avis.append(b);
-    }
-    form.before(avis);
+      editeur?.relire();
+      changer();
+    }]);
+    a.classList.add('reprise');
   }
-  form.addEventListener('input', () => {
+  const suite: (() => void)[] = [];
+  const changer = () => {
     modifie = true;
+    $('#modifie')?.removeAttribute('hidden');
     if (cle) localStorage.setItem(cle, lireChamps());
-  });
-  if ($('.alerte')) modifie = true;
+    suite.forEach((f) => f());
+  };
+  form.addEventListener('input', changer);
   addEventListener('beforeunload', (e) => { if (modifie) e.preventDefault(); });
   form.addEventListener('submit', (e) => {
     const b = e.submitter as HTMLButtonElement | null;
-    if (b && 'apercu' in b.dataset) return $<HTMLDialogElement>('dialog')!.showModal();
-    if (b?.closest('details') && !confirm(`${b.textContent} ?`)) return e.preventDefault();
+    if (b && 'apercu' in b.dataset) return $<HTMLDialogElement>('#apercu')!.showModal();
     modifie = false;
     // Un double clic n'enregistre pas deux fois.
-    setTimeout(() => form.querySelectorAll('button').forEach((x) => { x.disabled = true; }));
+    setTimeout(() => $$<HTMLButtonElement>('button', form).forEach((x) => { x.disabled = true; }));
   });
-  addEventListener('pageshow', (e) => { if (e.persisted) form.querySelectorAll('button').forEach((x) => { x.disabled = false; }); });
+  addEventListener('pageshow', (e) => { if (e.persisted) $$<HTMLButtonElement>('button', form).forEach((x) => { x.disabled = false; }); });
   // Garde la session ouverte pendant une longue rédaction.
   setInterval(() => { if (modifie) fetch('/gestion/?page=etat').catch(() => {}); }, 15 * 60_000);
-}
-$('[data-fermer]')?.addEventListener('click', () => $<HTMLDialogElement>('dialog')!.close());
+  addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 's') return;
+    e.preventDefault();
+    const brouillon = $<HTMLButtonElement>('.actions [value=brouillon]');
+    if (brouillon) brouillon.click(); else annoncer('Cet article est en ligne. Utilisez « Publier les changements ».');
+  });
+  // Titre et résumé tiennent sur une ligne logique : Entrée passe au champ suivant.
+  $$<HTMLTextAreaElement>('.nu').forEach((c, i, tous) => c.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (tous[i + 1]) tous[i + 1].focus(); else editeur?.focus(); } }));
 
-/* L'adresse suit le titre jusqu'à ce qu'on la modifie. */
-const titre = $<HTMLInputElement>('#titre');
-const nom = $<HTMLInputElement>('#nom');
-if (titre && nom && form?.dataset.article === 'nouveau') {
-  let suivre = nom.value === '';
-  nom.addEventListener('input', () => { suivre = nom.value === ''; });
-  titre.addEventListener('input', () => {
-    if (suivre) nom.value = titre.value.replace(/œ/gi, 'oe').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 80).replace(/^-|-$/g, '');
+  const val = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | null)?.value.trim() ?? '';
+  if (corps) {
+    /* Ce qu'il manque pour publier, avec un accès direct */
+    const manque: [string, string][] = [['titre', 'Le titre'], ['resume', 'Le résumé'], ['bref', 'La réponse en bref'], ['corps', 'Le texte'], ['theme', 'Le thème'], ['publie', 'La date de publication'], ['description', 'La description pour Google'], ['appel_titre', 'Le titre de l’invitation'], ['appel_texte', 'Le texte de l’invitation']];
+    const ok = '<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    let dernier = '';
+    suite.push(() => {
+      const reste = manque.filter(([n]) => !val(n));
+      const html = reste.length ? reste.map(([n, l]) => `<li><button type="button" data-aller="${n}">${l}</button></li>`).join('') : `<li>${ok}Tout est prêt</li>`;
+      if (html !== dernier) $('#controle')!.innerHTML = dernier = html;
+      $('#g-titre')!.textContent = `${val('titreSeo') || val('titre') || 'Titre de l’article'} | Kontaktcom`;
+      $('#g-texte')!.textContent = val('description') || 'La description de l’article apparaîtra ici.';
+      const n = val('description').length;
+      $('.compte')!.textContent = n > 165 ? `${n} caractères : Google risque de couper la fin.` : `${n} caractères sur 160 environ.`;
+    });
+    $('#controle')!.addEventListener('click', (e) => {
+      const n = (e.target as HTMLElement).dataset.aller;
+      if (n === 'corps') editeur!.focus(); else if (n) { const c = $(`#${n}`)!; c.closest('details')?.setAttribute('open', ''); c.focus(); }
+    });
+    /* L'adresse suit le titre jusqu'à ce qu'on la modifie. */
+    const nom = $<HTMLInputElement>('#nom');
+    if (nom) {
+      let libre = nom.value === '';
+      nom.addEventListener('input', () => { libre = nom.value === ''; });
+      $('#titre')!.addEventListener('input', () => { if (libre) nom.value = sansAccent(val('titre').replace(/œ/gi, 'oe')).replace(/[^a-z0-9]+/g, '-').slice(0, 80).replace(/^-|-$/g, ''); });
+    }
+    if (!val('titre')) $('#titre')!.focus();
+  } else {
+    /* Rendu de la réalisation pendant la saisie */
+    const rendu = $('#rendu')!;
+    suite.push(() => {
+      const vide: Record<string, string> = { nom: 'Nom du client', activite: 'Son activité', prestation: 'Le travail réalisé' };
+      $$('[data-rendu]', rendu).forEach((e) => {
+        const n = e.dataset.rendu!;
+        e.textContent = n === 'url' ? `Visiter ${val('url').replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') || 'son site'}` : val(n) || vide[n];
+      });
+      rendu.style.setProperty('--teinte', val('teinte'));
+    });
+    $$('.depot').forEach((d) => {
+      const c = $<HTMLInputElement>('input[type=file]', d)!;
+      c.addEventListener('change', () => {
+        if (!c.files?.[0]) return;
+        const url = URL.createObjectURL(c.files[0]);
+        $('.vignette', d)!.innerHTML = `<img src="${url}" alt="">`;
+        if (c.name === 'capture') { const i = $<HTMLImageElement>('img', rendu)!; i.src = url; i.hidden = false; }
+      });
+      d.addEventListener('dragover', (e) => { e.preventDefault(); d.classList.add('cible'); });
+      d.addEventListener('dragleave', () => d.classList.remove('cible'));
+      d.addEventListener('drop', (e) => {
+        e.preventDefault();
+        d.classList.remove('cible');
+        if (!e.dataTransfer?.files.length) return;
+        c.files = e.dataTransfer.files;
+        c.dispatchEvent(new Event('change', { bubbles: true }));
+        changer();
+      });
+    });
+  }
+  suite.forEach((f) => f());
+}
+const enregistre = $('[data-enregistre]')?.dataset.enregistre;
+if (enregistre) localStorage.removeItem(`kc-gestion-${enregistre}`);
+
+/* Aperçu */
+const apercu = $<HTMLDialogElement>('#apercu');
+$('[data-fermer]')?.addEventListener('click', () => apercu!.close());
+$('.largeurs')?.addEventListener('click', (e) => {
+  const b = (e.target as Element).closest<HTMLElement>('[data-largeur]');
+  if (!b) return;
+  $('iframe', apercu!)!.style.width = b.dataset.largeur!;
+  $$('[data-largeur]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+});
+
+/* Réalisations : glisser pour changer l'ordre */
+const galerie = $('.galerie');
+if (galerie) {
+  let tenue: HTMLElement | null = null;
+  galerie.addEventListener('dragstart', (e) => { tenue = (e.target as Element).closest('li'); e.dataTransfer!.effectAllowed = 'move'; requestAnimationFrame(() => tenue?.classList.add('tenue')); });
+  galerie.addEventListener('dragover', (e) => {
+    const c = (e.target as Element).closest('li');
+    if (!tenue || !c) return;
+    e.preventDefault();
+    $$('li', galerie).forEach((x) => x.classList.toggle('cible', x === c && x !== tenue));
+  });
+  galerie.addEventListener('dragend', () => { $$('li', galerie).forEach((x) => x.classList.remove('cible', 'tenue')); tenue = null; });
+  galerie.addEventListener('drop', (e) => {
+    const c = (e.target as Element).closest('li');
+    if (!tenue || !c || c === tenue) return;
+    e.preventDefault();
+    const f = $<HTMLFormElement>('form', tenue)!;
+    f.append(Object.assign(document.createElement('input'), { type: 'hidden', name: 'vers', value: c.dataset.n! }));
+    if (+tenue.dataset.n! < +c.dataset.n!) c.after(tenue); else c.before(tenue);
+    annoncer('Enregistrement du nouvel ordre…');
+    f.submit();
   });
 }
 
-/* Mise en forme du texte */
-if (corps) {
-  const barre = $<HTMLElement>('.outils')!;
-  barre.hidden = false;
-  const inserer = (texte: string, debut: number, fin: number, de = 0, a = texte.length) => {
-    corps.focus();
-    corps.setSelectionRange(debut, fin);
-    // Déconseillée, mais seule façon de garder l'annulation du navigateur (Ctrl + Z). Sinon, on écrit sans elle.
-    if (!document.execCommand('insertText', false, texte)) {
-      corps.setRangeText(texte, debut, fin, 'end');
-      corps.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-    corps.setSelectionRange(debut + de, debut + a);
-  };
-  const bloc = (texte: string, choisir: string) => {
-    const v = corps.value;
-    // Après le paragraphe ou le tableau en cours, jamais au milieu.
-    const finDuBloc = (d: number) => { const f = v.indexOf('\n\n', d); return f < 0 ? v.length : f; };
-    let ici = finDuBloc(corps.selectionEnd);
-    if (v.startsWith('|', ici + 2) && v.slice(v.lastIndexOf('\n', ici - 1) + 1, ici).startsWith('**')) ici = finDuBloc(ici + 2);
-    const avant = v.slice(0, ici).trim() ? '\n\n' : '';
-    const apres = v.slice(ici).trim() && !v.slice(ici).startsWith('\n\n') ? '\n\n' : '';
-    const de = avant.length + texte.indexOf(choisir);
-    inserer(avant + texte + apres, ici, ici, de, de + choisir.length);
-  };
-  const lignes = (prefixe: (i: number) => string) => {
-    const v = corps.value;
-    const debut = v.lastIndexOf('\n', corps.selectionStart - 1) + 1;
-    const f = v.indexOf('\n', corps.selectionEnd);
-    const fin = f < 0 ? v.length : f;
-    const texte = v.slice(debut, fin).split('\n').filter((l) => l.trim() || debut === fin).map((l, i) => prefixe(i) + l.replace(/^(#+|[-*]|\d+\.) +/, '')).join('\n');
-    inserer(texte, debut, fin, texte.length);
-  };
-  const outils: Record<string, () => void> = {
-    titre: () => lignes(() => '## '),
-    liste: () => lignes(() => '- '),
-    etapes: () => lignes((i) => `${i + 1}. `),
-    gras: () => {
-      const { selectionStart: d, selectionEnd: f, value } = corps;
-      const t = value.slice(d, f) || 'texte';
-      inserer(`**${t}**`, d, f, 2, 2 + t.length);
-    },
-    lien: () => {
-      const { selectionStart: d, selectionEnd: f, value } = corps;
-      const t = value.slice(d, f) || 'texte du lien';
-      inserer(`[${t}](https://)`, d, f, t.length + 3, t.length + 11);
-    },
-    tableau: () => bloc('**Titre du tableau**\n\n| Question | Réponse |\n| --- | --- |\n| **Première ligne** | Texte |\n| **Deuxième ligne** | Texte |', 'Titre du tableau'),
-    exemple: () => bloc('> **Exemple fictif.** Décrivez la situation.\n>\n> Décrivez ce qui change.', 'Décrivez la situation.'),
-    source: () => bloc('Source : [Titre de la page](https://), nom du site, page consultée le ', 'Titre de la page'),
-  };
-  barre.addEventListener('click', (e) => outils[(e.target as HTMLElement).dataset.outil ?? '']?.());
-}
-
-/* Images choisies */
-document.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((c) => c.addEventListener('change', () => {
-  const f = c.files?.[0];
-  if (!f) return;
-  const image = c.parentElement!.querySelector<HTMLImageElement>('.actuelle') ?? document.createElement('img');
-  image.className = 'actuelle';
-  image.alt = 'Image choisie';
-  image.src = URL.createObjectURL(f);
-  c.before(image);
-}));
-
 /* Suivi de la mise en ligne, demandé après l'affichage de la page */
-const etat = $<HTMLElement>('[data-etat]');
+const etat = $('[data-etat]');
 if (etat) {
   const suivre = async () => {
     const r: { etat: string; html?: string } = await fetch('/gestion/?page=etat').then((x) => x.json()).catch(() => ({ etat: 'encours' }));
-    if (r.etat === 'deconnecte') return location.reload();
+    if (r.etat === 'deconnecte') return modifie ? void annoncer('Votre session est terminée. Votre texte est gardé dans ce navigateur.') : location.reload();
     if (r.html && r.html !== etat.innerHTML) etat.innerHTML = r.html;
     if (r.etat === 'encours') setTimeout(suivre, 30_000);
   };
@@ -145,6 +371,7 @@ if (etat) {
 /* Un envoi peut prendre quelques secondes : le bouton le dit. */
 document.addEventListener('submit', (e) => {
   const b = e.submitter as HTMLButtonElement | null;
-  if (e.defaultPrevented || !b || b.formTarget || !b.closest('main')) return;
-  b.textContent = b.closest('.entree') ? 'Connexion…' : 'Enregistrement, ne fermez pas la page…';
+  if (e.defaultPrevented || !b || b.formTarget || !b.closest('main') || b.closest('dialog')) return;
+  if (b.closest('.entree')) b.textContent = 'Connexion…';
+  else { if (b.classList.contains('bouton')) b.textContent = 'Envoi…'; annoncer('Enregistrement, ne fermez pas la page…'); }
 });

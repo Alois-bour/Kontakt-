@@ -5,14 +5,14 @@
 declare(strict_types=1);
 
 // $consigne : le message dit quoi faire, le formulaire l'affiche tel quel.
-function repondre(int $code, string $message, bool $consigne = false): never
+function repondre(int $code, string $message, bool $consigne = false, ?string $recu = null): never
 {
     http_response_code($code);
     header('Cache-Control: no-store');
     header('X-Robots-Tag: noindex');
     if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
         header('Content-Type: application/json; charset=utf-8');
-        exit(json_encode(['message' => $message, 'consigne' => $consigne], JSON_UNESCAPED_UNICODE));
+        exit(json_encode(['message' => $message, 'consigne' => $consigne, 'recu' => $recu], JSON_UNESCAPED_UNICODE));
     }
     // Navigateur sans JavaScript
     header('Content-Type: text/html; charset=utf-8');
@@ -73,36 +73,8 @@ function html(string $v): string
     return htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-// Habillage commun aux deux e-mails. Tableaux et styles en ligne : les messageries ignorent le CSS moderne.
-function gabarit(string $apercu, string $titre, string $contenu): string
-{
-    return <<<HTML
-    <!doctype html>
-    <html lang="fr">
-    <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <meta name="color-scheme" content="light">
-    <title>$titre</title>
-    </head>
-    <body style="margin:0;padding:0;background:#eef0fb;color:#171b40;font-family:'Instrument Sans',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.6">
-    <div style="display:none;max-height:0;overflow:hidden">$apercu</div>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef0fb"><tr><td align="center" style="padding:24px 12px">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff">
-    <tr><td style="background:#171c42;padding:24px 28px 32px">
-    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-    <td style="padding-right:8px"><img src="https://kontaktcom.fr/apple-touch-icon.png" width="40" height="40" alt="" style="display:block;border:0"></td>
-    <td style="color:#ffffff;font-size:20px;font-weight:600">Kontaktcom</td>
-    </tr></table>
-    <h1 style="margin:28px 0 0;color:#ffffff;font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-0.03em">$titre</h1>
-    </td></tr>
-    <tr><td style="padding:28px;word-break:break-word">$contenu</td></tr>
-    </table>
-    </td></tr></table>
-    </body>
-    </html>
-    HTML;
-}
+require_once __DIR__ . '/emails-devis.php';
+require_once __DIR__ . '/recu-devis.php';
 
 // Envoie un e-mail en deux versions, texte et mise en forme : la messagerie choisit.
 function envoyer(string $a, string $expediteur, string $objet, string $texte, string $html, array $entetes): bool
@@ -161,6 +133,7 @@ if (!sousLaLimite('demandes', 20, true)) {
     repondre(400, 'Trop de demandes arrivent en ce moment. Réessayez dans une heure, ou écrivez à contact@kontaktcom.fr.', true);
 }
 
+$reference = 'KC-' . strtoupper(bin2hex(random_bytes(5)));
 $lignes = [
     'Projet' => $projet,
     'Profil' => $profil,
@@ -175,85 +148,32 @@ $lignes = [
 if (!ctype_digit($duree)) {
     $lignes['À vérifier'] = 'Envoyée sans JavaScript. C’est parfois le signe d’un robot.';
 }
-$corps = '';
-$rangees = '';
-foreach ($lignes as $intitule => $valeur) {
-    $corps .= $intitule . ' : ' . ($valeur === '' ? 'non renseigné' : $valeur) . "\n";
-    if ($valeur !== '') {
-        $rangees .= '<tr><td width="110" valign="top" style="padding:10px 12px 10px 0;border-bottom:1px solid #cfd4ec;color:#4a5076">' . $intitule
-            . '</td><td valign="top" style="padding:10px 0;border-bottom:1px solid #cfd4ec;font-weight:600">' . html($valeur) . '</td></tr>';
-    }
-}
-$corps .= "\nBesoin :\n" . $besoin . "\n";
-
-$repondre = 'mailto:' . rawurlencode($email) . '?subject=' . rawurlencode('Votre demande de devis');
+[$texte, $miseEnPage] = notificationAgence($lignes, $besoin, $reference);
 $envoye = envoyer(
     $destinataire,
     $expediteur,
-    'Demande de devis : ' . $projet . ', ' . $nom,
-    $corps,
-    gabarit(
-        html(mb_substr(preg_replace('/\s+/u', ' ', $besoin), 0, 120)),
-        'Nouvelle demande de devis',
-        '<h2 style="margin:0 0 8px;font-size:18px">Son besoin</h2>'
-        . '<p style="margin:0 0 28px;padding:16px 18px;background:#eef0fb">' . nl2br(html($besoin)) . '</p>'
-        . '<h2 style="margin:0 0 4px;font-size:18px">Ses informations</h2>'
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px">' . $rangees . '</table>'
-        . '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#ffd98a;border-radius:8px">'
-        . '<a href="' . html($repondre) . '" style="display:inline-block;padding:13px 22px;color:#171b40;font-weight:600;text-decoration:none">Répondre au client</a></td></tr></table>',
-    ),
+    "[$reference] Demande de devis · $projet · $nom",
+    $texte,
+    $miseEnPage,
     ['Reply-To' => $email],
 );
 if (!$envoye) {
     error_log('devis.php : échec de mail()');
     repondre(500, 'L’envoi n’a pas abouti.');
 }
-// Accusé de réception. Son texte est fixe, hormis le type de projet, choisi dans notre liste : rien de ce que
-// le visiteur a écrit n'y figure, pour qu'un robot ne puisse pas s'en servir pour diffuser un message.
-// Un échec ne gêne pas la demande.
-// Au plus 10 par heure.
+
+// La notification a été acceptée. Ne jamais inciter à renvoyer en cas d'échec de l'accusé.
 if (sousLaLimite('accuses', 10, false)) {
-    $etapes = [
-        'Nous lisons' => 'Votre demande est étudiée par la personne qui suivra votre projet.',
-        'Nous échangeons' => 'Nous revenons vers vous pour préciser ce qui doit l’être.',
-        'Vous décidez' => 'Vous recevez un devis qui détaille ce qui est compris. Rien ne commence sans votre accord.',
-    ];
-    $suite = '';
-    $suiteHtml = '';
-    $n = 0;
-    foreach ($etapes as $etape => $detail) {
-        $n++;
-        $suite .= "$n. $etape. $detail\n";
-        $suiteHtml .= '<tr><td width="32" valign="top" style="padding:0 0 16px;font-size:20px;line-height:1.3;font-weight:600;color:#4a5076">' . $n
-            . '</td><td valign="top" style="padding:0 0 16px"><strong>' . $etape . '</strong><br>' . $detail . '</td></tr>';
-    }
-    $accuse = "Bonjour,\n\n"
-        . "Merci pour votre demande de devis. Elle nous est bien parvenue et nous vous répondrons par e-mail.\n\n"
-        . "Votre projet : $projet\n\n"
-        . "Et maintenant ?\n$suite\n"
-        . "Un oubli, une précision ? Répondez simplement à ce message.\n\n"
-        . "Kontaktcom\nAgence digitale à Nancy\nhttps://kontaktcom.fr\n\n"
-        . "Vous n’avez rien demandé ? Quelqu’un a sans doute saisi votre adresse par erreur : ignorez ce message.\n";
-    $accuseHtml = gabarit(
-        'Nous l’étudions et nous vous répondrons par e-mail.',
-        'Votre demande est bien arrivée',
-        '<p style="margin:0 0 16px">Bonjour,</p>'
-        . '<p style="margin:0 0 24px">Merci pour votre demande de devis. Elle nous est bien parvenue et nous vous répondrons par e-mail.</p>'
-        . '<p style="margin:0 0 28px;padding:14px 18px;background:#eef0fb">Votre projet : <strong>' . $projet . '</strong></p>'
-        . '<h2 style="margin:0 0 14px;font-size:20px;line-height:1.3">Et maintenant ?</h2>'
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $suiteHtml . '</table>'
-        . '<h2 style="margin:12px 0 6px;font-size:20px;line-height:1.3">Un oubli, une précision ?</h2>'
-        . '<p style="margin:0 0 28px">Répondez simplement à ce message.</p>'
-        . '<p style="margin:0;padding-top:20px;border-top:1px solid #cfd4ec"><strong>Kontaktcom</strong><br>Agence digitale à Nancy<br><a href="https://kontaktcom.fr" style="color:#171b40">kontaktcom.fr</a></p>'
-        . '<p style="margin:20px 0 0;font-size:14px;color:#4a5076">Vous n’avez rien demandé ? Quelqu’un a sans doute saisi votre adresse par erreur : ignorez ce message.</p>',
-    );
-    envoyer($email, $expediteur, 'Votre demande de devis est bien reçue', $accuse, $accuseHtml, ['Auto-Submitted' => 'auto-replied'])
+    [$accuse, $accuseHtml] = accuseClient($projet, $reference);
+    envoyer($email, $expediteur, "Votre demande de devis a bien été reçue · $reference", $accuse, $accuseHtml,
+        ['Auto-Submitted' => 'auto-replied', 'Reply-To' => 'contact@kontaktcom.fr'])
         || error_log("devis.php : échec de l'accusé de réception");
 }
 
-// Sans JavaScript, le navigateur va lui-même à la page de confirmation.
-if (!str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
-    header('Location: /devis/confirmation/', true, 303);
+$recu = creerRecu($reference);
+header('Cache-Control: no-store');
+if ($recu !== null && !str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
+    header('Location: /devis/confirmation/?recu=' . $recu, true, 303);
     exit;
 }
-repondre(200, 'Votre demande a bien été envoyée. Merci.');
+repondre(200, "Votre demande de devis a bien été envoyée. Référence : $reference.", false, $recu);

@@ -1,13 +1,15 @@
+.bande[data-astro-cid-3zc6vimc] {
+  background: var(--surface);
+}
+
 .comparateur[data-astro-cid-3zc6vimc] {
   --p: 22%;
   position: relative;
   height: clamp(25rem, 38vw, 31rem);
   margin-top: 2.5rem;
   overflow: hidden;
-  border: 1px solid var(--filet);
-  border-radius: var(--rayon-grand);
-  background: #dfe3ee;
-  color: var(--encre);
+  background: #fff;
+  border: 1px solid #c9cfd6;
 }
 
 .comparateur[data-astro-cid-3zc6vimc]:has(input:focus-visible) {
@@ -23,7 +25,7 @@
 .apres[data-astro-cid-3zc6vimc] {
   padding: clamp(1.1rem, 3vw, 2.75rem);
   padding-left: 27%;
-  background: var(--surface);
+  background: var(--nuit);
   color: #fff;
   clip-path: inset(0 0 0 var(--p));
 }
@@ -72,7 +74,7 @@
   padding: .35rem .45rem;
   border: 1px solid #e0e4e8;
   border-width: 0 1px 1px 0;
-  color: #4a5076;
+  color: var(--texte-2);
 }
 
 .un[data-astro-cid-3zc6vimc] {
@@ -91,7 +93,7 @@
   position: absolute;
   width: 10rem;
   padding: .75rem 1rem;
-  background: #fff;
+  background: #dde3ea;
   font-size: var(--t-ui);
   line-height: 1.35;
 }
@@ -185,7 +187,8 @@ input[data-astro-cid-3zc6vimc]::-moz-range-thumb {
 }
 section[data-astro-cid-bh27u3gd] {
   --ligne: #9fd0ff61;
-  padding-block: var(--bloc);
+  padding-top: var(--bloc);
+  background: linear-gradient(#0d1433, #1a2a63);
 }
 
 .tete[data-astro-cid-bh27u3gd] {
@@ -249,8 +252,9 @@ li[data-astro-cid-bh27u3gd]:last-child {
   }
 }
 section[data-astro-cid-nt5rjn25] {
+  background: linear-gradient(#0d1433, #16245a);
   overflow: hidden;
-  padding-block: var(--bloc);
+  padding-top: var(--bloc);
 }
 
 .cadre[data-astro-cid-nt5rjn25] {
@@ -279,7 +283,7 @@ svg[data-astro-cid-nt5rjn25] {
 
 ol[data-astro-cid-nt5rjn25] {
   border: solid #9fd0ff80;
-  border-width: 0 1px 1px;
+  border-width: 0 1px;
 }
 
 li[data-astro-cid-nt5rjn25] {
@@ -291,7 +295,7 @@ li[data-astro-cid-nt5rjn25] {
 i[data-astro-cid-nt5rjn25] {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 1px), var(--fond) calc(12.5% - 1px) 12.5%), linear-gradient(90deg, #9fd0ff6b, #9fd0ff2e);
+  background: repeating-linear-gradient(90deg, #0000 0 calc(12.5% - 1px), #0d1433e6 calc(12.5% - 1px) 12.5%), linear-gradient(90deg, #9fd0ff6b, #9fd0ff2e);
 }
 
 span[data-astro-cid-nt5rjn25] {
@@ -321,6 +325,7 @@ span[data-astro-cid-nt5rjn25]:before {
 
   .dit[data-astro-cid-nt5rjn25] {
     align-self: center;
+    padding-bottom: 4rem;
   }
 }
 

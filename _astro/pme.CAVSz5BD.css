@@ -87,12 +87,16 @@ canvas[data-astro-cid-syavctxe] {
     font-size: var(--t-ui);
   }
 }
+.essai[data-astro-cid-bgvlfk2n] {
+  background: var(--surface);
+}
+
 .outil[data-astro-cid-bgvlfk2n] {
   margin-top: 2.6rem;
   overflow: hidden;
-  border: 1px solid var(--filet);
+  border: 1px solid #c3cee6;
   border-radius: var(--rayon-grand);
-  background: var(--surface);
+  background: #fff;
 }
 
 .barre[data-astro-cid-bgvlfk2n] {
@@ -101,7 +105,7 @@ canvas[data-astro-cid-syavctxe] {
   align-items: center;
   gap: .7rem 1.6rem;
   padding: 1rem 1.3rem;
-  border-bottom: 1px solid var(--filet);
+  border-bottom: 1px solid #dbe2f1;
 }
 
 .barre[data-astro-cid-bgvlfk2n] strong[data-astro-cid-bgvlfk2n] {
@@ -116,7 +120,7 @@ canvas[data-astro-cid-syavctxe] {
 .cols[data-astro-cid-bgvlfk2n] {
   display: grid;
   gap: 1px;
-  background: var(--filet);
+  background: #dbe2f1;
 }
 
 .col[data-astro-cid-bgvlfk2n] {
@@ -125,7 +129,7 @@ canvas[data-astro-cid-syavctxe] {
   gap: .6rem;
   min-height: 11rem;
   padding: 1rem;
-  background: var(--fond);
+  background: #f7f9fd;
 }
 
 .col[data-astro-cid-bgvlfk2n] h3[data-astro-cid-bgvlfk2n] {
@@ -136,9 +140,9 @@ canvas[data-astro-cid-syavctxe] {
 .fiche[data-astro-cid-bgvlfk2n] {
   width: 100%;
   padding: .85rem 1rem;
-  border: 1px solid var(--filet);
+  border: 1px solid #c3cee6;
   border-radius: var(--rayon);
-  background: var(--surface);
+  background: #fff;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -261,8 +265,8 @@ canvas[data-astro-cid-syavctxe] {
   }
 
   .duel[data-astro-cid-cgqitbc3] {
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
   }
 }
 
@@ -279,4 +283,8 @@ canvas[data-astro-cid-syavctxe] {
   .duel[data-astro-cid-cgqitbc3] {
     margin-top: 1.5rem;
   }
+}
+
+.vues[data-astro-cid-cgqitbc3] {
+  margin-top: 2.5rem;
 }

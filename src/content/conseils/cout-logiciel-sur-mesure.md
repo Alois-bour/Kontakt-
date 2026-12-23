@@ -3,7 +3,6 @@ titre: "Combien coûte un logiciel de gestion sur mesure ?"
 resume: "Ce qui fait varier le prix, et une méthode pour estimer votre budget à partir du temps perdu."
 theme: logiciel
 publie: 2026-12-23
-brouillon: false
 bref: "Il n’existe pas de tarif de référence. Le prix dépend surtout du nombre de situations à gérer, des liens avec vos autres outils et des données à reprendre. Calculez d’abord le temps que la tâche vous prend aujourd’hui : vous saurez quel budget reste raisonnable."
 description: "Ce qui fait varier le prix d’un logiciel sur mesure, une méthode pour estimer votre budget, les frais après la livraison et les questions à poser avant de signer."
 appel:

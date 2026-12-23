@@ -1,4 +1,4 @@
-// Réalisations saisies dans le back-office (.pages.yml), dans l'ordre d'affichage.
+// Réalisations saisies dans l'administration (public/gestion), dans l'ordre d'affichage.
 // Sources des trois premières : sites des clients, prestations confirmées par Kontaktcom ; pour Ouvran, voir aussi ses mentions légales.
 import { z } from 'astro/zod';
 import liste from '../content/realisations.json';

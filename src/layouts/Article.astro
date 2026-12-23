@@ -4,14 +4,14 @@ import EntetePage from '../components/EntetePage.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import { conseils, dateLongue, type Conseil } from '../data/conseils';
 import { composer } from '../data/texte';
-interface Props { article: Conseil }
-const { article } = Astro.props;
+interface Props { article: Conseil; /** Modèle de l'aperçu, dans l'administration. */ horsIndex?: boolean }
+const { article, horsIndex } = Astro.props;
 const { titre, titreSeo = titre, description, bref, appel } = article;
 const { corps, parties } = composer(article.html);
 // Trois autres articles, ceux du même thème d'abord.
 const autres = conseils.filter((c) => c.id !== article.id).sort((a, b) => Number(b.theme === article.theme) - Number(a.theme === article.theme)).slice(0, 3);
 ---
-<Base titre={titreSeo} description={description} parent={{ titre: 'Conseils', href: '/conseils/' }} article={{ titre, publie: article.publie, relu: article.relu }}>
+<Base horsIndex={horsIndex} titre={titreSeo} description={description} parent={{ titre: 'Conseils', href: '/conseils/' }} article={{ titre, publie: article.publie, relu: article.relu }}>
   <EntetePage compact sujet="Conseils" titre={titre} texte={article.resume} />
   <article class="cadre page">
     <div class="tete">

@@ -3,7 +3,6 @@ titre: "Automatiser la gestion de ses devis"
 resume: "Ce qui peut se faire tout seul, ce qui doit rester entre vos mains, et par où commencer."
 theme: logiciel
 publie: 2026-12-23
-brouillon: false
 bref: "Automatisez ce qui se répète : recueillir la demande, créer le dossier, rappeler une relance. Gardez pour vous ce qui demande un jugement : chiffrer, négocier, refuser. Commencez par la demande, car un besoin bien décrit fait gagner du temps à toutes les étapes suivantes."
 description: "Demandes incomplètes, ressaisies, relances oubliées : ce que vous pouvez automatiser dans vos devis, ce qui doit rester entre vos mains et par où commencer."
 appel:

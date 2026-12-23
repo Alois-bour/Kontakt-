@@ -101,7 +101,7 @@ La compilation remplace la maquette Astro de confirmation par `devis/confirmatio
 
 ## Articles et réalisations
 
-Ils se modifient dans un back-office, Pages CMS, sans toucher au code : [mode d'emploi](docs/back-office.md). Chaque enregistrement arrive sur `main` et suit la publication automatique décrite plus haut.
+Ils se modifient dans l'administration du site, `https://kontaktcom.fr/gestion/`, sans toucher au code : [mode d'emploi et installation](docs/back-office.md). Chaque enregistrement arrive sur `main` et suit la publication automatique décrite plus haut.
 
 ## Mesure des visites (Matomo)
 

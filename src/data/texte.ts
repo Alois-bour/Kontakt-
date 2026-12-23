@@ -1,4 +1,4 @@
-// Mise en forme des textes saisis dans le back-office : la ponctuation et la structure du site sont ajoutées ici,
+// Mise en forme des textes saisis dans l'administration : la ponctuation et la structure du site sont ajoutées ici,
 // pour que la personne qui écrit n'ait rien à connaître du code.
 const INSECABLE = '\u00a0';
 

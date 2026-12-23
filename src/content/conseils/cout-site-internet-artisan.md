@@ -3,7 +3,6 @@ titre: "Combien coûte un site internet pour un artisan ?"
 resume: "Les fourchettes publiées par France Num, ce qui fait varier le prix et comment comparer deux devis."
 theme: site
 publie: 2026-12-23
-brouillon: false
 bref: "France Num, le portail de l’État pour le numérique des petites entreprises, situe un site d’une page entre 500 et 2 000 € et un site basique entre 900 et 5 000 €. L’écart vient surtout des textes, des photos, du logo et des fonctions demandées. Ajoutez chaque année le nom de domaine et l’hébergement."
 description: "Les fourchettes de prix publiées par France Num, les frais annuels, ce qui fait varier un devis et les questions à poser avant de signer."
 appel:

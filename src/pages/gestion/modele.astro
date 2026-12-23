@@ -1,0 +1,9 @@
+---
+// Modèle de l'aperçu d'un article : la vraie mise en page, avec des repères que public/gestion/vues.php remplace.
+import Article from '../../layouts/Article.astro';
+const article = {
+  id: 'apercu', href: '/conseils/apercu/', titre: 'KC-TITRE', resume: 'KC-RESUME', bref: 'KC-BREF', description: 'KC-RESUME', theme: 'site' as const, publie: '2026-01-01',
+  appel: { titre: 'KC-APPEL-TITRE', texte: 'KC-APPEL-TEXTE' }, html: '<h2>KC-SOMMAIRE</h2>KC-CORPS',
+};
+---
+<Article article={article} horsIndex />

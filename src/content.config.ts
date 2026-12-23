@@ -1,4 +1,4 @@
-// Articles écrits dans le back-office (.pages.yml). Une fiche incomplète arrête la publication : le site en ligne ne change pas.
+// Articles publiés, écrits dans l'administration (public/gestion). Les brouillons restent dans src/content/brouillons, hors du site. Une fiche incomplète arrête la publication : le site en ligne ne change pas.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -18,7 +18,6 @@ export const collections = {
       /** Date de publication, puis de dernière relecture. */
       publie: jour('publication'),
       relu: z.preprocess(vide, jour('mise à jour').optional()),
-      brouillon: z.boolean().default(false),
       /** La réponse, en quelques phrases, avant le détail. */
       bref: texte('en bref'),
       description: texte('description pour Google'),

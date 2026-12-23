@@ -3,7 +3,6 @@ titre: "Pourquoi choisir un logiciel métier sur mesure ?"
 resume: "Les cas où un logiciel du marché suffit, ceux où le sur-mesure se justifie, et ce qu’il vous demande."
 theme: logiciel
 publie: 2026-12-23
-brouillon: false
 bref: "Un logiciel du marché convient à la plupart des besoins courants. Le sur-mesure devient intéressant quand votre façon de travailler est différente, et que vous passez du temps à contourner vos outils. Il demande plus d’implication au départ : mieux vaut commencer par une seule tâche."
 description: "Logiciel du marché ou outil sur mesure ? Les cas où chacun convient, ce que vous y gagnez, ce que cela demande et les questions à se poser avant de se lancer."
 appel:

@@ -3,7 +3,6 @@ titre: "Remplacer plusieurs fichiers Excel par un seul outil"
 resume: "Reconnaître le moment où les tableurs freinent, choisir la solution et changer sans tout arrêter."
 theme: logiciel
 publie: 2026-12-23
-brouillon: false
 bref: "Un tableur convient très bien pour calculer seul. Il devient un frein quand plusieurs personnes y recopient les mêmes informations. Commencez par un seul fichier, celui qui vous fait perdre le plus de temps, et gardez les autres pendant la transition."
 description: "Trop de fichiers Excel et de doubles saisies ? Les signes qui montrent qu’il faut changer, les solutions possibles et une méthode pour passer à un seul outil."
 titreSeo: "Remplacer Excel par un outil centralisé"

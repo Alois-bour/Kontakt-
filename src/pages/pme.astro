@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Ville from '../components/Ville.astro';
+import Nocturne from '../components/Nocturne.astro';
 import Outils from '../components/Outils.astro';
 import Suivi from '../components/Suivi.astro';
 import Etapes from '../components/Etapes.astro';
@@ -9,6 +9,22 @@ import Projets from '../components/Projets.astro';
 import Pont from '../components/Pont.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 
+const services = [
+  ['direction', 'Direction', 'Vos chiffres clés sur un seul tableau de bord.'],
+  ['commercial', 'Commercial', 'Chaque demande suivie, du premier contact au devis.'],
+  ['planning', 'Planning', 'Équipes et interventions sur le même planning.'],
+  ['administratif', 'Administratif', 'Les e-mails et les fichiers qui se répètent partent tout seuls.'],
+  ['stock', 'Stock', 'Entrées, sorties et niveaux, à jour pour tous.'],
+];
+// Le choix éclaire la tour du service et montre son texte, sans JavaScript.
+const choix = (v: string) => `.nocturne:has(.services [value="${v}"]:checked)`;
+const regles = `@supports selector(:has(a)) {
+  .services p { display: none }
+  ${services.map(([v]) => `${choix(v)} .services .${v}`).join(',')} { display: block }
+  ${services.map(([v]) => `${choix(v)} .service.${v} .eteinte`).join(',')} { fill: #9fd0ff }
+  ${services.map(([v]) => `${choix(v)} .service.${v} .lum`).join(',')} { opacity: 1 }
+  ${services.map(([v]) => `${choix(v)} .service.${v} .pres`).join(',')} { stroke: #9fd0ff }
+}`;
 const etapes = [
   { titre: 'Observer', texte: 'Vous nous montrez comment vous travaillez et ce qui vous fait perdre du temps.' },
   { titre: 'Définir', texte: 'Nous choisissons ensemble l’indispensable, et ce qui peut attendre.' },
@@ -17,14 +33,20 @@ const etapes = [
 ];
 ---
 <Base service="Outils numériques et logiciels pour PME, grandes entreprises et collectivités" titre="Outils numériques pour PME et collectivités à Nancy" description="PME, grandes entreprises, collectivités : Kontaktcom relie vos outils à Nancy. Logiciel métier, automatisation et site qui alimente votre suivi.">
-  <Ville vue="pme">
-    <div class="gauche">
-      <h1 class="sujet">Outils numériques pour PME, grandes entreprises et collectivités à Nancy</h1>
-      <p class="slogan">Des outils à la hauteur de votre entreprise.</p>
-      <p class="intro">Tableurs, doubles saisies, demandes perdues : nous construisons le logiciel qui suit votre façon de travailler, et le site qui l’alimente. Choisissez une tour pour voir ce qu’il y change.</p>
-      <a class="bouton" href="#relier">Voir comment ça marche</a>
+  <style is:inline set:html={regles}></style>
+  <Nocturne vue="tours" sujet="Outils numériques pour PME, grandes entreprises et collectivités à Nancy" titre="Des outils à la hauteur de votre entreprise.">
+    <div class="duel" slot="portes">
+      <div>
+        <p class="intro">Tableurs, doubles saisies, demandes perdues : nous construisons le logiciel qui suit votre façon de travailler, et le site qui l’alimente.</p>
+        <a class="bouton" href="#relier">Voir comment ça marche</a>
+      </div>
+      <fieldset class="services">
+        <legend>Ce qu’il change pour chaque service</legend>
+        <div>{services.map(([v, n], i) => <label><input type="radio" name="service" value={v} checked={i === 0} autocomplete="off" />{n}</label>)}</div>
+        <div class="dit" aria-live="polite">{services.map(([v, n, t]) => <p class={v}><span class="invisible">{n} : </span>{t}</p>)}</div>
+      </fieldset>
     </div>
-  </Ville>
+  </Nocturne>
   <Outils />
   <Suivi />
   <Coupe titre="Ce que nous construisons" texte="Un seul interlocuteur suit votre projet, du premier échange à la mise en service." etages={[
@@ -42,9 +64,26 @@ const etapes = [
   <AppelDevis titre="Posons la première pierre." texte="Racontez-nous la tâche qui vous coûte le plus de temps. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
 </Base>
 <style>
-  .gauche { padding: clamp(7rem, 17svh, 11rem) var(--gouttiere) 0; }
-  .gauche > * { max-width: 46vw; }
-  .gauche h1 { max-width: 30rem; }
-  .gauche .intro { max-width: min(33rem, 35vw); margin-bottom: 1.4rem; color: #e3eaff; }
-  @media (max-width: 61.99rem) { .gauche { padding-top: calc(var(--entete) + 1.5rem); } .gauche > *, .gauche .intro { max-width: none; } }
+  .duel { display: grid; gap: 2rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .intro { max-width: 31rem; margin-bottom: 1.4rem; color: var(--texte-2); }
+  .services { min-width: 0; border: 0; }
+  .services legend { margin-bottom: 0.8rem; padding: 0; font-weight: var(--demi); }
+  .services div:not(.dit) { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .services label { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); font-size: var(--t-ui); font-weight: var(--fine); cursor: pointer; transition: background var(--vite), border-color var(--vite), color var(--vite); }
+  .services input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .services label:has(:checked) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .services label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .dit { min-height: 3.4rem; margin-top: 1rem; color: var(--texte-2); }
+  :global(.nocturne .service *) { transition: fill var(--pose), stroke var(--pose), opacity var(--pose); }
+  @media (hover: hover) { .services label:hover { border-color: #fff; } }
+  @media (min-width: 60rem) {
+    :global(.nocturne:has(.duel)) { padding-top: clamp(2rem, 7vh, 6rem); }
+    .duel { grid-template-columns: 1fr 1fr; gap: 4rem; }
+  }
+  /* Écran large mais peu haut : la ville reste visible. */
+  @media (min-width: 62rem) and (max-height: 46rem) {
+    :global(.nocturne:has(.duel)) { padding-top: 1.75rem; }
+    :global(.nocturne.large:has(.duel) .slogan) { max-width: none; font-size: min(4.5vw, 4.4rem); }
+    .duel { margin-top: 1.5rem; }
+  }
 </style>

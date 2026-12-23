@@ -4,7 +4,7 @@ export function quartier() {
   const rand=()=> (seed=seed*16807%2147483647)/2147483647
   const project=(x,y,z=0)=>[420+x-y,334+(x+y)*.46-z].map(Math.round).join(' ')
   const line=(d,c,w=1,extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" ${extra}/>`
-  const orange='#ff6938', ice='#9ccaff'
+  const orange='var(--marque)', ice='var(--ville-glace)'
   let grid='',blocks='',lights=''
   for(let n=-600;n<=600;n+=25){
     grid+='M'+project(-650,n)+'L'+project(650,n)+'M'+project(n,-650)+'L'+project(n,650)
@@ -14,14 +14,14 @@ export function quartier() {
     const cross=(j)=>'M'+project(n+j,510*dir)+'L'+project(n+j,-510*dir)
     for(const road of [path,cross]){
       let d=road(6*dir)
-      lights+=line(road(14*dir),'#46516f',.75)+line(d,'#6a443f',.9)
-      lights+=line(d,dir>0?orange:ice,2.1,`class="kc-trace" pathLength="100" style="animation-delay:-${rand()*8}s;animation-duration:${4+rand()*5}s"`)
+      lights+=line(road(14*dir),'var(--ville-route)',.75)+line(d,'var(--ville-voie)',.9)
+      lights+=line(d,dir>0?orange:ice,2.1,`class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -${rand()});animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * ${rand()})"`)
     }
   }
   function tower(x,y,b,h,mode) {
     const color=mode===1?orange:ice
     const roof=`M0 0L${-b} ${-.46*b}v${-h}l${b} ${-.46*b} ${b} ${.46*b}v${h}Z`
-    let s=`<path d="${roof}" fill="#10152b" stroke="#6980a4"/>`
+    let s=`<path d="${roof}" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/>`
     for(const sign of [-1,1]){
       const rows=Math.floor(h/(mode===2?16:12)), cols=Math.floor(b/10)
       let lines='',lit='',dim=''
@@ -39,17 +39,17 @@ export function quartier() {
       for(let i=0;i<rows;i++)lines+='M0 '+Math.round(i*h/rows)+'h'+b
       s+=`<g transform="translate(0 ${-h}) matrix(${sign} -.46 0 1 0 0)">
         <rect width="${b}" height="${h}" fill="url(#kc${sign})"/>
-        <path d="${dim}" fill="#54719a" opacity=".27"/>
+        <path d="${dim}" fill="var(--ville-fenetre)" opacity=".27"/>
         <path d="${lit}" fill="${color}" opacity="${sign===1?.67:.93}"/>
-        ${line(lines,'#607aa4',.55,'opacity=".65"')}
-        ${mode===2&&sign===-1?'<path transform="translate(65 18) scale(-.45 .45)" fill="#ff6938" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z"/>':''}
-        ${line('M0 0H'+b+'V'+h,mode===2?orange:'#829cca',1.25)}
+        ${line(lines,'var(--ville-trame)',.55,'opacity=".65"')}
+        ${mode===2&&sign===-1?'<path transform="translate(65 18) scale(-.45 .45)" fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z"/>':''}
+        ${line('M0 0H'+b+'V'+h,mode===2?orange:'var(--ville-arete)',1.25)}
       </g>`
     }
-    s+=`<path d="M0 ${-h}l${-b} ${-.46*b} ${b} ${-.46*b} ${b} ${.46*b}Z" fill="#24314e" stroke="${color}"/>`
-    for(let i=1;i<=3;i++)s+=line('M'+(-b*i/4)+' '+(-h-.46*b*i/4)+'l'+b+' '+(-.46*b),'#61759b',.65)
-    if(h>145)s+=line('M0 '+(-h-b*.46)+'v-38m-5 38v-21','#adc5e9',1)+line('M0 '+(-h-b*.46-38)+'v-5',orange,2)
-    return `<g transform="translate(${project(x,y)})"><g class="kc-rise" style="animation-delay:${Math.round((x+y+380)*1.5)}ms">${s}</g></g>`
+    s+=`<path d="M0 ${-h}l${-b} ${-.46*b} ${b} ${-.46*b} ${b} ${.46*b}Z" fill="var(--ville-toit)" stroke="${color}"/>`
+    for(let i=1;i<=3;i++)s+=line('M'+(-b*i/4)+' '+(-h-.46*b*i/4)+'l'+b+' '+(-.46*b),'var(--ville-ligne)',.65)
+    if(h>145)s+=line('M0 '+(-h-b*.46)+'v-38m-5 38v-21','var(--ville-antenne)',1)+line('M0 '+(-h-b*.46-38)+'v-5',orange,2)
+    return `<g transform="translate(${project(x,y)})"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * ${x+y+380})">${s}</g></g>`
   }
   const buildings=[
     [-210,-230,43,78],[-275,-130,45,95],[-110,-282,55,120],
@@ -63,9 +63,9 @@ export function quartier() {
   for(const [x,y,b,h,m] of buildings)blocks+=tower(x,y,b,h,m)
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -105 840 660" aria-hidden="true">
   <defs>
-    <linearGradient id="kc-1" x2="0" y2="1"><stop stop-color="#1b2b47"/><stop offset="1" stop-color="#10142a"/></linearGradient>
-    <linearGradient id="kc1" x2="0" y2="1"><stop stop-color="#10162e"/><stop offset="1" stop-color="#080c1a"/></linearGradient>
+    <linearGradient id="kc-1" x2="0" y2="1"><stop stop-color="var(--ville-ouest-haut)"/><stop offset="1" stop-color="var(--ville-ouest-bas)"/></linearGradient>
+    <linearGradient id="kc1" x2="0" y2="1"><stop stop-color="var(--ville-est-haut)"/><stop offset="1" stop-color="var(--ville-est-bas)"/></linearGradient>
   </defs>
-  ${line(grid,'#394665',.6)}
+  ${line(grid,'var(--ville-grille)',.6)}
   ${lights}${blocks}</svg>`
 }

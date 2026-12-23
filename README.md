@@ -2,6 +2,12 @@
 
 Site vitrine construit avec Astro. Les règles du projet sont dans [CLAUDE.md](CLAUDE.md).
 
+## Identité visuelle
+
+- [Charte graphique](docs/charte-graphique.md) pour le logo, les couleurs et les univers.
+- [Design system](docs/design-system.md) pour les composants, les animations et les contrôles.
+- [Variables CSS](src/styles/tokens.css) pour les valeurs appliquées au site.
+
 ## Commandes
 
 | Commande | Rôle |

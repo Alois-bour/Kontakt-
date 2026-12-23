@@ -72,7 +72,7 @@ try {
             $rendreJson(vueEtat($depot));
 
         case 'demandes':
-            cadre('Demandes de devis', vueDemandes(lireDemandes(), is_string($_GET['etat'] ?? null) ? $_GET['etat'] : ''), $nonce);
+            cadre('Demandes de devis', vueDemandes(lireDemandes(), null), $nonce);
 
         case 'export':
             header('Content-Type: text/csv; charset=utf-8');
@@ -82,13 +82,15 @@ try {
         case 'demande':
             $d = $ref ? lireDemande($ref) : null;
             if (!$d) { http_response_code(404); throw new Incident('Cette demande n’existe pas, ou a été effacée.'); }
-            if ($methode !== 'POST') cadre($d['lignes']['Nom'] ?? $ref, vueDemande($d, []), $nonce);
+            if ($methode !== 'POST') cadre($d['lignes']['Nom'] ?? $ref, vueDemandes(lireDemandes(), $d), $nonce);
             if (($_POST['faire'] ?? '') === 'supprimer') {
                 if (!unlink(fichierDemande($ref))) throw new Incident('La fiche n’a pas pu être effacée.');
                 $versPage('', 'La fiche est effacée. Les e-mails restent dans votre messagerie.');
             }
             $avant = $d['etat'];
             $e = [];
+            // Une carte glissée ne change que son état ou sa relance : le reste vient de la fiche.
+            if (in_array($_POST['faire'] ?? '', ['deplacer', 'relancer'], true)) $_POST += ['relance' => $d['relance'], 'contact' => $d['contact'], 'notes' => $d['notes']];
             $n = ['etat' => saisie('etat', 20), 'relance' => saisie('relance', 10), 'contact' => saisie('contact', 10), 'notes' => saisie('notes', 5000, true)];
             if (!isset(ETATS_DEMANDE[$n['etat']])) $e['etat'] = 'Choisissez un état.';
             if ($n['relance'] !== '' && !dateValable($n['relance'])) $e['relance'] = 'Cette date n’existe pas.';
@@ -99,12 +101,16 @@ try {
             $d = $n + $d;
             if ($e) {
                 http_response_code(422);
-                cadre('À corriger', vueDemande(['version' => $lue] + $d, $e), $nonce);
+                cadre('À corriger', vueDemandes(lireDemandes(), ['version' => $lue] + $d, $e), $nonce);
             }
-            if ($n['etat'] !== $avant) $d['suivi'][] = [date('Y-m-d'), $n['etat']];
+            if ($n['etat'] !== $avant) {
+                $d['suivi'][] = [date('Y-m-d'), $n['etat']];
+                // Envoyer un devis est un contact.
+                if ($n['etat'] === 'devis-envoye') $d['contact'] = date('Y-m-d');
+            }
             unset($d['version']);
             ecrireDemande($d);
-            $versPage("?page=demande&ref=$ref", 'La fiche est enregistrée.');
+            $versPage("?page=demande&ref=$ref");
 
         case 'articles':
             $articles = [];
@@ -176,9 +182,9 @@ try {
             $liste = lireRealisations($depot->lire(REALISATIONS));
             if ($methode === 'POST') {
                 $n = (int) ($_POST['n'] ?? -1);
-                $vers = $n + (($_POST['faire'] ?? '') === 'monter' ? -1 : 1);
+                $vers = isset($_POST['vers']) ? (int) $_POST['vers'] : $n + (($_POST['faire'] ?? '') === 'monter' ? -1 : 1);
                 if (!isset($liste[$n], $liste[$vers])) $versPage('?page=realisations');
-                [$liste[$n], $liste[$vers]] = [$liste[$vers], $liste[$n]];
+                array_splice($liste, $vers, 0, array_splice($liste, $n, 1));
                 $depot->enregistrer('Administration : change l’ordre des réalisations', [REALISATIONS => ecrireRealisations($liste)], [REALISATIONS => saisie('version', 40)]);
                 $versPage('?page=realisations', 'Le nouvel ordre est enregistré. La mise en ligne prend 5 à 10 minutes.');
             }
@@ -253,8 +259,8 @@ try {
     }
 } catch (Incident $i) {
     if (http_response_code() === 200) http_response_code(502);
-    if ($page === 'etat') $rendreJson(['etat' => 'inconnu', 'html' => '<p class="etat">' . h($i->getMessage()) . '</p>']);
-    cadre('Un souci', '<h1>Un souci</h1><p class="alerte" role="alert">' . h($i->getMessage()) . '</p><p><a class="lien" href="/gestion/">Revenir à l’accueil de l’administration</a></p>', $nonce, session_status() === PHP_SESSION_ACTIVE && connecte());
+    if ($page === 'etat') $rendreJson(['etat' => 'inconnu', 'html' => '<p>' . h($i->getMessage()) . '</p>']);
+    cadre('Un souci', '<div class="ecran"><h1>Un souci</h1><p class="alerte" role="alert">' . h($i->getMessage()) . '</p><p><a class="lien" href="/gestion/">Revenir aux demandes</a></p></div>', $nonce, session_status() === PHP_SESSION_ACTIVE && connecte());
 } catch (Throwable $t) {
     error_log('gestion : ' . $t);
     http_response_code(500);

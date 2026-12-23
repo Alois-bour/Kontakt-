@@ -4,6 +4,20 @@ declare(strict_types=1);
 
 function h(?string $t): string { return htmlspecialchars((string) $t, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 
+/** Icônes au trait, dessinées sur une grille de 24. */
+function icone(string $n): string
+{
+    static $d = [
+        'demandes' => 'M4 13h4l1.5 3h5L16 13h4M4 13l2.5-8h11L20 13v6H4z', 'articles' => 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', 'realisations' => 'M3 5h18v14H3zM3 9h18M7 13h5M7 16h3',
+        'site' => 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6', 'sortir' => 'M14 4H5v16h9M10 12h11M17 8l4 4-4 4', 'chercher' => 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5', 'plus' => 'M12 5v14M5 12h14',
+        'repondre' => 'M10 6 4 12l6 6M4 12h10a6 6 0 0 1 6 6v1', 'telephone' => 'M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z', 'courriel' => 'M3 6h18v13H3zM3 7l9 7 9-7', 'export' => 'M12 4v11M7 10l5 5 5-5M4 20h16',
+        'fermer' => 'M6 6l12 12M18 6 6 18', 'retour' => 'M15 5l-7 7 7 7', 'gras' => 'M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z', 'liste' => 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', 'etapes' => 'M10 6h10M10 12h10M10 18h10M4 4.5 5.5 4v5M4 14.5c.4-1 2.6-1 2.4.6-.1.9-2.4 2-2.4 3.4h2.6',
+        'lien' => 'M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1-1', 'tableau' => 'M4 5h16v14H4zM4 10h16M4 14.5h16M11 10v9', 'exemple' => 'M5 5v14M10 8h9M10 12h9M10 16h5', 'source' => 'M7 4h10v16l-5-4-5 4z',
+        'oeil' => 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', 'haut' => 'M12 19V5M6 11l6-6 6 6', 'bas' => 'M12 5v14M6 13l6 6 6-6', 'image' => 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01', 'calendrier' => 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', 'ok' => 'M5 12.5l4.5 4.5L19 7.5',
+    ];
+    return '<svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . $d[$n] . '"/></svg>';
+}
+
 function cadre(string $titre, string $contenu, string $nonce, bool $menu = true): never
 {
     ob_start();
@@ -13,26 +27,29 @@ function cadre(string $titre, string $contenu, string $nonce, bool $menu = true)
     $barre = '';
     if ($menu) {
         $ici = is_string($_GET['page'] ?? null) ? $_GET['page'] : 'demandes';
-        foreach (['demande' => ['Demandes', '/gestion/'], 'article' => ['Articles', '/gestion/?page=articles'], 'realisation' => ['Réalisations', '/gestion/?page=realisations']] as $debut => [$l, $lien]) {
-            $barre .= "<a href=\"$lien\"" . (str_starts_with($ici, $debut) ? ' aria-current="page"' : '') . ">$l</a>";
+        $attente = count(array_filter(lireDemandes(), fn($d) => $d['etat'] === 'a-repondre' || aRelancer($d)));
+        $liens = '';
+        foreach (['demandes' => ['Demandes', '/gestion/'], 'articles' => ['Articles', '/gestion/?page=articles'], 'realisations' => ['Réalisations', '/gestion/?page=realisations']] as $cle => [$l, $lien]) {
+            $liens .= "<a href=\"$lien\"" . (str_starts_with($ici, rtrim($cle, 's')) ? ' aria-current="page"' : '') . '>' . icone($cle) . "<span>$l</span>"
+                . ($cle === 'demandes' ? '<b id="attente"' . ($attente ? '' : ' hidden') . '>' . $attente . '<span class="invisible"> à traiter</span></b>' : '') . '</a>';
         }
-        $barre = '<nav aria-label="Administration">' . $barre . '</nav>'
-            . '<form method="post" action="/gestion/?page=deconnexion">' . jeton() . '<button class="simple">Se déconnecter</button></form>';
+        $barre = '<nav class="menu" aria-label="Administration">' . $liens . '</nav><div class="pied"><div data-etat role="status"><p>Contrôle du site…</p></div><a href="/" target="_blank" rel="noopener">' . icone('site') . '<span>Voir le site</span></a>'
+            . '<form method="post" action="/gestion/?page=deconnexion">' . jeton() . '<button>' . icone('sortir') . '<span>Se déconnecter</span></button></form></div>';
         $avis = $_SESSION['avis'] ?? null;
         $garde = $_SESSION['enregistre'] ?? '';
         unset($_SESSION['avis'], $_SESSION['enregistre']);
-        $contenu = ($avis ? '<p class="avis" role="status" data-enregistre="' . h($garde) . '">' . h($avis) . '</p>' : '') . $contenu;
+        $contenu .= '<div class="annonces" role="status">' . ($avis ? '<p class="avis" data-enregistre="' . h($garde) . '">' . h($avis) . '</p>' : '') . '</div>';
     }
     header('Content-Type: text/html; charset=utf-8');
     // strtr remplace en une fois : un texte saisi ne peut pas contenir un repère qui serait remplacé ensuite.
-    exit(strtr($page, ['KC-TITRE' => h($titre), 'KC-BARRE' => $barre, 'KC-CONTENU' => $contenu]));
+    exit(strtr($page, ['KC-TITRE' => h($titre), 'KC-GENRE' => $menu ? 'app' : 'seuil', 'KC-BARRE' => $barre, 'KC-CONTENU' => $contenu]));
 }
 
 function jeton(): string { return '<input type="hidden" name="jeton" value="' . h($_SESSION['jeton'] ?? '') . '">'; }
 
 function vueConnexion(?string $message, ?string $ref = null): string
 {
-    return '<div class="entree"><h1>Administration</h1>'
+    return '<div class="entree"><h1>Bonjour</h1><p>Connectez-vous pour gérer votre site.</p>'
         . ($message ? '<p class="alerte" role="alert">' . h($message) . '</p>' : '')
         . '<form method="post" action="/gestion/?page=connexion' . ($ref ? "&amp;ref=$ref" : '') . '">' . jeton()
         . '<div class="champ"><label for="mot_de_passe">Mot de passe</label><input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" required autofocus></div>'
@@ -40,20 +57,17 @@ function vueConnexion(?string $message, ?string $ref = null): string
         . '<button class="bouton">Se connecter</button></form></div>';
 }
 
-/** Place de l'état, demandé par le script une fois la page affichée. */
-const PLACE_ETAT = '<div data-etat role="status"><p class="etat">Contrôle de la mise en ligne…</p></div>';
-
-/** @return array{etat:string,html:string} */
+/** État de la mise en ligne, demandé par le script une fois la page affichée. @return array{etat:string,html:string} */
 function vueEtat(Depot $depot): array
 {
     $etat = $depot->publication();
-    return ['etat' => $etat['etat'], 'html' => '<p class="etat">' . match ($etat['etat']) {
+    return ['etat' => $etat['etat'], 'html' => '<p>' . match ($etat['etat']) {
         'enligne' => 'Le site est à jour.',
-        'encours' => 'Mise en ligne en cours. Comptez 5 à 10 minutes.',
-        'refusee' => 'La dernière mise en ligne a été refusée. Le site n’a pas changé. <a href="' . h($etat['lien']) . '">Voir le détail</a>',
-        default => 'L’état de la mise en ligne n’est pas disponible.',
+        'encours' => 'Mise en ligne en cours, 5 à 10 minutes.',
+        'refusee' => 'Mise en ligne refusée. Le site n’a pas changé. <a href="' . h($etat['lien']) . '">Voir pourquoi</a>',
+        default => 'État du site indisponible.',
     } . '</p>'
-        . ($depot->joursCle !== null && $depot->joursCle < 21 ? '<p class="alerte">La clé GitHub prend fin dans ' . max(0, $depot->joursCle) . ' jour(s). Créez-en une nouvelle, puis relancez l’installation sur le serveur.</p>' : '')];
+        . ($depot->joursCle !== null && $depot->joursCle < 21 ? '<p>La clé GitHub prend fin dans ' . max(0, $depot->joursCle) . ' jour(s). Créez-en une autre, puis relancez l’installation.</p>' : '')];
 }
 
 function dateCourte(string $d): string
@@ -63,16 +77,111 @@ function dateCourte(string $d): string
     return ($j === 1 ? '1er' : $j) . ' ' . ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][$m - 1] . " $a";
 }
 
+
+/* Demandes */
+
+const COLONNES_VIDES = [
+    'a-repondre' => 'Tout est traité. Les demandes envoyées depuis le site arrivent ici.',
+    'devis-envoye' => 'Glissez une demande ici quand le devis est parti.',
+    'gagnee' => 'Les projets acceptés.',
+    'perdue' => 'Celles qui n’aboutissent pas.',
+];
+
+function jours(string $depuis, string $jusque): int { return (int) (new DateTime($depuis))->diff(new DateTime($jusque))->format('%r%a'); }
+
+function anciennete(string $recue): string
+{
+    return match ($n = jours(substr($recue, 0, 10), date('Y-m-d'))) { 0 => 'aujourd’hui', 1 => 'hier', default => $n < 31 ? "il y a $n jours" : preg_replace('/ ' . date('Y') . '$/', '', dateCourte(substr($recue, 0, 10))) };
+}
+
+function texteRelance(array $d): string
+{
+    if ($d['relance'] === '' || !in_array($d['etat'], DEMANDES_OUVERTES, true)) return '';
+    $n = jours(date('Y-m-d'), $d['relance']);
+    return match (true) { $n < 0 => 'Relance en retard de ' . -$n . ($n === -1 ? ' jour' : ' jours'), $n === 0 => 'À relancer aujourd’hui', $n === 1 => 'À relancer demain', default => 'Relance le ' . preg_replace('/ ' . date('Y') . '$/', '', dateCourte($d['relance'])) };
+}
+
+function carteDemande(array $d, ?string $ouverte): string
+{
+    $l = $d['lignes'];
+    $relance = texteRelance($d);
+    return '<li class="carte" draggable="true" data-ref="' . h($d['reference']) . '" data-version="' . h($d['version']) . '" style="view-transition-name:' . strtolower(h($d['reference'])) . '" data-texte="' . h(mb_strtolower(implode(' ', $l) . " $d[besoin] $d[notes] $d[reference]")) . '">'
+        . '<a href="/gestion/?page=demande&amp;ref=' . h($d['reference']) . '" draggable="false"' . ($ouverte === $d['reference'] ? ' aria-current="true"' : '') . '>' . h($l['Nom']) . '</a>'
+        . (($l['Structure'] ?? '') !== '' ? '<p>' . h($l['Structure']) . '</p>' : '') . '<p class="extrait">' . h(mb_strimwidth($d['besoin'], 0, 150, '…')) . '</p>'
+        . '<p class="bas"><span>' . h($l['Projet']) . '</span><span>' . ($relance ? '<strong' . (aRelancer($d) ? ' class="presse"' : '') . ">$relance</strong>" : anciennete($d['recue'])) . '</span></p></li>';
+}
+
+function vueDemandes(array $liste, ?array $ouverte, array $e = []): string
+{
+    $compte = fn(string $etat) => count(array_filter($liste, fn($d) => $d['etat'] === $etat));
+    $relances = count(array_filter($liste, 'aRelancer'));
+    $n = $compte('a-repondre');
+    $resume = $n + $relances === 0 ? 'Rien d’urgent. Vous êtes à jour.'
+        : implode(' et ', array_filter([$n ? ($n > 1 ? "$n demandes attendent" : 'Une demande attend') . ' une réponse' : '', $relances ? ($relances > 1 ? "$relances relances sont" : 'une relance est') . ' à faire' : ''])) . '.';
+    $colonnes = '';
+    foreach (ETATS_DEMANDE as $etat => $nom) {
+        $ici = array_filter($liste, fn($d) => $d['etat'] === $etat);
+        // Les relances à faire passent devant.
+        usort($ici, fn($a, $b) => [aRelancer($b), $b['recue']] <=> [aRelancer($a), $a['recue']]);
+        $colonnes .= "<section class=\"colonne\" data-colonne=\"$etat\" aria-labelledby=\"c-$etat\"><h2 id=\"c-$etat\">$nom <span>" . count($ici) . '</span></h2><ul>'
+            . implode('', array_map(fn($d) => carteDemande($d, $ouverte['reference'] ?? null), $ici)) . '</ul><p class="vide">' . COLONNES_VIDES[$etat] . '</p></section>';
+    }
+    return '<div class="ecran demandes"><header class="tete"><div><h1>Demandes</h1><p id="resume">' . mb_strtoupper(mb_substr($resume, 0, 1)) . mb_substr($resume, 1) . '</p></div>'
+        . '<label class="recherche">' . icone('chercher') . '<span class="invisible">Rechercher une demande</span><input type="search" id="recherche" placeholder="Nom, projet, note…" autocomplete="off"></label>'
+        . ($liste ? '<a class="rond" href="/gestion/?page=export" title="Exporter pour Excel">' . icone('export') . '<span class="invisible">Exporter pour Excel</span></a>' : '') . '</header>'
+        . '<div class="tableau" data-jeton="' . h($_SESSION['jeton']) . '">' . $colonnes . '</div><aside class="volet" aria-label="Fiche de la demande"' . ($ouverte ? '' : ' hidden') . '>' . ($ouverte ? voletDemande($ouverte, $e) : '') . '</aside></div>';
+}
+
+function voletDemande(array $d, array $e): string
+{
+    $l = $d['lignes'];
+    $ref = h($d['reference']);
+    $details = '';
+    foreach (array_diff_key($l, ['Nom' => 1, 'Structure' => 1]) as $nom => $v) {
+        $details .= '<div><dt>' . h($nom) . '</dt><dd>' . ($nom === 'E-mail' ? '<button type="button" class="copier" data-copier="' . h($v) . '" title="Copier l’adresse">' . h($v) . '</button>' : h($v)) . '</dd></div>';
+    }
+    $suivi = '';
+    foreach (array_reverse($d['suivi']) as [$jour, $etat]) $suivi .= '<li><span>' . h(ETATS_DEMANDE[$etat] ?? $etat) . '</span> ' . dateCourte($jour) . '</li>';
+    $suivi .= '<li><span>Demande reçue</span> ' . dateCourte(substr($d['recue'], 0, 10)) . '</li>';
+    $etats = '';
+    foreach (ETATS_DEMANDE as $cle => $nom) $etats .= '<label><input type="radio" name="etat" value="' . $cle . '"' . ($cle === $d['etat'] ? ' checked' : '') . "><span>$nom</span></label>";
+    $rapides = '';
+    foreach (['+1 day' => 'Demain', '+3 days' => 'Dans 3 jours', '+1 week' => 'Dans une semaine', '+1 month' => 'Dans un mois'] as $quand => $nom) $rapides .= '<button type="button" data-relance="' . date('Y-m-d', strtotime($quand)) . "\">$nom</button>";
+    $courriel = 'mailto:' . str_replace('%40', '@', rawurlencode($l['E-mail'])) . '?subject=' . rawurlencode("Votre demande de devis $d[reference]");
+    return '<div class="volet-tete"><div><h2 tabindex="-1">' . h($l['Nom']) . '</h2><p>' . h(($l['Structure'] ?? '') !== '' ? "$l[Structure], $ref" : $ref) . '</p></div><a class="rond" href="/gestion/" data-fermer-volet title="Fermer">' . icone('fermer') . '<span class="invisible">Fermer la fiche</span></a></div>'
+        . '<div class="volet-corps">' . vueErreurs($e)
+        . '<div class="gestes"><a class="bouton" href="' . h($courriel) . '">' . icone('repondre') . 'Répondre</a>'
+        . (($l['Téléphone'] ?? '') !== '' ? '<a class="bouton discret" href="tel:' . h(preg_replace('/[^\d+]/', '', $l['Téléphone'])) . '">' . icone('telephone') . 'Appeler</a>' : '')
+        . '<a class="bouton discret" href="https://mail.google.com/mail/#search/' . $ref . '" target="_blank" rel="noopener noreferrer">' . icone('courriel') . 'Gmail</a></div>'
+        . '<section><h3>Son besoin</h3><p class="besoin">' . h($d['besoin']) . "</p><dl>$details</dl></section>"
+        . "<form method=\"post\" action=\"/gestion/?page=demande&amp;ref=$ref\" data-fiche novalidate>" . jeton() . '<input type="hidden" name="version" value="' . h($d['version']) . '">'
+        . '<fieldset><legend>Où en êtes-vous ?</legend><div class="segments">' . $etats . '</div></fieldset>'
+        . '<fieldset><legend>Relancer</legend><div class="rapides">' . $rapides . '</div><div class="date"><label for="relance">Le</label><input id="relance" name="relance" type="date" value="' . h($d['relance']) . '"><button type="button" data-relance="">Retirer</button></div>' . (isset($e['relance']) ? '<p class="erreur">' . h($e['relance']) . '</p>' : '') . '</fieldset>'
+        . '<fieldset><legend><label for="notes">Vos notes</label></legend><textarea id="notes" name="notes" maxlength="5000" placeholder="Ce qui a été dit, ce qui reste à préciser…">' . h($d['notes']) . '</textarea><p class="aide">Le client peut demander à les lire.</p></fieldset>'
+        . '<p class="sauvegarde" aria-live="polite">Tout s’enregistre automatiquement.</p><noscript><button class="bouton">Enregistrer</button></noscript>'
+        . "<details><summary>Historique et conservation</summary><ol class=\"histoire\">$suivi</ol>"
+        . '<div class="champ"><label for="contact">Dernier contact</label><input id="contact" name="contact" type="date" max="' . date('Y-m-d') . '" value="' . h($d['contact']) . '">' . (isset($e['contact']) ? '<p class="erreur" id="e-contact">' . h($e['contact']) . '</p>' : '') . '</div>'
+        . '<p class="aide">La fiche s’effacera trois ans après, le ' . (dateValable($d['contact']) ? dateCourte(finDemande($d)) : 'jour indiqué') . '.</p></details>'
+        . '<details><summary>Effacer cette fiche</summary><p>Elle est effacée pour de bon. À faire si le client le demande, avec ses e-mails dans votre messagerie.</p><button class="bouton danger" name="faire" value="supprimer">Effacer définitivement</button></details></form></div>';
+}
+
+/* Articles */
+
 function vueArticles(array $articles): string
 {
-    $lignes = '';
-    foreach ($articles as $a) {
-        $lignes .= '<li><div><a href="/gestion/?page=article&amp;nom=' . h($a['nom']) . '">' . h($a['titre']) . '</a><p>'
-            . ($a['brouillon'] ? 'Brouillon' : 'En ligne, publié le ' . dateCourte($a['publie'])) . (isset(THEMES[$a['theme']]) ? ', ' . mb_strtolower(THEMES[$a['theme']]) : '') . '</p></div>'
-            . ($a['brouillon'] ? '' : '<a class="lien" href="/conseils/' . h($a['nom']) . '/" target="_blank" rel="noopener">Voir la page</a>') . '</li>';
+    $s = '';
+    foreach ([true => 'Brouillons', false => 'En ligne'] as $brouillon => $nom) {
+        $ici = array_filter($articles, fn($a) => $a['brouillon'] === (bool) $brouillon);
+        if (!$ici) continue;
+        $s .= "<section class=\"groupe\"><h2>$nom <span>" . count($ici) . '</span></h2><ul class="lignes-app">';
+        foreach ($ici as $a) {
+            $s .= '<li data-texte="' . h(mb_strtolower("$a[titre] $a[resume]")) . '"><a href="/gestion/?page=article&amp;nom=' . h($a['nom']) . '"><b>' . h($a['titre']) . '</b><span>' . h($a['resume'] ?: 'Pas encore de résumé') . '</span></a><p>' . h(THEMES[$a['theme']] ?? 'Sans thème') . '</p><p>' . ($brouillon ? 'Invisible' : dateCourte($a['relu'] ?: $a['publie'])) . '</p>'
+                . ($brouillon ? '' : '<a class="rond" href="/conseils/' . h($a['nom']) . '/" target="_blank" rel="noopener" title="Voir la page">' . icone('site') . '<span class="invisible">Voir la page « ' . h($a['titre']) . ' »</span></a>') . '</li>';
+        }
+        $s .= '</ul></section>';
     }
-    return '<div class="tete"><h1>Articles</h1><a class="bouton" href="/gestion/?page=article">Nouvel article</a></div>' . PLACE_ETAT
-        . ($lignes ? "<ul class=\"liste\">$lignes</ul>" : '<p>Aucun article pour le moment.</p>');
+    return '<div class="ecran"><header class="tete"><div><h1>Articles</h1><p>Les conseils publiés sur votre site.</p></div><label class="recherche">' . icone('chercher') . '<span class="invisible">Rechercher un article</span><input type="search" id="recherche" placeholder="Rechercher" autocomplete="off"></label><a class="bouton" href="/gestion/?page=article">' . icone('plus') . 'Écrire</a></header>'
+        . ($s ?: '<p class="vide">Aucun article pour le moment. Commencez par la question que vos clients posent le plus souvent.</p>') . '</div>';
 }
 
 function champ(string $nom, string $intitule, string $valeur, array $e, int $max, string $aide = '', string $type = 'text', bool $facultatif = false, array $choix = []): string
@@ -99,79 +208,44 @@ function vueArticle(array $a, string $nom, bool $publie, string $version, array 
 {
     $c = fn(string $n, string $aide = '', string $type = 'text', array $choix = []) => champ($n, CHAMPS_ARTICLE[$n][0], $a[$n], $e, CHAMPS_ARTICLE[$n][1], $aide, $type, !CHAMPS_ARTICLE[$n][2], $choix);
     $outils = '';
-    foreach (['titre' => 'Titre de partie', 'gras' => 'Gras', 'liste' => 'Liste', 'etapes' => 'Liste numérotée', 'lien' => 'Lien', 'tableau' => 'Tableau', 'exemple' => 'Exemple fictif', 'source' => 'Source'] as $o => $l) $outils .= "<button type=\"button\" data-outil=\"$o\">$l</button>";
+    foreach (['titre' => 'Partie', 'gras' => '', 'liste' => '', 'etapes' => '', 'lien' => '', 'tableau' => 'Tableau', 'exemple' => 'Exemple', 'source' => 'Source'] as $o => $l) {
+        $aide = ['titre' => 'Titre de partie', 'gras' => 'Gras (Ctrl + B)', 'liste' => 'Liste', 'etapes' => 'Liste numérotée', 'lien' => 'Lien (Ctrl + K)', 'tableau' => 'Insérer un tableau', 'exemple' => 'Insérer un exemple fictif', 'source' => 'Insérer une source'][$o];
+        $outils .= "<button type=\"button\" data-outil=\"$o\" title=\"$aide\" aria-label=\"$aide\">" . ($o === 'titre' ? '' : icone($o)) . ($l ? "<span>$l</span>" : '') . '</button>';
+    }
+    $pages = '';
+    foreach (glob(dossierPublic() . '/{,conseils/}*/index.html', GLOB_BRACE) ?: [] as $f) {
+        $chemin = substr(dirname($f), strlen(dossierPublic())) . '/';
+        if (!preg_match('~^/(gestion|matomo)/~', $chemin)) $pages .= '<option value="' . h($chemin) . '">';
+    }
+    $gros = fn(string $n, string $invite) => '<label class="invisible" for="' . $n . '">' . CHAMPS_ARTICLE[$n][0] . '</label><textarea class="nu" id="' . $n . '" name="' . $n . '" rows="1" maxlength="' . CHAMPS_ARTICLE[$n][1] . '" placeholder="' . $invite . '"' . (isset($e[$n]) ? " aria-invalid=\"true\" aria-describedby=\"e-$n\"" : '') . '>' . h($a[$n]) . '</textarea>' . (isset($e[$n]) ? "<p class=\"erreur\" id=\"e-$n\">" . h($e[$n]) . '</p>' : '');
     $boutons = $publie
-        ? '<button class="bouton" name="faire" value="publier">Publier les modifications</button>'
-        : '<button class="bouton" name="faire" value="publier">Publier</button><button class="bouton discret" name="faire" value="brouillon">Enregistrer le brouillon</button>';
-    return '<p class="retour"><a href="/gestion/?page=articles">Tous les articles</a></p><h1>' . ($nom === '' ? 'Nouvel article' : h($a['titre'] ?: 'Sans titre')) . '</h1>'
-        . '<p class="note">' . ($publie ? 'En ligne' : 'Brouillon, invisible sur le site') . '</p>' . vueErreurs($e)
-        . '<form method="post" action="/gestion/?page=article' . ($nom === '' ? '' : '&amp;nom=' . h($nom)) . '" data-article="' . h($nom ?: 'nouveau') . '" novalidate>' . jeton() . '<input type="hidden" name="version" value="' . h($version) . '">'
+        ? '<button class="bouton" name="faire" value="publier">Publier les changements</button>'
+        : '<button class="bouton discret" name="faire" value="brouillon">Garder en brouillon</button><button class="bouton" name="faire" value="publier">Publier</button>';
+    return '<form class="redaction" method="post" action="/gestion/?page=article' . ($nom === '' ? '' : '&amp;nom=' . h($nom)) . '" data-article="' . h($nom ?: 'nouveau') . '" novalidate>' . jeton() . '<input type="hidden" name="version" value="' . h($version) . '">'
         // La touche Entrée enregistre sans publier par surprise.
         . ($publie ? '' : '<button class="cache" name="faire" value="brouillon" tabindex="-1" aria-hidden="true">Enregistrer</button>')
-        . '<fieldset><legend>L’article</legend>'
-        . $c('titre', 'La question que se pose votre client, avec ses mots.')
-        . ($nom === '' ? champ('nom', 'Adresse de la page', $nouveauNom, $e, 80, 'Elle se remplit toute seule et ne pourra plus changer : kontaktcom.fr/conseils/…') : '')
-        . $c('resume', 'Une phrase, affichée sous le titre et dans la liste des conseils.', 'lignes')
-        . $c('bref', 'La réponse complète en deux ou trois phrases, avant le détail.', 'lignes')
-        . '<div class="champ"><label for="corps">Texte</label><p class="aide" id="a-corps">Le sommaire se crée avec les titres de partie. Les espaces et les guillemets français s’ajoutent tout seuls.</p>'
-        . "<div class=\"outils\" role=\"toolbar\" aria-label=\"Mise en forme\" hidden>$outils</div>"
-        . '<textarea id="corps" name="corps" rows="24" spellcheck="true" aria-describedby="a-corps' . (isset($e['corps']) ? ' e-corps" aria-invalid="true' : '') . '">' . h($a['corps']) . '</textarea>'
-        . (isset($e['corps']) ? '<p class="erreur" id="e-corps">' . h($e['corps']) . '</p>' : '') . '</div></fieldset>'
-        . '<fieldset><legend>Invitation à demander un devis</legend>' . $c('appel_titre') . $c('appel_texte', '', 'lignes') . $c('appel_projet', 'Dans le formulaire de devis.', 'text', PROJETS) . '</fieldset>'
-        . '<fieldset><legend>Classement et Google</legend><div class="paire">' . $c('theme', '', 'text', ['' => 'Choisir'] + THEMES) . $c('publie', '', 'date') . '</div>'
-        . $c('relu', 'Seulement après une vraie mise à jour du contenu. Cette date est affichée.', 'date')
-        . $c('description', 'Affichée dans les résultats de recherche. 160 caractères environ.', 'lignes') . $c('titreSeo', 'S’il doit être différent du titre.') . '</fieldset>'
-        . '<div class="actions">' . $boutons . '<button class="bouton discret" formaction="/gestion/?page=apercu" formtarget="apercu" data-apercu>Aperçu</button></div>'
-        . ($nom === '' ? '' : '<details><summary>' . ($publie ? 'Retirer du site' : 'Supprimer') . '</summary>' . ($publie
-            ? '<p>L’article disparaît du site et reste ici en brouillon. Les liens reçus d’autres sites ne mèneront plus nulle part.</p><button class="bouton discret" name="faire" value="brouillon">Retirer du site</button>'
-            : '<p>Le brouillon est supprimé pour de bon.</p><button class="bouton discret" name="faire" value="supprimer">Supprimer ce brouillon</button>') . '</details>')
-        . '</form><dialog aria-label="Aperçu de l’article"><div><b>Aperçu</b><button type="button" class="simple" data-fermer>Fermer</button></div><iframe name="apercu" title="Aperçu de l’article" sandbox="allow-same-origin"></iframe></dialog>';
+        . '<header class="barre"><a class="rond" href="/gestion/?page=articles" title="Tous les articles">' . icone('retour') . '<span class="invisible">Tous les articles</span></a><p>' . ($publie ? 'En ligne' : ($nom === '' ? 'Nouvel article' : 'Brouillon')) . '<span id="modifie" hidden>, modifié</span></p>'
+        . '<div class="actions"><button class="bouton discret" formaction="/gestion/?page=apercu" formtarget="apercu" data-apercu>' . icone('oeil') . '<span>Aperçu</span></button>' . $boutons . '</div></header>'
+        . '<div class="feuille"><h1 class="invisible">' . ($nom === '' ? 'Nouvel article' : h($a['titre'] ?: 'Sans titre')) . '</h1>' . vueErreurs($e)
+        . '<div class="titre">' . $gros('titre', 'La question de votre client') . '</div><div class="resume">' . $gros('resume', 'Une phrase de résumé') . '</div>'
+        . '<div class="bref"><b>En bref</b>' . $gros('bref', 'La réponse complète en deux ou trois phrases, avant le détail.') . '</div>'
+        . "<div class=\"outils\" role=\"toolbar\" aria-label=\"Mise en forme\" hidden>$outils<button type=\"button\" class=\"brut\" data-brut aria-pressed=\"false\" title=\"Voir le texte sans mise en forme\">Texte brut</button></div>"
+        . '<div class="outils-tableau" hidden><button type="button" data-case="ligne">Ajouter une ligne</button><button type="button" data-case="colonne">Ajouter une colonne</button><button type="button" data-case="moins">Retirer la ligne</button><button type="button" data-case="tout">Retirer le tableau</button></div>'
+        . '<label class="invisible" for="corps">Texte de l’article</label><textarea id="corps" name="corps" rows="24" spellcheck="true"' . (isset($e['corps']) ? ' aria-describedby="e-corps" aria-invalid="true"' : '') . '>' . h($a['corps']) . '</textarea>'
+        . (isset($e['corps']) ? '<p class="erreur" id="e-corps">' . h($e['corps']) . '</p>' : '') . '</div>'
+        . '<aside class="reglages" aria-label="Réglages de l’article"><section class="controle"><h2>Avant de publier</h2><ul id="controle"></ul></section>'
+        . '<details open><summary>Classement</summary>' . $c('theme', '', 'text', ['' => 'Choisir'] + THEMES) . $c('publie', 'La vraie date, transmise à Google.', 'date') . $c('relu', 'Affichée. Seulement après une vraie mise à jour.', 'date')
+        . ($nom === '' ? champ('nom', 'Adresse de la page', $nouveauNom, $e, 80, 'Ne change plus après la création.') : '') . '</details>'
+        . '<details open><summary>Dans Google</summary><div class="google" aria-hidden="true"><p id="g-titre"></p><p>kontaktcom.fr › conseils</p><p id="g-texte"></p></div>' . $c('description', '', 'lignes') . '<p class="compte" data-compte="description" data-ideal="160"></p>' . $c('titreSeo', 'S’il doit être différent du titre.') . '</details>'
+        . '<details open><summary>Invitation au devis</summary>' . $c('appel_titre') . $c('appel_texte', '', 'lignes') . $c('appel_projet', '', 'text', PROJETS) . '</details>'
+        . ($nom === '' ? '' : '<details class="fin"><summary>' . ($publie ? 'Retirer du site' : 'Supprimer') . '</summary>' . ($publie
+            ? '<p>L’article disparaît du site et redevient un brouillon.</p><button class="bouton danger" name="faire" value="brouillon">Retirer du site</button>'
+            : '<p>Le brouillon est supprimé pour de bon.</p><button class="bouton danger" name="faire" value="supprimer">Supprimer ce brouillon</button>') . '</details>') . '</aside></form>'
+        . '<dialog class="plein" id="apercu" aria-label="Aperçu de l’article"><div><b>Aperçu</b><div class="largeurs"><button type="button" data-largeur="100%" aria-pressed="true">Ordinateur</button><button type="button" data-largeur="390px" aria-pressed="false">Téléphone</button></div><button type="button" class="rond" data-fermer title="Fermer">' . icone('fermer') . '<span class="invisible">Fermer l’aperçu</span></button></div><iframe name="apercu" title="Aperçu de l’article" sandbox="allow-same-origin"></iframe></dialog>'
+        . '<dialog class="petit" id="lien" aria-labelledby="t-lien"><form method="dialog"><h2 id="t-lien">Ajouter un lien</h2><div class="champ"><label for="url">Adresse, ou page du site</label><input id="url" list="pages" placeholder="https://" autocomplete="off"></div><datalist id="pages">' . $pages . '</datalist><div class="gestes"><button class="bouton" value="ok">Ajouter</button><button class="bouton discret" value="">Annuler</button></div></form></dialog>';
 }
 
-function vueDemandes(array $liste, string $filtre): string
-{
-    $groupes = [
-        '' => ['En cours', fn($d) => in_array($d['etat'], DEMANDES_OUVERTES, true)],
-        'a-repondre' => ['À répondre', fn($d) => $d['etat'] === 'a-repondre'],
-        'devis-envoye' => ['Devis envoyé', fn($d) => $d['etat'] === 'devis-envoye'],
-        'a-relancer' => ['À relancer', 'aRelancer'],
-        'gagnee' => ['Gagnées', fn($d) => $d['etat'] === 'gagnee'],
-        'perdue' => ['Perdues', fn($d) => $d['etat'] === 'perdue'],
-    ];
-    if (!isset($groupes[$filtre])) $filtre = '';
-    $onglets = '';
-    foreach ($groupes as $cle => [$l, $garde]) $onglets .= '<a href="/gestion/' . ($cle ? "?page=demandes&amp;etat=$cle" : '') . '"' . ($cle === $filtre ? ' aria-current="true"' : '') . ">$l <small>" . count(array_filter($liste, $garde)) . '</small></a>';
-    $s = '';
-    foreach (array_filter($liste, $groupes[$filtre][1]) as $d) {
-        $l = $d['lignes'];
-        $s .= '<li><div><a href="/gestion/?page=demande&amp;ref=' . h($d['reference']) . '">' . h(($l['Structure'] ?? '') !== '' ? "$l[Nom], $l[Structure]" : $l['Nom']) . '</a><p>' . h($l['Projet'] . ', reçue le ' . dateCourte(substr($d['recue'], 0, 10))) . '</p></div><p>'
-            . (aRelancer($d) ? '<strong>À relancer</strong> depuis le ' . dateCourte($d['relance']) : h(ETATS_DEMANDE[$d['etat']]) . ($d['relance'] !== '' && in_array($d['etat'], DEMANDES_OUVERTES, true) ? ', relance le ' . dateCourte($d['relance']) : '')) . '</p></li>';
-    }
-    return '<div class="tete"><h1>Demandes de devis</h1>' . ($liste ? '<a class="lien" href="/gestion/?page=export">Exporter pour Excel</a>' : '') . "</div><nav class=\"onglets\" aria-label=\"Demandes par état\">$onglets</nav>"
-        . ($s ? "<ul class=\"liste\">$s</ul>" : '<p class="rien">' . ($liste ? 'Aucune demande ici.' : 'Les prochaines demandes envoyées depuis le site apparaîtront ici. Les anciennes restent dans votre messagerie.') . '</p>');
-}
-
-function vueDemande(array $d, array $e): string
-{
-    $l = $d['lignes'];
-    $details = '';
-    foreach ($l as $nom => $v) $details .= '<div><dt>' . h($nom) . '</dt><dd>' . h($v) . '</dd></div>';
-    $suivi = '<li>' . dateCourte(substr($d['recue'], 0, 10)) . ' : demande reçue</li>';
-    foreach ($d['suivi'] as [$jour, $etat]) $suivi .= '<li>' . dateCourte($jour) . ' : ' . h(mb_strtolower(ETATS_DEMANDE[$etat] ?? $etat)) . '</li>';
-    $ref = h($d['reference']);
-    $courriel = 'mailto:' . str_replace('%40', '@', rawurlencode($l['E-mail'])) . '?subject=' . rawurlencode("Votre demande de devis $d[reference]");
-    return '<p class="retour"><a href="/gestion/">Toutes les demandes</a></p><h1>' . h($l['Nom']) . "</h1><p class=\"note\">$ref</p>" . vueErreurs($e)
-        . '<div class="agir"><a class="bouton" href="' . h($courriel) . '">Répondre</a><a class="lien" href="https://mail.google.com/mail/#search/' . $ref . '" target="_blank" rel="noopener noreferrer">Voir les e-mails dans Gmail</a></div>'
-        . '<section class="fiche"><h2>Son besoin</h2><p class="besoin">' . h($d['besoin']) . "</p><dl>$details</dl></section>"
-        . "<form method=\"post\" action=\"/gestion/?page=demande&amp;ref=$ref\" data-fiche novalidate>" . jeton() . '<input type="hidden" name="version" value="' . h($d['version']) . '"><fieldset><legend>Votre suivi</legend>'
-        . champ('etat', 'État', $d['etat'], $e, 20, '', 'text', false, ETATS_DEMANDE)
-        . '<div class="paire">' . champ('relance', 'Relancer le', $d['relance'], $e, 10, 'La demande passe alors dans « À relancer ».', 'date', true)
-        . champ('contact', 'Dernier contact', $d['contact'], $e, 10, 'La fiche s’efface trois ans après, le ' . (dateValable($d['contact']) ? dateCourte(finDemande($d)) : 'jour indiqué') . '.', 'date') . '</div>'
-        . champ('notes', 'Vos notes', $d['notes'], $e, 5000, 'Pour vous seul. Restez factuel : le client peut demander à les lire.', 'lignes', true)
-        . '</fieldset><div class="actions"><button class="bouton" name="faire" value="enregistrer">Enregistrer</button></div>'
-        . "<section><h2>Historique</h2><ul class=\"suivi\">$suivi</ul></section>"
-        . '<details><summary>Effacer cette fiche</summary><p>À faire si le client le demande. Pensez aussi aux e-mails dans votre messagerie.</p><button class="bouton discret" name="faire" value="supprimer">Effacer la fiche</button></details></form>';
-}
+/* Réalisations */
 
 function vueRealisations(array $liste, string $version): string
 {
@@ -179,32 +253,29 @@ function vueRealisations(array $liste, string $version): string
     $dernier = count($liste) - 1;
     foreach ($liste as $n => $r) {
         $ordre = '';
-        foreach (['monter' => 'Monter', 'descendre' => 'Descendre'] as $f => $l) $ordre .= '<button class="simple" name="faire" value="' . $f . '"' . (($f === 'monter' ? $n === 0 : $n === $dernier) ? ' disabled' : '') . '>' . $l . '<span class="invisible"> ' . h($r['nom']) . '</span></button>';
-        $s .= '<li><img src="/gestion/?page=image&amp;f=' . h(rawurlencode(basename($r['capture']))) . '" alt="" width="160" height="90" loading="lazy"><div><a href="/gestion/?page=realisation&amp;n=' . $n . '">' . h($r['nom']) . '</a><p>' . h($r['secteur']) . '</p></div>'
+        foreach (['monter' => ['haut', 'Avancer'], 'descendre' => ['bas', 'Reculer']] as $f => [$i, $l]) $ordre .= '<button class="rond" name="faire" value="' . $f . '" title="' . $l . '"' . (($f === 'monter' ? $n === 0 : $n === $dernier) ? ' disabled' : '') . '>' . icone($i) . '<span class="invisible">' . $l . ' ' . h($r['nom']) . '</span></button>';
+        $s .= '<li draggable="true" data-n="' . $n . '" style="--teinte:' . h($r['teinte']) . ";view-transition-name:client-" . h(adresse($r['nom'])) . '"><img src="/gestion/?page=image&amp;f=' . h(rawurlencode(basename($r['capture']))) . '" alt="" width="640" height="360" draggable="false">'
+            . '<div><a href="/gestion/?page=realisation&amp;n=' . $n . '" draggable="false">' . h($r['nom']) . '</a><p>' . h($r['secteur']) . '</p></div>'
             . '<form method="post" action="/gestion/?page=realisations">' . jeton() . '<input type="hidden" name="version" value="' . h($version) . '"><input type="hidden" name="n" value="' . $n . '">' . $ordre . '</form></li>';
     }
-    return '<div class="tete"><h1>Réalisations</h1><a class="bouton" href="/gestion/?page=realisation">Ajouter un client</a></div>' . PLACE_ETAT . "<ul class=\"liste images\">$s</ul>";
+    return '<div class="ecran"><header class="tete"><div><h1>Réalisations</h1><p>Dans l’ordre du site. Glissez une carte ou utilisez les flèches.</p></div><a class="bouton" href="/gestion/?page=realisation">' . icone('plus') . 'Ajouter un client</a></header><ul class="galerie">' . $s . '</ul></div>';
 }
 
 function vueRealisation(array $r, ?int $n, string $version, array $e): string
 {
     $c = fn(string $f, string $aide = '', string $type = 'text') => champ($f, CHAMPS_REALISATION[$f][0], $r[$f] ?? '', $e, CHAMPS_REALISATION[$f][1], $aide, $type, !CHAMPS_REALISATION[$f][2]);
-    $image = function (string $f, string $intitule, string $aide, bool $facultatif) use ($r, $e) {
-        return '<div class="champ"><label for="' . $f . '">' . $intitule . ($facultatif ? ' <small>(facultatif)</small>' : '') . '</label><p class="aide" id="a-' . $f . '">' . $aide . '</p>'
-            . (!empty($r[$f]) ? '<img class="actuelle" src="/gestion/?page=image&amp;f=' . h(rawurlencode(basename($r[$f]))) . '" alt="Image actuelle">' : '')
-            . '<input id="' . $f . '" name="' . $f . '" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="a-' . $f . (isset($e[$f]) ? " e-$f\" aria-invalid=\"true" : '') . '">'
-            . (isset($e[$f]) ? "<p class=\"erreur\" id=\"e-$f\">" . h($e[$f]) . '</p>' : '')
-            . ($facultatif && !empty($r[$f]) ? '<label class="case"><input type="checkbox" name="sans_mobile" value="1"> Retirer cette image</label>' : '') . '</div>';
-    };
-    return '<p class="retour"><a href="/gestion/?page=realisations">Toutes les réalisations</a></p><h1>' . h($n === null ? 'Nouvelle réalisation' : $r['nom']) . '</h1>' . vueErreurs($e)
-        . '<form method="post" enctype="multipart/form-data" action="/gestion/?page=realisation' . ($n === null ? '' : "&amp;n=$n") . '" novalidate>' . jeton() . '<input type="hidden" name="version" value="' . h($version) . '">'
-        . '<fieldset><legend>Le client</legend>' . $c('nom') . '<div class="paire">' . $c('secteur', 'Par exemple « Restaurant à Nancy ».') . $c('url', 'Commence par https://') . '</div>' . $c('activite', '', 'lignes') . $c('prestation', 'Uniquement ce que vous avez réellement fait.', 'lignes') . '</fieldset>'
-        . '<fieldset><legend>Les images</legend>' . $image('capture', 'Capture sur ordinateur', 'Haut de la page, 1 900 pixels de large de préférence, sans la barre du navigateur. 8 Mo au plus.', false)
-        . $c('page', 'Si ce n’est pas la page d’accueil.') . $image('mobile', 'Capture sur téléphone', 'La première réalisation qui en a une est mise en avant sur la page Sites internet.', true)
-        . champ('teinte', CHAMPS_REALISATION['teinte'][0], ($r['teinte'] ?? '') ?: '#6980a4', $e, 7, 'Elle teinte légèrement le fond derrière la capture.', 'color') . '</fieldset>'
+    $source = fn(string $f) => !empty($r[$f]) ? '/gestion/?page=image&amp;f=' . h(rawurlencode(basename($r[$f]))) : '';
+    $image = fn(string $f, string $intitule, string $aide, bool $facultatif) => '<div class="depot"><label for="' . $f . '"><span class="vignette">' . ($source($f) ? '<img src="' . $source($f) . '" alt="">' : icone('image')) . "</span><b>$intitule</b>" . ($facultatif ? ' <small>(facultatif)</small>' : '') . '<span class="aide" id="a-' . $f . "\">$aide</span></label>"
+        . '<input id="' . $f . '" name="' . $f . '" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="a-' . $f . (isset($e[$f]) ? " e-$f\" aria-invalid=\"true" : '') . '">' . (isset($e[$f]) ? "<p class=\"erreur\" id=\"e-$f\">" . h($e[$f]) . '</p>' : '')
+        . ($facultatif && $source($f) ? '<label class="case"><input type="checkbox" name="sans_mobile" value="1"> Retirer cette image</label>' : '') . '</div>';
+    return '<form class="redaction client" method="post" enctype="multipart/form-data" action="/gestion/?page=realisation' . ($n === null ? '' : "&amp;n=$n") . '" novalidate>' . jeton() . '<input type="hidden" name="version" value="' . h($version) . '">'
+        . '<header class="barre"><a class="rond" href="/gestion/?page=realisations" title="Toutes les réalisations">' . icone('retour') . '<span class="invisible">Toutes les réalisations</span></a><h1>' . h($n === null ? 'Nouveau client' : $r['nom']) . '</h1><div class="actions"><button class="bouton" name="faire" value="publier">' . ($n === null ? 'Ajouter au site' : 'Publier les changements') . '</button></div></header>'
+        . '<div class="feuille">' . vueErreurs($e) . '<fieldset><legend>Images</legend><div class="depots">' . $image('capture', 'Capture sur ordinateur', 'Glissez une image ici, ou cliquez. 1 900 pixels de large de préférence.', false) . $image('mobile', 'Capture sur téléphone', 'Le premier client qui en a une est mis en avant.', true) . '</div>' . $c('page', 'Si ce n’est pas la page d’accueil.') . '</fieldset>'
+        . '<fieldset><legend>Client</legend>' . $c('nom') . '<div class="paire">' . $c('secteur', 'Par exemple « Restaurant à Nancy ».') . $c('url', 'Commence par https://') . '</div>' . $c('activite', '', 'lignes') . $c('prestation', 'Uniquement ce que vous avez réellement fait.', 'lignes') . '</fieldset>'
         . '<fieldset><legend>Liste des lieux</legend><p class="aide">En bas de la page Réalisations. Laissez vide pour ne pas y figurer.</p>' . $c('lieu', 'Par exemple « Nancy ».') . $c('lieuTexte', '', 'lignes') . '</fieldset>'
-        . '<div class="actions"><button class="bouton" name="faire" value="publier">' . ($n === null ? 'Ajouter et publier' : 'Publier les modifications') . '</button></div>'
-        . ($n === null ? '' : '<details><summary>Retirer ce client</summary><p>La réalisation et ses images disparaissent du site.</p><button class="bouton discret" name="faire" value="supprimer">Retirer du site</button></details>') . '</form>';
+        . ($n === null ? '' : '<details class="fin"><summary>Retirer ce client</summary><p>La réalisation et ses images disparaissent du site.</p><button class="bouton danger" name="faire" value="supprimer">Retirer du site</button></details>') . '</div>'
+        . '<aside class="reglages" aria-label="Rendu sur le site"><h2>Sur votre site</h2><div class="rendu" id="rendu" style="--teinte:' . h(($r['teinte'] ?? '') ?: '#6980a4') . '"><div><b data-rendu="nom"></b><p data-rendu="activite"></p><p data-rendu="prestation"></p><u data-rendu="url"></u></div><img alt=""' . ($source('capture') ? ' src="' . $source('capture') . '"' : ' hidden') . '></div>'
+        . champ('teinte', CHAMPS_REALISATION['teinte'][0], ($r['teinte'] ?? '') ?: '#6980a4', $e, 7, 'Elle teinte légèrement le fond.', 'color') . '</aside></form>';
 }
 
 function apercu(array $a): never

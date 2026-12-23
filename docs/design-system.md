@@ -23,7 +23,7 @@ Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne re�
 
 ### Variantes de page
 
-`HeroKontakt` est commun aux 15 pages. L’accueil montre la ville et ses deux parcours. Les pages commerciales fournissent le début du titre dans `titre` et la suite orange dans `accent`. La scène est choisie par `universDe`. Le slot principal reçoit les actions et le slot `suite` accueille le sélecteur de services PME.
+`HeroKontakt` est commun aux 15 pages. L’accueil montre la ville et ses deux parcours. Les pages commerciales fournissent le début du titre dans `titre` et la suite orange dans `accent`. La scène est choisie par `universDe` par défaut. Pour une page métier, `scene="automatisation"` sélectionne le générateur dédié `src/scripts/automatisation.mjs` : formulaire, traitement et devis à valider, liés par des flux animés. Les scènes dédiées utilisent les mêmes tokens et commandes de pause. Le slot principal reçoit les actions et le slot `suite` accueille le sélecteur de services PME.
 
 Pour les pages utilitaires, utiliser `<EntetePage compact ... />` avec un titre court. Cette variante retire le dessin et la commande de pause. Les démonstrations interactives restent dans le contenu et utilisent les mêmes couleurs que le bandeau.
 

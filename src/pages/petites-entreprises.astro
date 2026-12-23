@@ -1,8 +1,9 @@
 ---
-import { kits } from '../data/site';
+import { kits, suivi } from '../data/site';
 import Base from '../layouts/Base.astro';
 import Ville from '../components/Ville.astro';
 import Vitrine from '../components/Vitrine.astro';
+import Contenus from '../components/Contenus.astro';
 import Projets from '../components/Projets.astro';
 import Questions from '../components/Questions.astro';
 import Pont from '../components/Pont.astro';
@@ -12,8 +13,8 @@ const questions = [
   { q: 'Je n’ai ni logo ni textes, est-ce un problème ?', r: 'Non. Vous racontez votre métier, nous créons le logo et trouvons les mots.' },
   { q: 'Je n’y connais rien en informatique, est-ce grave ?', r: 'Pas du tout. Nous nous occupons de la technique et de la mise en ligne. Si vous voulez modifier le site vous-même, nous vous formons et vous remettons un guide.' },
   { q: 'Puis-je vendre mes produits en ligne ?', r: 'Oui. Avec le Kit Boutique en ligne, vos clients choisissent, commandent et paient sur votre site. Indiquez dans votre demande le nombre de produits et vos modes de livraison ou de retrait.' },
-  { q: 'Le prix du kit est-il définitif ?', r: 'C’est un prix de départ, sans TVA à ajouter. Le devis précise ce qui est compris selon votre activité et le nombre de pages.' },
-  { q: 'Qui s’occupe du site une fois en ligne ?', r: 'Avec la maintenance mensuelle, c’est nous : mises à jour, sauvegardes, sécurité et petites modifications. Elle fait l’objet d’un devis.' },
+  { q: 'Le prix du kit est-il définitif ?', r: 'C’est un prix de départ, sans TVA à ajouter. Il correspond au contenu indiqué pour chaque kit. Au-delà, le devis précise ce qui s’ajoute.' },
+  { q: 'Qui s’occupe du site une fois en ligne ?', r: `Avec le Kit Vitrine suivie, c’est nous, pour ${suivi} : hébergement, mises à jour, sauvegardes, sécurité et 30 minutes de modifications par mois. L’engagement est de douze mois. Pour une boutique en ligne, la maintenance fait l’objet d’un devis.` },
 ];
 ---
 <Base service="Site internet pour commerçants, artisans et associations" titre="Site internet pour commerçants et artisans à Nancy" description={`Commerçants, artisans, associations : logo, textes, site internet ou vente en ligne, créés à Nancy. Composez votre kit avec Kontaktcom, à partir de ${kits[0].prix}.`}>
@@ -26,7 +27,8 @@ const questions = [
     </div>
   </Ville>
   <Vitrine />
-  <section class="section"><div class="cadre">
+  <Contenus />
+  <section class="section suite"><div class="cadre">
     <h2>Dernières réalisations</h2>
     <div class="vues"><Projets /></div>
   </div></section>

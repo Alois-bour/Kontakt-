@@ -34,6 +34,7 @@ Pour les pages utilitaires, utiliser `<EntetePage compact ... />` avec un titre 
 | Construction des tours | `--kc-entree` (840 ms), `--kc-courbe`, retard proportionnel à la position via `--kc-decalage` |
 | Flux lumineux | `--kc-trajet-min` (4 s) + fraction de `--kc-trajet-variation` (5 s), déphasage maximal de 8 s |
 | Parallaxe | `--kc-parallaxe` (650 ms), souris uniquement |
+| Arrivée des blocs au défilement | [mouvement.ts](../src/scripts/mouvement.ts) : 600 ms, montée de 1,25 rem et fondu, 60 ms entre deux blocs. Une seule fois, sous l'écran seulement. Exclus : haut de page et corps des articles |
 | Survol des actions | `--net` (250 ms) |
 | Transitions de page | [mouvement.css](../src/styles/mouvement.css), `--passage` et `--courbe-passage` |
 

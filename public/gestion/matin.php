@@ -1,9 +1,9 @@
 <?php
-// E-mail du matin : ce qu'il y a à faire, seulement s'il y a quelque chose. Lancé par le serveur (voir Réglages) : php matin.php
+// E-mail et notification du matin : ce qu'il y a à faire, seulement s'il y a quelque chose. Lancé par le serveur (voir Réglages) : php matin.php
 // « php matin.php essai » l'envoie dans tous les cas.
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
-foreach (['depot', 'contenus', 'demandes', 'vues'] as $f) require_once __DIR__ . "/$f.php";
+foreach (['depot', 'contenus', 'demandes', 'notifications', 'vues'] as $f) require_once __DIR__ . "/$f.php";
 require_once dirname(__DIR__) . '/emails-devis.php';
 
 $essai = ($argv[1] ?? '') === 'essai';
@@ -20,6 +20,9 @@ if (!$faire && !$essai) exit;
 
 $n = count($faire);
 $titre = $n ? nombre($n, 'demande à suivre', 'demandes à suivre') : 'Rien à faire aujourd’hui';
+if ($faire) {
+    try { notifier(['titre' => 'À faire aujourd’hui', 'texte' => $titre, 'url' => '/gestion/', 'nombre' => $n]); } catch (Throwable $t) { error_log('matin.php : ' . $t->getMessage()); }
+}
 $texte = "$titre\n\n";
 $lignes = '';
 foreach ($faire as [, $quoi, $d]) {

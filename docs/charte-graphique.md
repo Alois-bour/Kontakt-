@@ -37,6 +37,8 @@ Sur fond blanc, écrire les textes en `#10132C` et les précisions en `#4A5076`.
 
 **Automatisation et devis.** Une composition isométrique dédiée représente la demande, le traitement automatique et le devis à valider, reliés par des flux orange. Elle conserve les couleurs et les traits fins du quartier de verre, sans texte décoratif dans le dessin.
 
+**Autres services.** Les logiciels métier montrent un tableau de bord relié à ses données ; les sites internet, un écran et son téléphone ; le commerce, une boutique, le paiement et les colis ; la refonte, les deux états d'une interface ; la maintenance, la protection, les sauvegardes et le suivi. Garder la perspective isométrique, les surfaces bleu nuit, les contours bleus et les flux orange, sans texte décoratif.
+
 **Pages pratiques.** Sur le formulaire, sa confirmation, les pages légales et la page 404, le bandeau compact place le contenu utile immédiatement sous le titre. Il conserve le fond nuit et le trait orange, sans animation.
 
 **Corps de page.** Alterner blanc, surfaces pâles et sections nuit. Utiliser une action principale orange à texte sombre et des actions secondaires soulignées ou à filet. Garder les couleurs propres aux projets clients dans leurs captures.

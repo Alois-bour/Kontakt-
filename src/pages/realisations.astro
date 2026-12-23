@@ -5,8 +5,14 @@ import ACompleter from '../components/ACompleter.astro';
 import Capture from '../components/Capture.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import { realisations } from '../data/site';
+// Lieux confirmés dans les fiches des réalisations.
+const lieux = [
+  ['Nancy', 'Le Bouillon Rousselet, restaurant de cuisine française traditionnelle. Le site présente sa carte et mène à la réservation.'],
+  ['Secteur de Metz', 'Optimise Patrimoine, cabinet de conseil en gestion de patrimoine. Le site présente ses solutions et ses actualités.'],
+  ['En Lorraine', 'Ouvran, portes, fenêtres et menuiserie. Le site sépare l’espace des particuliers et celui des professionnels.'],
+];
 ---
-<Base titre="Dernières réalisations de sites internet en Lorraine" description="Sites internet, logos et textes créés par Kontaktcom pour un restaurant à Nancy, un cabinet de gestion de patrimoine et un spécialiste des portes et fenêtres.">
+<Base titre="Dernières réalisations de sites internet en Lorraine" description="Sites internet, logos et textes créés en Lorraine par Kontaktcom : un restaurant à Nancy, un cabinet de patrimoine près de Metz, un spécialiste des fenêtres.">
   <EntetePage sujet="Sites internet en Lorraine" titre="Dernières" accent="réalisations" texte="Une sélection de projets menés par Kontaktcom. À chaque métier, un site qui lui ressemble." />
   <div class="pile">
     {realisations.map((r, i) => (
@@ -23,6 +29,13 @@ import { realisations } from '../data/site';
       </article>
     ))}
   </div>
+  <section class="section lieux"><div class="cadre duo">
+    <div>
+      <h2>Une agence à Nancy, des clients en Lorraine</h2>
+      <p class="chapo">Du premier échange à la mise en ligne, vous parlez toujours à la même personne.</p>
+    </div>
+    <ul class="lignes">{lieux.map(([lieu, texte]) => <li><h3>{lieu}</h3><p>{texte}</p></li>)}</ul>
+  </div></section>
   <AppelDevis titre="Et si le prochain projet était le vôtre ?" />
 </Base>
 <style>
@@ -54,5 +67,7 @@ import { realisations } from '../data/site';
       article:not(:last-child) .ecran { animation: reculer linear both; animation-timeline: var(--suivant); animation-range: entry 0% entry 100%; }
     }
   }
+  .lieux { position: relative; background: var(--fond); }
+  .lieux h2 { font-size: var(--t-section); }
   @keyframes reculer { to { transform: scale(0.93); opacity: 0.45; } }
 </style>

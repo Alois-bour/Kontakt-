@@ -11,8 +11,8 @@ import Remonter from '../components/Remonter.astro';
 import Pied from '../components/Pied.astro';
 import { entreprise, nom, universDe } from '../data/site';
 
-interface Props { titre: string; description: string; /** Prestation décrite par la page. */ service?: string; /** Page d'offre dont dépend cette page. */ parent?: { titre: string; href: string }; /** Page à tenir hors des moteurs de recherche. */ horsIndex?: boolean }
-const { titre, description, service, parent, horsIndex = false } = Astro.props;
+interface Props { titre: string; description: string; /** Prestation décrite par la page. */ service?: string; /** Page d'offre dont dépend cette page. */ parent?: { titre: string; href: string }; /** Page à tenir hors des moteurs de recherche. */ horsIndex?: boolean; /** Article de la rubrique Conseils. */ article?: { titre: string; publie: string; relu?: string } }
+const { titre, description, service, parent, horsIndex = false, article } = Astro.props;
 const titreComplet = `${titre} | ${nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL('/og.jpg', Astro.site).href;
@@ -36,7 +36,8 @@ const monde = universDe(Astro.url.pathname);
 const estAccueil = Astro.url.pathname === '/';
 const graphe = [
   ...(estAccueil ? [societe, { '@type': 'WebSite', '@id': `${accueil}#site`, name: nom, url: accueil, inLanguage: 'fr', publisher: { '@id': societe['@id'] } }] : []),
-  ...(service ? [{ '@type': 'Service', name: service, serviceType: service, description, url: canonique, areaServed: { '@type': 'City', name: ville }, provider: { ...societe } }] : []),
+  ...(service ? [{ '@type': 'Service', name: service, serviceType: service, description, url: canonique, areaServed: [{ '@type': 'City', name: ville }, { '@type': 'AdministrativeArea', name: 'Lorraine' }], provider: { ...societe } }] : []),
+  ...(article ? [{ '@type': 'Article', headline: article.titre, description, inLanguage: 'fr', datePublished: article.publie, dateModified: article.relu ?? article.publie, image, mainEntityOfPage: canonique, author: { '@type': 'Organization', name: nom, url: accueil }, publisher: { '@type': 'Organization', '@id': societe['@id'], name: nom, logo: societe.logo } }] : []),
   ...(estAccueil || horsIndex ? [] : [{
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -59,7 +60,7 @@ const graphe = [
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
     {monde === 'petites' && <link rel="preload" href={policeRue} as="font" type="font/woff2" crossorigin />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={nom} />
     <meta property="og:title" content={titreComplet} />

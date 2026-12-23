@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntetePage from '../../components/EntetePage.astro';
+import AppelDevis from '../../components/AppelDevis.astro';
+import { conseils, dateLongue } from '../../data/conseils';
+---
+<Base titre="Conseils : site internet, logiciel et devis" description="Des réponses claires pour artisans, commerçants et PME : coût d’un site internet, fichiers Excel à remplacer, devis à automatiser. Par Kontaktcom, à Nancy.">
+  <EntetePage sujet="Conseils numériques pour artisans et PME" titre="Y voir clair" accent="avant de décider" texte="Un site à créer, des tableurs à remplacer, des devis qui prennent trop de temps : voici de quoi choisir, avec ou sans nous." />
+  <section class="section"><div class="cadre">
+    <h2>Les derniers conseils</h2>
+    <ul class="lignes">{conseils.map((c) => <li><h3><a href={c.href}>{c.titre}</a></h3><div><p>{c.resume}</p><p class="date"><time datetime={c.publie}>{dateLongue(c.publie)}</time></p></div></li>)}</ul>
+  </div></section>
+  <AppelDevis titre="Une question sans réponse ici ?" texte="Posez-la en décrivant votre situation. Quelques lignes suffisent." />
+</Base>
+<style>
+  .lignes { margin-top: 2.5rem; }
+  h3 { font-size: var(--t-sous); }
+  .date { margin-top: 0.5rem; font-size: var(--t-ui); }
+</style>

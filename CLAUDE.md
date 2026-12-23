@@ -18,6 +18,8 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 - **Skill Impeccable** (`.claude/skills/impeccable/`, version 4.13.20, source : github.com/pbakaus/impeccable) : consignes seules. Son programme (`scripts/`) et ses hooks ne sont volontairement pas installés : ne pas les télécharger sans accord, suivre le cas « Launcher unavailable » et contrôler avec Playwright et Lighthouse. Ce fichier tient lieu de PRODUCT.md et passe avant ses avis de style.
 - **Taste Skill** (`.claude/skills/design-taste-frontend/` et `taste-copywriting/`, version 2.6, source : github.com/Leonxlnx/taste-skill) : copie réduite, sans hook, scripts ni modèles. Sert à relire la composition, les dessins et les textes ; ce fichier passe avant.
 - **Kits** : contenus dans `src/data/site.ts`. **Aucun tarif sur le site**, ni dans le code : les prix se donnent dans le devis. Seuls restent les prix fictifs de la boutique d'essai (`Panier.astro`), signalés comme tels. Le Kit Lancement ne comprend pas de textes.
+- **Conseils** : articles listés dans `src/data/conseils.ts`, mis en page par `src/layouts/Article.astro`. Répondre dès les premières lignes. Exemples inventés signalés « Exemple fictif ». Les seuls montants admis sont ceux d'une source officielle lue directement, citée avec sa date, en précisant que ce ne sont pas les tarifs de Kontaktcom.
+- **Territoire** : agence à Nancy, clients en Lorraine. Pas de page par ville sans contenu propre à cette ville ; ne pas écrire que Kontaktcom se déplace tant que ce n'est pas confirmé.
 
 ## Règle absolue : ne rien inventer
 
@@ -42,6 +44,8 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 | Refonte WordPress | `/refonte-site-wordpress/` |
 | Maintenance | `/maintenance-site-internet/` |
 | Dernières réalisations | `/realisations/` |
+| Conseils (liste des articles) | `/conseils/` |
+| Articles : remplacer Excel, automatiser les devis, coût d'un site | `/conseils/…/` |
 | Devis | `/devis/` |
 | Confirmation de devis (hors index) | `/devis/confirmation/` |
 | Mentions légales | `/mentions-legales/` |

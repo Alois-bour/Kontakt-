@@ -46,7 +46,7 @@ Le programme demande un mot de passe, la clé GitHub et, si vous le voulez, un c
 
 ### Où sont les secrets
 
-À côté du dossier public, jamais dedans ni dans le dépôt : `~/kontaktcom-gestion.php` (réglages, mot de passe haché) et `~/kontaktcom-gestion/` (fiches des demandes, sessions, essais de connexion, copies de lecture). Cinq mots de passe faux bloquent l'accès un quart d'heure. La session se ferme après quatre heures sans activité.
+À côté du dossier public, jamais dedans ni dans le dépôt : `~/kontaktcom-gestion.php` (réglages, mot de passe haché) et `~/kontaktcom-gestion/` (fiches des demandes, sessions, essais de connexion, copies de lecture). Cinq mots de passe faux bloquent l'accès un quart d'heure. Si des essais arrivent de partout, seuls passent encore un appareil déjà connecté ou un code de téléphone juste. La session se ferme après quatre heures sans activité.
 
 **En cas de doute**, supprimez la clé dans GitHub : plus rien ne peut être modifié. `rm ~/kontaktcom-gestion.php` ferme l'administration.
 
@@ -59,5 +59,6 @@ Le programme demande un mot de passe, la clé GitHub et, si vous le voulez, un c
 - Contenus : `src/content/conseils/*.md`, `src/content/brouillons/*.md` (hors du site) et `src/content/realisations.json`.
 - Demandes : `demandes.php`, appelé aussi par `public/devis.php`. Une fiche par fichier dans `~/kontaktcom-gestion/demandes/`, jamais dans le dépôt. Une fiche impossible à écrire ne doit jamais empêcher l'e-mail de partir. La durée de conservation est écrite dans `demandes.php`, `src/data/site.ts` et la page Confidentialité.
 - Un champ d'article se change dans `contenus.php`, `vues.php` et `src/content.config.ts` ; un champ de réalisation, dans `contenus.php`, `vues.php` et `src/data/realisations.ts`.
+- Les règles des liens internes sont les mêmes dans `scripts/verifier-publication.mjs` et `liensAbsents()` : sinon un article accepté ici bloque les publications suivantes.
 - La mise en forme de `src/data/texte.ts` est reproduite dans `contenus.php` pour l'aperçu : les modifier ensemble.
 - Toute donnée affichée passe par `h()`, tout envoi par `verifierJeton()`. Ne pas utiliser le code 429 : l'hébergeur le retient plus d'une minute.

@@ -11,11 +11,12 @@ const partir = (a: HTMLElement, apres = 6000) => setTimeout(() => {
   a.classList.add('part');
   setTimeout(() => a.remove(), 300);
 }, apres);
-function annoncer(texte: string, geste?: [string, () => void]) {
+/** Avec « rester », l'annonce attend une réponse : elle ne disparaît pas toute seule. */
+function annoncer(texte: string, gestes: [string, () => void][] = [], rester = false) {
   const a = document.createElement('p');
   a.className = 'avis';
   a.append(texte);
-  if (geste) {
+  for (const geste of gestes) {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = geste[0];
@@ -23,7 +24,7 @@ function annoncer(texte: string, geste?: [string, () => void]) {
     a.append(b);
   }
   annonces?.replaceChildren(a);
-  partir(a, geste ? 9000 : 5000);
+  if (!rester) partir(a, gestes.length ? 9000 : 5000);
   return a;
 }
 const recu = $('.avis');
@@ -47,15 +48,31 @@ const tableau = $('.tableau');
 const volet = $('.volet');
 if (tableau && volet) {
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  let file = Promise.resolve();
+  let file: Promise<unknown> = Promise.resolve();
   let enCours = 0;
   let minuterie = 0;
+  /** Raison pour laquelle la fiche ouverte n'est pas enregistrée. */
+  let souci = '';
+  let horsSession = false;
+  class Deconnecte extends Error {}
   const lire = async (url: string, corps?: FormData) => {
-    const r = await fetch(url, corps ? { method: 'POST', body: corps } : {});
+    const r = await fetch(url, corps ? { method: 'POST', body: corps } : {}).catch(() => { throw new Error('Pas de connexion.'); });
     const page = new DOMParser().parseFromString(await r.text(), 'text/html');
-    if (!$('.tableau', page)) { location.reload(); throw new Error('session'); }
-    return page;
+    if ($('.tableau', page)) return page;
+    // Ni la page de connexion, ni une page d'erreur ne remplacent ce qui est à l'écran.
+    if ($('.entree', page)) throw new Deconnecte('Votre session est terminée.');
+    throw new Error($('.alerte', page)?.textContent || 'Le serveur n’a pas répondu comme prévu.');
   };
+  const signaler = (x: unknown, reessayer: () => void) => {
+    const texte = (x as Error).message;
+    if (x instanceof Deconnecte) annoncer(`${texte} Reconnectez-vous pour continuer.`, [['Se reconnecter', () => { souci = ''; location.reload(); }]], true);
+    else annoncer(texte, [['Réessayer', reessayer]], true);
+  };
+  const refDe = (f: HTMLFormElement) => new URL(f.action).searchParams.get('ref')!;
+  const valeur = (s: string, dans: ParentNode) => $<HTMLInputElement>(s, dans)!.value;
+  /* Notes pas encore enregistrées : gardées dans cet onglet seulement, jusqu'à ce que le serveur les ait reçues. */
+  const garder = (f: HTMLFormElement) => sessionStorage.setItem(`kc-notes-${refDe(f)}`, JSON.stringify({ version: valeur('[name=version]', f), notes: valeur('#notes', f) }));
+  const oublier = (f: HTMLFormElement) => sessionStorage.removeItem(`kc-notes-${refDe(f)}`);
   /** Reprend le tableau, le résumé et les compteurs d'une page reçue. À attendre : la suite lit les nouvelles versions des cartes. */
   const poser = async (page: Document, animer = true) => {
     const faire = () => {
@@ -72,77 +89,141 @@ if (tableau && volet) {
     t.finished.catch(() => {});
     await t.updateCallbackDone;
   };
-  const ouvrir = async (url: string, historique = true) => {
-    await terminer();
-    const page = await lire(url);
-    const neuf = $('.volet', page)!;
-    await poser(page, false);
-    volet.replaceChildren(...neuf.childNodes);
-    volet.hidden = neuf.hidden;
+  const ouvrir = async (url: string, historique = true, forcer = false): Promise<boolean> => {
+    if (!forcer && !await terminer()) {
+      // La fiche reste ouverte tant que son contenu n'est pas à l'abri.
+      const f = $<HTMLFormElement>('[data-fiche]')!;
+      if (!historique) history.pushState(null, '', f.action);
+      // Hors session, l'annonce en place propose déjà de se reconnecter.
+      if (!horsSession) annoncer(`${souci} Cette fiche n’est pas enregistrée.`, [['Réessayer', () => { sauver(); }], ['Quitter sans enregistrer', () => { oublier(f); souci = ''; ouvrir(url, true, true); }]], true);
+      return false;
+    }
+    try {
+      const page = await lire(url);
+      const neuf = $('.volet', page)!;
+      await poser(page, false);
+      volet.replaceChildren(...neuf.childNodes);
+      volet.hidden = neuf.hidden;
+      document.title = page.title;
+    } catch (x) {
+      signaler(x, () => { ouvrir(url, historique, forcer); });
+      return false;
+    }
     if (historique) history.pushState(null, '', url);
-    document.title = page.title;
     brancher();
     if (!volet.hidden) $('h2', volet)?.focus({ preventScroll: true });
+    return true;
   };
-  const fermer = () => { const ref = $('.carte a[aria-current]')?.getAttribute('href'); ouvrir('/gestion/').then(() => $(`.carte a[href="${ref}"]`)?.focus()); };
+  const fermer = async () => { const ref = $('.carte a[aria-current]')?.getAttribute('href'); if (await ouvrir('/gestion/')) $(`.carte a[href="${ref}"]`)?.focus(); };
 
-  /* Enregistrement automatique, un envoi à la fois : chacun part de la version laissée par le précédent. */
-  const sauver = () => {
+  /** Aligne la fiche ouverte sur la réponse du serveur, sans toucher aux notes. « tout » : aussi l'état et la relance. */
+  const accorder = (f: HTMLFormElement, page: Document, tout: boolean) => {
+    for (const n of ['[name=version]', '#contact', ...(tout ? ['#relance'] : [])]) {
+      const a = $<HTMLInputElement>(n, f)!;
+      if (document.activeElement !== a) a.value = valeur(n, page);
+    }
+    $('.histoire', f)!.innerHTML = $('.histoire', page)!.innerHTML;
+    if (!tout) return;
+    const etat = $<HTMLInputElement>('[name=etat]:checked', page)!.value;
+    $$<HTMLInputElement>('[name=etat]', f).forEach((c) => { c.checked = c.value === etat; });
+    marquer(f);
+  };
+  const marquer = (f: HTMLFormElement) => {
+    const c = $<HTMLInputElement>('#relance', f)!;
+    c.setAttribute('value', c.value);
+    $$('[data-relance]', f).forEach((b) => b.setAttribute('aria-pressed', String(!!c.value && b.dataset.relance === c.value)));
+  };
+
+  /* Un envoi à la fois : chacun part de la version laissée par le précédent. */
+  const enfiler = <T>(faire: () => Promise<T>): Promise<T> => {
+    enCours++;
+    const suite = file.then(faire).finally(() => { enCours--; });
+    file = suite.catch(() => {});
+    return suite;
+  };
+  /** Enregistre la fiche ouverte. Rend faux si elle ne l'est pas. */
+  const sauver = async (): Promise<boolean> => {
     clearTimeout(minuterie);
     minuterie = 0;
     const f = $<HTMLFormElement>('[data-fiche]');
     const etat = $('.sauvegarde');
-    if (!f || !etat) return file;
-    enCours++;
+    if (!f || !etat) return true;
     etat.textContent = 'Enregistrement…';
-    file = file.then(async () => {
+    return enfiler(async () => {
       try {
         const page = await lire(f.action, new FormData(f));
-        const souci = $('.alerte, .erreur', page);
-        if (souci) throw new Error($$('.erreur', page)[0]?.textContent ?? souci.textContent!);
+        const refus = $('.erreur', page) ?? $('.alerte', page);
+        if (refus) throw new Error(refus.textContent!);
         await poser(page);
-        for (const s of ['[name=version]', '#contact']) { const a = $<HTMLInputElement>(s, f), b = $<HTMLInputElement>(s, page); if (a && b && document.activeElement !== a) a.value = b.value; }
-        $('.histoire', f)!.innerHTML = $('.histoire', page)!.innerHTML;
-        etat.textContent = 'Enregistré';
+        accorder(f, page, false);
+        souci = '';
+        // Du texte a pu être ajouté pendant l'envoi.
+        if (minuterie) garder(f); else { oublier(f); etat.textContent = 'Enregistré'; }
+        return true;
       } catch (x) {
+        souci = (x as Error).message;
+        horsSession = x instanceof Deconnecte;
+        garder(f);
         etat.textContent = 'Pas encore enregistré.';
-        annoncer(x instanceof TypeError ? 'Pas de connexion. Vos changements restent à l’écran.' : (x as Error).message, ['Réessayer', sauver]);
+        signaler(x, () => { sauver(); });
+        return false;
       }
-      enCours--;
     });
-    return file;
   };
-  const terminer = () => (minuterie ? sauver() : file);
+  const terminer = async () => {
+    if (minuterie || souci) return sauver();
+    await file;
+    return !souci;
+  };
   const relancer = (f: HTMLFormElement, date: string) => {
-    const c = $<HTMLInputElement>('#relance', f)!;
-    c.value = date;
-    c.setAttribute('value', date);
-    $$('[data-relance]', f).forEach((b) => b.setAttribute('aria-pressed', String(!!date && b.dataset.relance === date)));
-    sauver();
+    $<HTMLInputElement>('#relance', f)!.value = date;
+    marquer(f);
+    return sauver();
   };
-  const proposerRelance = (faire: (date: string) => void) => {
+  const dansUneSemaine = () => {
     const d = new Date(Date.now() + 7 * 864e5);
-    annoncer('Devis envoyé. Voulez-vous une relance dans une semaine ?', ['Oui', () => faire(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)]);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+  /** La relance vise la carte, pas la fiche ouverte : une autre a pu prendre sa place entre-temps. */
+  const proposerRelance = (ref: string) => {
+    annoncer('Devis envoyé. Voulez-vous une relance dans une semaine ?', [['Oui', () => {
+      const etat = $(`.carte[data-ref="${ref}"]`)?.closest<HTMLElement>('.colonne')?.dataset.colonne;
+      if (etat) deplacer(ref, etat, { faire: 'relancer', relance: dansUneSemaine() });
+    }]]);
   };
   function brancher() {
     const f = $<HTMLFormElement>('[data-fiche]');
     if (!f) return;
-    const r = $<HTMLInputElement>('#relance', f)!.value;
-    $$('[data-relance]', f).forEach((b) => b.setAttribute('aria-pressed', String(!!r && b.dataset.relance === r)));
+    marquer(f);
+    const garde: { version: string; notes: string } | null = JSON.parse(sessionStorage.getItem(`kc-notes-${refDe(f)}`) ?? 'null');
+    if (garde && garde.notes !== valeur('#notes', f)) {
+      const changee = garde.version !== valeur('[name=version]', f);
+      annoncer(changee ? 'Une note n’a pas été enregistrée, et la fiche a changé depuis.' : 'Une note n’a pas été enregistrée.', [
+        [changee ? 'L’ajouter à la suite' : 'La reprendre', () => {
+          const c = $<HTMLTextAreaElement>('#notes', f)!;
+          c.value = changee && c.value ? `${c.value}\n\n${garde.notes}` : garde.notes;
+          sauver();
+        }],
+        ['L’oublier', () => oublier(f)],
+      ], true);
+    }
     f.addEventListener('input', (e) => {
       const c = e.target as HTMLInputElement;
       if (c.name !== 'notes') return;
+      garder(f);
       $('.sauvegarde', f)!.textContent = 'Modification en cours…';
       clearTimeout(minuterie);
       minuterie = window.setTimeout(sauver, 800);
     });
     f.addEventListener('change', (e) => {
       const c = e.target as HTMLInputElement;
-      if (c.name === 'relance') return relancer(f, c.value);
-      sauver().then(() => { if (c.name === 'etat' && c.value === 'devis-envoye' && !$<HTMLInputElement>('#relance', f)!.value) proposerRelance((d) => relancer(f, d)); });
+      // Une année tapée au clavier passe par 0002, 0020, 0202 : on attend qu'elle soit complète.
+      if (c.type === 'date' && c.value && c.value < '2000') return;
+      if (c.name === 'relance') { relancer(f, c.value); return; }
+      sauver().then((fait) => { if (fait && c.name === 'etat' && c.value === 'devis-envoye' && !valeur('#relance', f)) proposerRelance(refDe(f)); });
     });
     f.addEventListener('submit', async (e) => {
-      if ((e.submitter as HTMLButtonElement | null)?.value === 'supprimer') { clearTimeout(minuterie); minuterie = 0; return; }
+      if ((e.submitter as HTMLButtonElement | null)?.value === 'supprimer') { clearTimeout(minuterie); minuterie = 0; souci = ''; oublier(f); return; }
       e.preventDefault();
       sauver();
     });
@@ -159,22 +240,35 @@ if (tableau && volet) {
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !volet.hidden) fermer(); });
   addEventListener('popstate', () => { ouvrir(location.href, false); });
-  addEventListener('beforeunload', (e) => { if (minuterie || enCours) e.preventDefault(); });
+  addEventListener('beforeunload', (e) => { if (minuterie || enCours || souci) e.preventDefault(); });
 
   /* Glisser une carte d'une colonne à l'autre. Au clavier et au doigt : les boutons d'état de la fiche. */
   let tenue: HTMLElement | null = null;
-  const deplacer = async (ref: string, etat: string, champs: Record<string, string> = {}) => {
-    await terminer();
-    const carte = $(`.carte[data-ref="${ref}"]`)!;
-    const d = new FormData();
-    for (const [n, v] of Object.entries({ jeton: tableau.dataset.jeton!, version: carte.dataset.version!, faire: 'deplacer', etat, ...champs })) d.set(n, v);
-    const page = await lire(`/gestion/?page=demande&ref=${ref}`, d);
-    const souci = $('.alerte', page);
-    if (souci) annoncer(souci.textContent!);
-    const ouverte = $<HTMLFormElement>('[data-fiche]')?.action.includes(ref);
-    await poser(page);
-    if (ouverte) { volet.replaceChildren(...$('.volet', page)!.childNodes); brancher(); } else $$('.carte [aria-current]').forEach((a) => a.removeAttribute('aria-current'));
-    return !souci;
+  /** Change l'état ou la relance d'une carte. Rend faux, avec un message, si rien n'est enregistré. */
+  const deplacer = async (ref: string, etat: string, champs: Record<string, string> = {}): Promise<boolean> => {
+    const ouverte = () => { const f = $<HTMLFormElement>('[data-fiche]'); return f && refDe(f) === ref ? f : null; };
+    // Le message de la fiche ouverte dit déjà pourquoi.
+    if (ouverte() && !await terminer()) return false;
+    return enfiler(async () => {
+      try {
+        const carte = $(`.carte[data-ref="${ref}"]`);
+        if (!carte) throw new Error('Cette demande n’est plus dans le tableau.');
+        const d = new FormData();
+        for (const [n, v] of Object.entries({ jeton: tableau.dataset.jeton!, version: carte.dataset.version!, faire: 'deplacer', etat, ...champs })) d.set(n, v);
+        const page = await lire(`/gestion/?page=demande&ref=${ref}`, d);
+        const refus = $('.erreur', page) ?? $('.alerte', page);
+        await poser(page);
+        const f = ouverte();
+        const affichee = $<HTMLFormElement>('[data-fiche]');
+        if (f && !refus) accorder(f, page, true);
+        $$('.carte a').forEach((a) => { if (affichee && a.closest<HTMLElement>('.carte')!.dataset.ref === refDe(affichee)) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+        if (refus) { annoncer(refus.textContent!, [], true); return false; }
+        return true;
+      } catch (x) {
+        signaler(x, () => { deplacer(ref, etat, champs); });
+        return false;
+      }
+    });
   };
   tableau.addEventListener('dragstart', (e) => {
     tenue = (e.target as Element).closest<HTMLElement>('.carte');
@@ -201,11 +295,18 @@ if (tableau && volet) {
     if (avant === etat) return;
     const nom = $('a', tenue)!.textContent;
     // La carte change de place tout de suite ; la réponse du serveur confirme.
-    tenue.classList.remove('tenue');
-    $('ul', colonne)!.prepend(tenue);
-    if (!await deplacer(ref, etat)) return;
-    if (etat === 'devis-envoye' && !$(`.carte[data-ref="${ref}"] strong`)) proposerRelance((relance) => deplacer(ref, etat, { faire: 'relancer', relance }));
-    else annoncer(`${nom} : ${$('h2', colonne)!.firstChild!.textContent!.trim().toLowerCase()}.`, ['Annuler', () => deplacer(ref, avant)]);
+    const carte = tenue;
+    const place = document.createComment('');
+    carte.classList.remove('tenue');
+    carte.replaceWith(place);
+    $('ul', colonne)!.prepend(carte);
+    const fait = await deplacer(ref, etat);
+    // Rien n'est enregistré : elle revient d'où elle vient.
+    if (!fait && place.isConnected) place.replaceWith(carte);
+    place.remove();
+    if (!fait) return;
+    if (etat === 'devis-envoye' && !$(`.carte[data-ref="${ref}"] strong`)) proposerRelance(ref);
+    else annoncer(`${nom} : ${$('h2', colonne)!.firstChild!.textContent!.trim().toLowerCase()}.`, [['Annuler', () => { deplacer(ref, avant); }]]);
   });
 }
 
@@ -219,23 +320,30 @@ if (form) {
   const cle = form.dataset.article ? `kc-gestion-${form.dataset.article}` : '';
   const lireChamps = () => JSON.stringify([...new FormData(form)].filter(([n]) => n !== 'jeton' && n !== 'version'));
   const depart = lireChamps();
-  const sauve = cle && localStorage.getItem(cle);
-  if (sauve && sauve !== depart && !modifie) {
-    const a = annoncer('Vous aviez un texte non enregistré.', ['Le reprendre', () => {
-      for (const [n, v] of JSON.parse(sauve) as [string, string][]) {
-        const c = form.elements.namedItem(n);
-        if (c instanceof HTMLInputElement || c instanceof HTMLTextAreaElement || c instanceof HTMLSelectElement) c.value = v;
-      }
-      editeur?.relire();
-      changer();
-    }]);
+  const version = (form.elements.namedItem('version') as HTMLInputElement).value;
+  // Les premières sauvegardes ne disaient pas de quelle version elles partaient.
+  const lue: { version?: string; champs: string } | [string, string][] | null = cle ? JSON.parse(localStorage.getItem(cle) ?? 'null') : null;
+  const sauve = Array.isArray(lue) ? { champs: JSON.stringify(lue), version: undefined } : lue;
+  if (sauve && sauve.champs !== depart && !modifie) {
+    const change = sauve.version !== version;
+    const a = annoncer(change ? 'Un ancien texte non enregistré est gardé ici, mais l’article a changé depuis. Le reprendre remplacerait la version actuelle.' : 'Vous aviez un texte non enregistré.', [
+      [change ? 'Remplacer quand même' : 'Le reprendre', () => {
+        for (const [n, v] of JSON.parse(sauve.champs) as [string, string][]) {
+          const c = form.elements.namedItem(n);
+          if (c instanceof HTMLInputElement || c instanceof HTMLTextAreaElement || c instanceof HTMLSelectElement) c.value = v;
+        }
+        editeur?.relire();
+        changer();
+      }],
+      ['L’oublier', () => localStorage.removeItem(cle)],
+    ], true);
     a.classList.add('reprise');
   }
   const suite: (() => void)[] = [];
   const changer = () => {
     modifie = true;
     $('#modifie')?.removeAttribute('hidden');
-    if (cle) localStorage.setItem(cle, lireChamps());
+    if (cle) localStorage.setItem(cle, JSON.stringify({ version, champs: lireChamps() }));
     suite.forEach((f) => f());
   };
   form.addEventListener('input', changer);
@@ -361,7 +469,8 @@ const etat = $('[data-etat]');
 if (etat) {
   const suivre = async () => {
     const r: { etat: string; html?: string } = await fetch('/gestion/?page=etat').then((x) => x.json()).catch(() => ({ etat: 'encours' }));
-    if (r.etat === 'deconnecte') return modifie ? void annoncer('Votre session est terminée. Votre texte est gardé dans ce navigateur.') : location.reload();
+    // Une fiche ou un article ouverts restent à l'écran.
+    if (r.etat === 'deconnecte') return modifie || $('.volet:not([hidden])') ? void annoncer('Votre session est terminée. Votre texte est gardé dans ce navigateur.', [['Se reconnecter', () => { modifie = false; location.reload(); }]], true) : location.reload();
     if (r.html && r.html !== etat.innerHTML) etat.innerHTML = r.html;
     if (r.etat === 'encours') setTimeout(suivre, 30_000);
   };

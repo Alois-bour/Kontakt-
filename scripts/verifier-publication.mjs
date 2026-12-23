@@ -22,11 +22,12 @@ for (const fichier of fichiers) pages.set(fichier, await readFile(`dist/${fichie
 for (const [fichier, html] of pages) {
   for (const m of html.matchAll(/\[À COMPLÉTER[^\]]*\]/g)) problemes.push(`${fichier} : ${m[0]}`);
   // Un article retiré ou un nom de client modifié dans l'administration ne doit pas laisser de lien cassé.
+  // Mêmes règles dans liensAbsents() de public/gestion/contenus.php.
   for (const lien of new Set([...html.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)].map((m) => m[1]))) {
     if (!/^[/#]/.test(lien) || lien.startsWith('//')) continue;
     const [chemin, ancre] = lien.split('#');
     const cible = decodeURI(chemin.split('?')[0]).slice(1);
-    const page = chemin ? [`${cible}index.html`, `${cible}index.php`, cible].find((f) => tous.includes(f)) : fichier;
+    const page = chemin ? [`${cible}index.html`, `${cible}index.php`, `${cible}/index.html`, `${cible}/index.php`, cible].find((f) => tous.includes(f)) : fichier;
     if (!page) problemes.push(`${fichier} : le lien ${lien} mène à une page absente`);
     else if (ancre && !pages.get(page)?.includes(`id="${ancre}"`)) problemes.push(`${fichier} : le lien ${lien} mène à une partie absente`);
   }

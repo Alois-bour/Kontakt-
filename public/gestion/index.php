@@ -48,7 +48,7 @@ try {
             $rendreJson(['etat' => 'deconnecte']);
         } elseif ($methode === 'POST') {
             http_response_code(403);
-            $message = 'Vous avez été déconnecté et rien n’a été enregistré. Après la connexion, rouvrez la même page : votre texte vous sera proposé.';
+            $message = 'Vous avez été déconnecté et rien n’a été enregistré. Après la connexion, rouvrez la même page dans ce navigateur : votre texte vous sera proposé.';
         }
         cadre('Connexion', vueConnexion($message, $ref), $nonce, false);
     }
@@ -91,13 +91,15 @@ try {
             $e = [];
             // Une carte glissée ne change que son état ou sa relance : le reste vient de la fiche.
             if (in_array($_POST['faire'] ?? '', ['deplacer', 'relancer'], true)) $_POST += ['relance' => $d['relance'], 'contact' => $d['contact'], 'notes' => $d['notes']];
-            $n = ['etat' => saisie('etat', 20), 'relance' => saisie('relance', 10), 'contact' => saisie('contact', 10), 'notes' => saisie('notes', 5000, true)];
+            $n = ['etat' => saisie('etat'), 'relance' => saisie('relance'), 'contact' => saisie('contact'), 'notes' => saisie('notes', true)];
             if (!isset(ETATS_DEMANDE[$n['etat']])) $e['etat'] = 'Choisissez un état.';
-            if ($n['relance'] !== '' && !dateValable($n['relance'])) $e['relance'] = 'Cette date n’existe pas.';
-            if (!dateValable($n['contact']) || $n['contact'] > date('Y-m-d')) $e['contact'] = 'Indiquez une date passée, ou celle d’aujourd’hui.';
+            $recue = substr($d['recue'], 0, 10);
+            if ($n['relance'] !== '' && (!dateValable($n['relance']) || $n['relance'] < $recue)) $e['relance'] = 'Indiquez une date après la réception de la demande.';
+            // Une date trop ancienne ferait effacer la fiche.
+            if (!dateValable($n['contact']) || $n['contact'] > date('Y-m-d') || $n['contact'] < $recue) $e['contact'] = 'Indiquez une date entre la réception de la demande et aujourd’hui.';
             if (mb_strlen($n['notes']) > 5000) $e['notes'] = 'Trop long : 5000 caractères au plus.';
-            if (saisie('version', 40) !== $d['version']) $e['general'] = 'Cette fiche a été modifiée dans un autre onglet. Copiez vos notes, puis rouvrez-la.';
-            $lue = saisie('version', 40);
+            if (saisie('version') !== $d['version']) $e['general'] = 'Cette fiche a été modifiée dans un autre onglet. Copiez vos notes, puis rouvrez-la.';
+            $lue = saisie('version');
             $d = $n + $d;
             if ($e) {
                 http_response_code(422);
@@ -117,7 +119,10 @@ try {
             foreach ([ARTICLES => false, BROUILLONS => true] as $dossier => $brouillon) {
                 foreach (array_keys($depot->fichiers()) as $chemin) {
                     if (!preg_match('~^' . preg_quote($dossier, '~') . '([a-z0-9-]+)\.md$~', $chemin, $m)) continue;
-                    $articles[] = ['nom' => $m[1], 'brouillon' => $brouillon] + lireArticle((string) $depot->lire($chemin));
+                    // Un article écrit autrement, hors d'ici, ne doit pas cacher les autres.
+                    try { $a = lireArticle((string) $depot->lire($chemin)); }
+                    catch (Illisible $i) { $a = ['titre' => $m[1], 'souci' => $i->getMessage()] + array_fill_keys(array_keys(CHAMPS_ARTICLE), ''); }
+                    $articles[] = ['nom' => $m[1], 'brouillon' => $brouillon] + $a;
                 }
             }
             usort($articles, fn($a, $b) => [$b['brouillon'], $b['publie']] <=> [$a['brouillon'], $a['publie']] ?: strcmp($a['nom'], $b['nom']));
@@ -136,27 +141,29 @@ try {
                 cadre($nom === '' ? 'Nouvel article' : $a['titre'], vueArticle($a, $nom, $publie, $enLigne ?? $enBrouillon ?? '', []), $nonce);
             }
             $faire = is_string($_POST['faire'] ?? null) ? $_POST['faire'] : 'brouillon';
-            $lue = saisie('version', 40);
+            $lue = saisie('version');
             if ($faire === 'supprimer') {
                 if ($publie || $nom === '') throw new Incident('Retirez d’abord cet article du site.');
                 $depot->enregistrer("Administration : supprime le brouillon $nom", [$chemin => null], [$chemin => $lue]);
                 $versPage('?page=articles', 'Le brouillon est supprimé.');
             }
             $a = [];
-            foreach (CHAMPS_ARTICLE as $champ => [, $max]) $a[$champ] = saisie($champ, $max, $champ === 'corps');
+            foreach (array_keys(CHAMPS_ARTICLE) as $champ) $a[$champ] = saisie($champ, $champ === 'corps');
             $publier = $faire === 'publier';
-            $e = erreursArticle($a, $publier);
+            $e = [];
             $cible = $nom;
             if ($nom === '') {
-                $cible = saisie('nom', 80) ?: adresse($a['titre']);
+                $cible = saisie('nom') ?: adresse($a['titre']);
                 if (!preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $cible) || strlen($cible) > 80) $e['nom'] = 'Des lettres sans accent, des chiffres et des tirets, 80 caractères au plus.';
                 elseif ($depot->version(ARTICLES . "$cible.md") || $depot->version(BROUILLONS . "$cible.md")) $e['nom'] = 'Un article utilise déjà cette adresse.';
-            } elseif ($publie && !$publier && ($pages = pagesQuiCitent($nom))) {
+            }
+            $e += erreursArticle($a, $publier, $cible, $publier ? textesPublies($depot) : []);
+            if ($publie && !$publier && ($pages = pagesQuiCitent($nom))) {
                 $e['general'] = 'Cet article ne peut pas être retiré : ces pages y mènent encore : ' . implode(', ', $pages);
             }
             if ($e) {
                 http_response_code(422);
-                cadre('À corriger', vueArticle($a, $nom, $publie, $lue, $e, $nom === '' ? saisie('nom', 80) : ''), $nonce);
+                cadre('À corriger', vueArticle($a, $nom, $publie, $lue, $e, $nom === '' ? saisie('nom') : ''), $nonce);
             }
             $avant = $nom === '' ? null : $chemin;
             $apres = ($publier ? ARTICLES : BROUILLONS) . "$cible.md";
@@ -175,7 +182,7 @@ try {
         case 'apercu':
             if ($methode !== 'POST') $versPage('?page=articles');
             $a = [];
-            foreach (CHAMPS_ARTICLE as $champ => [, $max]) $a[$champ] = saisie($champ, $max, $champ === 'corps');
+            foreach (array_keys(CHAMPS_ARTICLE) as $champ) $a[$champ] = saisie($champ, $champ === 'corps');
             apercu($a);
 
         case 'realisations':
@@ -185,7 +192,7 @@ try {
                 $vers = isset($_POST['vers']) ? (int) $_POST['vers'] : $n + (($_POST['faire'] ?? '') === 'monter' ? -1 : 1);
                 if (!isset($liste[$n], $liste[$vers])) $versPage('?page=realisations');
                 array_splice($liste, $vers, 0, array_splice($liste, $n, 1));
-                $depot->enregistrer('Administration : change l’ordre des réalisations', [REALISATIONS => ecrireRealisations($liste)], [REALISATIONS => saisie('version', 40)]);
+                $depot->enregistrer('Administration : change l’ordre des réalisations', [REALISATIONS => ecrireRealisations($liste)], [REALISATIONS => saisie('version')]);
                 $versPage('?page=realisations', 'Le nouvel ordre est enregistré. La mise en ligne prend 5 à 10 minutes.');
             }
             cadre('Réalisations', vueRealisations($liste, (string) $depot->version(REALISATIONS)), $nonce);
@@ -197,24 +204,27 @@ try {
             $actuelle = $n === null ? [] : $liste[$n];
             if ($methode !== 'POST') cadre($actuelle['nom'] ?? 'Nouvelle réalisation', vueRealisation($actuelle, $n, (string) $depot->version(REALISATIONS), []), $nonce);
 
-            $lue = saisie('version', 40);
+            $lue = saisie('version');
             $fichiers = [];
+            $liensPerdus = fn(array $l) => implode(', ', partiesCitees('/realisations', array_map(fn($c) => adresse($c['nom']), $l), textesPublies($depot)));
             if (($_POST['faire'] ?? '') === 'supprimer') {
                 if ($n === null || count($liste) < 2) throw new Incident('Gardez au moins une réalisation.');
                 array_splice($liste, $n, 1);
+                if ($perdues = $liensPerdus($liste)) throw new Incident("Un article mène encore à ce client. Modifiez d’abord ce lien : $perdues");
                 $message = "retire la réalisation $actuelle[nom]";
             } else {
                 // Les champs inconnus de l'administration sont conservés.
                 $r = $actuelle;
-                foreach (CHAMPS_REALISATION as $champ => [, $max]) $r[$champ] = saisie($champ, $max);
+                foreach (array_keys(CHAMPS_REALISATION) as $champ) $r[$champ] = saisie($champ);
                 $e = erreursRealisation($r, array_values(array_filter($liste, fn($i) => $i !== $n, ARRAY_FILTER_USE_KEY)));
                 foreach (['capture' => 1200, 'mobile' => 350] as $champ => $largeur) {
                     $souci = null;
                     $image = imageRecue($champ, (adresse($r['nom']) ?: 'client') . ($champ === 'mobile' ? '-mobile' : ''), $largeur, $souci);
                     if ($souci) $e[$champ] = $souci;
                     if ($image) { $r[$champ] = "/$image[0]"; $fichiers[$image[0]] = $image[1]; }
+                    elseif ($champ === 'mobile' && !empty($_POST['sans_mobile'])) unset($r['mobile']);
                 }
-                if (!$fichiers && !empty($_POST['sans_mobile'])) unset($r['mobile']);
+                if (!isset($e['nom']) && $n !== null && ($perdues = $liensPerdus(array_replace($liste, [$n => $r])))) $e['nom'] = "Un article mène à ce client sous son ancien nom. Modifiez d’abord ce lien : $perdues";
                 if (empty($r['capture'])) $e['capture'] ??= 'Ajoutez une capture du site.';
                 if ($e) {
                     if ($fichiers) $e['general'] = 'Choisissez de nouveau vos images : elles n’ont pas été gardées.';

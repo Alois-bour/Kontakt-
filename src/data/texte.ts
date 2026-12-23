@@ -10,8 +10,8 @@ export const ponctuer = (t: string) => t
   .replace(/« +/g, `«${INSECABLE}`)
   .replace(/(\d) (?=\d{3}(?!\d))/g, `$1${INSECABLE}`);
 
-/** Adresse lisible, sans accent ni ponctuation. */
-export const adresse = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').toLowerCase()
+/** Adresse lisible, sans accent ni ponctuation. Même résultat que adresse() dans public/gestion/contenus.php. */
+export const adresse = (t: string) => t.toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const sansBalise = (h: string) => h.replace(/<[^>]+>/g, '');

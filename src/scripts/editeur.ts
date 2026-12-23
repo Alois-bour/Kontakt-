@@ -1,7 +1,8 @@
 // Éditeur d'article : on écrit dans la page mise en forme, le champ « corps » garde du Markdown.
 // Il ne gère que ce que proposent ses boutons. Un texte qu'il ne saurait pas rendre à l'identique s'ouvre en texte brut.
 const h = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const enLigne = (t: string) => h(t)
+// Un retour à la ligne s'écrit avec deux espaces, comme le veut Markdown.
+const enLigne = (t: string) => h(t).replace(/ *\n/g, '<br>')
   .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   .replace(/(?<![\w*])\*([^*\n]+)\*(?![\w*])/g, '<em>$1</em>');
@@ -24,9 +25,10 @@ export function versHtml(texte: string): string {
 }
 
 const interieur = (n: Node): string => [...n.childNodes].map((e): string => {
-  if (e.nodeType === Node.TEXT_NODE) return e.textContent!.replace(/\n/g, ' ');
+  // Selon le navigateur, Maj + Entrée ajoute un <br> ou un vrai retour à la ligne.
+  if (e.nodeType === Node.TEXT_NODE) return e.textContent!.replace(/ *\n/g, '  \n');
   if (!(e instanceof HTMLElement)) return '';
-  if (e.tagName === 'BR') return '\n';
+  if (e.tagName === 'BR') return '  \n';
   const t = interieur(e);
   // Les espaces restent hors des signes : « **mot **» ne serait pas compris.
   const entoure = (s: string) => t.trim() ? t.replace(/^(\s*)([\s\S]*?)(\s*)$/, `$1${s}$2${s}$3`) : t;
@@ -40,10 +42,11 @@ const ligne = (n: Node) => interieur(n).replace(/\s*\n\s*/g, ' ').trim();
 export function versTexte(racine: Node): string {
   const blocs: string[] = [];
   let libre = '';
-  const poser = () => { if (libre.trim()) blocs.push(libre.trim()); libre = ''; };
+  const propre = (t: string) => t.trim().replace(/(?: *\n)+/g, '  \n');
+  const poser = () => { if (libre.trim()) blocs.push(propre(libre)); libre = ''; };
   for (const e of racine.childNodes) {
     const nom = e instanceof HTMLElement ? e.tagName : '';
-    if (!/^(H[1-6]|P|DIV|UL|OL|BLOCKQUOTE|TABLE)$/.test(nom)) { libre += e.nodeType === Node.TEXT_NODE ? e.textContent : interieur({ childNodes: [e] } as unknown as Node); continue; }
+    if (!/^(H[1-6]|P|DIV|UL|OL|BLOCKQUOTE|TABLE)$/.test(nom)) { libre += interieur({ childNodes: [e] } as unknown as Node); continue; }
     poser();
     const el = e as HTMLElement;
     if (nom[0] === 'H') { if (ligne(el)) blocs.push(`${nom === 'H1' || nom === 'H2' ? '##' : '###'} ${ligne(el)}`); }
@@ -58,7 +61,7 @@ export function versTexte(racine: Node): string {
       r.splice(1, 0, `| ${[...(el as HTMLTableElement).rows[0].cells].map(() => '---').join(' | ')} |`);
       blocs.push(r.join('\n'));
     } else if (el.querySelector(':scope > :is(p, div, ul, ol, table, blockquote, h2, h3)')) { const t = versTexte(el); if (t) blocs.push(t); }
-    else if (interieur(el).trim()) blocs.push(interieur(el).trim().replace(/\n{2,}/g, '\n'));
+    else if (interieur(el).trim()) blocs.push(propre(interieur(el)));
   }
   poser();
   return blocs.join('\n\n');
@@ -81,9 +84,10 @@ export function ouvrirEditeur(champ: HTMLTextAreaElement, annoncer: (t: string) 
   document.execCommand('defaultParagraphSeparator', false, 'p');
 
   const vierge = () => zone.classList.toggle('vierge', !zone.textContent && !zone.querySelector('table, li, blockquote'));
-  const fidele = (t: string) => { const d = document.createElement('div'); d.innerHTML = versHtml(t); return versTexte(d) === t.trim(); };
+  const sansFin = (t: string) => t.trim().replace(/ +\n/g, '\n');
+  const fidele = (t: string) => { const d = document.createElement('div'); d.innerHTML = versHtml(t); return sansFin(versTexte(d)) === sansFin(t); };
   const montrer = (enBrut: boolean) => {
-    if (!enBrut) zone.innerHTML = versHtml(champ.value) || '<p><br></p>';
+    if (!enBrut) zone.innerHTML = champ.value.trim() ? versHtml(champ.value) : '<p><br></p>';
     champ.hidden = !enBrut;
     zone.hidden = enBrut;
     brut.setAttribute('aria-pressed', String(enBrut));

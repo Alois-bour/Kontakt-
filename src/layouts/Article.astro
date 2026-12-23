@@ -16,7 +16,8 @@ interface Props {
 const { titre, description, bref, parties, appel } = Astro.props;
 const article = conseils.find((c) => c.href === Astro.url.pathname);
 if (!article) throw new Error(`Article absent de src/data/conseils.ts : ${Astro.url.pathname}`);
-const autres = conseils.filter((c) => c !== article);
+// Trois autres articles, ceux du même thème d'abord.
+const autres = conseils.filter((c) => c !== article).sort((a, b) => Number(b.theme === article.theme) - Number(a.theme === article.theme)).slice(0, 3);
 ---
 <Base titre={titre} description={description} parent={{ titre: 'Conseils', href: '/conseils/' }} article={{ titre: article.titre, publie: article.publie, relu: article.relu }}>
   <EntetePage compact sujet="Conseils" titre={article.titre} texte={article.resume} />

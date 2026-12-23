@@ -12,7 +12,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 - **Marque** — K orange en trois pièces (#FF6938), mot-symbole noir sur clair ou blanc sur nuit. L’en-tête associe le K à du texte en Instrument Sans 700.
 - **Accueil** — HeroKontakt.astro présente les deux métiers à côté de la ville isométrique SVG de `src/scripts/quartier.mjs`. Orange d’action #FF7144, parcours rue et verre, retour au blanc sous le hero. Les variables `--kc-*` et `--ville-*` sont partagées dans `:root`.
 - **Pages intérieures** — Réutiliser HeroKontakt avec une scène isométrique choisie par `universDe` (boutiques ou tours). Utiliser la variante compacte sans animation pour le devis, sa confirmation, les pages légales et la 404. Instrument Sans partout, Bricolage Grotesque réservé aux enseignes. Fonds clairs pour les contenus et actions principales orange sur toutes les pages.
-- **Finesse** — Traits fins, fonds pâles, une action principale pleine par groupe. Utiliser `.bouton` et `.bouton.discret` dans le contenu. Aucun texte sur les dessins, aucune pastille décorative.
+- **Finesse** — Traits fins, fonds pâles, une action principale pleine par groupe. Utiliser `.bouton` et `.bouton.discret` dans le contenu. Aucun texte sur les dessins, aucune pastille décorative. Pas de numéro décoratif (« 01 », « 02 ») devant un titre, un lien ou une section : numéroter seulement de vraies étapes ou une liste ordonnée.
 - **Animations** — CSS natif et TypeScript sans bibliothèque. Garder le texte et les liens accessibles sans JavaScript, respecter `prefers-reduced-motion` et la pause de la ville. La levée des tours utilise `--kc-courbe`.
 - **Skills d'Emil Kowalski** (`.claude/skills/`, source : github.com/emilkowalski/skills) : à suivre pour créer ou relire une animation. Les règles de ce fichier passent avant : pas de bibliothèque d'animation, courbe commune `--souple` pour les interactions courantes.
 - **Skill Impeccable** (`.claude/skills/impeccable/`, version 4.13.20, source : github.com/pbakaus/impeccable) : consignes seules. Son programme (`scripts/`) et ses hooks ne sont volontairement pas installés : ne pas les télécharger sans accord, suivre le cas « Launcher unavailable » et contrôler avec Playwright et Lighthouse. Ce fichier tient lieu de PRODUCT.md et passe avant ses avis de style.
@@ -45,7 +45,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 | Maintenance | `/maintenance-site-internet/` |
 | Dernières réalisations | `/realisations/` |
 | Conseils (liste des articles) | `/conseils/` |
-| Articles : remplacer Excel, automatiser les devis, coût d'un site | `/conseils/…/` |
+| Articles : remplacer Excel, automatiser les devis, coût d'un site, pourquoi et coût du sur-mesure | `/conseils/…/` |
 | Devis | `/devis/` |
 | Confirmation de devis (hors index) | `/devis/confirmation/` |
 | Mentions légales | `/mentions-legales/` |

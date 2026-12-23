@@ -1,0 +1,65 @@
+---
+import Article from '../../layouts/Article.astro';
+const parties: [string, string][] = [
+  ['definition', 'Ce qu’on appelle un logiciel sur mesure'],
+  ['marche', 'Quand un logiciel du marché suffit'],
+  ['sur-mesure', 'Quand le sur-mesure se justifie'],
+  ['exemple', 'Un exemple : une entreprise de location de matériel'],
+  ['compromis', 'Ce que vous gagnez, ce que cela demande'],
+  ['verifier', 'Les questions à se poser avant'],
+  ['debut', 'Commencer par une seule tâche'],
+];
+---
+<Article titre="Pourquoi choisir un logiciel métier sur mesure ?" description="Logiciel du marché ou outil sur mesure ? Les cas où chacun convient, ce que vous y gagnez, ce que cela demande et les questions à se poser avant de se lancer." bref="Un logiciel du marché convient à la plupart des besoins courants. Le sur-mesure devient intéressant quand votre façon de travailler est différente, et que vous passez du temps à contourner vos outils. Il demande plus d’implication au départ : mieux vaut commencer par une seule tâche." parties={parties} appel={{ titre: 'Vous hésitez entre les deux ?', texte: 'Décrivez la tâche qui vous pose problème et les outils que vous utilisez. Si un logiciel existant vous suffit, nous vous le dirons.', href: '/devis/?projet=logiciel' }}>
+  <h2 id="definition">Ce qu’on appelle un logiciel sur mesure</h2>
+  <p>Un logiciel sur mesure est conçu pour une entreprise précise. Il reprend ses étapes, ses règles et ses mots. On y accède souvent depuis un navigateur, comme un site internet, avec un compte pour chaque personne.</p>
+  <p>Il peut être très petit. Un écran qui réunit les demandes des clients et montre celles qui attendent une réponse est déjà un logiciel métier.</p>
+  <h2 id="marche">Quand un logiciel du marché suffit</h2>
+  <p>Pour la comptabilité, la paie ou la facturation, des logiciels existent depuis longtemps. Ils suivent la réglementation et des milliers d’entreprises les utilisent. Refaire ces outils pour vous seul aurait rarement du sens.</p>
+  <p>Un logiciel du marché est aussi un bon choix quand :</p>
+  <ul>
+    <li>vous pouvez adapter vos habitudes sans gêner vos clients ;</li>
+    <li>vous devez être équipé rapidement ;</li>
+    <li>vous n’êtes pas encore sûr de votre façon de travailler.</li>
+  </ul>
+  <p>Essayez-le avec de vrais dossiers pendant la période d’essai. C’est le meilleur moyen de voir ce qui manque.</p>
+  <h2 id="sur-mesure">Quand le sur-mesure se justifie</h2>
+  <ul>
+    <li><strong>Vous contournez l’outil tous les jours.</strong> Un tableur à côté du logiciel, des informations écrites dans la mauvaise case, des impressions à annoter.</li>
+    <li><strong>Vos règles sont particulières.</strong> Un calcul de prix, un ordre d’étapes ou une contrainte de planning qu’aucun logiciel ne prévoit.</li>
+    <li><strong>Vous payez pour des fonctions inutiles.</strong> Et celle dont vous avez besoin n’existe pas.</li>
+    <li><strong>Vos outils ne se parlent pas.</strong> Quelqu’un recopie les informations de l’un à l’autre.</li>
+  </ul>
+  <p>Le sur-mesure peut aussi compléter ce que vous avez déjà. Vous gardez votre logiciel de comptabilité, et un petit outil s’occupe de la partie qui vous est propre.</p>
+  <h2 id="exemple">Un exemple : une entreprise de location de matériel</h2>
+  <div class="exemple">
+    <p><strong>Exemple fictif.</strong> Une entreprise loue du matériel de chantier. Son logiciel de facturation fonctionne bien. En revanche, rien ne lui dit quelle machine est disponible, en révision ou en retard de retour.</p>
+    <p>L’équipe tient donc un tableau au mur et s’appelle plusieurs fois par jour. Le tableau est juste le matin, beaucoup moins à midi.</p>
+    <p>Un outil sur mesure affiche l’état de chaque machine et prévient quand un retour prend du retard. La facturation, elle, ne change pas.</p>
+  </div>
+  <h2 id="compromis">Ce que vous gagnez, ce que cela demande</h2>
+  <table>
+    <caption>Avant de choisir le sur-mesure</caption>
+    <thead><tr><th scope="col">Vous gagnez</th><th scope="col">Cela vous demande</th></tr></thead>
+    <tbody>
+      <tr><td>Un outil qui suit vos étapes et votre vocabulaire</td><td>Du temps pour les expliquer</td></tr>
+      <tr><td>Seulement les fonctions utiles</td><td>De choisir, donc de renoncer à certaines idées</td></tr>
+      <tr><td>La possibilité de le faire évoluer</td><td>Un budget pour ces évolutions</td></tr>
+      <tr><td>Des échanges possibles avec vos autres outils</td><td>De vérifier que ces outils le permettent</td></tr>
+      <tr><td>Un interlocuteur qui connaît votre cas</td><td>De prévoir la suite s’il n’est plus disponible</td></tr>
+    </tbody>
+  </table>
+  <h2 id="verifier">Les questions à se poser avant</h2>
+  <ol>
+    <li>Quelle tâche voulons-nous supprimer ou raccourcir ?</li>
+    <li>Qui utilisera l’outil chaque semaine ?</li>
+    <li>Avons-nous essayé au moins un logiciel existant ?</li>
+    <li>Qui, chez nous, pourra répondre aux questions pendant le projet ?</li>
+    <li>Comment saurons-nous que l’outil a servi à quelque chose ?</li>
+  </ol>
+  <p>Si la première question reste sans réponse claire, attendez. Observez votre travail pendant deux semaines et notez ce qui vous agace. La réponse viendra de là.</p>
+  <h2 id="debut">Commencer par une seule tâche</h2>
+  <p>Un premier outil limité à une tâche se comprend vite et se corrige facilement. Votre équipe s’en sert, vous dit ce qui manque, et la suite se décide sur des faits.</p>
+  <p>Prévoyez dès le départ qui s’occupera des mises à jour et des sauvegardes, et comment vous pourrez récupérer vos données. <a href="/logiciels-metier/">Voir comment se déroule un projet de logiciel métier</a>.</p>
+  <p>Si vous partez de plusieurs tableurs, lisez aussi <a href="/conseils/remplacer-excel-outil-centralise/">comment les remplacer par un seul outil</a>.</p>
+</Article>

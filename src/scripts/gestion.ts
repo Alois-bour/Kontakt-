@@ -130,13 +130,21 @@ document.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((c) =>
   c.before(image);
 }));
 
-/* Suivi de la mise en ligne */
+/* Suivi de la mise en ligne, demandé après l'affichage de la page */
 const etat = $<HTMLElement>('[data-etat]');
-if (etat?.dataset.etat === 'encours') {
+if (etat) {
   const suivre = async () => {
-    const r: { etat: string } = await fetch('/gestion/?page=etat').then((x) => x.json()).catch(() => ({ etat: 'encours' }));
-    if (r.etat === 'encours') return void setTimeout(suivre, 30_000);
-    location.reload();
+    const r: { etat: string; html?: string } = await fetch('/gestion/?page=etat').then((x) => x.json()).catch(() => ({ etat: 'encours' }));
+    if (r.etat === 'deconnecte') return location.reload();
+    if (r.html && r.html !== etat.innerHTML) etat.innerHTML = r.html;
+    if (r.etat === 'encours') setTimeout(suivre, 30_000);
   };
-  setTimeout(suivre, 30_000);
+  suivre();
 }
+
+/* Un envoi peut prendre quelques secondes : le bouton le dit. */
+document.addEventListener('submit', (e) => {
+  const b = e.submitter as HTMLButtonElement | null;
+  if (e.defaultPrevented || !b || b.formTarget || !b.closest('main')) return;
+  b.textContent = b.closest('.entree') ? 'Connexion…' : 'Enregistrement, ne fermez pas la page…';
+});

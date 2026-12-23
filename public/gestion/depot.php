@@ -10,6 +10,8 @@ final class Depot
 {
     private ?array $arbre = null;
     private ?string $tete = null;
+    /** Connexion gardée ouverte entre deux appels. */
+    private ?CurlHandle $lien = null;
     /** Jours restants avant la fin de la clé, si GitHub l'indique. */
     public ?int $joursCle = null;
 
@@ -18,8 +20,11 @@ final class Depot
     /** @return array{0:int,1:array} */
     public function appeler(string $methode, string $chemin, ?array $corps = null): array
     {
-        $c = curl_init("$this->api/repos/$this->nom$chemin");
+        $c = $this->lien ??= curl_init();
+        curl_reset($c);
         curl_setopt_array($c, [
+            CURLOPT_URL => "$this->api/repos/$this->nom$chemin",
+            CURLOPT_ENCODING => '',
             CURLOPT_CUSTOMREQUEST => $methode,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_CONNECTTIMEOUT => 8,
@@ -49,15 +54,36 @@ final class Depot
         });
     }
 
-    public function tete(): string { return $this->tete ??= $this->exiger('GET', '/git/ref/heads/main')['object']['sha']; }
+    /**
+     * Dernière version de « main ». Elle est retenue une minute pour passer vite d'un écran à l'autre ;
+     * un enregistrement la redemande toujours, donc une copie ancienne ne peut rien écraser.
+     */
+    public function tete(bool $fraiche = false): string
+    {
+        $copie = dossierPrive() . '/tete';
+        if (!$fraiche && $this->tete === null && @filemtime($copie) > time() - 60) $this->tete = trim((string) file_get_contents($copie)) ?: null;
+        if ($fraiche || $this->tete === null) $this->retenir($this->exiger('GET', '/git/ref/heads/main')['object']['sha']);
+        return $this->tete;
+    }
+
+    private function retenir(string $sha): void
+    {
+        if ($sha !== $this->tete) $this->arbre = null;
+        $this->tete = $sha;
+        file_put_contents(dossierPrive() . '/tete', $sha, LOCK_EX);
+    }
 
     /** Fichiers du dépôt : chemin, puis identifiant de version. */
     public function fichiers(): array
     {
         if ($this->arbre === null) {
+            $copie = dossierPrive('copies') . '/liste-' . $this->tete() . '.json';
+            $this->arbre = is_file($copie) ? json_decode((string) file_get_contents($copie), true) : null;
+            if (is_array($this->arbre)) return $this->arbre;
             $r = $this->exiger('GET', '/git/trees/' . $this->tete() . '?recursive=1');
             if (!empty($r['truncated'])) throw new Incident('La liste des fichiers du dépôt est incomplète.');
             $this->arbre = array_column(array_filter($r['tree'], fn($e) => $e['type'] === 'blob'), 'sha', 'path');
+            file_put_contents($copie, json_encode($this->arbre), LOCK_EX);
         }
         return $this->arbre;
     }
@@ -90,7 +116,7 @@ final class Depot
                 : $this->exiger('POST', '/git/blobs', ['content' => base64_encode($contenu), 'encoding' => 'base64'])['sha']];
         }
         for ($essai = 0; $essai < 3; $essai++) {
-            $this->tete = $this->arbre = null;
+            $this->tete(true);
             foreach ($attendus as $chemin => $sha) {
                 if ($this->version($chemin) !== $sha) throw new Conflit('Ce contenu a été modifié ailleurs depuis que vous l’avez ouvert. Copiez vos changements, puis rouvrez-le.');
             }
@@ -98,7 +124,7 @@ final class Depot
             $commit = $this->exiger('POST', '/git/commits', ['message' => $message, 'tree' => $arbre, 'parents' => [$this->tete()]])['sha'];
             // Sans forcer : si « main » a avancé entre-temps, GitHub refuse et on repart de la nouvelle version.
             [$code] = $this->appeler('PATCH', '/git/refs/heads/main', ['sha' => $commit, 'force' => false]);
-            if ($code === 200) { $this->tete = $commit; $this->arbre = null; return $commit; }
+            if ($code === 200) { $this->retenir($commit); return $commit; }
             if ($code !== 422 && $code !== 409) throw new Incident("GitHub a refusé l’enregistrement ($code). Rien n’a changé.");
         }
         throw new Incident('Le dépôt change en ce moment. Réessayez dans une minute.');
@@ -110,7 +136,7 @@ final class Depot
         [$code, $r] = $this->appeler('GET', '/actions/runs?branch=main&event=push&per_page=1');
         $run = $r['workflow_runs'][0] ?? null;
         if ($code !== 200 || !$run) return ['etat' => 'inconnu'];
-        if ($run['status'] !== 'completed' || $run['head_sha'] !== $this->tete()) {
+        if ($run['status'] !== 'completed' || $run['head_sha'] !== $this->tete(true)) {
             // Un commit tout juste reçu n'a pas encore de contrôle.
             return ['etat' => 'encours'];
         }

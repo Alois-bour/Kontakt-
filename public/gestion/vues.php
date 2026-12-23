@@ -37,17 +37,20 @@ function vueConnexion(?string $message): string
         . '<button class="bouton">Se connecter</button></form></div>';
 }
 
-/** État de la mise en ligne, tenu à jour par le script de la page. */
-function vueEtat(Depot $depot): string
+/** Place de l'état, demandé par le script une fois la page affichée. */
+const PLACE_ETAT = '<div data-etat role="status"><p class="etat">Contrôle de la mise en ligne…</p></div>';
+
+/** @return array{etat:string,html:string} */
+function vueEtat(Depot $depot): array
 {
     $etat = $depot->publication();
-    return '<p class="etat" role="status" data-etat="' . h($etat['etat']) . '" data-lien="' . h($etat['lien'] ?? '') . '">' . match ($etat['etat']) {
+    return ['etat' => $etat['etat'], 'html' => '<p class="etat">' . match ($etat['etat']) {
         'enligne' => 'Le site est à jour.',
         'encours' => 'Mise en ligne en cours. Comptez 5 à 10 minutes.',
         'refusee' => 'La dernière mise en ligne a été refusée. Le site n’a pas changé. <a href="' . h($etat['lien']) . '">Voir le détail</a>',
         default => 'L’état de la mise en ligne n’est pas disponible.',
     } . '</p>'
-        . ($depot->joursCle !== null && $depot->joursCle < 21 ? '<p class="alerte">La clé GitHub prend fin dans ' . max(0, $depot->joursCle) . ' jour(s). Créez-en une nouvelle, puis relancez l’installation sur le serveur.</p>' : '');
+        . ($depot->joursCle !== null && $depot->joursCle < 21 ? '<p class="alerte">La clé GitHub prend fin dans ' . max(0, $depot->joursCle) . ' jour(s). Créez-en une nouvelle, puis relancez l’installation sur le serveur.</p>' : '')];
 }
 
 function dateCourte(string $d): string
@@ -57,7 +60,7 @@ function dateCourte(string $d): string
     return ($j === 1 ? '1er' : $j) . ' ' . ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][$m - 1] . " $a";
 }
 
-function vueArticles(array $articles, Depot $depot): string
+function vueArticles(array $articles): string
 {
     $lignes = '';
     foreach ($articles as $a) {
@@ -65,7 +68,7 @@ function vueArticles(array $articles, Depot $depot): string
             . ($a['brouillon'] ? 'Brouillon' : 'En ligne, publié le ' . dateCourte($a['publie'])) . (isset(THEMES[$a['theme']]) ? ', ' . mb_strtolower(THEMES[$a['theme']]) : '') . '</p></div>'
             . ($a['brouillon'] ? '' : '<a class="lien" href="/conseils/' . h($a['nom']) . '/" target="_blank" rel="noopener">Voir la page</a>') . '</li>';
     }
-    return '<div class="tete"><h1>Articles</h1><a class="bouton" href="/gestion/?page=article">Nouvel article</a></div>' . vueEtat($depot)
+    return '<div class="tete"><h1>Articles</h1><a class="bouton" href="/gestion/?page=article">Nouvel article</a></div>' . PLACE_ETAT
         . ($lignes ? "<ul class=\"liste\">$lignes</ul>" : '<p>Aucun article pour le moment.</p>');
 }
 
@@ -122,7 +125,7 @@ function vueArticle(array $a, string $nom, bool $publie, string $version, array 
         . '</form><dialog aria-label="Aperçu de l’article"><div><b>Aperçu</b><button type="button" class="simple" data-fermer>Fermer</button></div><iframe name="apercu" title="Aperçu de l’article" sandbox="allow-same-origin"></iframe></dialog>';
 }
 
-function vueRealisations(array $liste, string $version, Depot $depot): string
+function vueRealisations(array $liste, string $version): string
 {
     $s = '';
     $dernier = count($liste) - 1;
@@ -132,7 +135,7 @@ function vueRealisations(array $liste, string $version, Depot $depot): string
         $s .= '<li><img src="/gestion/?page=image&amp;f=' . h(rawurlencode(basename($r['capture']))) . '" alt="" width="160" height="90" loading="lazy"><div><a href="/gestion/?page=realisation&amp;n=' . $n . '">' . h($r['nom']) . '</a><p>' . h($r['secteur']) . '</p></div>'
             . '<form method="post" action="/gestion/?page=realisations">' . jeton() . '<input type="hidden" name="version" value="' . h($version) . '"><input type="hidden" name="n" value="' . $n . '">' . $ordre . '</form></li>';
     }
-    return '<div class="tete"><h1>Réalisations</h1><a class="bouton" href="/gestion/?page=realisation">Ajouter un client</a></div>' . vueEtat($depot) . "<ul class=\"liste images\">$s</ul>";
+    return '<div class="tete"><h1>Réalisations</h1><a class="bouton" href="/gestion/?page=realisation">Ajouter un client</a></div>' . PLACE_ETAT . "<ul class=\"liste images\">$s</ul>";
 }
 
 function vueRealisation(array $r, ?int $n, string $version, array $e): string

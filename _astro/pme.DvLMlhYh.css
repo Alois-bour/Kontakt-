@@ -87,16 +87,12 @@ canvas[data-astro-cid-syavctxe] {
     font-size: var(--t-ui);
   }
 }
-.essai[data-astro-cid-bgvlfk2n] {
-  background: var(--surface);
-}
-
 .outil[data-astro-cid-bgvlfk2n] {
   margin-top: 2.6rem;
   overflow: hidden;
-  border: 1px solid #c3cee6;
+  border: 1px solid var(--filet);
   border-radius: var(--rayon-grand);
-  background: #fff;
+  background: var(--surface);
 }
 
 .barre[data-astro-cid-bgvlfk2n] {
@@ -105,7 +101,7 @@ canvas[data-astro-cid-syavctxe] {
   align-items: center;
   gap: .7rem 1.6rem;
   padding: 1rem 1.3rem;
-  border-bottom: 1px solid #dbe2f1;
+  border-bottom: 1px solid var(--filet);
 }
 
 .barre[data-astro-cid-bgvlfk2n] strong[data-astro-cid-bgvlfk2n] {
@@ -120,7 +116,7 @@ canvas[data-astro-cid-syavctxe] {
 .cols[data-astro-cid-bgvlfk2n] {
   display: grid;
   gap: 1px;
-  background: #dbe2f1;
+  background: var(--filet);
 }
 
 .col[data-astro-cid-bgvlfk2n] {
@@ -129,7 +125,7 @@ canvas[data-astro-cid-syavctxe] {
   gap: .6rem;
   min-height: 11rem;
   padding: 1rem;
-  background: #f7f9fd;
+  background: var(--fond);
 }
 
 .col[data-astro-cid-bgvlfk2n] h3[data-astro-cid-bgvlfk2n] {
@@ -140,9 +136,9 @@ canvas[data-astro-cid-syavctxe] {
 .fiche[data-astro-cid-bgvlfk2n] {
   width: 100%;
   padding: .85rem 1rem;
-  border: 1px solid #c3cee6;
+  border: 1px solid var(--filet);
   border-radius: var(--rayon);
-  background: #fff;
+  background: var(--surface);
   color: inherit;
   font: inherit;
   text-align: left;
@@ -192,18 +188,10 @@ canvas[data-astro-cid-syavctxe] {
   max-width: 30rem;
 }
 
-.gauche[data-astro-cid-cgqitbc3] .slogan[data-astro-cid-cgqitbc3] {
-  font-size: var(--t-page);
-}
-
 .gauche[data-astro-cid-cgqitbc3] .intro[data-astro-cid-cgqitbc3] {
   max-width: min(33rem, 35vw);
   margin-bottom: 1.4rem;
   color: #e3eaff;
-}
-
-.vues[data-astro-cid-cgqitbc3] {
-  margin-top: 2.5rem;
 }
 
 @media (width <= 61.99rem) {

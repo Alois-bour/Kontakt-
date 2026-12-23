@@ -1,5 +1,6 @@
 ---
 import { universDe } from '../data/site';
+import { automatisation } from '../scripts/automatisation.mjs';
 import { quartier } from '../scripts/quartier.mjs';
 interface Props {
   titre?: string;
@@ -7,9 +8,10 @@ interface Props {
   sujet?: string;
   texte?: string;
   compact?: boolean;
+  scene?: 'automatisation';
 }
 const {
-  titre = 'Sites internet.', accent, sujet = 'Agence digitale à Nancy', texte, compact = false,
+  titre = 'Sites internet.', accent, sujet = 'Agence digitale à Nancy', texte, compact = false, scene,
 } = Astro.props;
 const accueil = Astro.url.pathname === '/';
 const univers = universDe(Astro.url.pathname);
@@ -30,7 +32,7 @@ const univers = universDe(Astro.url.pathname);
       </> : Astro.slots.has('default') && <div class="kc-suite"><slot /></div>}
     </div>
     {!compact && <div class="kc-art">
-      <div class="kc-sky" set:html={quartier(univers)}></div>
+      <div class="kc-sky" set:html={scene === 'automatisation' ? automatisation() : quartier(univers)}></div>
       <button class="kc-pause" type="button" aria-label="Suspendre l’animation" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
           <path class="kc-bars" d="M6 4h4v16H6zM14 4h4v16h-4z"/>

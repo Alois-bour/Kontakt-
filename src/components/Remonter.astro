@@ -5,10 +5,10 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" /></svg>
 </a>
 <script>
-  import { sansAnimation } from '../scripts/page';
+  // Sans import : assez court pour être placé dans la page, sans requête de plus.
   document.querySelector('.remonter')?.addEventListener('click', (e) => {
     e.preventDefault();
-    scrollTo({ top: 0, behavior: sansAnimation ? 'instant' : 'smooth' });
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     // Le clavier et les lecteurs d'écran repartent aussi du haut.
     document.querySelector<HTMLElement>('.evitement')?.focus({ preventScroll: true });
     (document.activeElement as HTMLElement | null)?.blur();

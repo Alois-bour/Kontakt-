@@ -87,4 +87,5 @@ h2 + .chapo { margin-top: 1rem; }
   .duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

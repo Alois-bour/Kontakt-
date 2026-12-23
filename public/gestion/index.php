@@ -1,7 +1,7 @@
 <?php
 // Administration du site : demandes de devis, articles et réalisations. Mode d'emploi et installation dans docs/back-office.md.
 declare(strict_types=1);
-foreach (['acces', 'depot', 'contenus', 'demandes', 'preferences', 'visites', 'vues'] as $f) require_once __DIR__ . "/$f.php";
+foreach (['acces', 'depot', 'contenus', 'demandes', 'preferences', 'visites', 'notifications', 'vues'] as $f) require_once __DIR__ . "/$f.php";
 
 $nonce = base64_encode(random_bytes(16));
 header('Cache-Control: private, no-store, max-age=0');
@@ -97,6 +97,24 @@ try {
                         $p['modeles'][] = $un;
                     }
                     if (!$e) { ecrirePreferences($p); $versPage('?page=reglages', 'Vos réponses sont enregistrées.'); }
+                } elseif ($faire === 'appareil') {
+                    $a = ['adresse' => nettoyer($_POST['adresse'] ?? ''), 'p256dh' => nettoyer($_POST['p256dh'] ?? ''), 'auth' => nettoyer($_POST['auth'] ?? ''), 'nom' => mb_substr(nettoyer($_POST['nom'] ?? ''), 0, 60) ?: 'Appareil', 'ajoute' => date('Y-m-d')];
+                    $point = deB64url($a['p256dh']);
+                    if (strlen($a['adresse']) > 1000 || !hoteAccepte($a['adresse']) || strlen($point) !== 65 || $point[0] !== "\x04" || strlen(deB64url($a['auth'])) !== 16) throw new Incident('Ce navigateur a donné une adresse de notification inconnue.');
+                    $a['id'] = substr(hash('sha256', $a['adresse']), 0, 16);
+                    clePublique();
+                    $n = lireNotifications();
+                    $n['appareils'] = array_slice([...array_filter($n['appareils'], fn($x) => $x['id'] !== $a['id']), $a], -APPAREILS_MAX);
+                    ecrireNotifications($n);
+                    $versPage('?page=reglages', 'Les notifications sont actives sur cet appareil.');
+                } elseif ($faire === 'appareil-retirer') {
+                    $n = lireNotifications();
+                    $n['appareils'] = array_values(array_filter($n['appareils'], fn($x) => $x['id'] !== ($_POST['id'] ?? '')));
+                    ecrireNotifications($n);
+                    $versPage('?page=reglages', 'Cet appareil ne recevra plus de notification.');
+                } elseif ($faire === 'appareil-essai') {
+                    $recus = notifier(['titre' => 'Essai réussi', 'texte' => 'Les notifications de Kontaktcom arrivent bien ici.', 'url' => '/gestion/']);
+                    $versPage('?page=reglages', $recus ? 'Notification envoyée à ' . nombre($recus, 'appareil', 'appareils') . '. Elle arrive en quelques secondes.' : 'Aucun appareil n’a pu être prévenu. Désactivez puis réactivez les notifications.');
                 } elseif ($faire === 'matomo') {
                     $cle = nettoyer($_POST['cle'] ?? '');
                     if (!preg_match('/\A[a-f0-9]{32}\z/', $cle)) $e['cle'] = 'Une clé Matomo compte 32 lettres et chiffres.';

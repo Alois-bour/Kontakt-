@@ -12,6 +12,8 @@ Adresse : <https://kontaktcom.fr/gestion/>. Elle est installée sur le serveur o
 
 **L'e-mail du matin.** Du lundi au vendredi vers 8 h, la liste des réponses et des relances à faire, seulement s'il y en a. Il s'active avec la commande affichée dans « Réglages ». Pour l'essayer : `php ~/public_html/gestion/matin.php essai`. Pour l'arrêter : `crontab -l | grep -v gestion/matin.php | crontab -`.
 
+**Les notifications.** Dans « Réglages », « Activer sur cet appareil ». Sur iPhone et iPad, installez d'abord l'application sur l'écran d'accueil et ouvrez-la depuis son icône. Une notification arrive à chaque demande envoyée depuis le site, sans le nom du client, et le matin si l'e-mail du matin est actif. Désactivez dans la même liste un appareil perdu ou vendu.
+
 **Ajouter une demande.** « Ajouter » enregistre une demande reçue par téléphone, par recommandation ou lors d'une rencontre.
 
 **Suivre une demande.** Chaque demande envoyée depuis le site arrive par e-mail, comme avant, et apparaît dans le tableau. Passez-la « En discussion » dès que vous avez répondu. Notez le montant du devis, visible par vous seul, et la raison si elle est perdue. Glissez sa carte d'une colonne à l'autre, ou ouvrez-la : la fiche s'affiche à côté et tout s'y enregistre automatiquement. « Relancer » pose une date en un clic ; ce jour-là, la carte passe en tête et compte dans la pastille du menu. « Gmail » cherche la référence de la demande dans votre boîte. La flèche en haut exporte toutes les fiches pour Excel.
@@ -77,6 +79,7 @@ Utilisez un compte Matomo qui peut seulement voir les statistiques, jamais le co
 - Contenus : `src/content/conseils/*.md`, `src/content/brouillons/*.md` (hors du site) et `src/content/realisations.json`.
 - Demandes : `demandes.php`, appelé aussi par `public/devis.php`. Les calculs de l'accueil sont dans `statistiquesDemandes()`. Une fiche par fichier dans `~/kontaktcom-gestion/demandes/`, jamais dans le dépôt. Une fiche impossible à écrire ne doit jamais empêcher l'e-mail de partir. La durée de conservation est écrite dans `demandes.php`, `src/data/site.ts` et la page Confidentialité.
 - `visites.php` interroge l'API de Matomo en une requête, clé dans le corps. `preferences.php` garde les modèles et les réglages. `matin.php` ne se lance qu'en ligne de commande. `emails-devis.php` contient l'envoi d'e-mail, partagé avec `devis.php`.
+- `notifications.php` chiffre et envoie les notifications (Web Push) ; `service.js` les affiche. La clé du site et les appareils sont dans `~/kontaktcom-gestion/notifications.json` : sans ce fichier, chaque appareil doit s'inscrire de nouveau. L'envoi se fait après la réponse au client et ne peut pas bloquer une demande.
 - Un champ d'article se change dans `contenus.php`, `vues.php` et `src/content.config.ts` ; un champ de réalisation, dans `contenus.php`, `vues.php` et `src/data/realisations.ts`.
 - Les règles des liens internes sont les mêmes dans `scripts/verifier-publication.mjs` et `liensAbsents()` : sinon un article accepté ici bloque les publications suivantes.
 - La mise en forme de `src/data/texte.ts` est reproduite dans `contenus.php` pour l'aperçu : les modifier ensemble.

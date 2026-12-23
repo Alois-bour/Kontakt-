@@ -145,7 +145,17 @@ if (!$envoye) {
     repondre(500, 'L’envoi n’a pas abouti.');
 }
 
-// La notification a été acceptée. Ne jamais inciter à renvoyer en cas d'échec de l'accusé.
+// Notification sur le téléphone de l'agence : préparée ici, envoyée après la réponse au client.
+if ($fiche) {
+    try {
+        require_once __DIR__ . '/gestion/notifications.php';
+        annoncerDemande($reference, $projet);
+    } catch (Throwable $t) {
+        error_log('devis.php : notification, ' . $t->getMessage());
+    }
+}
+
+// L'e-mail à l'agence a été accepté. Ne jamais inciter à renvoyer en cas d'échec de l'accusé.
 if (sousLaLimite('accuses', 10, false)) {
     [$accuse, $accuseHtml] = accuseClient($projet, $reference);
     envoyer($email, $expediteur, "Votre demande de devis a bien été reçue · $reference", $accuse, $accuseHtml,

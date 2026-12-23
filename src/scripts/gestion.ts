@@ -107,6 +107,73 @@ document.addEventListener('click', (e) => {
   if (menu && !menu.contains(e.target as Node)) menu.removeAttribute('open');
 });
 
+/* Notifications : chaque appareil s'inscrit lui-même dans les réglages */
+const idAppareil = async (adresse: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(adresse)))].map((o) => o.toString(16).padStart(2, '0')).join('').slice(0, 16);
+const service = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window ? navigator.serviceWorker.register('/gestion/service.js', { scope: '/gestion/' }).catch(() => null) : null;
+// Une notification touchée pendant que l'application est ouverte.
+navigator.serviceWorker?.addEventListener('message', (e: MessageEvent<{ ouvrir?: string }>) => { if (e.data.ouvrir) location.assign(e.data.ouvrir); });
+// Pastille sur l'icône de l'application : le même nombre que dans le menu.
+const attente = $('#attente');
+if (attente && 'setAppBadge' in navigator) navigator.setAppBadge(attente.hidden ? 0 : parseInt(attente.textContent!, 10)).catch(() => {});
+const inscription = $<HTMLFormElement>('[data-notifications]');
+const nomAppareil = () => {
+  const a = navigator.userAgent;
+  const quoi = /iPhone/.test(a) ? 'iPhone' : /iPad/.test(a) || (/Macintosh/.test(a) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(a) ? 'Android' : /Mac/.test(a) ? 'Mac' : /Windows/.test(a) ? 'Windows' : 'Ordinateur';
+  return `${quoi}, ${/Edg\//.test(a) ? 'Edge' : /Firefox\//.test(a) ? 'Firefox' : /Chrome\//.test(a) ? 'Chrome' : 'Safari'}`;
+};
+if (inscription) {
+  const info = $('[data-info]', inscription)!;
+  const b = $<HTMLButtonElement>('button', inscription)!;
+  const dire = (t: string, bouton = false) => { info.textContent = t; info.hidden = !t; b.hidden = !bouton; };
+  const preparer = async () => {
+    const mobileApple = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const installee = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone;
+    if (mobileApple && !installee) return dire('Sur iPhone et iPad, installez d’abord l’application sur l’écran d’accueil (voir plus bas), ouvrez-la depuis son icône, puis revenez ici.');
+    const s = await service;
+    if (!s) return dire('Ce navigateur ne propose pas les notifications.');
+    if (Notification.permission === 'denied') return dire('Les notifications de Kontaktcom sont bloquées dans les réglages de cet appareil. Autorisez-les, puis rouvrez cette page.');
+    const actuelle = await s.pushManager.getSubscription();
+    const ligne = actuelle && $(`[data-appareil="${await idAppareil(actuelle.endpoint)}"]`);
+    if (ligne) { $('span', ligne)!.append(', cet appareil'); return dire(''); }
+    dire('', true);
+  };
+  preparer();
+  b.addEventListener('click', async () => {
+    b.disabled = true;
+    try {
+      // Le navigateur pose la question lui-même.
+      if (await Notification.requestPermission() !== 'granted') { b.disabled = false; return void preparer(); }
+      const s = (await service)!;
+      await navigator.serviceWorker.ready;
+      const cle = Uint8Array.from(atob(inscription.dataset.cle!.replace(/-/g, '+').replace(/_/g, '/')), (x) => x.charCodeAt(0));
+      const a = await s.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cle });
+      const { keys } = a.toJSON();
+      const mettre = (n: string, v: string) => { (inscription.elements.namedItem(n) as HTMLInputElement).value = v; };
+      mettre('adresse', a.endpoint);
+      mettre('p256dh', keys!.p256dh);
+      mettre('auth', keys!.auth);
+      mettre('nom', nomAppareil());
+      localStorage.setItem('kc-notifications', await idAppareil(a.endpoint));
+      inscription.submit();
+    } catch {
+      b.disabled = false;
+      annoncer('L’activation n’a pas marché. Vérifiez votre connexion, puis réessayez.');
+    }
+  });
+  // Désactiver cet appareil ici l'arrête aussi côté navigateur.
+  $$<HTMLFormElement>('.appareils form').forEach((f) => f.addEventListener('submit', () => {
+    if ((f.elements.namedItem('id') as HTMLInputElement).value !== localStorage.getItem('kc-notifications')) return;
+    localStorage.removeItem('kc-notifications');
+    service?.then((s) => s?.pushManager.getSubscription()).then((a) => a?.unsubscribe());
+  }));
+} else if (service && localStorage.getItem('kc-notifications')) {
+  // Un navigateur peut annuler une inscription de lui-même : mieux vaut le dire que de rater une demande.
+  service.then(async (s) => {
+    const a = await s?.pushManager.getSubscription();
+    if (s && (!a || await idAppareil(a.endpoint) !== localStorage.getItem('kc-notifications'))) annoncer('Les notifications ne sont plus actives sur cet appareil.', [['Les réactiver', () => location.assign('/gestion/?page=reglages#notifications')], ['Laisser ainsi', () => localStorage.removeItem('kc-notifications')]], true);
+  });
+}
+
 /* Visites du site, demandées après l'affichage de l'accueil */
 const visites = $('[data-visites]');
 if (visites) {

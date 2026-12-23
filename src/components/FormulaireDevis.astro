@@ -118,20 +118,26 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
 
       bouton.disabled = true;
       bouton.textContent = 'Envoi en cours…';
+      let consigne = '';
       try {
+        // Temps passé sur la page : devis.php refuse un envoi plus rapide qu'une personne.
+        const envoi = new FormData(form);
+        envoi.set('duree', String(Math.round(performance.now())));
         const reponse = await fetch(form.action, {
           method: 'POST',
-          body: new FormData(form),
+          body: envoi,
           headers: { Accept: 'application/json' },
         });
         // Une réponse qui n'est pas du JSON ne vient pas de devis.php : l'envoi n'a pas eu lieu.
         const traitee = reponse.headers.get('Content-Type')?.includes('application/json');
+        // Envoi trop rapide ou limite atteinte : le serveur explique quoi faire.
+        if (reponse.status === 429 && traitee) consigne = `${(await reponse.json()).message} Votre saisie est conservée.`;
         if (!reponse.ok || !traitee) throw new Error(String(reponse.status));
         form.reset();
         location.assign('/devis/confirmation/');
         return;
       } catch {
-        statut.textContent = statut.dataset.echec!;
+        statut.textContent = consigne || statut.dataset.echec!;
       }
       bouton.disabled = false;
       bouton.textContent = 'Envoyer la demande';

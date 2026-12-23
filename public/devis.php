@@ -33,17 +33,18 @@ if ($origine !== '') {
     }
 }
 
-// Au plus 10 accusés de réception par heure, tous visiteurs confondus. Le compteur ne contient aucune donnée personnelle.
-function accuseAutorise(): bool
+// Compte les envois de l'heure en cours, tous visiteurs confondus, et dit s'il en reste. Le compteur ne contient aucune
+// donnée personnelle. S'il est illisible, la réponse est $sinon.
+function sousLaLimite(string $quoi, int $max, bool $sinon): bool
 {
-    $f = @fopen(sys_get_temp_dir() . '/kontaktcom-accuses-' . substr(sha1(__DIR__), 0, 12), 'c+');
+    $f = @fopen(sys_get_temp_dir() . "/kontaktcom-$quoi-" . substr(sha1(__DIR__), 0, 12), 'c+');
     if (!$f || !flock($f, LOCK_EX)) {
-        return false;
+        return $sinon;
     }
     $heure = date('YmdH');
     [$quand, $nombre] = array_pad(explode(' ', (string) stream_get_contents($f)), 2, '0');
     $nombre = $quand === $heure ? (int) $nombre : 0;
-    $permis = $nombre < 10;
+    $permis = $nombre < $max;
     if ($permis) {
         ftruncate($f, 0);
         rewind($f);
@@ -128,6 +129,11 @@ function envoyer(string $a, string $expediteur, string $objet, string $texte, st
 if (champ('site_perso', 200) !== '') {
     repondre(400, 'Envoi refusé.');
 }
+// Temps passé sur la page, mesuré par le navigateur. Personne ne remplit ce formulaire en moins de trois secondes.
+$duree = champ('duree', 12);
+if (ctype_digit($duree) && (int) $duree < 3000) {
+    repondre(429, 'L’envoi était trop rapide. Attendez quelques secondes, puis réessayez.');
+}
 
 $projets = ['site' => 'Site internet', 'vente' => 'Site de vente en ligne', 'logiciel' => 'Logiciel métier', 'les-deux' => 'Site et logiciel', 'maintenance' => 'Maintenance', 'a-definir' => 'À définir'];
 $projet = $projets[champ('projet', 20)] ?? '';
@@ -148,6 +154,11 @@ if (!$destinataire || !$expediteur) {
     repondre(503, 'L’envoi est momentanément indisponible.');
 }
 
+// Au plus 20 demandes par heure. Si le compteur est illisible, la demande passe : mieux vaut un robot qu'un client perdu.
+if (!sousLaLimite('demandes', 20, true)) {
+    repondre(429, 'Trop de demandes arrivent en ce moment. Réessayez dans une heure, ou écrivez à contact@kontaktcom.fr.');
+}
+
 $lignes = [
     'Projet' => $projet,
     'Profil' => $profil,
@@ -158,6 +169,10 @@ $lignes = [
     'Budget' => champ('budget', 100),
     'Échéance' => champ('echeance', 100),
 ];
+// Sans JavaScript, la durée manque : la demande arrive quand même, avec un avertissement.
+if (!ctype_digit($duree)) {
+    $lignes['À vérifier'] = 'Envoyée sans JavaScript. C’est parfois le signe d’un robot.';
+}
 $corps = '';
 $rangees = '';
 foreach ($lignes as $intitule => $valeur) {
@@ -194,7 +209,8 @@ if (!$envoye) {
 // Accusé de réception. Son texte est fixe, hormis le type de projet, choisi dans notre liste : rien de ce que
 // le visiteur a écrit n'y figure, pour qu'un robot ne puisse pas s'en servir pour diffuser un message.
 // Un échec ne gêne pas la demande.
-if (accuseAutorise()) {
+// Au plus 10 par heure.
+if (sousLaLimite('accuses', 10, false)) {
     $etapes = [
         'Nous lisons' => 'Votre demande est étudiée par la personne qui suivra votre projet.',
         'Nous échangeons' => 'Nous revenons vers vous pour préciser ce qui doit l’être.',

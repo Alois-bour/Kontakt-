@@ -8,19 +8,18 @@ import { kits } from '../data/site';
     <ul class="grille">{kits.map((k) => (
       <li>
         <h3>{k.nom}</h3>
-        <p class="prix">dès {k.prix}{k.suite && <span>{k.suite}</span>}</p>
+        <p class="detail">{k.detail}</p>
         <ul>{k.compris.map((c) => <li>{c}</li>)}</ul>
       </li>
     ))}</ul>
-    <p class="note">Plus de pages, de produits ou de corrections&nbsp;? C’est possible : le devis l’indique avant de commencer. TVA non applicable, article 293 B du CGI.</p>
+    <p class="note">Plus de pages, de produits ou de corrections&nbsp;? C’est possible : le devis l’indique avant de commencer.</p>
   </div>
 </section>
 <style>
   .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.75rem 2.5rem; margin-top: 2.5rem; }
-  .prix { min-height: 3.5rem; margin-top: 0.35rem; font-size: var(--t-appui); font-variant-numeric: tabular-nums; }
-  .prix span { display: block; font-size: var(--t-ui); color: var(--texte-2); }
-  .grille ul { margin-top: 0.75rem; border-top: 1px solid var(--filet); }
+  .detail { margin-top: 0.35rem; color: var(--texte-2); }
+  .grille > li { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+  .grille ul { margin-top: 1rem; border-top: 1px solid var(--filet); }
   .grille ul li { padding-block: 0.7rem; border-bottom: 1px solid var(--filet); font-size: var(--t-ui); line-height: 1.45; color: var(--texte-2); }
   .note { max-width: 44rem; margin-top: 2rem; font-size: var(--t-ui); color: var(--texte-2); }
-  @media (max-width: 40rem) { .prix { min-height: 0; } }
 </style>

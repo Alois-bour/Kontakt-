@@ -3,12 +3,10 @@ import Base from '../layouts/Base.astro';
 import Nocturne from '../components/Nocturne.astro';
 import Propos from '../components/Propos.astro';
 import Projets from '../components/Projets.astro';
-import Prix from '../components/Prix.astro';
+import Kit from '../components/Kit.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
-import { kits, suivi } from '../data/site';
 
-const kit = kits.find((k) => k.nom === 'Kit Vitrine')!;
 
 const services = [
   ['Site vitrine', 'Qui vous êtes, ce que vous faites, comment vous joindre. En français ou en plusieurs langues.', '/petites-entreprises/#kits'],
@@ -16,7 +14,7 @@ const services = [
   ['Devis en ligne', 'Le client choisit ses produits ou compose le sien. Vous recevez une demande complète.', '/automatisation-devis-en-ligne/'],
   ['Logo et textes', 'Vous racontez votre métier. Nous trouvons les mots et l’image.', '/petites-entreprises/#kits'],
   ['Refonte', 'Garder ce qui vous sert, reconstruire le reste sur une base plus légère.', '/refonte-site-wordpress/'],
-  ['Maintenance', `Votre site à jour, sauvegardé et protégé, dès ${suivi}.`, '/maintenance-site-internet/'],
+  ['Maintenance', 'Votre site à jour, sauvegardé et protégé, chaque mois.', '/maintenance-site-internet/'],
 ];
 const soin = [
   ['Lisible sur téléphone', 'Textes confortables, boutons faciles à toucher.'],
@@ -31,7 +29,7 @@ const etapes = [
   ['Mettre en ligne', 'Dernières vérifications avec vous, puis le site est publié.'],
 ];
 const questions = [
-  { q: 'Combien coûte un site internet ?', r: `Le Kit Vitrine commence à ${kit.prix}, avec le logo, les textes et un site de cinq pages au maximum (TVA non applicable, article 293 B du CGI). Le devis dépend ensuite du nombre de pages et des fonctionnalités : il indique précisément ce qui est compris.` },
+  { q: 'Combien coûte un site internet ?', r: 'Cela dépend du nombre de pages, des textes à écrire et des fonctionnalités. Décrivez votre projet en quelques lignes : le devis indique le prix et ce qui est compris.' },
   { q: 'Je n’ai ni textes ni logo, est-ce un problème ?', r: 'Non. Nous pouvons rédiger les textes et créer le logo. Indiquez ce dont vous disposez déjà, photos comprises, pour en tenir compte dans le devis.' },
   { q: 'Créez-vous des sites e-commerce ?', r: 'Oui. Nous créons des sites de vente en ligne, du catalogue au paiement. Indiquez le nombre de produits et vos modes de livraison ou de retrait dans votre demande.' },
   { q: 'Mon site peut-il être relié à mon logiciel ?', r: 'Oui, si le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },
@@ -55,9 +53,7 @@ const questions = [
     <h2 class="intitule">Trois métiers, trois sites</h2>
     <Projets vedette />
   </section>
-  <Prix montant={`dès ${kit.prix}`} titre="Le prix, avant même de nous appeler." texte="Logo, textes et site de cinq pages au maximum. Le devis précise le reste avant de commencer.">
-    <a class="lien" href="/petites-entreprises/#kits">Voir les kits</a>
-  </Prix>
+  <Kit nom="Kit Vitrine" />
   <section class="cadre">
     <h2 class="intitule">Le soin, dans chaque page</h2>
     <ul class="colonnes">{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
@@ -71,6 +67,6 @@ const questions = [
 </Base>
 <style>
   .services .lien { margin-top: 1.5rem; }
-  .projets { padding-top: var(--air); }
+  .projets { padding-block: var(--air) var(--bloc); }
   .etapes { padding-top: var(--bloc); }
 </style>

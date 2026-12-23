@@ -32,13 +32,69 @@ if (recu) partir(recu);
 
 /* Recherche instantanée : « / » y mène */
 const recherche = $<HTMLInputElement>('#recherche');
-const sansAccent = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const filtrer = () => {
-  const mots = sansAccent(recherche?.value ?? '').split(/\s+/).filter(Boolean);
-  for (const e of $$('[data-texte]')) { const t = sansAccent(e.dataset.texte!); e.hidden = !mots.every((m) => t.includes(m)); }
-  for (const g of $$('.groupe')) g.hidden = !$('li:not([hidden])', g);
+const sansAccent = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u00a0\u202f]/g, ' ').replace(/’/g, "'").toLowerCase();
+/** Surligne les mots trouvés, sans toucher au contenu de la page. */
+const surligner = (elements: HTMLElement[], mots: string[]) => {
+  if (!('highlights' in CSS)) return;
+  CSS.highlights.delete('trouve');
+  const zones: Range[] = [];
+  for (const e of mots.length ? elements : []) {
+    const marche = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let n = marche.nextNode(); n; n = marche.nextNode()) {
+      // Lettre par lettre : la position reste juste même quand un accent disparaît.
+      const lettres = [...n.textContent!].map(sansAccent);
+      const place: number[] = [];
+      lettres.forEach((l, i) => { for (const _ of l) place.push(i); });
+      const texte = lettres.join('');
+      for (const m of mots) {
+        for (let p = texte.indexOf(m); p >= 0; p = texte.indexOf(m, p + m.length)) {
+          const z = new Range();
+          z.setStart(n, place[p]);
+          z.setEnd(n, place[p + m.length - 1] + 1);
+          zones.push(z);
+        }
+      }
+    }
+  }
+  if (zones.length) CSS.highlights.set('trouve', new Highlight(...zones));
 };
-recherche?.addEventListener('input', filtrer);
+const filtrer = () => {
+  if (!recherche) return;
+  const demande = recherche.value.trim();
+  const mots = sansAccent(demande).split(/\s+/).filter(Boolean);
+  const tous = $$('[data-texte]');
+  for (const e of tous) { const t = sansAccent(e.dataset.texte!); e.hidden = !mots.every((m) => t.includes(m)); }
+  const vus = tous.filter((e) => !e.hidden);
+  for (const g of $$('.groupe')) g.hidden = !$('li:not([hidden])', g);
+  for (const c of $$('.colonne')) {
+    const n = $('.n', c)!;
+    const v = $$('.carte:not([hidden])', c).length;
+    n.textContent = mots.length ? `${v} sur ${n.dataset.n}` : n.dataset.n!;
+  }
+  $('.tableau')?.classList.toggle('filtre', mots.length > 0);
+  $('#resume')!.hidden = mots.length > 0;
+  const r = $('#resultat')!;
+  r.hidden = !mots.length;
+  const phrase = vus.length ? `${vus.length} ${vus.length > 1 ? 'résultats' : 'résultat'} pour « ${demande} ».` : `Aucun résultat pour « ${demande} ».`;
+  if (mots.length && r.firstChild?.textContent !== phrase) {
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: 'effacer', textContent: 'Effacer la recherche' });
+    b.addEventListener('click', () => { recherche.value = ''; filtrer(); recherche.focus(); });
+    r.replaceChildren(phrase, ' ', b);
+  }
+  surligner(vus, mots);
+};
+recherche?.addEventListener('input', () => {
+  filtrer();
+  // Sur téléphone, le premier résultat peut se trouver dans une colonne hors de l'écran.
+  const t = $('.tableau');
+  const c = $('.carte:not([hidden])')?.closest<HTMLElement>('.colonne');
+  if (t && c && recherche.value.trim()) t.scrollTo({ left: c.offsetLeft - t.offsetLeft - 16 });
+});
+recherche?.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && recherche.value) { e.stopPropagation(); recherche.value = ''; filtrer(); }
+  // Un seul résultat : Entrée l'ouvre.
+  if (e.key === 'Enter' && recherche.value.trim()) { const v = $$('[data-texte]:not([hidden]) a'); if ($$('[data-texte]:not([hidden])').length === 1) v[0]?.click(); }
+});
 addEventListener('keydown', (e) => {
   if (e.key === '/' && recherche && !(e.target as Element).matches('input, textarea, select, [contenteditable]')) { e.preventDefault(); recherche.focus(); }
 });
@@ -90,6 +146,12 @@ if (tableau && volet) {
     await t.updateCallbackDone;
   };
   const ouvrir = async (url: string, historique = true, forcer = false): Promise<boolean> => {
+    const neuve = $<HTMLFormElement>('[data-nouvelle]');
+    if (neuve?.dataset.modifie && !forcer) {
+      if (!historique) history.pushState(null, '', neuve.action);
+      annoncer('Cette demande n’est pas encore ajoutée.', [['Continuer', () => $('#nom', neuve)?.focus()], ['Abandonner', () => { ouvrir(url, true, true); }]], true);
+      return false;
+    }
     if (!forcer && !await terminer()) {
       // La fiche reste ouverte tant que son contenu n'est pas à l'abri.
       const f = $<HTMLFormElement>('[data-fiche]')!;
@@ -114,11 +176,11 @@ if (tableau && volet) {
     if (!volet.hidden) $('h2', volet)?.focus({ preventScroll: true });
     return true;
   };
-  const fermer = async () => { const ref = $('.carte a[aria-current]')?.getAttribute('href'); if (await ouvrir('/gestion/')) $(`.carte a[href="${ref}"]`)?.focus(); };
+  const fermer = async () => { const ref = $('.carte a[aria-current]')?.getAttribute('href'); if (await ouvrir('/gestion/?page=demandes')) $(`.carte a[href="${ref}"]`)?.focus(); };
 
   /** Aligne la fiche ouverte sur la réponse du serveur, sans toucher aux notes. « tout » : aussi l'état et la relance. */
   const accorder = (f: HTMLFormElement, page: Document, tout: boolean) => {
-    for (const n of ['[name=version]', '#contact', ...(tout ? ['#relance'] : [])]) {
+    for (const n of ['[name=version]', '#contact', '#montant', ...(tout ? ['#relance'] : [])]) {
       const a = $<HTMLInputElement>(n, f)!;
       if (document.activeElement !== a) a.value = valeur(n, page);
     }
@@ -184,6 +246,11 @@ if (tableau && volet) {
     const d = new Date(Date.now() + 7 * 864e5);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   };
+  /** Répondre ouvre la messagerie ou le téléphone : l'application ne sait pas si l'échange a eu lieu, elle demande. */
+  const proposerDiscussion = (ref: string) => {
+    if ($(`.carte[data-ref="${ref}"]`)?.closest<HTMLElement>('.colonne')?.dataset.colonne !== 'a-repondre') return;
+    annoncer('Une fois votre réponse partie, passez la demande « En discussion ».', [['C’est fait', () => { deplacer(ref, 'en-discussion'); }]], true);
+  };
   /** La relance vise la carte, pas la fiche ouverte : une autre a pu prendre sa place entre-temps. */
   const proposerRelance = (ref: string) => {
     annoncer('Devis envoyé. Voulez-vous une relance dans une semaine ?', [['Oui', () => {
@@ -192,6 +259,10 @@ if (tableau && volet) {
     }]]);
   };
   function brancher() {
+    const neuve = $<HTMLFormElement>('[data-nouvelle]');
+    neuve?.addEventListener('input', () => { neuve.dataset.modifie = '1'; });
+    neuve?.addEventListener('submit', () => { delete neuve.dataset.modifie; });
+    if (neuve && $('.alerte', volet!)) neuve.dataset.modifie = '1';
     const f = $<HTMLFormElement>('[data-fiche]');
     if (!f) return;
     marquer(f);
@@ -232,15 +303,16 @@ if (tableau && volet) {
   brancher();
   document.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-    const c = (e.target as Element).closest<HTMLElement>('.carte a, [data-fermer-volet], [data-copier]');
+    const c = (e.target as Element).closest<HTMLElement>('.carte a, [data-ajouter], [data-fermer-volet], [data-copier], [data-repondre]');
     if (!c) return;
     if (c.dataset.copier) return void navigator.clipboard?.writeText(c.dataset.copier).then(() => annoncer('Adresse copiée.'));
+    if ('repondre' in c.dataset) return proposerDiscussion(refDe($<HTMLFormElement>('[data-fiche]')!));
     e.preventDefault();
     if ('fermerVolet' in c.dataset) fermer(); else ouvrir(c.getAttribute('href')!);
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !volet.hidden) fermer(); });
   addEventListener('popstate', () => { ouvrir(location.href, false); });
-  addEventListener('beforeunload', (e) => { if (minuterie || enCours || souci) e.preventDefault(); });
+  addEventListener('beforeunload', (e) => { if (minuterie || enCours || souci || $('[data-nouvelle][data-modifie]')) e.preventDefault(); });
 
   /* Glisser une carte d'une colonne à l'autre. Au clavier et au doigt : les boutons d'état de la fiche. */
   let tenue: HTMLElement | null = null;

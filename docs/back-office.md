@@ -4,7 +4,11 @@ Adresse : <https://kontaktcom.fr/gestion/>. Elle est installée sur le serveur o
 
 ## S'en servir
 
-**Suivre une demande.** Chaque demande envoyée depuis le site arrive par e-mail, comme avant, et apparaît dans le tableau. Glissez sa carte d'une colonne à l'autre, ou ouvrez-la : la fiche s'affiche à côté et tout s'y enregistre automatiquement. « Relancer » pose une date en un clic ; ce jour-là, la carte passe en tête et compte dans la pastille du menu. « Gmail » cherche la référence de la demande dans votre boîte. La flèche en haut exporte toutes les fiches pour Excel.
+**L'accueil.** Il montre ce qu'il faut faire aujourd'hui, puis vos chiffres des douze derniers mois : devis en attente, montant gagné, part de devis gagnés, délai de réponse. Sous dix demandes décidées, l'accueil montre les nombres et non un pourcentage. Le délai est la médiane, entre l'arrivée d'une demande du site et son passage « En discussion ». Une fiche effacée sort des chiffres.
+
+**Ajouter une demande.** « Ajouter » enregistre une demande reçue par téléphone, par recommandation ou lors d'une rencontre.
+
+**Suivre une demande.** Chaque demande envoyée depuis le site arrive par e-mail, comme avant, et apparaît dans le tableau. Passez-la « En discussion » dès que vous avez répondu. Notez le montant du devis, visible par vous seul, et la raison si elle est perdue. Glissez sa carte d'une colonne à l'autre, ou ouvrez-la : la fiche s'affiche à côté et tout s'y enregistre automatiquement. « Relancer » pose une date en un clic ; ce jour-là, la carte passe en tête et compte dans la pastille du menu. « Gmail » cherche la référence de la demande dans votre boîte. La flèche en haut exporte toutes les fiches pour Excel.
 
 **Garder le « Dernier contact » à jour.** Il est dans « Historique et conservation ». La fiche s'efface trois ans après cette date, comme l'annonce la page Confidentialité. Si un client demande l'effacement de ses données, effacez sa fiche et ses e-mails, ainsi que les exports Excel que vous avez gardés.
 
@@ -16,7 +20,7 @@ Adresse : <https://kontaktcom.fr/gestion/>. Elle est installée sur le serveur o
 
 **Suivre la mise en ligne.** L'état s'affiche en bas du menu. Si une publication est refusée, le site en ligne ne change pas.
 
-**Raccourcis.** `/` cherche, `Échap` ferme la fiche, `Ctrl + B` met en gras, `Ctrl + K` ajoute un lien, `Ctrl + S` garde le brouillon.
+**Raccourcis.** `/` cherche (nom, mot, date, montant, état), `Entrée` ouvre le seul résultat, `Échap` ferme la fiche, `Ctrl + B` met en gras, `Ctrl + K` ajoute un lien, `Ctrl + S` garde le brouillon.
 
 Un article non enregistré est gardé dans le navigateur et proposé à la visite suivante : à éviter sur un ordinateur partagé.
 
@@ -57,7 +61,7 @@ Le programme demande un mot de passe, la clé GitHub et, si vous le voulez, un c
 - Le tableau des demandes se met à jour en relisant la page rendue par PHP : garder les repères `.tableau`, `.volet`, `[data-fiche]` et `.sauvegarde`.
 - `src/pages/gestion/` : cadre et modèle d'aperçu en Astro, transformés en PHP par `scripts/preparer-gestion.mjs`. Garder les repères `KC-…`.
 - Contenus : `src/content/conseils/*.md`, `src/content/brouillons/*.md` (hors du site) et `src/content/realisations.json`.
-- Demandes : `demandes.php`, appelé aussi par `public/devis.php`. Une fiche par fichier dans `~/kontaktcom-gestion/demandes/`, jamais dans le dépôt. Une fiche impossible à écrire ne doit jamais empêcher l'e-mail de partir. La durée de conservation est écrite dans `demandes.php`, `src/data/site.ts` et la page Confidentialité.
+- Demandes : `demandes.php`, appelé aussi par `public/devis.php`. Les calculs de l'accueil sont dans `statistiquesDemandes()`. Une fiche par fichier dans `~/kontaktcom-gestion/demandes/`, jamais dans le dépôt. Une fiche impossible à écrire ne doit jamais empêcher l'e-mail de partir. La durée de conservation est écrite dans `demandes.php`, `src/data/site.ts` et la page Confidentialité.
 - Un champ d'article se change dans `contenus.php`, `vues.php` et `src/content.config.ts` ; un champ de réalisation, dans `contenus.php`, `vues.php` et `src/data/realisations.ts`.
 - Les règles des liens internes sont les mêmes dans `scripts/verifier-publication.mjs` et `liensAbsents()` : sinon un article accepté ici bloque les publications suivantes.
 - La mise en forme de `src/data/texte.ts` est reproduite dans `contenus.php` pour l'aperçu : les modifier ensemble.

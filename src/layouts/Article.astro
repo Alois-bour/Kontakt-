@@ -1,0 +1,73 @@
+---
+import Base from './Base.astro';
+import EntetePage from '../components/EntetePage.astro';
+import AppelDevis from '../components/AppelDevis.astro';
+import { conseils, dateLongue } from '../data/conseils';
+interface Props {
+  /** Titre pour les moteurs de recherche. Le grand titre vient de la liste des conseils. */
+  titre: string;
+  description: string;
+  /** La réponse, en quelques phrases, avant le détail. */
+  bref: string;
+  /** Parties de l'article : ancre, puis intitulé. */
+  parties: [string, string][];
+  appel: { titre: string; texte: string; href: string };
+}
+const { titre, description, bref, parties, appel } = Astro.props;
+const article = conseils.find((c) => c.href === Astro.url.pathname);
+if (!article) throw new Error(`Article absent de src/data/conseils.ts : ${Astro.url.pathname}`);
+const autres = conseils.filter((c) => c !== article);
+---
+<Base titre={titre} description={description} parent={{ titre: 'Conseils', href: '/conseils/' }} article={{ titre: article.titre, publie: article.publie, relu: article.relu }}>
+  <EntetePage compact sujet="Conseils" titre={article.titre} texte={article.resume} />
+  <article class="cadre page">
+    <div class="tete">
+      <p class="date">Publié le <time datetime={article.publie}>{dateLongue(article.publie)}</time>{article.relu && <>, relu le <time datetime={article.relu}>{dateLongue(article.relu)}</time></>}</p>
+      <div class="bref"><h2>En bref</h2><p>{bref}</p></div>
+    </div>
+    <nav class="sommaire" aria-label="Dans cet article">
+      <p>Dans cet article</p>
+      <ol>{parties.map(([id, nom]) => <li><a href={`#${id}`}>{nom}</a></li>)}</ol>
+    </nav>
+    <div class="corps"><slot /></div>
+  </article>
+  <section class="section autres"><div class="cadre duo">
+    <div><h2>À lire aussi</h2><a class="lien" href="/conseils/">Tous les conseils</a></div>
+    <ul class="lignes">{autres.map((c) => <li><h3><a href={c.href}>{c.titre}</a></h3><p>{c.resume}</p></li>)}</ul>
+  </div></section>
+  <AppelDevis titre={appel.titre} texte={appel.texte} href={appel.href} />
+</Base>
+<style>
+  .page { display: grid; gap: 2.5rem; padding-block: clamp(2.5rem, 5vw, 4.5rem) var(--bloc); }
+  .sommaire p { font-weight: var(--demi); }
+  .sommaire ol { margin-top: 0.6rem; border-top: 1px solid var(--filet); }
+  .sommaire a { display: flex; align-items: center; min-height: 2.75rem; padding-block: 0.4rem; border-bottom: 1px solid var(--filet); font-size: var(--t-ui); line-height: 1.35; color: var(--texte-2); text-decoration: none; }
+  .autres { background: var(--surface); }
+  .tete, .corps { max-width: 44rem; min-width: 0; }
+  .corps > :global(h2:first-child) { margin-top: 0; }
+  .date { font-size: var(--t-ui); color: var(--texte-2); }
+  .bref { margin-top: 1rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--rayon-grand); background: var(--surface); }
+  .bref h2 { font-size: var(--t-inter); }
+  .bref p { margin-top: 0.5rem; font-size: var(--t-appui); }
+  .corps > :global(h2) { margin: 3.25rem 0 1rem; font-size: var(--t-sous); }
+  .corps > :global(h3) { margin: 2rem 0 0.4rem; }
+  .corps > :global(p + p) { margin-top: 1rem; }
+  .corps > :global(ul), .corps > :global(ol) { margin-block: 1rem; padding-left: 1.35rem; list-style: disc; }
+  .corps > :global(ol) { list-style: decimal; }
+  .corps :global(li + li) { margin-top: 0.5rem; }
+  .corps :global(li::marker) { color: var(--texte-2); }
+  .corps > :global(table) { width: 100%; margin-block: 1.5rem; border-collapse: collapse; border-top: 1px solid var(--filet); }
+  .corps :global(caption) { padding-bottom: 0.75rem; text-align: left; font-weight: var(--demi); }
+  .corps :global(th), .corps :global(td) { padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--filet); text-align: left; vertical-align: top; line-height: 1.45; }
+  .corps :global(thead th) { font-size: var(--t-ui); font-weight: var(--fine); color: var(--texte-2); }
+  .corps :global(tbody th) { width: 42%; font-weight: var(--demi); }
+  .corps > :global(.exemple) { margin-block: 1.75rem; padding: 0.2rem 0 0.2rem 1.5rem; border-left: 1px solid var(--encre); }
+  .corps :global(.exemple p + p) { margin-top: 0.75rem; }
+  .corps > :global(.source) { font-size: var(--t-ui); color: var(--texte-2); }
+  @media (hover: hover) { .sommaire a:hover { color: var(--encre); } }
+  @media (min-width: 62rem) {
+    .page { grid-template-columns: 17rem minmax(0, 1fr); gap: 3.25rem 5rem; }
+    .tete, .corps { grid-column: 2; }
+    .sommaire { grid-area: 1 / 1 / 3 / 2; position: sticky; top: calc(var(--entete) + 2rem); align-self: start; }
+  }
+</style>

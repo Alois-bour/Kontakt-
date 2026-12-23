@@ -40,6 +40,7 @@ export const navigation = [
   { href: '/sites-internet/', label: 'Sites internet' },
   { href: '/logiciels-metier/', label: 'Logiciels métier' },
   { href: '/realisations/', label: 'Dernières réalisations' },
+  { href: '/conseils/', label: 'Conseils' },
 ];
 
 /**

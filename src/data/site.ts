@@ -36,6 +36,26 @@ export const kits = [
   ] },
 ];
 
+/** Toutes les pages, rangées par clientèle : menu et pied de page. */
+export const plan = [
+  { titre: 'Petites entreprises', href: '/petites-entreprises/', liens: [
+    { href: '/petites-entreprises/#kits', label: 'Kits' },
+    { href: '/sites-internet/', label: 'Sites internet' },
+    { href: '/site-e-commerce/', label: 'Site e-commerce' },
+    { href: '/refonte-site-wordpress/', label: 'Refonte WordPress' },
+  ] },
+  { titre: 'PME et organisations', href: '/pme/', liens: [
+    { href: '/logiciels-metier/', label: 'Logiciels métier' },
+    { href: '/automatisation-devis-en-ligne/', label: 'Automatisation et devis en ligne' },
+    { href: '/maintenance-site-internet/', label: 'Maintenance' },
+  ] },
+  { titre: 'Kontaktcom', href: '/', liens: [
+    { href: '/realisations/', label: 'Dernières réalisations' },
+    { href: '/conseils/', label: 'Conseils' },
+    { href: '/devis/', label: 'Demander un devis' },
+  ] },
+];
+
 export const navigation = [
   { href: '/sites-internet/', label: 'Sites internet' },
   { href: '/logiciels-metier/', label: 'Logiciels métier' },

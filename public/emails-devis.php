@@ -1,6 +1,33 @@
 <?php
 declare(strict_types=1);
 
+function html(string $v): string
+{
+    return htmlspecialchars($v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+// Envoie un e-mail en deux versions, texte et mise en forme : la messagerie choisit.
+function envoyer(string $a, string $expediteur, string $objet, string $texte, string $html, array $entetes): bool
+{
+    $limite = 'kontaktcom-' . bin2hex(random_bytes(12));
+    $corps = '';
+    foreach (['plain' => $texte, 'html' => $html] as $type => $contenu) {
+        $corps .= "--$limite\r\nContent-Type: text/$type; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+            . chunk_split(base64_encode($contenu)) . "\r\n";
+    }
+    return mail(
+        $a,
+        mb_encode_mimeheader($objet, 'UTF-8', 'B'),
+        $corps . "--$limite--\r\n",
+        [
+            'From' => 'Kontaktcom <' . $expediteur . '>',
+            'MIME-Version' => '1.0',
+            'Content-Type' => 'multipart/alternative; boundary="' . $limite . '"',
+        ] + $entetes,
+        '-f' . $expediteur,
+    );
+}
+
 // Tables et styles en ligne pour les messageries. Couleurs de src/styles/tokens.css.
 // Les seuls fragments HTML reçus par ce gabarit sont produits par les fonctions ci-dessous.
 function gabarit(string $apercu, string $titre, string $accent, string $reference, string $contenu, string $note): string
@@ -10,6 +37,7 @@ function gabarit(string $apercu, string $titre, string $accent, string $referenc
     $accent = html($accent);
     $reference = html($reference);
     $note = html($note);
+    $ligneReference = $reference === '' ? '' : '<p style="margin:0;color:#c3cae0;font-size:14px">Référence&nbsp; <strong style="color:#ffffff;letter-spacing:.5px">' . $reference . '</strong></p>';
     return <<<HTML
     <!doctype html>
     <html lang="fr">
@@ -41,7 +69,7 @@ function gabarit(string $apercu, string $titre, string $accent, string $referenc
         <td style="color:#ffffff;font-size:21px;font-weight:bold;letter-spacing:-1px">Kontaktcom</td>
       </tr></table>
       <h1 class="titre" style="margin:26px 0 18px;color:#ffffff;font-size:38px;letter-spacing:-1.4px;line-height:1.1">$titre<br><span style="color:#ff7144">$accent</span></h1>
-      <p style="margin:0;color:#c3cae0;font-size:14px">Référence&nbsp; <strong style="color:#ffffff;letter-spacing:.5px">$reference</strong></p>
+      $ligneReference
     </td></tr>
     <tr><td class="bloc" style="padding:30px 36px;overflow-wrap:anywhere;word-break:break-word">$contenu</td></tr>
     <tr><td class="bloc" style="padding:22px 36px 26px;border-top:1px solid #cfd4ec;color:#4a5076;font-size:14px;line-height:1.5">

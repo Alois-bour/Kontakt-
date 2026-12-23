@@ -20,6 +20,17 @@ function dossierPrive(string $sous = ''): string
     return $d;
 }
 
+/** Écrit à part, puis met en place d'un coup : une coupure ne laisse pas de fichier abîmé. */
+function ecrireFichier(string $fichier, array $contenu): void
+{
+    $neuf = $fichier . '.' . bin2hex(random_bytes(4));
+    $json = json_encode($contenu, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR);
+    if (file_put_contents($neuf, $json) !== strlen($json) || !chmod($neuf, 0600) || !rename($neuf, $fichier)) {
+        @unlink($neuf);
+        throw new RuntimeException('Le fichier ne peut pas être écrit.');
+    }
+}
+
 function reglages(): ?array
 {
     static $r = false;

@@ -1,5 +1,6 @@
 Options -Indexes
 AddDefaultCharset UTF-8
+AddType application/manifest+json .webmanifest
 ErrorDocument 404 /404.html
 
 <IfModule mod_rewrite.c>

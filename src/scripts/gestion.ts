@@ -99,6 +99,21 @@ addEventListener('keydown', (e) => {
   if (e.key === '/' && recherche && !(e.target as Element).matches('input, textarea, select, [contenteditable]')) { e.preventDefault(); recherche.focus(); }
 });
 
+/* Copier une adresse ou une commande ; fermer le menu « Répondre » quand on clique ailleurs */
+document.addEventListener('click', (e) => {
+  const c = (e.target as Element).closest<HTMLElement>('[data-copier]');
+  if (c) navigator.clipboard?.writeText(c.dataset.copier!).then(() => annoncer('C’est copié.'), () => annoncer('La copie n’a pas marché. Sélectionnez le texte à la main.'));
+  const menu = $('.repondre[open]');
+  if (menu && !menu.contains(e.target as Node)) menu.removeAttribute('open');
+});
+
+/* Visites du site, demandées après l'affichage de l'accueil */
+const visites = $('[data-visites]');
+if (visites) {
+  fetch('/gestion/?page=visites').then((x) => x.json()).then((r: { html: string }) => { visites.innerHTML = r.html; })
+    .catch(() => { visites.innerHTML = '<p class="panneau">Les visites ne se chargent pas. Le reste de l’accueil est à jour.</p>'; });
+}
+
 /* Demandes : le tableau et la fiche se mettent à jour sans recharger la page */
 const tableau = $('.tableau');
 const volet = $('.volet');
@@ -220,7 +235,9 @@ if (tableau && volet) {
         accorder(f, page, false);
         souci = '';
         // Du texte a pu être ajouté pendant l'envoi.
-        if (minuterie) garder(f); else { oublier(f); etat.textContent = 'Enregistré'; }
+        if (minuterie) garder(f);
+        // « Enregistré » seulement quand plus aucun envoi n'attend.
+        else { oublier(f); if (enCours === 1) etat.textContent = 'Enregistré'; }
         return true;
       } catch (x) {
         souci = (x as Error).message;
@@ -303,14 +320,17 @@ if (tableau && volet) {
   brancher();
   document.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
-    const c = (e.target as Element).closest<HTMLElement>('.carte a, [data-ajouter], [data-fermer-volet], [data-copier], [data-repondre]');
+    const c = (e.target as Element).closest<HTMLElement>('.carte a, [data-ajouter], [data-ouvrir], [data-fermer-volet], [data-repondre]');
     if (!c) return;
-    if (c.dataset.copier) return void navigator.clipboard?.writeText(c.dataset.copier).then(() => annoncer('Adresse copiée.'));
-    if ('repondre' in c.dataset) return proposerDiscussion(refDe($<HTMLFormElement>('[data-fiche]')!));
+    if ('repondre' in c.dataset) { c.closest('details')?.removeAttribute('open'); return proposerDiscussion(refDe($<HTMLFormElement>('[data-fiche]')!)); }
     e.preventDefault();
     if ('fermerVolet' in c.dataset) fermer(); else ouvrir(c.getAttribute('href')!);
   });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !volet.hidden) fermer(); });
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || volet.hidden) return;
+    const menu = $('.repondre[open]');
+    if (menu) { menu.removeAttribute('open'); $('summary', menu)?.focus(); } else fermer();
+  });
   addEventListener('popstate', () => { ouvrir(location.href, false); });
   addEventListener('beforeunload', (e) => { if (minuterie || enCours || souci || $('[data-nouvelle][data-modifie]')) e.preventDefault(); });
 

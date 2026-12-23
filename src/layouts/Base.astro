@@ -29,7 +29,6 @@ const societe = {
   logo: new URL('/logo.png', Astro.site).href,
   image,
   email: entreprise.email,
-  telephone: entreprise.telephone?.replace(/^0/, '+33 '),
   address: { '@type': 'PostalAddress', streetAddress: rue, postalCode: codePostal, addressLocality: ville, addressCountry: 'FR' },
   knowsLanguage: 'fr',
 };

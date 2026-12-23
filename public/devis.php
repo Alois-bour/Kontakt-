@@ -213,7 +213,7 @@ if (accuseAutorise()) {
         . "Merci pour votre demande de devis. Elle nous est bien parvenue et nous vous répondrons par e-mail.\n\n"
         . "Votre projet : $projet\n\n"
         . "Et maintenant ?\n$suite\n"
-        . "Un oubli, une précision ? Répondez simplement à ce message ou appelez le 06 78 81 39 36.\n\n"
+        . "Un oubli, une précision ? Répondez simplement à ce message.\n\n"
         . "Kontaktcom\nAgence digitale à Nancy\nhttps://kontaktcom.fr\n\n"
         . "Vous n’avez rien demandé ? Quelqu’un a sans doute saisi votre adresse par erreur : ignorez ce message.\n";
     $accuseHtml = gabarit(
@@ -225,7 +225,7 @@ if (accuseAutorise()) {
         . '<h2 style="margin:0 0 14px;font-size:20px;line-height:1.3">Et maintenant ?</h2>'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' . $suiteHtml . '</table>'
         . '<h2 style="margin:12px 0 6px;font-size:20px;line-height:1.3">Un oubli, une précision ?</h2>'
-        . '<p style="margin:0 0 28px">Répondez simplement à ce message ou appelez le <a href="tel:+33678813936" style="color:#171b40;font-weight:600;white-space:nowrap">06 78 81 39 36</a>.</p>'
+        . '<p style="margin:0 0 28px">Répondez simplement à ce message.</p>'
         . '<p style="margin:0;padding-top:20px;border-top:1px solid #cfd4ec"><strong>Kontaktcom</strong><br>Agence digitale à Nancy<br><a href="https://kontaktcom.fr" style="color:#171b40">kontaktcom.fr</a></p>'
         . '<p style="margin:20px 0 0;font-size:14px;color:#4a5076">Vous n’avez rien demandé ? Quelqu’un a sans doute saisi votre adresse par erreur : ignorez ce message.</p>',
     );

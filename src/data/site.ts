@@ -65,6 +65,7 @@ export const entreprise: Record<
   immatriculation: 'SIREN 523 980 985, Registre national des entreprises',
   directeurPublication: 'Aloïs Bour',
   email: 'contact@kontaktcom.fr',
+  // Affiché seulement dans les mentions légales, où la loi le demande.
   telephone: '06 78 81 39 36',
   hebergeur: 'o2switch, 222 boulevard Gustave Flaubert, 63000 Clermont-Ferrand, 04 44 44 60 40',
   dureeConservation: 'Les demandes de devis sont conservées trois ans après le dernier contact.',

@@ -32,7 +32,189 @@
     document.head.append(s);
   };
   mesurer();
-</script><link rel="stylesheet" href="/_astro/Base.fjD2Gao8.css"><link rel="stylesheet" href="/_astro/index.BHXtADel.css"><style>.cadre[data-astro-cid-eduygsij] {
+</script><link rel="stylesheet" href="/_astro/HeroKontakt.GTNEjRTf.css"><style>h2[data-astro-cid-7fewjbtt] {
+  font-size: var(--t-inter);
+  color: var(--texte-nuit);
+}
+
+.phrase[data-astro-cid-7fewjbtt] {
+  margin-top: 1.5rem;
+  font-family: var(--titres);
+  font-weight: var(--graisse);
+  font-size: clamp(1.3rem, 6.9vw, 2.75rem);
+  line-height: 1.3;
+  letter-spacing: var(--serre);
+}
+
+label[data-astro-cid-7fewjbtt] {
+  display: block;
+}
+
+select[data-astro-cid-7fewjbtt] {
+  max-width: 100%;
+  field-sizing: content;
+  appearance: none;
+  padding: 0 1em .04em 0;
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  border-radius: 0;
+  cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff895c' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") 100% / .55em no-repeat;
+  color: var(--accent);
+  font: inherit;
+  letter-spacing: inherit;
+  transition: border-color var(--vite);
+}
+
+option[data-astro-cid-7fewjbtt] {
+  background: #fff;
+  color: var(--encre);
+  font: 1.0625rem var(--texte);
+}
+
+.reponses[data-astro-cid-7fewjbtt] .chapo[data-astro-cid-7fewjbtt] {
+  color: var(--texte-nuit);
+  animation: devoiler var(--pose) var(--souple);
+}
+
+h3[data-astro-cid-7fewjbtt] {
+  margin-bottom: .4rem;
+}
+
+@keyframes devoiler {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.suite[data-astro-cid-7fewjbtt] {
+  display: grid;
+  gap: 2rem;
+  justify-items: start;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    section[data-astro-cid-7fewjbtt] {
+      animation: linear both elargir;
+      animation-timeline: view();
+      animation-range: entry cover 40%;
+    }
+  }
+}
+
+@keyframes elargir {
+  from {
+    clip-path: inset(0 var(--gouttiere));
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (hover: hover) {
+  select[data-astro-cid-7fewjbtt]:hover {
+    border-color: #fff;
+  }
+}
+
+@media (width <= 47.99rem) {
+  select[data-astro-cid-7fewjbtt] {
+    display: block;
+  }
+
+  label[data-astro-cid-7fewjbtt] + label[data-astro-cid-7fewjbtt] {
+    margin-top: .75rem;
+  }
+
+  .reponses[data-astro-cid-7fewjbtt] {
+    min-height: 11.5rem;
+  }
+}
+
+@media (width >= 48rem) {
+  .phrase[data-astro-cid-7fewjbtt] {
+    font-size: clamp(2.3rem, 4.4vw, 3.9rem);
+  }
+
+  .suite[data-astro-cid-7fewjbtt] {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .reponses[data-astro-cid-7fewjbtt] {
+    min-height: 7rem;
+  }
+}
+.suite[data-astro-cid-qflxdjas] {
+  padding-top: 0;
+}
+
+.lien[data-astro-cid-qflxdjas] {
+  margin-top: 1rem;
+}
+.offres[data-astro-cid-lcdefpme] {
+  display: grid;
+}
+
+.offres[data-astro-cid-lcdefpme] article[data-astro-cid-lcdefpme] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.offres[data-astro-cid-lcdefpme] article[data-astro-cid-lcdefpme] + article[data-astro-cid-lcdefpme] {
+  border-top: 1px solid var(--filet);
+}
+
+.offres[data-astro-cid-lcdefpme] h3[data-astro-cid-lcdefpme] {
+  font-size: var(--t-section);
+  line-height: 1.1;
+}
+
+.offres[data-astro-cid-lcdefpme] p[data-astro-cid-lcdefpme] {
+  margin: 1.1rem 0 1.25rem;
+  color: var(--texte-2);
+  max-width: 28rem;
+}
+
+.offres[data-astro-cid-lcdefpme] a[data-astro-cid-lcdefpme] {
+  margin-top: auto;
+}
+
+.tete[data-astro-cid-lcdefpme] {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  margin-bottom: clamp(2rem, 3.5vw, 3.25rem);
+}
+
+@media (width >= 48rem) {
+  .offres[data-astro-cid-lcdefpme] {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .offres[data-astro-cid-lcdefpme] article[data-astro-cid-lcdefpme] + article[data-astro-cid-lcdefpme] {
+    border-top: 0;
+    border-left: 1px solid var(--filet);
+    padding-left: clamp(2rem, 4.4vw, 4rem);
+  }
+}
+
+@media (width >= 60rem) {
+  .tete[data-astro-cid-lcdefpme] {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+.cadre[data-astro-cid-eduygsij] {
   display: grid;
   gap: 2.25rem;
   justify-items: start;
@@ -196,295 +378,337 @@ p[data-astro-cid-x4tf737y] {
   <path d="M98 13L1118 482" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M106 9L1126 478" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M106 9L1126 478" stroke="var(--marque)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.0016983221292953576);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.5437000270670745)"/><path d="M-278 482L742 13" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M-286 478L734 9" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M-286 478L734 9" stroke="var(--marque)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.9663549163222103);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.5270786273884953)"/><path d="M1146 469L126 0" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M1138 473L118 4" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M1138 473L118 4" stroke="var(--ville-glace)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.6104905184407209);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.5141434331956056)"/><path d="M714 0L-306 469" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M722 4L-298 473" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M722 4L-298 473" stroke="var(--ville-glace)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.20868171854348933);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.3136435604252124)"/><path d="M-104 106L916 575" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M-96 102L924 571" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M-96 102L924 571" stroke="var(--marque)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.407320066544842);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.8283584191595942)"/><path d="M-76 575L944 106" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M-84 571L936 102" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M-84 571L936 102" stroke="var(--marque)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.21995081529950294);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.7133527387461405)"/><path d="M944 562L-76 93" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M936 566L-84 97" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M936 566L-84 97" stroke="var(--ville-glace)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.31948010638332);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.5021479844591338)"/><path d="M916 93L-104 562" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M924 97L-96 566" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M924 97L-96 566" stroke="var(--ville-glace)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.60117480466197);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.9449419537302768)"/><path d="M-306 199L714 668" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M-298 195L722 664" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M-298 195L722 664" stroke="var(--marque)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.6394163447615767);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.6705064078189928)"/><path d="M126 668L1146 199" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M118 664L1138 195" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M118 664L1138 195" stroke="var(--marque)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.201196213812193);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.5047655415277768)"/><path d="M742 655L-278 186" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M734 659L-286 190" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M734 659L-286 190" stroke="var(--ville-glace)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.5944564573440964);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.029678582227639194)"/><path d="M1118 186L98 655" stroke="var(--ville-route)" stroke-width="0.75" fill="none" /><path d="M1126 190L106 659" stroke="var(--ville-voie)" stroke-width="0.9" fill="none" /><path d="M1126 190L106 659" stroke="var(--ville-glace)" stroke-width="2.1" fill="none" class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -0.8079314999319294);animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * 0.9047193559374285)"/><g transform="translate(440 132)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * -60)"><path d="M0 0L-43 -19.78v-78l43 -19.78 43 19.78v78Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -78) matrix(-1 -.46 0 1 0 0)">
         <rect width="43" height="78" fill="url(#kc-1)"/>
         <path d="M2 2h6v8h-6ZM2 28h6v8h-6ZM2 54h6v8h-6ZM2 67h6v8h-6ZM13 2h6v8h-6ZM13 54h6v8h-6ZM13 67h6v8h-6ZM24 2h6v8h-6ZM24 15h6v8h-6ZM34 2h6v8h-6ZM34 41h6v8h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M13 15h6v8h-6ZM24 54h6v8h-6ZM34 28h6v8h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M13 15h6v8h-6ZM24 54h6v8h-6ZM34 28h6v8h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V78M11 0V78M22 0V78M32 0V78M0 0h43M0 13h43M0 26h43M0 39h43M0 52h43M0 65h43" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H43V78" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -78) matrix(1 -.46 0 1 0 0)">
         <rect width="43" height="78" fill="url(#kc1)"/>
         <path d="M2 15h6v8h-6ZM2 54h6v8h-6ZM2 67h6v8h-6ZM13 15h6v8h-6ZM24 54h6v8h-6ZM34 15h6v8h-6ZM34 54h6v8h-6ZM34 67h6v8h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 2h6v8h-6ZM2 28h6v8h-6ZM13 2h6v8h-6ZM34 28h6v8h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 2h6v8h-6ZM2 28h6v8h-6ZM13 2h6v8h-6ZM34 28h6v8h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V78M11 0V78M22 0V78M32 0V78M0 0h43M0 13h43M0 26h43M0 39h43M0 52h43M0 65h43" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H43V78" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -78l-43 -19.78 43 -19.78 43 19.78Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-10.75 -82.945l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-21.5 -87.89l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-32.25 -92.83500000000001l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(275 148)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * -25)"><path d="M0 0L-45 -20.7v-95l45 -20.7 45 20.7v95Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -95) matrix(-1 -.46 0 1 0 0)">
         <rect width="45" height="95" fill="url(#kc-1)"/>
         <path d="M2 29h7v8h-7ZM13 2h7v8h-7ZM13 56h7v8h-7ZM13 70h7v8h-7ZM25 29h7v8h-7ZM36 2h7v8h-7ZM36 29h7v8h-7ZM36 43h7v8h-7ZM36 70h7v8h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 83h7v8h-7ZM25 2h7v8h-7ZM25 70h7v8h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 83h7v8h-7ZM25 2h7v8h-7ZM25 70h7v8h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V95M11 0V95M23 0V95M34 0V95M0 0h45M0 14h45M0 27h45M0 41h45M0 54h45M0 68h45M0 81h45" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H45V95" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -95) matrix(1 -.46 0 1 0 0)">
         <rect width="45" height="95" fill="url(#kc1)"/>
         <path d="M2 16h7v8h-7ZM2 29h7v8h-7ZM13 56h7v8h-7ZM13 70h7v8h-7ZM13 83h7v8h-7ZM25 2h7v8h-7ZM25 29h7v8h-7ZM25 56h7v8h-7ZM36 29h7v8h-7ZM36 43h7v8h-7ZM36 56h7v8h-7ZM36 70h7v8h-7ZM36 83h7v8h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 43h7v8h-7ZM25 70h7v8h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 43h7v8h-7ZM25 70h7v8h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V95M11 0V95M23 0V95M34 0V95M0 0h45M0 14h45M0 27h45M0 41h45M0 54h45M0 68h45M0 81h45" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H45V95" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -95l-45 -20.7 45 -20.7 45 20.7Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-11.25 -100.175l45 -20.7" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-22.5 -105.35l45 -20.7" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-33.75 -110.525l45 -20.7" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(592 154)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * -12)"><path d="M0 0L-55 -25.3v-120l55 -25.3 55 25.3v120Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -120) matrix(-1 -.46 0 1 0 0)">
         <rect width="55" height="120" fill="url(#kc-1)"/>
         <path d="M2 14h7v7h-7ZM2 26h7v7h-7ZM2 38h7v7h-7ZM2 62h7v7h-7ZM13 2h7v7h-7ZM13 50h7v7h-7ZM13 98h7v7h-7ZM13 110h7v7h-7ZM24 98h7v7h-7ZM35 14h7v7h-7ZM46 38h7v7h-7ZM46 50h7v7h-7ZM46 62h7v7h-7ZM46 74h7v7h-7ZM46 110h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 74h7v7h-7ZM13 26h7v7h-7ZM13 74h7v7h-7ZM35 2h7v7h-7ZM35 26h7v7h-7ZM46 2h7v7h-7ZM46 26h7v7h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 74h7v7h-7ZM13 26h7v7h-7ZM13 74h7v7h-7ZM35 2h7v7h-7ZM35 26h7v7h-7ZM46 2h7v7h-7ZM46 26h7v7h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V120M11 0V120M22 0V120M33 0V120M44 0V120M0 0h55M0 12h55M0 24h55M0 36h55M0 48h55M0 60h55M0 72h55M0 84h55M0 96h55M0 108h55" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H55V120" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -120) matrix(1 -.46 0 1 0 0)">
         <rect width="55" height="120" fill="url(#kc1)"/>
         <path d="M2 14h7v7h-7ZM2 110h7v7h-7ZM13 14h7v7h-7ZM13 38h7v7h-7ZM13 62h7v7h-7ZM13 74h7v7h-7ZM13 86h7v7h-7ZM35 50h7v7h-7ZM35 98h7v7h-7ZM35 110h7v7h-7ZM46 2h7v7h-7ZM46 14h7v7h-7ZM46 38h7v7h-7ZM46 62h7v7h-7ZM46 98h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 26h7v7h-7ZM24 14h7v7h-7ZM24 110h7v7h-7ZM46 74h7v7h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 26h7v7h-7ZM24 14h7v7h-7ZM24 110h7v7h-7ZM46 74h7v7h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V120M11 0V120M22 0V120M33 0V120M44 0V120M0 0h55M0 12h55M0 24h55M0 36h55M0 48h55M0 60h55M0 72h55M0 84h55M0 96h55M0 108h55" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H55V120" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -120l-55 -25.3 55 -25.3 55 25.3Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-13.75 -126.325l55 -25.3" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-27.5 -132.65l55 -25.3" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-41.25 -138.975l55 -25.3" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(426 194)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 76)"><path d="M0 0L-34 -15.64v-156l34 -15.64 34 15.64v156Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -156) matrix(-1 -.46 0 1 0 0)">
         <rect width="34" height="156" fill="url(#kc-1)"/>
         <path d="M2 2h7v7h-7ZM2 14h7v7h-7ZM2 38h7v7h-7ZM2 50h7v7h-7ZM2 74h7v7h-7ZM2 98h7v7h-7ZM13 26h7v7h-7ZM13 62h7v7h-7ZM13 74h7v7h-7ZM13 134h7v7h-7ZM13 146h7v7h-7ZM25 38h7v7h-7ZM25 86h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M13 110h7v7h-7ZM25 14h7v7h-7ZM25 26h7v7h-7ZM25 98h7v7h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M13 110h7v7h-7ZM25 14h7v7h-7ZM25 26h7v7h-7ZM25 98h7v7h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V156M11 0V156M23 0V156M0 0h34M0 12h34M0 24h34M0 36h34M0 48h34M0 60h34M0 72h34M0 84h34M0 96h34M0 108h34M0 120h34M0 132h34M0 144h34" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H34V156" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -156) matrix(1 -.46 0 1 0 0)">
         <rect width="34" height="156" fill="url(#kc1)"/>
         <path d="M2 2h7v7h-7ZM2 26h7v7h-7ZM2 62h7v7h-7ZM2 74h7v7h-7ZM13 38h7v7h-7ZM13 50h7v7h-7ZM13 110h7v7h-7ZM13 146h7v7h-7ZM25 2h7v7h-7ZM25 26h7v7h-7ZM25 86h7v7h-7ZM25 98h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 86h7v7h-7ZM2 98h7v7h-7ZM2 146h7v7h-7ZM13 26h7v7h-7ZM13 122h7v7h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 86h7v7h-7ZM2 98h7v7h-7ZM2 146h7v7h-7ZM13 26h7v7h-7ZM13 122h7v7h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V156M11 0V156M23 0V156M0 0h34M0 12h34M0 24h34M0 36h34M0 48h34M0 60h34M0 72h34M0 84h34M0 96h34M0 108h34M0 120h34M0 132h34M0 144h34" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H34V156" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -156l-34 -15.64 34 -15.64 34 15.64Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-8.5 -159.91l34 -15.64" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-17 -163.82l34 -15.64" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-25.5 -167.73l34 -15.64" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M0 -171.64v-38m-5 38v-21" stroke="var(--ville-antenne)" stroke-width="1" fill="none" /><path d="M0 -209.64v-5" stroke="var(--marque)" stroke-width="2" fill="none" /></g></g><g transform="translate(83 241)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 177)"><path d="M0 0L-47 -21.62v-75l47 -21.62 47 21.62v75Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -75) matrix(-1 -.46 0 1 0 0)">
         <rect width="47" height="75" fill="url(#kc-1)"/>
         <path d="M2 15h7v7h-7ZM2 27h7v7h-7ZM2 65h7v7h-7ZM14 2h7v7h-7ZM14 27h7v7h-7ZM26 15h7v7h-7ZM26 65h7v7h-7ZM37 40h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 2h7v7h-7ZM14 40h7v7h-7ZM26 40h7v7h-7ZM26 52h7v7h-7ZM37 2h7v7h-7ZM37 52h7v7h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 2h7v7h-7ZM14 40h7v7h-7ZM26 40h7v7h-7ZM26 52h7v7h-7ZM37 2h7v7h-7ZM37 52h7v7h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V75M12 0V75M24 0V75M35 0V75M0 0h47M0 13h47M0 25h47M0 38h47M0 50h47M0 63h47" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H47V75" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -75) matrix(1 -.46 0 1 0 0)">
         <rect width="47" height="75" fill="url(#kc1)"/>
         <path d="M14 2h7v7h-7ZM14 15h7v7h-7ZM14 40h7v7h-7ZM26 2h7v7h-7ZM26 40h7v7h-7ZM37 27h7v7h-7ZM37 40h7v7h-7ZM37 65h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 2h7v7h-7ZM2 15h7v7h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 2h7v7h-7ZM2 15h7v7h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V75M12 0V75M24 0V75M35 0V75M0 0h47M0 13h47M0 25h47M0 38h47M0 50h47M0 63h47" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H47V75" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -75l-47 -21.62 47 -21.62 47 21.62Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-11.75 -80.405l47 -21.62" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-23.5 -85.81l47 -21.62" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-35.25 -91.215l47 -21.62" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(749 242)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 179)"><path d="M0 0L-43 -19.78v-135l43 -19.78 43 19.78v135Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -135) matrix(-1 -.46 0 1 0 0)">
         <rect width="43" height="135" fill="url(#kc-1)"/>
         <path d="M2 14h6v7h-6ZM2 27h6v7h-6ZM2 100h6v7h-6ZM13 2h6v7h-6ZM13 27h6v7h-6ZM13 39h6v7h-6ZM24 51h6v7h-6ZM24 112h6v7h-6ZM34 27h6v7h-6ZM34 51h6v7h-6ZM34 100h6v7h-6ZM34 112h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M24 2h6v7h-6ZM24 27h6v7h-6ZM24 76h6v7h-6ZM24 88h6v7h-6ZM34 63h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M24 2h6v7h-6ZM24 27h6v7h-6ZM24 76h6v7h-6ZM24 88h6v7h-6ZM34 63h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V135M11 0V135M22 0V135M32 0V135M0 0h43M0 12h43M0 25h43M0 37h43M0 49h43M0 61h43M0 74h43M0 86h43M0 98h43M0 110h43M0 123h43" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H43V135" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -135) matrix(1 -.46 0 1 0 0)">
         <rect width="43" height="135" fill="url(#kc1)"/>
         <path d="M2 2h6v7h-6ZM2 51h6v7h-6ZM2 63h6v7h-6ZM2 100h6v7h-6ZM2 125h6v7h-6ZM13 2h6v7h-6ZM13 39h6v7h-6ZM13 88h6v7h-6ZM24 27h6v7h-6ZM24 76h6v7h-6ZM34 2h6v7h-6ZM34 14h6v7h-6ZM34 88h6v7h-6ZM34 100h6v7h-6ZM34 112h6v7h-6ZM34 125h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 27h6v7h-6ZM13 14h6v7h-6ZM13 27h6v7h-6ZM24 14h6v7h-6ZM24 125h6v7h-6ZM34 51h6v7h-6ZM34 63h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 27h6v7h-6ZM13 14h6v7h-6ZM13 27h6v7h-6ZM24 14h6v7h-6ZM24 125h6v7h-6ZM34 51h6v7h-6ZM34 63h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V135M11 0V135M22 0V135M32 0V135M0 0h43M0 12h43M0 25h43M0 37h43M0 49h43M0 61h43M0 74h43M0 86h43M0 98h43M0 110h43M0 123h43" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H43V135" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -135l-43 -19.78 43 -19.78 43 19.78Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-10.75 -139.945l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-21.5 -144.89l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-32.25 -149.835l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(508 246)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 188)"><path d="M0 0L-40 -18.400000000000002v-204l40 -18.400000000000002 40 18.400000000000002v204Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -204) matrix(-1 -.46 0 1 0 0)">
         <rect width="40" height="204" fill="url(#kc-1)"/>
         <path d="M2 14h6v7h-6ZM2 50h6v7h-6ZM2 62h6v7h-6ZM2 134h6v7h-6ZM2 194h6v7h-6ZM12 14h6v7h-6ZM12 62h6v7h-6ZM12 86h6v7h-6ZM12 98h6v7h-6ZM12 170h6v7h-6ZM22 74h6v7h-6ZM22 86h6v7h-6ZM22 98h6v7h-6ZM22 134h6v7h-6ZM22 170h6v7h-6ZM32 38h6v7h-6ZM32 74h6v7h-6ZM32 86h6v7h-6ZM32 182h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 2h6v7h-6ZM2 38h6v7h-6ZM2 86h6v7h-6ZM12 110h6v7h-6ZM12 146h6v7h-6ZM12 194h6v7h-6ZM22 14h6v7h-6ZM22 50h6v7h-6ZM22 146h6v7h-6ZM22 158h6v7h-6ZM32 146h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 2h6v7h-6ZM2 38h6v7h-6ZM2 86h6v7h-6ZM12 110h6v7h-6ZM12 146h6v7h-6ZM12 194h6v7h-6ZM22 14h6v7h-6ZM22 50h6v7h-6ZM22 146h6v7h-6ZM22 158h6v7h-6ZM32 146h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V204M10 0V204M20 0V204M30 0V204M0 0h40M0 12h40M0 24h40M0 36h40M0 48h40M0 60h40M0 72h40M0 84h40M0 96h40M0 108h40M0 120h40M0 132h40M0 144h40M0 156h40M0 168h40M0 180h40M0 192h40" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H40V204" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -204) matrix(1 -.46 0 1 0 0)">
         <rect width="40" height="204" fill="url(#kc1)"/>
         <path d="M2 14h6v7h-6ZM2 26h6v7h-6ZM2 38h6v7h-6ZM2 122h6v7h-6ZM2 134h6v7h-6ZM2 182h6v7h-6ZM2 194h6v7h-6ZM12 2h6v7h-6ZM12 26h6v7h-6ZM12 50h6v7h-6ZM12 74h6v7h-6ZM12 146h6v7h-6ZM12 194h6v7h-6ZM22 2h6v7h-6ZM22 86h6v7h-6ZM22 110h6v7h-6ZM22 122h6v7h-6ZM32 62h6v7h-6ZM32 74h6v7h-6ZM32 98h6v7h-6ZM32 134h6v7h-6ZM32 146h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 2h6v7h-6ZM2 110h6v7h-6ZM12 14h6v7h-6ZM12 62h6v7h-6ZM12 110h6v7h-6ZM12 122h6v7h-6ZM12 158h6v7h-6ZM22 134h6v7h-6ZM22 170h6v7h-6ZM32 2h6v7h-6ZM32 14h6v7h-6ZM32 38h6v7h-6ZM32 122h6v7h-6ZM32 182h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 2h6v7h-6ZM2 110h6v7h-6ZM12 14h6v7h-6ZM12 62h6v7h-6ZM12 110h6v7h-6ZM12 122h6v7h-6ZM12 158h6v7h-6ZM22 134h6v7h-6ZM22 170h6v7h-6ZM32 2h6v7h-6ZM32 14h6v7h-6ZM32 38h6v7h-6ZM32 122h6v7h-6ZM32 182h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V204M10 0V204M20 0V204M30 0V204M0 0h40M0 12h40M0 24h40M0 36h40M0 48h40M0 60h40M0 72h40M0 84h40M0 96h40M0 108h40M0 120h40M0 132h40M0 144h40M0 156h40M0 168h40M0 180h40M0 192h40" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H40V204" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -204l-40 -18.400000000000002 40 -18.400000000000002 40 18.400000000000002Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-10 -208.6l40 -18.400000000000002" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-20 -213.2l40 -18.400000000000002" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-30 -217.8l40 -18.400000000000002" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M0 -222.4v-38m-5 38v-21" stroke="var(--ville-antenne)" stroke-width="1" fill="none" /><path d="M0 -260.4v-5" stroke="var(--marque)" stroke-width="2" fill="none" /></g></g><g transform="translate(343 250)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 197)"><path d="M0 0L-43 -19.78v-135l43 -19.78 43 19.78v135Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -135) matrix(-1 -.46 0 1 0 0)">
         <rect width="43" height="135" fill="url(#kc-1)"/>
         <path d="M2 14h6v7h-6ZM2 88h6v7h-6ZM2 112h6v7h-6ZM13 51h6v7h-6ZM13 76h6v7h-6ZM13 88h6v7h-6ZM13 125h6v7h-6ZM24 2h6v7h-6ZM24 39h6v7h-6ZM24 100h6v7h-6ZM24 112h6v7h-6ZM24 125h6v7h-6ZM34 2h6v7h-6ZM34 88h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 39h6v7h-6ZM13 2h6v7h-6ZM13 63h6v7h-6ZM24 27h6v7h-6ZM34 27h6v7h-6ZM34 100h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 39h6v7h-6ZM13 2h6v7h-6ZM13 63h6v7h-6ZM24 27h6v7h-6ZM34 27h6v7h-6ZM34 100h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V135M11 0V135M22 0V135M32 0V135M0 0h43M0 12h43M0 25h43M0 37h43M0 49h43M0 61h43M0 74h43M0 86h43M0 98h43M0 110h43M0 123h43" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H43V135" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -135) matrix(1 -.46 0 1 0 0)">
         <rect width="43" height="135" fill="url(#kc1)"/>
         <path d="M2 2h6v7h-6ZM2 14h6v7h-6ZM13 14h6v7h-6ZM13 27h6v7h-6ZM13 76h6v7h-6ZM13 100h6v7h-6ZM24 2h6v7h-6ZM24 14h6v7h-6ZM24 39h6v7h-6ZM24 63h6v7h-6ZM24 100h6v7h-6ZM34 2h6v7h-6ZM34 112h6v7h-6ZM34 125h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 27h6v7h-6ZM2 39h6v7h-6ZM2 112h6v7h-6ZM13 39h6v7h-6ZM24 112h6v7h-6ZM34 14h6v7h-6ZM34 51h6v7h-6ZM34 76h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 27h6v7h-6ZM2 39h6v7h-6ZM2 112h6v7h-6ZM13 39h6v7h-6ZM24 112h6v7h-6ZM34 14h6v7h-6ZM34 51h6v7h-6ZM34 76h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V135M11 0V135M22 0V135M32 0V135M0 0h43M0 12h43M0 25h43M0 37h43M0 49h43M0 61h43M0 74h43M0 86h43M0 98h43M0 110h43M0 123h43" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H43V135" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -135l-43 -19.78 43 -19.78 43 19.78Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-10.75 -139.945l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-21.5 -144.89l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-32.25 -149.835l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(418 288)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 280)"><path d="M0 0L-78 -35.88v-243l78 -35.88 78 35.88v243Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -243) matrix(-1 -.46 0 1 0 0)">
         <rect width="78" height="243" fill="url(#kc-1)"/>
         <path d="M2 99h7v11h-7ZM2 115h7v11h-7ZM2 180h7v11h-7ZM2 196h7v11h-7ZM2 229h7v11h-7ZM13 83h7v11h-7ZM13 132h7v11h-7ZM24 115h7v11h-7ZM24 132h7v11h-7ZM24 180h7v11h-7ZM47 83h7v11h-7ZM47 99h7v11h-7ZM47 115h7v11h-7ZM47 148h7v11h-7ZM47 196h7v11h-7ZM58 132h7v11h-7ZM58 213h7v11h-7ZM69 99h7v11h-7ZM69 115h7v11h-7ZM69 148h7v11h-7ZM69 229h7v11h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M13 99h7v11h-7ZM13 164h7v11h-7ZM24 83h7v11h-7ZM24 164h7v11h-7ZM24 196h7v11h-7ZM24 229h7v11h-7ZM35 99h7v11h-7ZM47 213h7v11h-7ZM47 229h7v11h-7ZM69 132h7v11h-7ZM69 164h7v11h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M13 99h7v11h-7ZM13 164h7v11h-7ZM24 83h7v11h-7ZM24 164h7v11h-7ZM24 196h7v11h-7ZM24 229h7v11h-7ZM35 99h7v11h-7ZM47 213h7v11h-7ZM47 229h7v11h-7ZM69 132h7v11h-7ZM69 164h7v11h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V243M11 0V243M22 0V243M33 0V243M45 0V243M56 0V243M67 0V243M0 0h78M0 16h78M0 32h78M0 49h78M0 65h78M0 81h78M0 97h78M0 113h78M0 130h78M0 146h78M0 162h78M0 178h78M0 194h78M0 211h78M0 227h78" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         <path transform="translate(65 18) scale(-.45 .45)" fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z"/>
         <path d="M0 0H78V243" stroke="var(--marque)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -243) matrix(1 -.46 0 1 0 0)">
         <rect width="78" height="243" fill="url(#kc1)"/>
         <path d="M2 83h7v11h-7ZM2 132h7v11h-7ZM2 180h7v11h-7ZM13 99h7v11h-7ZM13 164h7v11h-7ZM13 229h7v11h-7ZM24 115h7v11h-7ZM24 148h7v11h-7ZM24 164h7v11h-7ZM24 180h7v11h-7ZM35 83h7v11h-7ZM35 115h7v11h-7ZM35 164h7v11h-7ZM35 196h7v11h-7ZM35 229h7v11h-7ZM47 115h7v11h-7ZM47 132h7v11h-7ZM47 148h7v11h-7ZM58 99h7v11h-7ZM58 115h7v11h-7ZM58 132h7v11h-7ZM58 148h7v11h-7ZM58 164h7v11h-7ZM69 115h7v11h-7ZM69 148h7v11h-7ZM69 180h7v11h-7ZM69 196h7v11h-7ZM69 229h7v11h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 229h7v11h-7ZM13 132h7v11h-7ZM13 196h7v11h-7ZM24 229h7v11h-7ZM35 180h7v11h-7ZM47 99h7v11h-7ZM47 180h7v11h-7ZM58 229h7v11h-7ZM69 99h7v11h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 229h7v11h-7ZM13 132h7v11h-7ZM13 196h7v11h-7ZM24 229h7v11h-7ZM35 180h7v11h-7ZM47 99h7v11h-7ZM47 180h7v11h-7ZM58 229h7v11h-7ZM69 99h7v11h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V243M11 0V243M22 0V243M33 0V243M45 0V243M56 0V243M67 0V243M0 0h78M0 16h78M0 32h78M0 49h78M0 65h78M0 81h78M0 97h78M0 113h78M0 130h78M0 146h78M0 162h78M0 178h78M0 194h78M0 211h78M0 227h78" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H78V243" stroke="var(--marque)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -243l-78 -35.88 78 -35.88 78 35.88Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-19.5 -251.97l78 -35.88" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-39 -260.94l78 -35.88" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-58.5 -269.91l78 -35.88" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M0 -278.88v-38m-5 38v-21" stroke="var(--ville-antenne)" stroke-width="1" fill="none" /><path d="M0 -316.88v-5" stroke="var(--marque)" stroke-width="2" fill="none" /></g></g><g transform="translate(223 292)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 289)"><path d="M0 0L-43 -19.78v-73l43 -19.78 43 19.78v73Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -73) matrix(-1 -.46 0 1 0 0)">
         <rect width="43" height="73" fill="url(#kc-1)"/>
         <path d="M2 51h6v7h-6ZM13 2h6v7h-6ZM13 26h6v7h-6ZM24 2h6v7h-6ZM24 51h6v7h-6ZM24 63h6v7h-6ZM34 14h6v7h-6ZM34 63h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 2h6v7h-6ZM2 14h6v7h-6ZM2 63h6v7h-6ZM13 14h6v7h-6ZM13 51h6v7h-6ZM24 39h6v7h-6ZM34 2h6v7h-6ZM34 39h6v7h-6Z" fill="var(--marque)" opacity="0.93"/>
+        <path class="vitres" d="M2 2h6v7h-6ZM2 14h6v7h-6ZM2 63h6v7h-6ZM13 14h6v7h-6ZM13 51h6v7h-6ZM24 39h6v7h-6ZM34 2h6v7h-6ZM34 39h6v7h-6Z" fill="var(--marque)" opacity="0.93"/>
         <path d="M0 0V73M11 0V73M22 0V73M32 0V73M0 0h43M0 12h43M0 24h43M0 37h43M0 49h43M0 61h43" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H43V73" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -73) matrix(1 -.46 0 1 0 0)">
         <rect width="43" height="73" fill="url(#kc1)"/>
         <path d="M2 14h6v7h-6ZM2 26h6v7h-6ZM2 63h6v7h-6ZM13 26h6v7h-6ZM24 26h6v7h-6ZM34 26h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 39h6v7h-6ZM13 2h6v7h-6ZM13 39h6v7h-6ZM13 63h6v7h-6ZM24 2h6v7h-6ZM24 51h6v7h-6ZM34 39h6v7h-6ZM34 51h6v7h-6ZM34 63h6v7h-6Z" fill="var(--marque)" opacity="0.67"/>
+        <path class="vitres" d="M2 39h6v7h-6ZM13 2h6v7h-6ZM13 39h6v7h-6ZM13 63h6v7h-6ZM24 2h6v7h-6ZM24 51h6v7h-6ZM34 39h6v7h-6ZM34 51h6v7h-6ZM34 63h6v7h-6Z" fill="var(--marque)" opacity="0.67"/>
         <path d="M0 0V73M11 0V73M22 0V73M32 0V73M0 0h43M0 12h43M0 24h43M0 37h43M0 49h43M0 61h43" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H43V73" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -73l-43 -19.78 43 -19.78 43 19.78Z" fill="var(--ville-toit)" stroke="var(--marque)"/><path d="M-10.75 -77.945l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-21.5 -82.89l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-32.25 -87.83500000000001l43 -19.78" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(613 296)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 297)"><path d="M0 0L-45 -20.7v-164l45 -20.7 45 20.7v164Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -164) matrix(-1 -.46 0 1 0 0)">
         <rect width="45" height="164" fill="url(#kc-1)"/>
         <path d="M2 2h7v7h-7ZM2 15h7v7h-7ZM2 27h7v7h-7ZM2 40h7v7h-7ZM2 116h7v7h-7ZM13 2h7v7h-7ZM13 103h7v7h-7ZM13 116h7v7h-7ZM25 15h7v7h-7ZM25 52h7v7h-7ZM25 116h7v7h-7ZM25 128h7v7h-7ZM36 2h7v7h-7ZM36 141h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 65h7v7h-7ZM2 103h7v7h-7ZM25 27h7v7h-7ZM36 40h7v7h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 65h7v7h-7ZM2 103h7v7h-7ZM25 27h7v7h-7ZM36 40h7v7h-7Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V164M11 0V164M23 0V164M34 0V164M0 0h45M0 13h45M0 25h45M0 38h45M0 50h45M0 63h45M0 76h45M0 88h45M0 101h45M0 114h45M0 126h45M0 139h45M0 151h45" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H45V164" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -164) matrix(1 -.46 0 1 0 0)">
         <rect width="45" height="164" fill="url(#kc1)"/>
         <path d="M2 2h7v7h-7ZM2 40h7v7h-7ZM2 65h7v7h-7ZM2 78h7v7h-7ZM2 141h7v7h-7ZM2 153h7v7h-7ZM13 78h7v7h-7ZM13 90h7v7h-7ZM13 153h7v7h-7ZM25 27h7v7h-7ZM25 52h7v7h-7ZM25 78h7v7h-7ZM25 103h7v7h-7ZM25 153h7v7h-7ZM36 27h7v7h-7ZM36 52h7v7h-7ZM36 78h7v7h-7ZM36 90h7v7h-7ZM36 103h7v7h-7ZM36 141h7v7h-7ZM36 153h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M13 15h7v7h-7ZM13 65h7v7h-7ZM13 128h7v7h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M13 15h7v7h-7ZM13 65h7v7h-7ZM13 128h7v7h-7Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V164M11 0V164M23 0V164M34 0V164M0 0h45M0 13h45M0 25h45M0 38h45M0 50h45M0 63h45M0 76h45M0 88h45M0 101h45M0 114h45M0 126h45M0 139h45M0 151h45" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H45V164" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -164l-45 -20.7 45 -20.7 45 20.7Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-11.25 -169.175l45 -20.7" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-22.5 -174.35l45 -20.7" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-33.75 -179.525l45 -20.7" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M0 -184.7v-38m-5 38v-21" stroke="var(--ville-antenne)" stroke-width="1" fill="none" /><path d="M0 -222.7v-5" stroke="var(--marque)" stroke-width="2" fill="none" /></g></g><g transform="translate(709 334)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 379)"><path d="M0 0L-41 -18.86v-98l41 -18.86 41 18.86v98Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -98) matrix(-1 -.46 0 1 0 0)">
         <rect width="41" height="98" fill="url(#kc-1)"/>
         <path d="M2 14h6v7h-6ZM2 27h6v7h-6ZM2 39h6v7h-6ZM2 51h6v7h-6ZM12 88h6v7h-6ZM23 2h6v7h-6ZM23 27h6v7h-6ZM33 76h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 63h6v7h-6ZM2 76h6v7h-6ZM12 27h6v7h-6ZM12 39h6v7h-6ZM23 51h6v7h-6ZM23 88h6v7h-6ZM33 14h6v7h-6ZM33 39h6v7h-6ZM33 63h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 63h6v7h-6ZM2 76h6v7h-6ZM12 27h6v7h-6ZM12 39h6v7h-6ZM23 51h6v7h-6ZM23 88h6v7h-6ZM33 14h6v7h-6ZM33 39h6v7h-6ZM33 63h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V98M10 0V98M21 0V98M31 0V98M0 0h41M0 12h41M0 25h41M0 37h41M0 49h41M0 61h41M0 74h41M0 86h41" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H41V98" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -98) matrix(1 -.46 0 1 0 0)">
         <rect width="41" height="98" fill="url(#kc1)"/>
         <path d="M2 2h6v7h-6ZM2 63h6v7h-6ZM2 88h6v7h-6ZM12 2h6v7h-6ZM12 27h6v7h-6ZM12 51h6v7h-6ZM12 63h6v7h-6ZM12 76h6v7h-6ZM12 88h6v7h-6ZM23 14h6v7h-6ZM23 27h6v7h-6ZM23 63h6v7h-6ZM33 51h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 76h6v7h-6ZM12 14h6v7h-6ZM23 2h6v7h-6ZM23 51h6v7h-6ZM33 2h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 76h6v7h-6ZM12 14h6v7h-6ZM23 2h6v7h-6ZM23 51h6v7h-6ZM33 2h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V98M10 0V98M21 0V98M31 0V98M0 0h41M0 12h41M0 25h41M0 37h41M0 49h41M0 61h41M0 74h41M0 86h41" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H41V98" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -98l-41 -18.86 41 -18.86 41 18.86Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-10.25 -102.715l41 -18.86" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-20.5 -107.43l41 -18.86" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-30.75 -112.145l41 -18.86" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(523 337)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 387)"><path d="M0 0L-37 -17.02v-93l37 -17.02 37 17.02v93Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -93) matrix(-1 -.46 0 1 0 0)">
         <rect width="37" height="93" fill="url(#kc-1)"/>
         <path d="M2 2h8v8h-8ZM2 29h8v8h-8ZM2 42h8v8h-8ZM14 15h8v8h-8ZM14 42h8v8h-8ZM14 55h8v8h-8ZM27 42h8v8h-8ZM27 82h8v8h-8Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 82h8v8h-8ZM27 55h8v8h-8Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 82h8v8h-8ZM27 55h8v8h-8Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V93M12 0V93M25 0V93M0 0h37M0 13h37M0 27h37M0 40h37M0 53h37M0 66h37M0 80h37" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H37V93" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -93) matrix(1 -.46 0 1 0 0)">
         <rect width="37" height="93" fill="url(#kc1)"/>
         <path d="M2 2h8v8h-8ZM2 55h8v8h-8ZM14 68h8v8h-8ZM27 15h8v8h-8ZM27 29h8v8h-8Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 29h8v8h-8ZM2 42h8v8h-8ZM27 2h8v8h-8ZM27 55h8v8h-8ZM27 68h8v8h-8Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 29h8v8h-8ZM2 42h8v8h-8ZM27 2h8v8h-8ZM27 55h8v8h-8ZM27 68h8v8h-8Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V93M12 0V93M25 0V93M0 0h37M0 13h37M0 27h37M0 40h37M0 53h37M0 66h37M0 80h37" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H37V93" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -93l-37 -17.02 37 -17.02 37 17.02Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-9.25 -97.255l37 -17.02" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-18.5 -101.51l37 -17.02" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-27.75 -105.765l37 -17.02" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(320 338)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 388)"><path d="M0 0L-32 -14.72v-63l32 -14.72 32 14.72v63Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -63) matrix(-1 -.46 0 1 0 0)">
         <rect width="32" height="63" fill="url(#kc-1)"/>
         <path d="M2 2h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M13 2h6v7h-6ZM13 15h6v7h-6ZM13 27h6v7h-6ZM13 52h6v7h-6ZM23 27h6v7h-6ZM23 40h6v7h-6Z" fill="var(--marque)" opacity="0.93"/>
+        <path class="vitres" d="M13 2h6v7h-6ZM13 15h6v7h-6ZM13 27h6v7h-6ZM13 52h6v7h-6ZM23 27h6v7h-6ZM23 40h6v7h-6Z" fill="var(--marque)" opacity="0.93"/>
         <path d="M0 0V63M11 0V63M21 0V63M0 0h32M0 13h32M0 25h32M0 38h32M0 50h32" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H32V63" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -63) matrix(1 -.46 0 1 0 0)">
         <rect width="32" height="63" fill="url(#kc1)"/>
         <path d="M2 52h6v7h-6ZM13 52h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 15h6v7h-6ZM2 27h6v7h-6ZM13 2h6v7h-6ZM23 15h6v7h-6ZM23 27h6v7h-6Z" fill="var(--marque)" opacity="0.67"/>
+        <path class="vitres" d="M2 15h6v7h-6ZM2 27h6v7h-6ZM13 2h6v7h-6ZM23 15h6v7h-6ZM23 27h6v7h-6Z" fill="var(--marque)" opacity="0.67"/>
         <path d="M0 0V63M11 0V63M21 0V63M0 0h32M0 13h32M0 25h32M0 38h32M0 50h32" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H32V63" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -63l-32 -14.72 32 -14.72 32 14.72Z" fill="var(--ville-toit)" stroke="var(--marque)"/><path d="M-8 -66.68l32 -14.72" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-16 -70.36l32 -14.72" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-24 -74.04l32 -14.72" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(154 340)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 394)"><path d="M0 0L-51 -23.46v-60l51 -23.46 51 23.46v60Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -60) matrix(-1 -.46 0 1 0 0)">
         <rect width="51" height="60" fill="url(#kc-1)"/>
         <path d="M2 14h6v7h-6ZM2 38h6v7h-6ZM12 14h6v7h-6ZM12 26h6v7h-6ZM12 50h6v7h-6ZM22 2h6v7h-6ZM33 38h6v7h-6ZM43 50h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 26h6v7h-6ZM2 50h6v7h-6ZM22 26h6v7h-6ZM22 38h6v7h-6ZM33 14h6v7h-6ZM33 26h6v7h-6ZM33 50h6v7h-6ZM43 2h6v7h-6ZM43 26h6v7h-6ZM43 38h6v7h-6Z" fill="var(--marque)" opacity="0.93"/>
+        <path class="vitres" d="M2 26h6v7h-6ZM2 50h6v7h-6ZM22 26h6v7h-6ZM22 38h6v7h-6ZM33 14h6v7h-6ZM33 26h6v7h-6ZM33 50h6v7h-6ZM43 2h6v7h-6ZM43 26h6v7h-6ZM43 38h6v7h-6Z" fill="var(--marque)" opacity="0.93"/>
         <path d="M0 0V60M10 0V60M20 0V60M31 0V60M41 0V60M0 0h51M0 12h51M0 24h51M0 36h51M0 48h51" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H51V60" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -60) matrix(1 -.46 0 1 0 0)">
         <rect width="51" height="60" fill="url(#kc1)"/>
         <path d="M2 2h6v7h-6ZM2 50h6v7h-6ZM33 38h6v7h-6ZM43 50h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 26h6v7h-6ZM2 38h6v7h-6ZM12 14h6v7h-6ZM12 38h6v7h-6ZM12 50h6v7h-6ZM22 14h6v7h-6ZM22 38h6v7h-6ZM22 50h6v7h-6ZM33 2h6v7h-6ZM33 14h6v7h-6ZM43 2h6v7h-6ZM43 14h6v7h-6Z" fill="var(--marque)" opacity="0.67"/>
+        <path class="vitres" d="M2 26h6v7h-6ZM2 38h6v7h-6ZM12 14h6v7h-6ZM12 38h6v7h-6ZM12 50h6v7h-6ZM22 14h6v7h-6ZM22 38h6v7h-6ZM22 50h6v7h-6ZM33 2h6v7h-6ZM33 14h6v7h-6ZM43 2h6v7h-6ZM43 14h6v7h-6Z" fill="var(--marque)" opacity="0.67"/>
         <path d="M0 0V60M10 0V60M20 0V60M31 0V60M41 0V60M0 0h51M0 12h51M0 24h51M0 36h51M0 48h51" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H51V60" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -60l-51 -23.46 51 -23.46 51 23.46Z" fill="var(--ville-toit)" stroke="var(--marque)"/><path d="M-12.75 -65.865l51 -23.46" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-25.5 -71.73l51 -23.46" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-38.25 -77.595l51 -23.46" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(612 378)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 476)"><path d="M0 0L-42 -19.32v-128l42 -19.32 42 19.32v128Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -128) matrix(-1 -.46 0 1 0 0)">
         <rect width="42" height="128" fill="url(#kc-1)"/>
         <path d="M2 2h6v7h-6ZM2 15h6v7h-6ZM2 40h6v7h-6ZM2 53h6v7h-6ZM2 117h6v7h-6ZM13 15h6v7h-6ZM13 28h6v7h-6ZM13 66h6v7h-6ZM13 79h6v7h-6ZM23 15h6v7h-6ZM23 28h6v7h-6ZM23 104h6v7h-6ZM34 2h6v7h-6ZM34 66h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 28h6v7h-6ZM2 66h6v7h-6ZM2 92h6v7h-6ZM13 2h6v7h-6ZM23 2h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 28h6v7h-6ZM2 66h6v7h-6ZM2 92h6v7h-6ZM13 2h6v7h-6ZM23 2h6v7h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V128M11 0V128M21 0V128M32 0V128M0 0h42M0 13h42M0 26h42M0 38h42M0 51h42M0 64h42M0 77h42M0 90h42M0 102h42M0 115h42" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H42V128" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -128) matrix(1 -.46 0 1 0 0)">
         <rect width="42" height="128" fill="url(#kc1)"/>
         <path d="M13 28h6v7h-6ZM13 66h6v7h-6ZM13 79h6v7h-6ZM13 117h6v7h-6ZM23 66h6v7h-6ZM23 104h6v7h-6ZM34 79h6v7h-6ZM34 117h6v7h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 53h6v7h-6ZM13 2h6v7h-6ZM13 53h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 53h6v7h-6ZM13 2h6v7h-6ZM13 53h6v7h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V128M11 0V128M21 0V128M32 0V128M0 0h42M0 13h42M0 26h42M0 38h42M0 51h42M0 64h42M0 77h42M0 90h42M0 102h42M0 115h42" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H42V128" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -128l-42 -19.32 42 -19.32 42 19.32Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-10.5 -132.83l42 -19.32" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-21 -137.66l42 -19.32" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-31.5 -142.49l42 -19.32" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(239 381)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 483)"><path d="M0 0L-31 -14.26v-44l31 -14.26 31 14.26v44Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -44) matrix(-1 -.46 0 1 0 0)">
         <rect width="31" height="44" fill="url(#kc-1)"/>
         <path d="M2 17h6v9h-6ZM12 17h6v9h-6ZM12 31h6v9h-6ZM23 2h6v9h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 31h6v9h-6ZM12 2h6v9h-6Z" fill="var(--marque)" opacity="0.93"/>
+        <path class="vitres" d="M2 31h6v9h-6ZM12 2h6v9h-6Z" fill="var(--marque)" opacity="0.93"/>
         <path d="M0 0V44M10 0V44M21 0V44M0 0h31M0 15h31M0 29h31" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H31V44" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -44) matrix(1 -.46 0 1 0 0)">
         <rect width="31" height="44" fill="url(#kc1)"/>
         <path d="M12 2h6v9h-6ZM12 31h6v9h-6ZM23 31h6v9h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 17h6v9h-6ZM12 17h6v9h-6Z" fill="var(--marque)" opacity="0.67"/>
+        <path class="vitres" d="M2 17h6v9h-6ZM12 17h6v9h-6Z" fill="var(--marque)" opacity="0.67"/>
         <path d="M0 0V44M10 0V44M21 0V44M0 0h31M0 15h31M0 29h31" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H31V44" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -44l-31 -14.26 31 -14.26 31 14.26Z" fill="var(--ville-toit)" stroke="var(--marque)"/><path d="M-7.75 -47.565l31 -14.26" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-15.5 -51.13l31 -14.26" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-23.25 -54.695l31 -14.26" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(421 395)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 513)"><path d="M0 0L-46 -21.16v-74l46 -21.16 46 21.16v74Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -74) matrix(-1 -.46 0 1 0 0)">
         <rect width="46" height="74" fill="url(#kc-1)"/>
         <path d="M2 2h7v7h-7ZM2 51h7v7h-7ZM14 14h7v7h-7ZM14 39h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 27h7v7h-7ZM2 39h7v7h-7ZM2 64h7v7h-7ZM14 2h7v7h-7ZM14 64h7v7h-7ZM25 27h7v7h-7ZM25 39h7v7h-7ZM25 51h7v7h-7ZM37 2h7v7h-7ZM37 14h7v7h-7ZM37 27h7v7h-7ZM37 51h7v7h-7ZM37 64h7v7h-7Z" fill="var(--marque)" opacity="0.93"/>
+        <path class="vitres" d="M2 27h7v7h-7ZM2 39h7v7h-7ZM2 64h7v7h-7ZM14 2h7v7h-7ZM14 64h7v7h-7ZM25 27h7v7h-7ZM25 39h7v7h-7ZM25 51h7v7h-7ZM37 2h7v7h-7ZM37 14h7v7h-7ZM37 27h7v7h-7ZM37 51h7v7h-7ZM37 64h7v7h-7Z" fill="var(--marque)" opacity="0.93"/>
         <path d="M0 0V74M12 0V74M23 0V74M35 0V74M0 0h46M0 12h46M0 25h46M0 37h46M0 49h46M0 62h46" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H46V74" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -74) matrix(1 -.46 0 1 0 0)">
         <rect width="46" height="74" fill="url(#kc1)"/>
         <path d="M2 39h7v7h-7ZM2 51h7v7h-7ZM14 27h7v7h-7ZM14 51h7v7h-7ZM25 2h7v7h-7ZM25 64h7v7h-7ZM37 14h7v7h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M14 39h7v7h-7ZM14 64h7v7h-7ZM25 14h7v7h-7ZM25 27h7v7h-7ZM25 51h7v7h-7ZM37 27h7v7h-7ZM37 39h7v7h-7Z" fill="var(--marque)" opacity="0.67"/>
+        <path class="vitres" d="M14 39h7v7h-7ZM14 64h7v7h-7ZM25 14h7v7h-7ZM25 27h7v7h-7ZM25 51h7v7h-7ZM37 27h7v7h-7ZM37 39h7v7h-7Z" fill="var(--marque)" opacity="0.67"/>
         <path d="M0 0V74M12 0V74M23 0V74M35 0V74M0 0h46M0 12h46M0 25h46M0 37h46M0 49h46M0 62h46" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H46V74" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -74l-46 -21.16 46 -21.16 46 21.16Z" fill="var(--ville-toit)" stroke="var(--marque)"/><path d="M-11.5 -79.29l46 -21.16" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-23 -84.58l46 -21.16" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-34.5 -89.87l46 -21.16" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(510 428)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 584)"><path d="M0 0L-32 -14.72v-55l32 -14.72 32 14.72v55Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -55) matrix(-1 -.46 0 1 0 0)">
         <rect width="32" height="55" fill="url(#kc-1)"/>
         <path d="M2 30h6v8h-6ZM2 43h6v8h-6ZM13 2h6v8h-6ZM13 30h6v8h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 16h6v8h-6ZM23 30h6v8h-6ZM23 43h6v8h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
+        <path class="vitres" d="M2 16h6v8h-6ZM23 30h6v8h-6ZM23 43h6v8h-6Z" fill="var(--ville-glace)" opacity="0.93"/>
         <path d="M0 0V55M11 0V55M21 0V55M0 0h32M0 14h32M0 28h32M0 41h32" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H32V55" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -55) matrix(1 -.46 0 1 0 0)">
         <rect width="32" height="55" fill="url(#kc1)"/>
         <path d="M13 43h6v8h-6ZM23 2h6v8h-6ZM23 43h6v8h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 2h6v8h-6ZM2 16h6v8h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
+        <path class="vitres" d="M2 2h6v8h-6ZM2 16h6v8h-6Z" fill="var(--ville-glace)" opacity="0.67"/>
         <path d="M0 0V55M11 0V55M21 0V55M0 0h32M0 14h32M0 28h32M0 41h32" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H32V55" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -55l-32 -14.72 32 -14.72 32 14.72Z" fill="var(--ville-toit)" stroke="var(--ville-glace)"/><path d="M-8 -58.68l32 -14.72" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-16 -62.36l32 -14.72" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-24 -66.04l32 -14.72" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(328 428)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 584)"><path d="M0 0L-34 -15.64v-35l34 -15.64 34 15.64v35Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -35) matrix(-1 -.46 0 1 0 0)">
         <rect width="34" height="35" fill="url(#kc-1)"/>
         <path d="M2 2h7v12h-7ZM25 2h7v12h-7ZM25 20h7v12h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 20h7v12h-7ZM13 20h7v12h-7Z" fill="var(--marque)" opacity="0.93"/>
+        <path class="vitres" d="M2 20h7v12h-7ZM13 20h7v12h-7Z" fill="var(--marque)" opacity="0.93"/>
         <path d="M0 0V35M11 0V35M23 0V35M0 0h34M0 18h34" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H34V35" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -35) matrix(1 -.46 0 1 0 0)">
         <rect width="34" height="35" fill="url(#kc1)"/>
         <path d="M2 20h7v12h-7ZM13 2h7v12h-7Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M25 2h7v12h-7ZM25 20h7v12h-7Z" fill="var(--marque)" opacity="0.67"/>
+        <path class="vitres" d="M25 2h7v12h-7ZM25 20h7v12h-7Z" fill="var(--marque)" opacity="0.67"/>
         <path d="M0 0V35M11 0V35M23 0V35M0 0h34M0 18h34" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H34V35" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -35l-34 -15.64 34 -15.64 34 15.64Z" fill="var(--ville-toit)" stroke="var(--marque)"/><path d="M-8.5 -38.91l34 -15.64" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-17 -42.82l34 -15.64" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-25.5 -46.730000000000004l34 -15.64" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g><g transform="translate(420 469)"><g class="kc-rise" style="animation-delay:calc(var(--kc-decalage) * 674)"><path d="M0 0L-32 -14.72v-34l32 -14.72 32 14.72v34Z" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/><g transform="translate(0 -34) matrix(-1 -.46 0 1 0 0)">
         <rect width="32" height="34" fill="url(#kc-1)"/>
         <path d="M2 2h6v12h-6ZM13 2h6v12h-6ZM23 2h6v12h-6ZM23 19h6v12h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 19h6v12h-6ZM13 19h6v12h-6Z" fill="var(--marque)" opacity="0.93"/>
+        <path class="vitres" d="M2 19h6v12h-6ZM13 19h6v12h-6Z" fill="var(--marque)" opacity="0.93"/>
         <path d="M0 0V34M11 0V34M21 0V34M0 0h32M0 17h32" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H32V34" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><g transform="translate(0 -34) matrix(1 -.46 0 1 0 0)">
         <rect width="32" height="34" fill="url(#kc1)"/>
         <path d="M13 2h6v12h-6Z" fill="var(--ville-fenetre)" opacity=".27"/>
-        <path d="M2 2h6v12h-6ZM13 19h6v12h-6Z" fill="var(--marque)" opacity="0.67"/>
+        <path class="vitres" d="M2 2h6v12h-6ZM13 19h6v12h-6Z" fill="var(--marque)" opacity="0.67"/>
         <path d="M0 0V34M11 0V34M21 0V34M0 0h32M0 17h32" stroke="var(--ville-trame)" stroke-width="0.55" fill="none" opacity=".65"/>
+        
         
         <path d="M0 0H32V34" stroke="var(--ville-arete)" stroke-width="1.25" fill="none" />
       </g><path d="M0 -34l-32 -14.72 32 -14.72 32 14.72Z" fill="var(--ville-toit)" stroke="var(--marque)"/><path d="M-8 -37.68l32 -14.72" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-16 -41.36l32 -14.72" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /><path d="M-24 -45.04l32 -14.72" stroke="var(--ville-ligne)" stroke-width="0.65" fill="none" /></g></g></svg></div><button class="kc-pause" type="button" aria-label="Suspendre l’animation" hidden data-astro-cid-y2oua2eg><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" data-astro-cid-y2oua2eg><path class="kc-bars" d="M6 4h4v16H6zM14 4h4v16h-4z" data-astro-cid-y2oua2eg></path><path class="kc-play" d="M6 3v18l15-9z" data-astro-cid-y2oua2eg></path></svg></button></div></div><div class="kc-links" data-astro-cid-y2oua2eg><a href="/petites-entreprises/" data-astro-cid-y2oua2eg><small data-astro-cid-y2oua2eg>01</small> Petites entreprises <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-y2oua2eg><path d="M5 19 19 5M5 5h14v14" data-astro-cid-y2oua2eg></path></svg></a><a href="/pme/" data-astro-cid-y2oua2eg><small data-astro-cid-y2oua2eg>02</small> PME et organisations <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-y2oua2eg><path d="M5 19 19 5M5 5h14v14" data-astro-cid-y2oua2eg></path></svg></a></div></section><script type="module">var e=document.querySelector(`.kc`),t=e?.querySelector(`.kc-pause`);if(e&&t){t.hidden=!1,t.onclick=()=>{let n=e.classList.toggle(`kc-stop`);t.setAttribute(`aria-label`,n?`Reprendre l’animation`:`Suspendre l’animation`)},new IntersectionObserver(([t])=>e.classList.toggle(`kc-away`,!t.isIntersecting)).observe(e);let n=e.querySelector(`.kc-sky`);e.onpointermove=t=>{if(t.pointerType!==`mouse`||e.classList.contains(`kc-stop`))return;let r=e.getBoundingClientRect();n.style.transform=`translate(`+((t.clientX-r.left)/r.width-.5)*24+`px,`+((t.clientY-r.top)/r.height-.5)*18+`px)`},e.onpointerleave=()=>n.style.transform=``}</script><section class="cadre offres" aria-labelledby="offres" data-astro-cid-lcdefpme><h2 id="offres" class="invisible" data-astro-cid-lcdefpme>Nos deux métiers</h2><article data-astro-cid-lcdefpme><h3 data-astro-cid-lcdefpme>Sites internet</h3><p data-astro-cid-lcdefpme>Vos futurs clients vous cherchent en ligne. Donnez-leur une bonne raison de vous choisir, et un moyen simple de vous contacter ou d’acheter.</p><a class="lien" href="/sites-internet/" data-astro-cid-lcdefpme>Créer ou refaire mon site</a></article><article data-astro-cid-lcdefpme><h3 data-astro-cid-lcdefpme>Logiciels métier</h3><p data-astro-cid-lcdefpme>Vous recopiez les mêmes informations d’un fichier à l’autre ? Passez à un outil conçu pour votre façon de travailler.</p><a class="lien" href="/logiciels-metier/" data-astro-cid-lcdefpme>Simplifier mon organisation</a></article></section><style>@supports selector(:has(a)) {

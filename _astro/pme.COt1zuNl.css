@@ -181,15 +181,18 @@ canvas[data-astro-cid-syavctxe] {
   }
 }
 .duel[data-astro-cid-cgqitbc3] {
-  display: grid;
-  gap: 2rem;
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: var(--kc-largeur);
+  margin: auto;
+  padding: 1.6rem 0 2rem;
+  border-top: 1px solid var(--kc-filet);
 }
 
-.intro[data-astro-cid-cgqitbc3] {
-  max-width: 31rem;
-  margin-bottom: 1.4rem;
-  color: var(--texte-2);
+.services[data-astro-cid-cgqitbc3] {
+  margin: 0;
+  padding: 0;
+  --accent: var(--kc-verre);
+  --focus: var(--kc-focus);
+  --texte-2: var(--kc-intro);
 }
 
 .services[data-astro-cid-cgqitbc3] {
@@ -216,7 +219,7 @@ canvas[data-astro-cid-syavctxe] {
   min-height: 2.75rem;
   padding: .3rem 1rem;
   border: 1px solid var(--bord-champ);
-  border-radius: var(--rayon);
+  border-radius: var(--capsule);
   font-size: var(--t-ui);
   font-weight: var(--fine);
   cursor: pointer;
@@ -249,39 +252,27 @@ canvas[data-astro-cid-syavctxe] {
   color: var(--texte-2);
 }
 
-.nocturne .service * {
-  transition: fill var(--pose), stroke var(--pose), opacity var(--pose);
+.kc .vitres {
+  transition: fill var(--pose), opacity var(--pose);
 }
 
 @media (hover: hover) {
   .services[data-astro-cid-cgqitbc3] label[data-astro-cid-cgqitbc3]:hover {
-    border-color: #fff;
+    border-color: var(--blanc);
   }
 }
 
-@media (width >= 60rem) {
-  .nocturne:has(.duel) {
-    padding-top: clamp(2rem, 7vh, 6rem);
+@media (width >= 65rem) {
+  .services[data-astro-cid-cgqitbc3] {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: center;
   }
 
-  .duel[data-astro-cid-cgqitbc3] {
-    grid-template-columns: 1fr 1.2fr;
-    gap: 3rem;
-  }
-}
-
-@media (width >= 62rem) and (height <= 46rem) {
-  .nocturne:has(.duel) {
-    padding-top: 1.75rem;
-  }
-
-  .nocturne.large:has(.duel) .slogan {
-    max-width: none;
-    font-size: min(4.5vw, 4.4rem);
-  }
-
-  .duel[data-astro-cid-cgqitbc3] {
-    margin-top: 1.5rem;
+  .dit[data-astro-cid-cgqitbc3] {
+    min-height: 0;
+    margin: 0;
   }
 }
 

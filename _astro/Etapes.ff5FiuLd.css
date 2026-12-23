@@ -189,7 +189,7 @@ p[data-astro-cid-hk2xnscb] {
 }
 
 .chemin[data-astro-cid-p24uuw3d] {
-  background: linear-gradient(#1f2459, var(--nuit));
+  background: linear-gradient(var(--kc-horizon), var(--nuit));
   padding-block: clamp(2.5rem, 5vw, 4rem) var(--bloc);
   overflow: hidden;
 }

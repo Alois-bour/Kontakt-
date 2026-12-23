@@ -188,7 +188,7 @@ input[data-astro-cid-3zc6vimc]::-moz-range-thumb {
 section[data-astro-cid-bh27u3gd] {
   --ligne: #9fd0ff61;
   padding-top: var(--bloc);
-  background: linear-gradient(#0d1433, #1a2a63);
+  background: linear-gradient(var(--kc-nuit), var(--kc-ciel));
 }
 
 .tete[data-astro-cid-bh27u3gd] {
@@ -252,7 +252,7 @@ li[data-astro-cid-bh27u3gd]:last-child {
   }
 }
 section[data-astro-cid-nt5rjn25] {
-  background: linear-gradient(#0d1433, #16245a);
+  background: linear-gradient(var(--kc-nuit), var(--kc-ciel));
   overflow: hidden;
   padding-top: var(--bloc);
 }

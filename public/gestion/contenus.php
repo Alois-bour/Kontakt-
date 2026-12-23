@@ -184,6 +184,21 @@ function imageRecue(string $champ, string $nom, int $largeurMin, ?string &$erreu
     return [CAPTURES . $nom . '-' . substr(sha1($contenu), 0, 8) . ".$ext", $contenu];
 }
 
+/** Petite copie d'une capture pour les listes. Rend null si le serveur ne sait pas la fabriquer. */
+function vignette(string $version, string $image): ?string
+{
+    $copie = dossierPrive('copies') . "/$version-640.webp";
+    if (is_file($copie)) return (string) file_get_contents($copie);
+    if (!function_exists('imagewebp') || !($i = @imagecreatefromstring($image))) return null;
+    $petite = imagescale($i, 640);
+    ob_start();
+    $fait = $petite && imagewebp($petite, null, 78);
+    $contenu = (string) ob_get_clean();
+    if (!$fait || $contenu === '') return null;
+    file_put_contents($copie, $contenu, LOCK_EX);
+    return $contenu;
+}
+
 /* Aperçu : même mise en forme que src/data/texte.ts, pour les éléments proposés par la barre d'outils. */
 
 function ponctuer(string $t): string

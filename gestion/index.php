@@ -12,7 +12,7 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-$n
 ini_set('display_errors', '0');
 
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$page = is_string($_GET['page'] ?? null) ? $_GET['page'] : 'demandes';
+$page = is_string($_GET['page'] ?? null) ? $_GET['page'] : 'accueil';
 $ref = is_string($_GET['ref'] ?? null) && preg_match(MOTIF_REFERENCE, $_GET['ref']) ? $_GET['ref'] : null;
 $versPage = function (string $requete, ?string $avis = null): never {
     if ($avis !== null) $_SESSION['avis'] = $avis;
@@ -71,6 +71,34 @@ try {
             session_write_close();
             $rendreJson(vueEtat($depot));
 
+        case 'accueil':
+            cadre('Accueil', vueAccueil(lireDemandes()), $nonce);
+
+        case 'nouvelle':
+            $a = ['Projet' => 'À définir', 'Origine' => 'Téléphone', 'recue' => date('Y-m-d')];
+            if ($methode !== 'POST') cadre('Ajouter une demande', vueDemandes(lireDemandes(), null, [], $a), $nonce);
+            $e = [];
+            foreach (['Nom' => 150, 'Structure' => 150, 'E-mail' => 254, 'Téléphone' => 30, 'Projet' => 50, 'Profil' => 50, 'Origine' => 50] as $champ => $max) {
+                $a[$champ] = saisie(adresse($champ));
+                if (mb_strlen($a[$champ]) > $max) $e[adresse($champ)] = "Trop long : $max caractères au plus.";
+            }
+            $a += ['besoin' => saisie('besoin', true)];
+            $a['recue'] = saisie('recue');
+            if ($a['Nom'] === '') $e['nom'] = 'Indiquez un nom.';
+            if ($a['E-mail'] !== '' && !filter_var($a['E-mail'], FILTER_VALIDATE_EMAIL)) $e['e-mail'] = 'Cette adresse n’est pas valide.';
+            if ($a['E-mail'] === '' && $a['Téléphone'] === '') $e['telephone'] = 'Indiquez un téléphone ou une adresse e-mail.';
+            if (!in_array($a['Projet'], PROJETS_DEMANDE, true)) $e['projet'] = 'Choisissez un projet de la liste.';
+            if ($a['Profil'] !== '' && !in_array($a['Profil'], PROFILS_DEMANDE, true)) $e['profil'] = 'Choisissez un profil de la liste.';
+            if (!in_array($a['Origine'], ORIGINES, true)) $e['origine'] = 'Choisissez une origine de la liste.';
+            if (!dateValable($a['recue']) || $a['recue'] > date('Y-m-d') || $a['recue'] < date('Y-m-d', strtotime('-1 year'))) $e['recue'] = 'Indiquez une date de l’année écoulée.';
+            if (mb_strlen($a['besoin']) > 5000) $e['besoin'] = 'Trop long : 5000 caractères au plus.';
+            if ($e) {
+                http_response_code(422);
+                cadre('À corriger', vueDemandes(lireDemandes(), null, $e, $a), $nonce);
+            }
+            $lignes = array_diff_key($a, ['besoin' => 1, 'recue' => 1]);
+            $versPage('?page=demande&ref=' . ajouterDemande($lignes, $a['besoin'], $a['recue']), 'La demande est ajoutée.');
+
         case 'demandes':
             cadre('Demandes de devis', vueDemandes(lireDemandes(), null), $nonce);
 
@@ -85,13 +113,17 @@ try {
             if ($methode !== 'POST') cadre($d['lignes']['Nom'] ?? $ref, vueDemandes(lireDemandes(), $d), $nonce);
             if (($_POST['faire'] ?? '') === 'supprimer') {
                 if (!unlink(fichierDemande($ref))) throw new Incident('La fiche n’a pas pu être effacée.');
-                $versPage('', 'La fiche est effacée. Les e-mails restent dans votre messagerie.');
+                $versPage('?page=demandes', 'La fiche est effacée. Les e-mails restent dans votre messagerie.');
             }
             $avant = $d['etat'];
             $e = [];
             // Une carte glissée ne change que son état ou sa relance : le reste vient de la fiche.
-            if (in_array($_POST['faire'] ?? '', ['deplacer', 'relancer'], true)) $_POST += ['relance' => $d['relance'], 'contact' => $d['contact'], 'notes' => $d['notes']];
-            $n = ['etat' => saisie('etat'), 'relance' => saisie('relance'), 'contact' => saisie('contact'), 'notes' => saisie('notes', true)];
+            if (in_array($_POST['faire'] ?? '', ['deplacer', 'relancer'], true)) $_POST += ['relance' => $d['relance'], 'contact' => $d['contact'], 'notes' => $d['notes'], 'montant' => $d['montant'], 'raison' => $d['raison']];
+            $n = ['etat' => saisie('etat'), 'relance' => saisie('relance'), 'contact' => saisie('contact'), 'notes' => saisie('notes', true), 'montant' => saisie('montant'), 'raison' => saisie('raison')];
+            $montant = lireMontant($n['montant']);
+            if ($montant === null) $e['montant'] = 'Écrivez un montant en euros, par exemple 2 500.';
+            else $n['montant'] = $montant;
+            if ($n['raison'] !== '' && !isset(RAISONS_PERTE[$n['raison']])) $e['raison'] = 'Choisissez une raison de la liste.';
             if (!isset(ETATS_DEMANDE[$n['etat']])) $e['etat'] = 'Choisissez un état.';
             $recue = substr($d['recue'], 0, 10);
             if ($n['relance'] !== '' && (!dateValable($n['relance']) || $n['relance'] < $recue)) $e['relance'] = 'Indiquez une date après la réception de la demande.';
@@ -106,9 +138,9 @@ try {
                 cadre('À corriger', vueDemandes(lireDemandes(), ['version' => $lue] + $d, $e), $nonce);
             }
             if ($n['etat'] !== $avant) {
-                $d['suivi'][] = [date('Y-m-d'), $n['etat']];
-                // Envoyer un devis est un contact.
-                if ($n['etat'] === 'devis-envoye') $d['contact'] = date('Y-m-d');
+                $d['suivi'][] = [date('Y-m-d'), $n['etat'], date('c')];
+                // Répondre et envoyer un devis sont des contacts.
+                if (in_array($n['etat'], ['en-discussion', 'devis-envoye'], true)) $d['contact'] = date('Y-m-d');
             }
             unset($d['version']);
             ecrireDemande($d);
@@ -270,7 +302,7 @@ try {
 } catch (Incident $i) {
     if (http_response_code() === 200) http_response_code(502);
     if ($page === 'etat') $rendreJson(['etat' => 'inconnu', 'html' => '<p>' . h($i->getMessage()) . '</p>']);
-    cadre('Un souci', '<div class="ecran"><h1>Un souci</h1><p class="alerte" role="alert">' . h($i->getMessage()) . '</p><p><a class="lien" href="/gestion/">Revenir aux demandes</a></p></div>', $nonce, session_status() === PHP_SESSION_ACTIVE && connecte());
+    cadre('Un souci', '<div class="ecran"><h1>Un souci</h1><p class="alerte" role="alert">' . h($i->getMessage()) . '</p><p><a class="lien" href="/gestion/">Revenir à l’accueil</a></p></div>', $nonce, session_status() === PHP_SESSION_ACTIVE && connecte());
 } catch (Throwable $t) {
     error_log('gestion : ' . $t);
     http_response_code(500);

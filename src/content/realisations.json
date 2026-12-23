@@ -1,0 +1,37 @@
+[
+  {
+    "nom": "Optimise Patrimoine",
+    "secteur": "Conseil en gestion de patrimoine",
+    "url": "https://www.optimisepatrimoine.fr/",
+    "activite": "Cabinet de conseil en gestion de patrimoine, dans le secteur de Metz.",
+    "prestation": "Création du site internet, du logo et des textes. Le site présente le cabinet, ses solutions et ses actualités, avec un formulaire de contact.",
+    "capture": "/src/assets/realisations/optimise-patrimoine.jpg",
+    "teinte": "#d6b56e",
+    "lieu": "Secteur de Metz",
+    "lieuTexte": "Optimise Patrimoine, cabinet de conseil en gestion de patrimoine. Le site présente ses solutions et ses actualités."
+  },
+  {
+    "nom": "Le Bouillon Rousselet",
+    "secteur": "Restaurant à Nancy",
+    "url": "https://www.bouillon-rousselet.fr/",
+    "activite": "Restaurant de cuisine française traditionnelle à Nancy.",
+    "prestation": "Création du site internet, du logo et des textes. Le site présente le restaurant et sa carte, avec un accès à la réservation.",
+    "capture": "/src/assets/realisations/le-bouillon-rousselet.jpg",
+    "page": "Page « À propos »",
+    "teinte": "#0f0d09",
+    "lieu": "Nancy",
+    "lieuTexte": "Le Bouillon Rousselet, restaurant de cuisine française traditionnelle. Le site présente sa carte et mène à la réservation."
+  },
+  {
+    "nom": "Ouvran",
+    "secteur": "Portes, fenêtres et menuiserie",
+    "url": "https://www.ouvran.fr/",
+    "activite": "Portes, fenêtres et menuiserie pour l’habitat et l’industrie, en Lorraine.",
+    "prestation": "Création du site internet, du logo et des textes. Le site comprend un espace pour les particuliers et un espace pour les professionnels.",
+    "capture": "/src/assets/realisations/ouvran.jpg",
+    "mobile": "/src/assets/realisations/ouvran-mobile.jpg",
+    "teinte": "#c91a08",
+    "lieu": "En Lorraine",
+    "lieuTexte": "Ouvran, portes, fenêtres et menuiserie. Le site sépare l’espace des particuliers et celui des professionnels."
+  }
+]

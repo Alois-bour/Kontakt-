@@ -99,6 +99,10 @@ Après acceptation du premier e-mail par le serveur de messagerie, le client re�
 
 La compilation remplace la maquette Astro de confirmation par `devis/confirmation/index.php`. En installation manuelle, supprimer l’ancien `devis/confirmation/index.html`. Pour tester la redirection, servir `dist/` avec PHP et une messagerie de test. L’accès direct, un rechargement ou un reçu expiré doivent ramener à `/devis/`.
 
+## Articles et réalisations
+
+Ils se modifient dans un back-office, Pages CMS, sans toucher au code : [mode d'emploi](docs/back-office.md). Chaque enregistrement arrive sur `main` et suit la publication automatique décrite plus haut.
+
 ## Mesure des visites (Matomo)
 
 Matomo est installé sur l'hébergement, dans le dossier `matomo` du domaine : `https://kontaktcom.fr/matomo/`. La publication du site ne touche pas à ce dossier. `src/components/Mesure.astro` envoie les pages vues au site numéro 1 ; le refus se trouve sur la page Confidentialité.

@@ -7,7 +7,7 @@ import AppelDevis from '../components/AppelDevis.astro';
 import { realisations } from '../data/site';
 ---
 <Base titre="Dernières réalisations de sites internet en Lorraine" description="Sites internet, logos et textes créés par Kontaktcom pour un restaurant à Nancy, un cabinet de gestion de patrimoine et un spécialiste des portes et fenêtres.">
-  <EntetePage sujet="Portfolio" titre="Dernières" accent="réalisations" texte="Une sélection de projets menés par Kontaktcom. À chaque métier, un site qui lui ressemble." />
+  <EntetePage sujet="Sites internet en Lorraine" titre="Dernières" accent="réalisations" texte="Une sélection de projets menés par Kontaktcom. À chaque métier, un site qui lui ressemble." />
   <div class="pile">
     {realisations.map((r, i) => (
       <article id={r.id} style={`--teinte:${r.teinte};--plan:--plan-${i};--suivant:--plan-${i + 1}`}>

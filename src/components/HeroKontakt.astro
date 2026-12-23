@@ -17,8 +17,9 @@ const univers = universDe(Astro.url.pathname);
 <section class:list={["kc", { interieur: !accueil, compact }]} aria-labelledby="kc-titre">
   <div class="kc-main">
     <div class="kc-copy">
-      <p class="kc-tag">{sujet}</p>
-      <h1 id="kc-titre">{titre}{accueil ? <><br/><span>Logiciels métier.</span></> : accent && <> <span>{accent}</span></>}</h1>
+      {compact && <p class="kc-tag">{sujet}</p>}
+      {/* Le métier et la ville font partie du titre principal, pour la recherche comme pour la lecture à voix haute. */}
+      <h1 id="kc-titre">{!compact && <><span class="kc-tag">{sujet}</span><span class="invisible"> : </span></>}{titre}{accueil ? <><br/><span class="kc-accent">Logiciels métier.</span></> : accent && <> <span class="kc-accent">{accent}</span></>}</h1>
       {texte && <p class="kc-intro">{texte}</p>}
       {accueil ? <>
       <p class="kc-intro">De la vitrine de votre commerce au logiciel qui pilote votre entreprise, un seul interlocuteur à vos côtés.</p>
@@ -71,7 +72,9 @@ const univers = universDe(Astro.url.pathname);
   .kc-tag{display:flex;align-items:center;gap:.8rem;font-size:var(--kc-legende);font-weight:var(--kc-fort);letter-spacing:var(--kc-approche);text-transform:uppercase}
   .kc-tag:before{content:'';width:2.4rem;height:2px;background:var(--marque)}
   .kc h1{font-size:var(--kc-titre);font-weight:var(--kc-graisse);letter-spacing:var(--kc-serre);line-height:var(--kc-ligne);margin:1.6rem 0;white-space:nowrap;text-wrap:nowrap}
-  .kc h1 span{color:var(--kc-action)}
+  .kc h1 .kc-tag{margin-bottom:1.6rem;line-height:1.6;white-space:normal;text-wrap:pretty}
+  .kc:not(.compact) h1{margin-top:0}
+  .kc h1 .kc-accent{color:var(--kc-action)}
   .kc-intro{max-width:25em;width:92%;font-size:var(--kc-texte);color:var(--kc-intro);line-height:var(--kc-ligne-intro)}
   .kc a{color:inherit;text-decoration:none}
   .kc-actions{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.5rem);margin-top:2.3rem;flex-wrap:wrap;font-weight:var(--kc-fort);font-size:var(--kc-bouton)}
@@ -113,6 +116,7 @@ const univers = universDe(Astro.url.pathname);
     .kc-copy{padding:2.4rem 0 0}
     .kc h1{font-size:var(--kc-titre-mobile);margin:1rem 0}
     .kc-tag{font-size:var(--kc-legende-mobile)}
+    .kc h1 .kc-tag{margin-bottom:1rem}
     .kc-intro{width:100%;max-width:32rem}
     .kc-actions{margin-top:1.4rem;font-size:var(--kc-bouton-mobile);gap:1.1rem}
     .kc-actions a:first-child{padding:1em 1.1em;gap:.5em}
@@ -124,8 +128,8 @@ const univers = universDe(Astro.url.pathname);
   }
   .interieur .kc-main { min-height: clamp(32rem, 73svh, 48rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .interieur h1 { font-size: var(--kc-titre-page); white-space: normal; text-wrap: balance; }
-  .interieur:not(.compact) h1 span { display: block; }
-  .interieur .kc-tag { line-height: 1.5; max-width: 46ch; }
+  .interieur:not(.compact) h1 .kc-accent { display: block; }
+  .interieur .kc-tag, .interieur h1 .kc-tag { line-height: 1.5; max-width: 46ch; }
   .interieur .kc-tag::before { flex: none; }
   .kc-suite { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
   .kc-suite :global(.bouton) { padding: .9em 1.35em; font-size: var(--kc-bouton); }

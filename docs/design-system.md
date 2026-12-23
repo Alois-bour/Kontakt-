@@ -17,7 +17,7 @@ Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne re�
 ## Composants
 
 - [Entête](../src/components/Entete.astro) — le nom en texte donne son nom accessible au lien. Le K est décoratif. Conserver la navigation mobile et le lien de devis.
-- [HeroKontakt](../src/components/HeroKontakt.astro) — une seule occurrence par page, un seul h1. Titre de graisse 550, interligne 1,04 et approche −0,055 em. Les actions utilisent la graisse 600. Aux largeurs ≤ 54 rem, le texte, la ville et les parcours se succèdent. Le seuil reste dans la media query CSS.
+- [HeroKontakt](../src/components/HeroKontakt.astro) — une seule occurrence par page, un seul h1. Hors variante compacte, la petite ligne `sujet` fait partie du h1 : y nommer le métier et la ville. Titre de graisse 550, interligne 1,04 et approche −0,055 em. Les actions utilisent la graisse 600. Aux largeurs ≤ 54 rem, le texte, la ville et les parcours se succèdent. Le seuil reste dans la media query CSS.
 - **Actions** — le bouton orange utilise `--kc-action` et `--kc-encre`. Le lien secondaire est souligné. Le focus sur fond nuit utilise `--kc-focus` et la navigation active utilise `--menu-actif`. Ces deux tokens pointent vers `--kc-action` (orange de marque sur fond nuit), indépendamment de l’univers. Le focus sur fond clair conserve le token `--focus` pour garantir sa visibilité. Dans les sections claires, conserver `.bouton` et `.bouton.discret`.
 - [Quartier](../src/scripts/quartier.mjs) — le SVG est généré à la construction. Garder les coordonnées dans le générateur et les couleurs dans les tokens. Les éléments décoratifs ne portent aucune information indispensable.
 

@@ -1,36 +1,17 @@
 import { creerTours } from './tours';
-import { $, $$, grandEcran, sansAnimation } from './webgl';
+import { $, $$, sansAnimation } from './webgl';
 
 const ville = $('.ville');
 const vue = ville.dataset.vue;
 const planRue = ville.querySelector<HTMLElement>('.rue');
 const planTours = ville.querySelector<HTMLElement>('.tours');
-const svg = planRue?.querySelector('svg');
 
 /* Souris adoucie : la rue glisse par couches, la ville de verre tourne. */
 const souris = { x: 0, y: 0, vx: 0, vy: 0 };
 addEventListener('pointermove', (e) => {
   souris.vx = (e.clientX / innerWidth) * 2 - 1;
   souris.vy = (e.clientY / innerHeight) * 2 - 1;
-  if (vue === 'accueil' && e.pointerType === 'mouse' && grandEcran() && scrollY < innerHeight * 0.6) {
-    const gauche = e.clientX < innerWidth / 2;
-    ville.classList.toggle('vers-gauche', gauche);
-    ville.classList.toggle('vers-droite', !gauche);
-  }
 }, { passive: true });
-
-/* À l'accueil, la rue se réduit pour rester sous les textes. Les tours s'alignent sur son trottoir. */
-let sol = 120;
-const cadrer = () => {
-  if (vue !== 'accueil' || !svg) return;
-  const w = ville.clientWidth;
-  const l = Math.max(w, 1500);
-  const e = grandEcran() ? Math.min(1, Math.max((w * 0.6) / l, (ville.clientHeight * 1.36) / l)) : 1;
-  svg.style.transformOrigin = `${(l - w) / 2}px 100%`;
-  svg.style.scale = String(e);
-  sol = l * (175 / 2030) * e;
-};
-cadrer();
 
 let tours: ReturnType<typeof creerTours> = null;
 let pause = sansAnimation;
@@ -53,7 +34,7 @@ const image = (t: number) => {
   if (!pause) temps += Math.min(50, dt) / 1000;
   if (!sansAnimation) ville.style.setProperty('--mx', souris.x.toFixed(3));
   const r = ville.getBoundingClientRect();
-  const tient = tours?.({ temps, dt, defile: Math.max(0, Math.min(1, -r.top / r.height)), x: sansAnimation ? 0 : souris.x, y: sansAnimation ? 0 : souris.y, sol, cadreEntier: vue === 'pme' }) ?? true;
+  const tient = tours?.({ temps, dt, defile: Math.max(0, Math.min(1, -r.top / r.height)), x: sansAnimation ? 0 : souris.x, y: sansAnimation ? 0 : souris.y }) ?? true;
   if (!tient) figerTours();
   if (visible && !document.hidden && !pause) prevu = requestAnimationFrame(image);
 };
@@ -64,7 +45,7 @@ const relancer = () => {
 };
 new IntersectionObserver(([v]) => { visible = v.isIntersecting; if (visible) relancer(); }).observe(ville);
 addEventListener('visibilitychange', relancer);
-addEventListener('resize', () => { cadrer(); relancer(); });
+addEventListener('resize', () => relancer());
 
 /* La 3D démarre une fois la page affichée. Sans carte graphique, une image la remplace. */
 if (planTours) {

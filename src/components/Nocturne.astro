@@ -1,22 +1,19 @@
 ---
 // Haut de page de nuit : les fenêtres de la rue s'allument à mesure que l'on descend.
-import rue from '../assets/ville/rue.svg?raw';
-interface Props { titre: string; sujet: string; texte?: string }
-const { titre, sujet, texte } = Astro.props;
-// Dessin seul : ni étoiles, ni boutiques cliquables.
-const dessin = rue
-  .replace(/<g class="et">.*?<\/g>/s, '')
-  .replace(/<g class="shop".*?<\/g>/gs, '')
-  .replace('role="group" aria-label="Une rue commerçante"', 'aria-hidden="true"');
+import { dessinRue, dessinVille } from '../scripts/horizon';
+interface Props { titre: string; /** Sans sujet, le titre est le titre principal de la page. */ sujet?: string; texte?: string; /** Montre toute la ville, tours comprises. */ ville?: boolean }
+const { titre, sujet, texte, ville = false } = Astro.props;
+const Titre = sujet ? 'p' : 'h1';
 ---
-<div class="nocturne">
+<div class:list={['nocturne', { entiere: ville }]}>
   <div class="cadre">
-    <h1 class="sujet">{sujet}</h1>
-    <p class="slogan">{titre}</p>
+    {sujet && <h1 class="sujet">{sujet}</h1>}
+    <Titre class="slogan">{titre}</Titre>
     {texte && <p class="chapo">{texte}</p>}
-    <div class="agir"><slot /></div>
+    {Astro.slots.has('default') && <div class="agir"><slot /></div>}
+    <slot name="portes" />
   </div>
-  <Fragment set:html={dessin} />
+  <Fragment set:html={ville ? dessinVille : dessinRue} />
 </div>
 <style is:global>
   @property --feu { syntax: '<number>'; inherits: true; initial-value: 1; }
@@ -28,7 +25,14 @@ const dessin = rue
   .nocturne .mur { filter: brightness(0.3) saturate(0.55); }
   .nocturne .lum { opacity: clamp(0, calc((var(--feu) - var(--s, 0.3)) * 9), 1); }
   .nocturne .refl { opacity: 0.25; }
-  .nocturne .lune { opacity: 0; }
+  /* Les tours, au même trait que la rue. */
+  .nocturne .loin { fill: #151c42; stroke: #2a3870; }
+  .nocturne .pres { fill: #1a2350; stroke: #40548f; }
+  .nocturne .eteinte { fill: #222d60; }
+  .nocturne .loin + .eteinte { fill: #1b2450; }
+  .nocturne .glace { fill: #a9cdf5; }
+  .entiere svg { margin-top: 2rem; }
+  .cote-rue, .cote-verre { transition: opacity var(--pose) var(--souple); }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
       .nocturne { animation: allumer-rue linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }

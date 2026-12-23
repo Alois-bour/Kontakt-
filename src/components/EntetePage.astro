@@ -1,16 +1,15 @@
 ---
-// Haut des pages intérieures : la rue pour les petites entreprises, sinon une bande de ville sous le titre.
+// Haut des pages intérieures : la rue pour les petites entreprises, toute la ville pour les pages communes, les tours pour les PME.
 import { Image } from 'astro:assets';
 import Nocturne from './Nocturne.astro';
 import tours from '../assets/ville/tours.jpg';
-import ville from '../assets/ville/ville.jpg';
 import { universDe } from '../data/site';
 interface Props { titre: string; /** Titre principal pour la recherche ; `titre` devient alors le slogan. */ sujet?: string; texte?: string; /** Page de lecture : pas d'image. */ sobre?: boolean }
 const { titre, sujet, texte, sobre = false } = Astro.props;
 const Titre = sujet ? 'p' : 'h1';
 const monde = universDe(Astro.url.pathname);
 ---
-{monde === 'petites' && sujet ? <Nocturne titre={titre} sujet={sujet} texte={texte}><slot /></Nocturne> : (
+{monde !== 'pme' && !sobre ? <Nocturne ville={monde !== 'petites'} titre={titre} sujet={sujet} texte={texte}><slot /></Nocturne> : (
   <div class:list={['tete', { sobre }]}>
     <div class="cadre">
       {sujet && <h1 class="sujet">{sujet}</h1>}
@@ -18,7 +17,7 @@ const monde = universDe(Astro.url.pathname);
       {texte && <p class="chapo">{texte}</p>}
       {Astro.slots.has('default') && <div class="agir"><slot /></div>}
     </div>
-    {!sobre && <Image class="fond" src={monde === 'pme' ? tours : ville} alt="" widths={[640, 1000, 1400, 1900]} sizes="100vw" loading="eager" />}
+    {!sobre && <Image class="fond" src={tours} alt="" widths={[640, 1000, 1400, 1900]} sizes="100vw" loading="eager" />}
   </div>
 )}
 <style>

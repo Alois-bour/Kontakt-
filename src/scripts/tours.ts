@@ -17,7 +17,7 @@ const croix = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[
 const produit = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unite = (a: V3): V3 => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[2] / l]; };
 
-export interface Vue { temps: number; dt: number; defile: number; x: number; y: number; sol: number; cadreEntier: boolean }
+export interface Vue { temps: number; dt: number; defile: number; x: number; y: number; }
 
 export function creerTours(plan: HTMLElement, redessiner: () => void) {
   const plaques = $$<HTMLButtonElement>('.plaque', plan);
@@ -50,7 +50,7 @@ export function creerTours(plan: HTMLElement, redessiner: () => void) {
   const c = cvLiens.getContext('2d')!;
   const fineLiens = toile(cvLiens, 2);
 
-  return ({ temps: s, dt, defile, x, y, sol: solRue, cadreEntier }: Vue) => {
+  return ({ temps: s, dt, defile, x, y }: Vue) => {
     const [w, h] = fine.taille();
     const q = fine.q;
     const W = w / q;
@@ -58,8 +58,8 @@ export function creerTours(plan: HTMLElement, redessiner: () => void) {
     const large = grandEcran();
     gl.viewport(0, 0, w, h);
     // Caméra : elle tourne légèrement avec la souris, et s'élève au défilement.
-    const a = Math.sin(s * 0.11) * 0.12 + x * (cadreEntier ? 0.34 : 0.16) + defile * 0.5;
-    const oy = (cadreEntier ? 1.25 : 1.5) - y * 0.35 + defile * 2.6;
+    const a = Math.sin(s * 0.11) * 0.12 + x * 0.34 + defile * 0.5;
+    const oy = 1.25 - y * 0.35 + defile * 2.6;
     const o: V3 = [Math.sin(a) * 9, oy, Math.cos(a) * 9];
     const f = unite([-o[0], 1.7 - oy, -o[2]]);
     const droite = unite(croix(f, [0, 1, 0]));
@@ -70,10 +70,10 @@ export function creerTours(plan: HTMLElement, redessiner: () => void) {
       return [(produit(v, droite) * 1.8) / z, (produit(v, haut) * 1.8) / z];
     };
     const taille = large
-      ? (cadreEntier ? Math.min(W * 0.39, H * 0.76) : Math.min(W * 0.46, H * 0.52))
-      : (cadreEntier ? Math.min(W * 0.66, H * 0.44) : W * 0.62);
-    const cx = W * (large ? (cadreEntier ? 0.75 : 0.79) : (cadreEntier ? 0.5 : 0.55));
-    const sol = large ? (cadreEntier ? H * 0.13 : solRue) : H * (cadreEntier ? 0.11 : 0.045);
+      ? Math.min(W * 0.39, H * 0.76)
+      : Math.min(W * 0.66, H * 0.44);
+    const cx = W * (large ? 0.75 : 0.5);
+    const sol = H * (large ? 0.13 : 0.11);
     const cy = sol - projeter([0, 0, 1.3])[1] * taille;
     gl.uniform2f(u('C'), cx * q, cy * q);
     gl.uniform1f(u('S'), taille * q);

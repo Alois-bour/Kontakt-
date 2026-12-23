@@ -1,23 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-import Ville from '../components/Ville.astro';
+import Nocturne from '../components/Nocturne.astro';
 import Composer from '../components/Composer.astro';
 import Projets from '../components/Projets.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import Propos from '../components/Propos.astro';
 ---
 <Base titre="Agence digitale à Nancy : sites internet et logiciels" description="Kontaktcom, agence digitale à Nancy, crée sites internet, sites e-commerce et logiciels métier pour artisans, commerçants et PME. Demandez un devis.">
-  <Ville vue="accueil">
-    <div class="choix">
-      <h1 class="sujet">Agence digitale à Nancy : création de sites internet et de logiciels métier</h1>
-      <p class="slogan">Plutôt boutique ou plutôt building ?</p>
-      <p class="intro">Choisissez votre entrée. Derrière les deux, un seul interlocuteur crée vos sites et vos outils.</p>
-      <div class="portes">
-        <div class="porte"><h2>Petites entreprises</h2><p>Commerçants, artisans, créateurs, associations : soyez trouvé, et vendez en ligne.</p><a class="bouton" href="/petites-entreprises/">Entrer dans la rue</a></div>
-        <div class="porte"><h2>PME et organisations</h2><p>Logiciels métier, automatisation, sites reliés à vos outils.</p><a class="bouton" href="/pme/">Visiter le quartier</a></div>
-      </div>
+  <Nocturne ville sujet="Agence digitale à Nancy : création de sites internet et de logiciels métier" titre="Plutôt boutique ou plutôt building ?">
+    <div class="portes" slot="portes">
+      <div class="porte"><h2>Petites entreprises</h2><p>Commerçants, artisans, associations. Soyez trouvé, vendez en ligne.</p><a class="bouton" href="/petites-entreprises/">Entrer dans la rue</a></div>
+      <div class="porte verre"><h2>PME et organisations</h2><p>Logiciels métier, automatisation, sites reliés à vos outils.</p><a class="bouton" href="/pme/">Visiter le quartier</a></div>
     </div>
-  </Ville>
+  </Nocturne>
 
   <Propos titre="Votre métier ne ressemble à aucun autre. Votre site devrait le montrer." texte="Un site qui donne envie de vous appeler. Un logiciel qui suit votre façon de travailler. Et un seul interlocuteur, du premier échange à la mise en ligne, puis après." />
 
@@ -42,22 +37,27 @@ import Propos from '../components/Propos.astro';
   <AppelDevis />
 </Base>
 <style>
-  .choix { padding: calc(var(--entete) + 0.9rem) var(--gouttiere) 0; text-align: center; }
-  .choix > .slogan { margin: 0.5rem 0 0.6rem; }
-  .intro { max-width: 38rem; margin-inline: auto; }
-  .portes { display: grid; grid-template-columns: 1fr 1fr; margin: clamp(1.4rem, 4svh, 3rem) calc(var(--gouttiere) * -1) 0; text-align: left; }
-  .porte { padding-inline: var(--gouttiere); }
-  .porte + .porte { padding-left: 10.5vw; }
+  /* Chaque porte est au-dessus de son quartier. */
+  .portes { display: grid; gap: 2rem; margin-top: clamp(1.75rem, 3.4vw, 3rem); }
   .porte h2 { font-size: var(--t-sous); }
-  .porte p { max-width: 25rem; margin: 0.5rem 0 1rem; }
-  .porte + .porte .bouton { border-radius: 0.25rem; background: #cfe4fb; }
-  @media (min-width: 62rem) and (max-height: 56rem) { .choix { padding-top: calc(var(--entete) + 0.6rem); } .intro { display: none; } .portes { margin-top: 1.4rem; } }
-  @media (max-width: 61.99rem) {
-    .choix { padding-top: calc(var(--entete) + 1rem); text-align: left; }
-    .intro { display: none; }
-    .portes { display: block; margin-top: 1.3rem; }
-    .porte + .porte { position: absolute; top: 47.5rem; left: 0; right: 0; padding-left: var(--gouttiere); }
-    .porte + .porte p { max-width: 17rem; }
+  .porte p { max-width: 25rem; margin: 0.5rem 0 1.1rem; color: var(--texte-2); }
+  .verre .bouton { border-radius: 0.25rem; background: #9fd0ff; }
+  @media (min-width: 48rem) {
+    :global(.nocturne:has(.portes)) { padding-top: clamp(2rem, 7vh, 6rem); }
+    :global(.nocturne:has(.portes) .slogan) { max-width: none; font-size: clamp(3rem, min(1rem + 6vw, 14svh), 7.25rem); }
+    .portes { grid-template-columns: 1fr 1fr; }
+    .verre { padding-left: var(--gouttiere); }
+  }
+  /* Écran large mais peu haut : le titre tient sur une ligne, la ville reste visible. */
+  @media (min-width: 62rem) and (max-height: 46rem) {
+    :global(.nocturne:has(.portes)) { padding-top: 1.75rem; }
+    :global(.nocturne:has(.portes) .slogan) { font-size: min(5.7vw, 5.4rem); }
+    .portes { margin-top: 1.5rem; }
+  }
+  @media (hover: hover) {
+    /* La porte survolée garde sa lumière, l'autre quartier s'efface. */
+    :global(.nocturne:has(.verre .bouton:hover) .cote-rue), :global(.nocturne:has(.porte:not(.verre) .bouton:hover) .cote-verre) { opacity: 0.35; }
+    .verre .bouton:hover { background: #cfe6ff; }
   }
   .projets { padding-block: var(--bloc); }
   .projets .lien { margin-top: 2.5rem; }

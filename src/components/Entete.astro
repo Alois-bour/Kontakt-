@@ -10,7 +10,6 @@ const monde = universDe(chemin);
     <a class="marque" href="/" aria-current={courant('/')}><Logo />{nom}</a>
     <nav class="large" aria-label="Navigation principale">
       <ul class="choix">{univers.map((l) => <li><a href={l.href} aria-current={courant(l.href)} class:list={{ ici: l.id === monde }}>{l.label}</a></li>)}</ul>
-      <a class="simple" href="/realisations/" aria-current={courant('/realisations/')}>Réalisations</a>
     </nav>
     <a class="devis" href="/devis/" aria-current={courant('/devis/')} aria-label="Demander un devis">
       <span class="long">Demander un devis</span><span class="court">Devis</span>
@@ -39,8 +38,7 @@ const monde = universDe(chemin);
   .choix a { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.85rem; font-size: var(--t-ui); font-weight: var(--fine); text-decoration: none; background: linear-gradient(currentColor, currentColor) 50% calc(100% - 0.5rem) / 0 1px no-repeat; transition: background-size var(--net) var(--souple); }
   /* Le quartier où l'on se trouve est souligné d'un trait de lumière. */
   .choix .ici { background-image: linear-gradient(var(--menu-actif), var(--menu-actif)); background-size: calc(100% - 1.7rem) 1px; }
-  .choix a, .simple { white-space: nowrap; }
-  .simple { display: flex; align-items: center; min-height: 2.75rem; font-size: var(--t-ui); font-weight: var(--fine); text-decoration: none; }
+  .choix a { white-space: nowrap; }
   .devis, .ouvrir, #menu button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.15rem; border: 1px solid rgb(255 255 255 / 0.5); border-radius: var(--capsule); background: none; color: var(--blanc); font: inherit; font-size: var(--t-ui); font-weight: var(--fine); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background var(--vite), border-color var(--vite), color var(--vite); }
   .ouvrir { border-color: transparent; }
   header :focus-visible { outline-color: var(--focus-nuit); }
@@ -59,8 +57,8 @@ const monde = universDe(chemin);
   .mot { display: grid; }
   .mot > span { grid-area: 1 / 1; }
   .ouverte { visibility: hidden; }
-  @media (max-width: 71.99rem) { .ouverte { display: none; } }
-  #menu .groupe[aria-current], #menu li a[aria-current], .choix a[aria-current], .simple[aria-current], .devis[aria-current] { color: var(--menu-actif); }
+  @media (max-width: 61.99rem) { .ouverte { display: none; } }
+  #menu .groupe[aria-current], #menu li a[aria-current], .choix a[aria-current], .devis[aria-current] { color: var(--menu-actif); }
   #menu button { margin-top: 1.6rem; }
   /* Le menu descend comme un rideau, avec ses liens déjà en place. Il se referme plus vite qu'il ne s'ouvre. */
   #menu { clip-path: inset(0 0 100% 0); transition: clip-path var(--net) var(--souple), display var(--net) allow-discrete, overlay var(--net) allow-discrete; }
@@ -68,7 +66,7 @@ const monde = universDe(chemin);
   @starting-style {
     #menu:popover-open { clip-path: inset(0 0 100% 0); }
   }
-  @media (hover: hover) { .choix a:not(.ici):hover { background-size: calc(100% - 1.7rem) 1px; } .simple:hover { text-decoration: underline; } .devis:hover, #menu button:hover { border-color: var(--blanc); background: var(--blanc); color: var(--encre); } .ouvrir:hover { border-color: rgb(255 255 255 / 0.5); } }
+  @media (hover: hover) { .choix a:not(.ici):hover { background-size: calc(100% - 1.7rem) 1px; } .devis:hover, #menu button:hover { border-color: var(--blanc); background: var(--blanc); color: var(--encre); } .ouvrir:hover { border-color: rgb(255 255 255 / 0.5); } }
   .devis .court { display: none; }
   @media (max-width: 34rem) {
     .devis .long { display: none; }
@@ -85,7 +83,7 @@ const monde = universDe(chemin);
   @media (max-width: 25.5rem) { .marque { font-size: var(--t-appui); } .devis, .ouvrir { padding-inline: 0.7rem; font-size: 0.8125rem; } }
   @media (max-width: 21.5rem) { .barre { gap: 0.35rem; padding-inline: 0.9rem; } .marque { gap: 0.3rem; font-size: var(--t-ui); } .devis, .ouvrir { padding-inline: 0.55rem; } }
   @media (hover: hover) { #menu a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em; } }
-  @media (min-width: 72rem) {
+  @media (min-width: 62rem) {
     .large { display: flex; }
     .ouvrir { margin-right: -1.15rem; }
     /* Grand écran : le menu descend sous la barre, qui reste visible et le referme. */
@@ -99,5 +97,5 @@ const monde = universDe(chemin);
     header:has(#menu:popover-open) .traits::after { transform: translateY(-0.2rem) rotate(-45deg); }
   }
   /* L'en-tête défile alors avec la page : le menu reprend tout l'écran. */
-  @media (min-width: 72rem) and (max-height: 30rem) { #menu { inset: 0; height: 100dvh; max-height: none; } #menu button { display: inline-flex; } }
+  @media (min-width: 62rem) and (max-height: 30rem) { #menu { inset: 0; height: 100dvh; max-height: none; } #menu button { display: inline-flex; } }
 </style>

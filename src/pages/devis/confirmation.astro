@@ -18,10 +18,9 @@ const etapes = [
   <section class="section"><div class="cadre duo">
     <h2>Un oubli, une précision ?</h2>
     <div>
-      <p class="chapo">Écrivez-nous ou appelez-nous, en rappelant votre nom. Pensez aussi à surveiller vos courriers indésirables : nos messages pourraient s’y glisser.</p>
+      <p class="chapo">Écrivez-nous en rappelant votre nom. Pensez aussi à surveiller vos courriers indésirables : nos messages pourraient s’y glisser.</p>
       <ul>
         <li><a class="lien" href={`mailto:${e.email}`}>{e.email}</a></li>
-        <li><a class="lien" href={`tel:+33${e.telephone!.replace(/\D/g, '').slice(1)}`}>{e.telephone}</a></li>
       </ul>
     </div>
   </div></section>

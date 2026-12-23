@@ -1,0 +1,20 @@
+---
+// Le contenu d'un kit, comme point de départ d'un projet.
+import { kits } from '../data/site';
+interface Props { nom: string }
+const { nom } = Astro.props;
+const kit = kits.find((k) => k.nom === nom)!;
+---
+<section class="section"><div class="cadre duo">
+  <div>
+    <h2>{kit.nom}</h2>
+    <p class="chapo">Un point de départ, à adapter à votre projet. Le devis précise tout avant de commencer.</p>
+    <a class="lien" href="/petites-entreprises/#kits">Composer mon kit</a>
+  </div>
+  <ul>{kit.compris.map((c) => <li>{c}</li>)}</ul>
+</div></section>
+<style>
+  .lien { margin-top: 1rem; }
+  ul { border-top: 1px solid var(--filet); }
+  li { padding-block: 1.1rem; border-bottom: 1px solid var(--filet); font-size: var(--t-inter); line-height: 1.3; letter-spacing: -0.018em; }
+</style>

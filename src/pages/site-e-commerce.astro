@@ -1,16 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Propos from '../components/Propos.astro';
-import Prix from '../components/Prix.astro';
+import Kit from '../components/Kit.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Panier from '../components/Panier.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import Pont from '../components/Pont.astro';
 import AppelDevis from '../components/AppelDevis.astro';
-import { kits, suiviBoutique } from '../data/site';
 
-const kit = kits.find((k) => k.nom === 'Kit Boutique en ligne')!;
 const essentiel = [
   ['Un catalogue clair', 'Vos produits classés comme vos clients les cherchent, avec photos, prix et description.'],
   ['Une commande simple', 'Peu d’étapes entre le produit et le paiement. Le client sait toujours où il en est.'],
@@ -29,15 +27,15 @@ const etapes = [
   { titre: 'Ouvrir', texte: 'Votre boutique est publiée. Si vous le souhaitez, nous vous formons à gérer vos produits.' },
 ];
 const questions = [
-  { q: 'Combien coûte un site e-commerce ?', r: `Le Kit Boutique en ligne commence à ${kit.prix}, avec le logo, les textes, le site de vente et vingt produits mis en place. Le devis dépend ensuite du nombre de produits et des fonctions demandées.` },
-  { q: 'Combien coûte la maintenance d’une boutique ?', r: `${suiviBoutique}, pour une boutique que nous avons créée : hébergement, mises à jour, sauvegardes, sécurité et 30 minutes de modifications par mois. L’engagement est de douze mois (TVA non applicable, article 293 B du CGI).` },
+  { q: 'Combien coûte un site e-commerce ?', r: 'Cela dépend du nombre de produits et des fonctions demandées. Décrivez votre projet en quelques lignes : le devis indique le prix et ce qui est compris.' },
+  { q: 'Peut-on vous confier la maintenance de la boutique ?', r: 'Oui. Elle comprend l’hébergement, les mises à jour, les sauvegardes, la sécurité et les petites modifications. Précisez-le dans votre demande de devis.' },
   { q: 'Pourrai-je ajouter mes produits moi-même ?', r: 'Oui, si vous le souhaitez. Nous vous formons et vous remettons un guide.' },
   { q: 'J’ai déjà un site, peut-on y ajouter la vente ?', r: 'Cela dépend de la façon dont il est construit. Indiquez son adresse dans votre demande pour que nous puissions l’étudier.' },
   { q: 'Et si mes prix dépendent de la demande ?', r: 'Une demande de devis en ligne convient mieux : le client choisit ses produits, vous lui répondez avec votre prix.' },
   { q: 'Allez-vous m’apporter des ventes ?', r: 'Personne ne peut le garantir. Nous créons une boutique claire, rapide et facile à trouver. Vos produits, vos prix et votre communication font le reste.' },
 ];
 ---
-<Base service="Création de site e-commerce" parent={{ titre: 'Sites internet', href: '/sites-internet/' }} titre="Création de site e-commerce à Nancy" description={`Vendez en ligne avec un site e-commerce créé à Nancy : catalogue, commande, paiement, livraison ou retrait. Kit avec logo et textes dès ${kit.prix}.`}>
+<Base service="Création de site e-commerce" parent={{ titre: 'Sites internet', href: '/sites-internet/' }} titre="Création de site e-commerce à Nancy" description="Vendez en ligne avec un site e-commerce créé à Nancy : catalogue, commande, paiement, livraison ou retrait. Logo et textes compris dans le kit.">
   <EntetePage sujet="Création de site e-commerce à Nancy" titre="Votre boutique, ouverte même la nuit" texte="Vos clients choisissent, commandent et paient en ligne, quand cela leur convient. Vous préparez, ils retirent ou vous livrez.">
     <a class="bouton" href="/devis/?projet=vente">Demander un devis</a>
   </EntetePage>
@@ -54,9 +52,7 @@ const questions = [
     <h2>À chacun sa façon de vendre</h2>
     <ul class="lignes">{pour.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
-  <Prix montant={`dès ${kit.prix}`} titre={`${kit.nom}.`} texte="Logo, textes, site de vente et vingt produits mis en place. Le devis précise le reste avant de commencer.">
-    <a class="lien" href="/petites-entreprises/#kits">Composer mon kit</a>
-  </Prix>
+  <Kit nom="Kit Boutique en ligne" />
   <Etapes titre="De l’étagère à la boutique en ligne" etapes={etapes} />
   <section class="section"><div class="cadre duo">
     <h2>Et après l’ouverture ?</h2>

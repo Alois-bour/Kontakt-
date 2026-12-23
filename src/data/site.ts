@@ -13,7 +13,7 @@ const parUnivers: Record<string, string> = {
 };
 export const universDe = (chemin: string) => parUnivers[chemin] ?? 'commun';
 
-/** Kits pour les petites entreprises. Prix nets fixés par Kontaktcom, en franchise de TVA : ne jamais écrire HT ni TTC. */
+/** Kits pour les petites entreprises. Aucun tarif sur le site : les prix se donnent dans le devis. */
 export const options = [
   { id: 'logo', nom: 'Logo' },
   { id: 'textes', nom: 'Textes' },
@@ -21,20 +21,17 @@ export const options = [
   { id: 'vente', nom: 'Vente en ligne' },
   { id: 'maintenance', nom: 'Maintenance' },
 ];
-/** Prix mensuels de la maintenance d'un site créé par Kontaktcom : hébergement compris, engagement de douze mois. Logiciels et sites créés ailleurs : sur devis. */
-export const suivi = '100 € par mois';
-export const suiviBoutique = '150 € par mois';
 export const kits = [
-  { nom: 'Kit Lancement', detail: 'Logo et identité', avec: ['logo'], prix: '800 €', suite: '', compris: [
+  { nom: 'Kit Lancement', detail: 'Logo et identité', avec: ['logo'], compris: [
     'Votre logo, en couleur et en noir et blanc', 'Vos couleurs et vos polices', 'Une carte de visite prête à imprimer', 'Tous les fichiers, remis à la fin', 'Deux séries de corrections',
   ] },
-  { nom: 'Kit Vitrine', detail: 'Logo, textes et site internet', avec: ['logo', 'textes', 'site'], prix: '2 200 €', suite: '', compris: [
+  { nom: 'Kit Vitrine', detail: 'Logo, textes et site internet', avec: ['logo', 'textes', 'site'], compris: [
     'Tout le Kit Lancement', 'Un site de cinq pages au maximum', 'Les textes, écrits pour vous', 'Un formulaire de contact', 'La mise en ligne et la prise en main',
   ] },
-  { nom: 'Kit Boutique en ligne', detail: 'Logo, textes et site de vente en ligne', avec: ['logo', 'textes', 'site', 'vente'], prix: '3 500 €', suite: '', compris: [
-    'Tout le Kit Vitrine', 'Vingt produits mis en place', 'Le paiement en ligne', 'La livraison ou le retrait', 'Une commande de test et la formation', `En option : la maintenance, ${suiviBoutique}`,
+  { nom: 'Kit Boutique en ligne', detail: 'Logo, textes et site de vente en ligne', avec: ['logo', 'textes', 'site', 'vente'], compris: [
+    'Tout le Kit Vitrine', 'Vingt produits mis en place', 'Le paiement en ligne', 'La livraison ou le retrait', 'Une commande de test et la formation', 'En option : la maintenance',
   ] },
-  { nom: 'Kit Vitrine suivie', detail: 'Le Kit Vitrine, avec la maintenance mensuelle', avec: ['logo', 'textes', 'site', 'maintenance'], prix: '2 200 €', suite: `puis ${suivi}`, compris: [
+  { nom: 'Kit Vitrine suivie', detail: 'Le Kit Vitrine, avec la maintenance mensuelle', avec: ['logo', 'textes', 'site', 'maintenance'], compris: [
     'Tout le Kit Vitrine', 'L’hébergement du site', 'Mises à jour, sauvegardes et sécurité', '30 minutes de modifications par mois, non reportables', 'Engagement de douze mois',
   ] },
 ];
@@ -68,6 +65,7 @@ export const entreprise: Record<
   immatriculation: 'SIREN 523 980 985, Registre national des entreprises',
   directeurPublication: 'Aloïs Bour',
   email: 'contact@kontaktcom.fr',
+  // Affiché seulement dans les mentions légales, où la loi le demande.
   telephone: '06 78 81 39 36',
   hebergeur: 'o2switch, 222 boulevard Gustave Flaubert, 63000 Clermont-Ferrand, 04 44 44 60 40',
   dureeConservation: 'Les demandes de devis sont conservées trois ans après le dernier contact.',

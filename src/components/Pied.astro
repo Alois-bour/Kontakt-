@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import { entreprise, nom } from '../data/site';
 const colonnes = [
   { titre: 'Petites entreprises', href: '/petites-entreprises/', liens: [
-    { href: '/petites-entreprises/#kits', label: 'Kits et prix' },
+    { href: '/petites-entreprises/#kits', label: 'Kits' },
     { href: '/sites-internet/', label: 'Sites internet' },
     { href: '/site-e-commerce/', label: 'Site e-commerce' },
     { href: '/refonte-site-wordpress/', label: 'Refonte WordPress' },
@@ -26,7 +26,6 @@ const annee = new Date().getFullYear();
       <a class="marque" href="/"><Logo />{nom}</a>
       <p>Agence digitale à Nancy, depuis 2010. Sites internet, vente en ligne et logiciels métier, avec un seul interlocuteur.</p>
       <address>
-        {entreprise.telephone && <a href={`tel:+33${entreprise.telephone.replace(/\D/g, '').slice(1)}`}>{entreprise.telephone}</a>}
         {entreprise.email && <a href={`mailto:${entreprise.email}`}>{entreprise.email}</a>}
       </address>
     </div>

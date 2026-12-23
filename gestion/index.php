@@ -1,0 +1,219 @@
+<?php
+// Administration du site : articles et réalisations. Mode d'emploi et installation dans docs/back-office.md.
+declare(strict_types=1);
+foreach (['acces', 'depot', 'contenus', 'vues'] as $f) require_once __DIR__ . "/$f.php";
+
+$nonce = base64_encode(random_bytes(16));
+header('Cache-Control: private, no-store, max-age=0');
+header('X-Robots-Tag: noindex, nofollow');
+header('Referrer-Policy: same-origin');
+header('X-Content-Type-Options: nosniff');
+header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-$nonce'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-ancestors 'self'; form-action 'self'; base-uri 'none'; object-src 'none'");
+ini_set('display_errors', '0');
+
+$methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$page = is_string($_GET['page'] ?? null) ? $_GET['page'] : 'articles';
+$versPage = function (string $requete, ?string $avis = null): never {
+    if ($avis !== null) $_SESSION['avis'] = $avis;
+    header("Location: /gestion/$requete", true, 303);
+    exit;
+};
+$rendreJson = function (array $d): never {
+    header('Content-Type: application/json; charset=utf-8');
+    exit(json_encode($d, JSON_UNESCAPED_UNICODE));
+};
+
+try {
+    if (!reglages()) {
+        http_response_code(404);
+        cadre('Administration', '<h1>Administration</h1><p>Elle n’est pas encore installée sur ce serveur.</p>', $nonce, false);
+    }
+    if (enHttps() === false && !in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+        http_response_code(403);
+        cadre('Administration', '<h1>Connexion refusée</h1><p>Cette page s’ouvre seulement en https.</p>', $nonce, false);
+    }
+    ouvrirSession();
+
+    if (!connecte()) {
+        $message = null;
+        if ($methode === 'POST' && $page === 'connexion') {
+            $mdp = is_string($_POST['mot_de_passe'] ?? null) ? $_POST['mot_de_passe'] : '';
+            $code = is_string($_POST['code'] ?? null) ? $_POST['code'] : '';
+            $message = verifierJeton() ? seConnecter($mdp, $code) : 'La page était ouverte depuis trop longtemps. Recommencez.';
+            if ($message === null) $versPage('');
+            http_response_code(403);
+        } elseif ($page === 'etat') {
+            http_response_code(403);
+            $rendreJson(['etat' => 'deconnecte']);
+        } elseif ($methode === 'POST') {
+            http_response_code(403);
+            $message = 'Vous avez été déconnecté et rien n’a été enregistré. Après la connexion, rouvrez la même page : votre texte vous sera proposé.';
+        }
+        cadre('Connexion', vueConnexion($message), $nonce, false);
+    }
+
+    // Un envoi trop lourd arrive vide : le jeton manque, mais la cause est la taille des images.
+    if ($methode === 'POST' && !$_POST && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) throw new Incident('Les images envoyées sont trop lourdes pour le serveur. Réduisez-les, puis recommencez.');
+    if ($methode === 'POST' && !verifierJeton()) {
+        http_response_code(403);
+        throw new Incident('Envoi refusé. Rouvrez la page, puis recommencez.');
+    }
+    $depot = new Depot(reglages()['cle_github'], ...array_filter(['api' => reglages()['api'] ?? null, 'nom' => reglages()['depot'] ?? null]));
+
+    switch ($page) {
+        case 'deconnexion':
+            if ($methode === 'POST') fermerSession();
+            $versPage('');
+
+        case 'etat':
+            $rendreJson($depot->publication());
+
+        case 'articles':
+            $articles = [];
+            foreach ([ARTICLES => false, BROUILLONS => true] as $dossier => $brouillon) {
+                foreach (array_keys($depot->fichiers()) as $chemin) {
+                    if (!preg_match('~^' . preg_quote($dossier, '~') . '([a-z0-9-]+)\.md$~', $chemin, $m)) continue;
+                    $articles[] = ['nom' => $m[1], 'brouillon' => $brouillon] + lireArticle((string) $depot->lire($chemin));
+                }
+            }
+            usort($articles, fn($a, $b) => [$b['brouillon'], $b['publie']] <=> [$a['brouillon'], $a['publie']] ?: strcmp($a['nom'], $b['nom']));
+            cadre('Articles', vueArticles($articles, $depot), $nonce);
+
+        case 'article':
+            $nom = is_string($_GET['nom'] ?? null) ? $_GET['nom'] : '';
+            if ($nom !== '' && !preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $nom)) throw new Incident('Cet article n’existe pas.');
+            $enLigne = $nom === '' ? null : $depot->version(ARTICLES . "$nom.md");
+            $enBrouillon = $nom === '' ? null : $depot->version(BROUILLONS . "$nom.md");
+            if ($nom !== '' && !$enLigne && !$enBrouillon) throw new Incident('Cet article n’existe pas, ou a été supprimé.');
+            $chemin = $enLigne ? ARTICLES . "$nom.md" : BROUILLONS . "$nom.md";
+            $publie = $enLigne !== null;
+            if ($methode !== 'POST') {
+                $a = $nom === '' ? ['theme' => '', 'publie' => date('Y-m-d')] + array_fill_keys(array_keys(CHAMPS_ARTICLE), '') : lireArticle((string) $depot->lire($chemin));
+                cadre($nom === '' ? 'Nouvel article' : $a['titre'], vueArticle($a, $nom, $publie, $enLigne ?? $enBrouillon ?? '', []), $nonce);
+            }
+            $faire = is_string($_POST['faire'] ?? null) ? $_POST['faire'] : 'brouillon';
+            $lue = saisie('version', 40);
+            if ($faire === 'supprimer') {
+                if ($publie || $nom === '') throw new Incident('Retirez d’abord cet article du site.');
+                $depot->enregistrer("Administration : supprime le brouillon $nom", [$chemin => null], [$chemin => $lue]);
+                $versPage('', 'Le brouillon est supprimé.');
+            }
+            $a = [];
+            foreach (CHAMPS_ARTICLE as $champ => [, $max]) $a[$champ] = saisie($champ, $max, $champ === 'corps');
+            $publier = $faire === 'publier';
+            $e = erreursArticle($a, $publier);
+            $cible = $nom;
+            if ($nom === '') {
+                $cible = saisie('nom', 80) ?: adresse($a['titre']);
+                if (!preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $cible) || strlen($cible) > 80) $e['nom'] = 'Des lettres sans accent, des chiffres et des tirets, 80 caractères au plus.';
+                elseif ($depot->version(ARTICLES . "$cible.md") || $depot->version(BROUILLONS . "$cible.md")) $e['nom'] = 'Un article utilise déjà cette adresse.';
+            } elseif ($publie && !$publier && ($pages = pagesQuiCitent($nom))) {
+                $e['general'] = 'Cet article ne peut pas être retiré : ces pages y mènent encore : ' . implode(', ', $pages);
+            }
+            if ($e) {
+                http_response_code(422);
+                cadre('À corriger', vueArticle($a, $nom, $publie, $lue, $e, $nom === '' ? saisie('nom', 80) : ''), $nonce);
+            }
+            $avant = $nom === '' ? null : $chemin;
+            $apres = ($publier ? ARTICLES : BROUILLONS) . "$cible.md";
+            $fichiers = [$apres => ecrireArticle($a)];
+            $attendus = [$apres => $avant === $apres ? $lue : null];
+            if ($avant !== null && $avant !== $apres) { $fichiers[$avant] = null; $attendus[$avant] = $lue; }
+            try {
+                $depot->enregistrer('Administration : ' . ($publier ? ($publie ? 'modifie' : 'publie') : ($publie ? 'retire du site' : 'enregistre le brouillon')) . " $cible", $fichiers, $attendus);
+            } catch (Incident $i) {
+                http_response_code(409);
+                cadre('Non enregistré', vueArticle($a, $nom, $publie, $lue, ['general' => $i->getMessage()], $nom === '' ? $cible : ''), $nonce);
+            }
+            $_SESSION['enregistre'] = $nom === '' ? 'nouveau' : $nom;
+            $versPage('', $publier ? 'C’est enregistré. La mise en ligne prend 5 à 10 minutes.' : ($publie ? 'L’article va être retiré du site et reste ici en brouillon.' : 'Le brouillon est enregistré. Il n’est pas visible sur le site.'));
+
+        case 'apercu':
+            if ($methode !== 'POST') $versPage('');
+            $a = [];
+            foreach (CHAMPS_ARTICLE as $champ => [, $max]) $a[$champ] = saisie($champ, $max, $champ === 'corps');
+            apercu($a);
+
+        case 'realisations':
+            $liste = lireRealisations($depot->lire(REALISATIONS));
+            if ($methode === 'POST') {
+                $n = (int) ($_POST['n'] ?? -1);
+                $vers = $n + (($_POST['faire'] ?? '') === 'monter' ? -1 : 1);
+                if (!isset($liste[$n], $liste[$vers])) $versPage('?page=realisations');
+                [$liste[$n], $liste[$vers]] = [$liste[$vers], $liste[$n]];
+                $depot->enregistrer('Administration : change l’ordre des réalisations', [REALISATIONS => ecrireRealisations($liste)], [REALISATIONS => saisie('version', 40)]);
+                $versPage('?page=realisations', 'Le nouvel ordre est enregistré. La mise en ligne prend 5 à 10 minutes.');
+            }
+            cadre('Réalisations', vueRealisations($liste, (string) $depot->version(REALISATIONS), $depot), $nonce);
+
+        case 'realisation':
+            $liste = lireRealisations($depot->lire(REALISATIONS));
+            $n = ($_GET['n'] ?? '') === '' ? null : (int) $_GET['n'];
+            if ($n !== null && !isset($liste[$n])) throw new Incident('Cette réalisation n’existe pas.');
+            $actuelle = $n === null ? [] : $liste[$n];
+            if ($methode !== 'POST') cadre($actuelle['nom'] ?? 'Nouvelle réalisation', vueRealisation($actuelle, $n, (string) $depot->version(REALISATIONS), []), $nonce);
+
+            $lue = saisie('version', 40);
+            $fichiers = [];
+            if (($_POST['faire'] ?? '') === 'supprimer') {
+                if ($n === null || count($liste) < 2) throw new Incident('Gardez au moins une réalisation.');
+                array_splice($liste, $n, 1);
+                $message = "retire la réalisation $actuelle[nom]";
+            } else {
+                // Les champs inconnus de l'administration sont conservés.
+                $r = $actuelle;
+                foreach (CHAMPS_REALISATION as $champ => [, $max]) $r[$champ] = saisie($champ, $max);
+                $e = erreursRealisation($r, array_values(array_filter($liste, fn($i) => $i !== $n, ARRAY_FILTER_USE_KEY)));
+                foreach (['capture' => 1200, 'mobile' => 350] as $champ => $largeur) {
+                    $souci = null;
+                    $image = imageRecue($champ, (adresse($r['nom']) ?: 'client') . ($champ === 'mobile' ? '-mobile' : ''), $largeur, $souci);
+                    if ($souci) $e[$champ] = $souci;
+                    if ($image) { $r[$champ] = "/$image[0]"; $fichiers[$image[0]] = $image[1]; }
+                }
+                if (!$fichiers && !empty($_POST['sans_mobile'])) unset($r['mobile']);
+                if (empty($r['capture'])) $e['capture'] ??= 'Ajoutez une capture du site.';
+                if ($e) {
+                    if ($fichiers) $e['general'] = 'Choisissez de nouveau vos images : elles n’ont pas été gardées.';
+                    http_response_code(422);
+                    cadre('À corriger', vueRealisation(['capture' => $actuelle['capture'] ?? null, 'mobile' => $actuelle['mobile'] ?? null] + $r, $n, $lue, $e), $nonce);
+                }
+                foreach (['page', 'lieu', 'lieuTexte'] as $f) if ($r[$f] === '') unset($r[$f]);
+                if ($n === null) $liste[] = $r; else $liste[$n] = $r;
+                $message = ($n === null ? 'ajoute' : 'modifie') . " la réalisation $r[nom]";
+            }
+            // Les captures qui ne servent plus sont retirées du dépôt.
+            $utiles = array_merge(array_column($liste, 'capture'), array_column($liste, 'mobile'));
+            foreach (['capture', 'mobile'] as $champ) {
+                $ancienne = $actuelle[$champ] ?? '';
+                if (str_starts_with($ancienne, '/' . CAPTURES) && !in_array($ancienne, $utiles, true) && $depot->version(substr($ancienne, 1))) $fichiers[substr($ancienne, 1)] = null;
+            }
+            $fichiers[REALISATIONS] = ecrireRealisations($liste);
+            try {
+                $depot->enregistrer("Administration : $message", $fichiers, [REALISATIONS => $lue]);
+            } catch (Incident $i) {
+                if (!isset($r)) throw $i;
+                http_response_code(409);
+                cadre('Non enregistré', vueRealisation($r, $n, $lue, ['general' => $i->getMessage()]), $nonce);
+            }
+            $versPage('?page=realisations', 'C’est enregistré. La mise en ligne prend 5 à 10 minutes.');
+
+        case 'image':
+            // Captures du dépôt, montrées dans l'administration seulement.
+            $f = is_string($_GET['f'] ?? null) ? $_GET['f'] : '';
+            if (!preg_match('~^[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$~', $f, $m) || ($image = $depot->lire(CAPTURES . $f)) === null) { http_response_code(404); exit; }
+            header('Content-Type: image/' . ($m[1] === 'jpg' ? 'jpeg' : $m[1]));
+            header('Cache-Control: private, max-age=3600');
+            exit($image);
+
+        default:
+            $versPage('');
+    }
+} catch (Incident $i) {
+    if (http_response_code() === 200) http_response_code(502);
+    if ($page === 'etat') $rendreJson(['etat' => 'inconnu']);
+    cadre('Un souci', '<h1>Un souci</h1><p class="alerte" role="alert">' . h($i->getMessage()) . '</p><p><a class="lien" href="/gestion/">Revenir aux articles</a></p>', $nonce, session_status() === PHP_SESSION_ACTIVE && connecte());
+} catch (Throwable $t) {
+    error_log('gestion : ' . $t);
+    http_response_code(500);
+    cadre('Un souci', '<h1>Un souci</h1><p class="alerte" role="alert">L’administration a rencontré une erreur. Rien n’a été enregistré.</p><p><a class="lien" href="/gestion/">Recommencer</a></p>', $nonce, false);
+}

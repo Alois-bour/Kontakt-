@@ -66,7 +66,9 @@ try {
             $versPage('');
 
         case 'etat':
-            $rendreJson($depot->publication());
+            // La session est rendue tout de suite : ce contrôle ne retarde pas les autres écrans.
+            session_write_close();
+            $rendreJson(vueEtat($depot));
 
         case 'articles':
             $articles = [];
@@ -77,7 +79,7 @@ try {
                 }
             }
             usort($articles, fn($a, $b) => [$b['brouillon'], $b['publie']] <=> [$a['brouillon'], $a['publie']] ?: strcmp($a['nom'], $b['nom']));
-            cadre('Articles', vueArticles($articles, $depot), $nonce);
+            cadre('Articles', vueArticles($articles), $nonce);
 
         case 'article':
             $nom = is_string($_GET['nom'] ?? null) ? $_GET['nom'] : '';
@@ -144,7 +146,7 @@ try {
                 $depot->enregistrer('Administration : change l’ordre des réalisations', [REALISATIONS => ecrireRealisations($liste)], [REALISATIONS => saisie('version', 40)]);
                 $versPage('?page=realisations', 'Le nouvel ordre est enregistré. La mise en ligne prend 5 à 10 minutes.');
             }
-            cadre('Réalisations', vueRealisations($liste, (string) $depot->version(REALISATIONS), $depot), $nonce);
+            cadre('Réalisations', vueRealisations($liste, (string) $depot->version(REALISATIONS)), $nonce);
 
         case 'realisation':
             $liste = lireRealisations($depot->lire(REALISATIONS));
@@ -201,8 +203,13 @@ try {
             // Captures du dépôt, montrées dans l'administration seulement.
             $f = is_string($_GET['f'] ?? null) ? $_GET['f'] : '';
             if (!preg_match('~^[A-Za-z0-9._-]+\.(jpg|jpeg|png|webp)$~', $f, $m) || ($image = $depot->lire(CAPTURES . $f)) === null) { http_response_code(404); exit; }
+            session_write_close();
+            header('Cache-Control: private, max-age=86400');
+            if ($petite = vignette((string) $depot->version(CAPTURES . $f), $image)) {
+                header('Content-Type: image/webp');
+                exit($petite);
+            }
             header('Content-Type: image/' . ($m[1] === 'jpg' ? 'jpeg' : $m[1]));
-            header('Cache-Control: private, max-age=3600');
             exit($image);
 
         default:
@@ -210,7 +217,7 @@ try {
     }
 } catch (Incident $i) {
     if (http_response_code() === 200) http_response_code(502);
-    if ($page === 'etat') $rendreJson(['etat' => 'inconnu']);
+    if ($page === 'etat') $rendreJson(['etat' => 'inconnu', 'html' => '<p class="etat">' . h($i->getMessage()) . '</p>']);
     cadre('Un souci', '<h1>Un souci</h1><p class="alerte" role="alert">' . h($i->getMessage()) . '</p><p><a class="lien" href="/gestion/">Revenir aux articles</a></p>', $nonce, session_status() === PHP_SESSION_ACTIVE && connecte());
 } catch (Throwable $t) {
     error_log('gestion : ' . $t);

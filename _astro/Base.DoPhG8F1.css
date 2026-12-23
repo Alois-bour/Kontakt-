@@ -66,7 +66,7 @@
   --rayon: 0.65rem;
   --rayon-grand: 1rem;
   --rayon-bouton: 99px;
-  /* Tailles : note, interface, texte appuyé, intertitre, sous-titre, titre de section, grande ligne, phrase forte, ville, titre de page, affiche, prix. */
+  /* Tailles : note, interface, texte appuyé, intertitre, sous-titre, titre de section, grande ligne, phrase forte, ville, titre de page, affiche. */
   --t-note: 0.875rem;
   --t-ui: 1rem;
   --t-appui: 1.1875rem;
@@ -78,7 +78,6 @@
   --t-ville: clamp(2.3rem, 1.4rem + 3.2vw, 4.5rem);
   --t-page: clamp(2.7rem, 1.2rem + 5.4vw, 6.25rem);
   --t-affiche: clamp(3rem, 1.2rem + 6.9vw, 7.75rem);
-  --t-prix: clamp(3.2rem, 1rem + 9.5vw, 10rem);
   --texte: 'Instrument Sans Variable', system-ui, sans-serif;
   --titres: var(--texte);
   /* Lettres peintes sur les devantures. */

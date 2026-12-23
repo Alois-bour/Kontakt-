@@ -2,11 +2,9 @@
   .vitrine .nom { display: block; margin: 2rem 0 1.2rem; font-weight: var(--demi); }
   .vitrine .nom input { display: block; width: 100%; min-height: 2.9rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: var(--surface); color: inherit; font: inherit; font-weight: var(--demi); }
   .kits { display: grid; gap: 0.7rem; }
-  .kits button { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; width: 100%; padding: 0.95rem 1.2rem; border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--vite), box-shadow var(--vite), scale var(--vite) var(--souple); }
+  .kits button { display: grid; gap: 0.1rem; width: 100%; padding: 0.95rem 1.2rem; border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--vite), box-shadow var(--vite), scale var(--vite) var(--souple); }
   .kits b { font: var(--graisse) var(--t-appui)/1.3 var(--titres); letter-spacing: -0.02em; }
   .kits button > span:last-child { color: var(--texte-2); }
-  .kits .prix { grid-area: 1 / 2 / 3 / 3; align-self: center; text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--demi); font-size: var(--t-appui); }
-  .kits small { display: block; font-size: var(--t-note); font-weight: 500; }
   /* Le kit choisi se signale par son contour. */
   .kits [aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
   @media (hover: hover) { .kits button:hover { border-color: var(--bord-champ); } .kits [aria-pressed='true']:hover { border-color: var(--accent); } }
@@ -22,7 +20,7 @@
   .scene .doux { stroke-opacity: 0.35; }
   .scene .opt { opacity: 0; transform: translateY(8px) scale(0.96); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity var(--net), transform var(--net) var(--souple); }
   .scene .opt.la { opacity: 1; transform: none; }
-  @media (max-width: 30rem) { .kits button { padding-inline: 1rem; } .kits .prix { font-size: var(--t-ui); } }
+  @media (max-width: 30rem) { .kits button { padding-inline: 1rem; } }
   @media (min-width: 62rem) { .vitrine form { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4rem; } .scene { position: sticky; top: calc(var(--entete) + 1.5rem); } }.grille[data-astro-cid-dkc3bz2v] {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
@@ -30,21 +28,20 @@
   margin-top: 2.5rem;
 }
 
-.prix[data-astro-cid-dkc3bz2v] {
-  min-height: 3.5rem;
+.detail[data-astro-cid-dkc3bz2v] {
   margin-top: .35rem;
-  font-size: var(--t-appui);
-  font-variant-numeric: tabular-nums;
-}
-
-.prix[data-astro-cid-dkc3bz2v] span[data-astro-cid-dkc3bz2v] {
-  display: block;
-  font-size: var(--t-ui);
   color: var(--texte-2);
 }
 
+.grille[data-astro-cid-dkc3bz2v] > li[data-astro-cid-dkc3bz2v] {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  row-gap: 0;
+}
+
 .grille[data-astro-cid-dkc3bz2v] ul[data-astro-cid-dkc3bz2v] {
-  margin-top: .75rem;
+  margin-top: 1rem;
   border-top: 1px solid var(--filet);
 }
 
@@ -61,12 +58,6 @@
   margin-top: 2rem;
   font-size: var(--t-ui);
   color: var(--texte-2);
-}
-
-@media (width <= 40rem) {
-  .prix[data-astro-cid-dkc3bz2v] {
-    min-height: 0;
-  }
 }
 .centre[data-astro-cid-pvxntmjl] {
   padding: calc(var(--entete) + 1.1rem) var(--gouttiere) 0;

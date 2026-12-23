@@ -77,7 +77,14 @@
   .nocturne .mur { filter: brightness(0.3) saturate(0.55); }
   .nocturne .lum { opacity: clamp(0, calc((var(--feu) - var(--s, 0.3)) * 9), 1); }
   .nocturne .refl { opacity: 0.25; }
-  .nocturne .lune { opacity: 0; }
+  /* Les tours, au même trait que la rue. */
+  .nocturne .loin { fill: #151c42; stroke: #2a3870; }
+  .nocturne .pres { fill: #1a2350; stroke: #40548f; }
+  .nocturne .eteinte { fill: #222d60; }
+  .nocturne .loin + .eteinte { fill: #1b2450; }
+  .nocturne .glace { fill: #a9cdf5; }
+  .entiere svg { margin-top: 2rem; }
+  .cote-rue, .cote-verre { transition: opacity var(--pose) var(--souple); }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: scroll()) {
       .nocturne { animation: allumer-rue linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }

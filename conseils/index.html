@@ -400,6 +400,10 @@ header[data-astro-cid-3axb2k7x]:before {
   background-size: calc(100% - 1.7rem) 1px;
 }
 
+.choix[data-astro-cid-3axb2k7x] a[data-astro-cid-3axb2k7x], .simple[data-astro-cid-3axb2k7x] {
+  white-space: nowrap;
+}
+
 .simple[data-astro-cid-3axb2k7x] {
   display: flex;
   align-items: center;
@@ -450,18 +454,81 @@ header[data-astro-cid-3axb2k7x] [data-astro-cid-3axb2k7x]:focus-visible {
   color: var(--blanc);
 }
 
+.groupes[data-astro-cid-3axb2k7x] {
+  display: grid;
+  gap: 1.75rem;
+}
+
 #menu[data-astro-cid-3axb2k7x] a[data-astro-cid-3axb2k7x] {
-  display: block;
-  padding-block: .75rem;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+#menu[data-astro-cid-3axb2k7x] .groupe[data-astro-cid-3axb2k7x] {
+  padding-block: .4rem;
+  border-bottom: 1px solid var(--nuit-2);
   font-size: var(--t-sous);
   font-weight: var(--demi);
   letter-spacing: -.03em;
-  line-height: 1.2;
-  text-decoration: none;
-  border-bottom: 1px solid var(--nuit-2);
 }
 
-#menu[data-astro-cid-3axb2k7x] a[data-astro-cid-3axb2k7x][aria-current], .choix[data-astro-cid-3axb2k7x] a[data-astro-cid-3axb2k7x][aria-current], .simple[data-astro-cid-3axb2k7x][aria-current], .devis[data-astro-cid-3axb2k7x][aria-current] {
+#menu[data-astro-cid-3axb2k7x] ul[data-astro-cid-3axb2k7x] {
+  margin-top: .4rem;
+}
+
+#menu[data-astro-cid-3axb2k7x] li[data-astro-cid-3axb2k7x] a[data-astro-cid-3axb2k7x] {
+  color: var(--texte-nuit);
+  font-size: var(--t-appui);
+}
+
+.ouvrir[data-astro-cid-3axb2k7x] {
+  gap: .6rem;
+}
+
+.traits[data-astro-cid-3axb2k7x] {
+  position: relative;
+  width: 1.1rem;
+  height: .75rem;
+}
+
+.traits[data-astro-cid-3axb2k7x]:before, .traits[data-astro-cid-3axb2k7x]:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: .1rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform var(--net) var(--souple);
+}
+
+.traits[data-astro-cid-3axb2k7x]:after {
+  top: auto;
+  bottom: .1rem;
+}
+
+.mot[data-astro-cid-3axb2k7x] {
+  display: grid;
+}
+
+.mot[data-astro-cid-3axb2k7x] > span[data-astro-cid-3axb2k7x] {
+  grid-area: 1 / 1;
+}
+
+.ouverte[data-astro-cid-3axb2k7x] {
+  visibility: hidden;
+}
+
+@media (width <= 71.99rem) {
+  .ouverte[data-astro-cid-3axb2k7x] {
+    display: none;
+  }
+}
+
+#menu[data-astro-cid-3axb2k7x] .groupe[data-astro-cid-3axb2k7x][aria-current], #menu[data-astro-cid-3axb2k7x] li[data-astro-cid-3axb2k7x] a[data-astro-cid-3axb2k7x][aria-current], .choix[data-astro-cid-3axb2k7x] a[data-astro-cid-3axb2k7x][aria-current], .simple[data-astro-cid-3axb2k7x][aria-current], .devis[data-astro-cid-3axb2k7x][aria-current] {
   color: var(--menu-actif);
 }
 
@@ -517,6 +584,10 @@ header[data-astro-cid-3axb2k7x] [data-astro-cid-3axb2k7x]:focus-visible {
   .devis[data-astro-cid-3axb2k7x] .court[data-astro-cid-3axb2k7x] {
     display: inline;
   }
+
+  .traits[data-astro-cid-3axb2k7x] {
+    display: none;
+  }
 }
 
 @media (width <= 30rem) {
@@ -570,13 +641,73 @@ header[data-astro-cid-3axb2k7x] [data-astro-cid-3axb2k7x]:focus-visible {
   }
 }
 
-@media (width >= 66rem) {
+@media (hover: hover) {
+  #menu[data-astro-cid-3axb2k7x] a[data-astro-cid-3axb2k7x]:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+  }
+}
+
+@media (width >= 72rem) {
   .large[data-astro-cid-3axb2k7x] {
     display: flex;
   }
 
-  .ouvrir[data-astro-cid-3axb2k7x], #menu[data-astro-cid-3axb2k7x] {
+  .ouvrir[data-astro-cid-3axb2k7x] {
+    margin-right: -1.15rem;
+  }
+
+  #menu[data-astro-cid-3axb2k7x] {
+    inset: var(--entete) 0 auto;
+    height: auto;
+    max-height: calc(100dvh - var(--entete));
+    padding-block: clamp(2rem, 3.5vw, 3.25rem) clamp(2.25rem, 4vw, 3.75rem);
+    border-top: 1px solid var(--nuit-2);
+  }
+
+  #menu[data-astro-cid-3axb2k7x] button[data-astro-cid-3axb2k7x] {
     display: none;
+  }
+
+  #menu[data-astro-cid-3axb2k7x]::backdrop {
+    inset: var(--entete) 0 0;
+    background: #0a0e2073;
+  }
+
+  .groupes[data-astro-cid-3axb2k7x] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3rem;
+    max-width: 80rem;
+    margin-inline: auto;
+  }
+
+  header[data-astro-cid-3axb2k7x]:has(#menu:popover-open) .fermee[data-astro-cid-3axb2k7x] {
+    visibility: hidden;
+  }
+
+  header[data-astro-cid-3axb2k7x]:has(#menu:popover-open) .ouverte[data-astro-cid-3axb2k7x] {
+    visibility: visible;
+  }
+
+  header[data-astro-cid-3axb2k7x]:has(#menu:popover-open) .traits[data-astro-cid-3axb2k7x]:before {
+    transform: translateY(.2rem) rotate(45deg);
+  }
+
+  header[data-astro-cid-3axb2k7x]:has(#menu:popover-open) .traits[data-astro-cid-3axb2k7x]:after {
+    transform: translateY(-.2rem) rotate(-45deg);
+  }
+}
+
+@media (width >= 72rem) and (height <= 30rem) {
+  #menu[data-astro-cid-3axb2k7x] {
+    inset: 0;
+    height: 100dvh;
+    max-height: none;
+  }
+
+  #menu[data-astro-cid-3axb2k7x] button[data-astro-cid-3axb2k7x] {
+    display: inline-flex;
   }
 }
 .remonter[data-astro-cid-6mmfg2tx] {
@@ -1195,7 +1326,7 @@ main[data-astro-cid-hkbrpulz]:focus {
 h3[data-astro-cid-sxssii2d] {
   font-size: var(--t-sous);
 }
-</style></head><body id="haut" data-univers="commun" data-astro-cid-hkbrpulz><a class="evitement" href="#contenu" data-astro-cid-hkbrpulz>Aller au contenu</a><header data-astro-cid-3axb2k7x><div class="barre" data-astro-cid-3axb2k7x><a class="marque" href="/" data-astro-cid-3axb2k7x><svg viewBox="0 0 108 100" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z" data-astro-cid-f7espo7c></path></svg>Kontaktcom</a><nav class="large" aria-label="Navigation principale" data-astro-cid-3axb2k7x><ul class="choix" data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/petites-entreprises/" data-astro-cid-3axb2k7x>Petites entreprises</a></li><li data-astro-cid-3axb2k7x><a href="/pme/" data-astro-cid-3axb2k7x>PME et organisations</a></li></ul><a class="simple" href="/realisations/" data-astro-cid-3axb2k7x>Réalisations</a></nav><a class="devis" href="/devis/" aria-label="Demander un devis" data-astro-cid-3axb2k7x><span class="long" data-astro-cid-3axb2k7x>Demander un devis</span><span class="court" data-astro-cid-3axb2k7x>Devis</span></a><button class="ouvrir" type="button" popovertarget="menu" data-astro-cid-3axb2k7x>Menu</button></div><nav id="menu" popover aria-label="Menu mobile" data-astro-cid-3axb2k7x><ul data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/" data-astro-cid-3axb2k7x>Accueil</a></li><li data-astro-cid-3axb2k7x><a href="/petites-entreprises/" data-astro-cid-3axb2k7x>Petites entreprises</a></li><li data-astro-cid-3axb2k7x><a href="/pme/" data-astro-cid-3axb2k7x>PME et organisations</a></li><li data-astro-cid-3axb2k7x><a href="/sites-internet/" data-astro-cid-3axb2k7x>Sites internet</a></li><li data-astro-cid-3axb2k7x><a href="/logiciels-metier/" data-astro-cid-3axb2k7x>Logiciels métier</a></li><li data-astro-cid-3axb2k7x><a href="/realisations/" data-astro-cid-3axb2k7x>Dernières réalisations</a></li><li data-astro-cid-3axb2k7x><a href="/conseils/" aria-current="page" data-astro-cid-3axb2k7x>Conseils</a></li><li data-astro-cid-3axb2k7x><a href="/devis/" data-astro-cid-3axb2k7x>Demander un devis</a></li></ul><button type="button" popovertarget="menu" popovertargetaction="hide" data-astro-cid-3axb2k7x>Fermer le menu</button></nav></header><main id="contenu" tabindex="-1" data-astro-cid-hkbrpulz><section class="kc interieur" aria-labelledby="kc-titre" data-astro-cid-y2oua2eg><div class="kc-main" data-astro-cid-y2oua2eg><div class="kc-copy" data-astro-cid-y2oua2eg><h1 id="kc-titre" data-astro-cid-y2oua2eg><span class="kc-tag" data-astro-cid-y2oua2eg>Conseils numériques pour artisans et PME</span><span class="invisible" data-astro-cid-y2oua2eg> : </span>Y voir clair <span class="kc-accent" data-astro-cid-y2oua2eg>avant de décider</span></h1><p class="kc-intro" data-astro-cid-y2oua2eg>Un site à créer, des tableurs à remplacer, des devis qui prennent trop de temps : voici de quoi choisir, avec ou sans nous.</p><div class="kc-suite" data-astro-cid-y2oua2eg></div></div><div class="kc-art" data-astro-cid-y2oua2eg><div class="kc-sky" data-astro-cid-y2oua2eg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -105 840 660" aria-hidden="true">
+</style></head><body id="haut" data-univers="commun" data-astro-cid-hkbrpulz><a class="evitement" href="#contenu" data-astro-cid-hkbrpulz>Aller au contenu</a><header data-astro-cid-3axb2k7x><div class="barre" data-astro-cid-3axb2k7x><a class="marque" href="/" data-astro-cid-3axb2k7x><svg viewBox="0 0 108 100" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z" data-astro-cid-f7espo7c></path></svg>Kontaktcom</a><nav class="large" aria-label="Navigation principale" data-astro-cid-3axb2k7x><ul class="choix" data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/petites-entreprises/" data-astro-cid-3axb2k7x>Petites entreprises</a></li><li data-astro-cid-3axb2k7x><a href="/pme/" data-astro-cid-3axb2k7x>PME et organisations</a></li></ul><a class="simple" href="/realisations/" data-astro-cid-3axb2k7x>Réalisations</a></nav><a class="devis" href="/devis/" aria-label="Demander un devis" data-astro-cid-3axb2k7x><span class="long" data-astro-cid-3axb2k7x>Demander un devis</span><span class="court" data-astro-cid-3axb2k7x>Devis</span></a><button class="ouvrir" type="button" popovertarget="menu" data-astro-cid-3axb2k7x><span class="mot" data-astro-cid-3axb2k7x><span class="fermee" data-astro-cid-3axb2k7x>Menu</span><span class="ouverte" data-astro-cid-3axb2k7x>Fermer</span></span><span class="traits" aria-hidden="true" data-astro-cid-3axb2k7x></span></button></div><nav id="menu" popover aria-label="Toutes les pages" data-astro-cid-3axb2k7x><div class="groupes" data-astro-cid-3axb2k7x><div data-astro-cid-3axb2k7x><a class="groupe" href="/petites-entreprises/" data-astro-cid-3axb2k7x>Petites entreprises</a><ul data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/petites-entreprises/#kits" data-astro-cid-3axb2k7x>Kits</a></li><li data-astro-cid-3axb2k7x><a href="/sites-internet/" data-astro-cid-3axb2k7x>Sites internet</a></li><li data-astro-cid-3axb2k7x><a href="/site-e-commerce/" data-astro-cid-3axb2k7x>Site e-commerce</a></li><li data-astro-cid-3axb2k7x><a href="/refonte-site-wordpress/" data-astro-cid-3axb2k7x>Refonte WordPress</a></li></ul></div><div data-astro-cid-3axb2k7x><a class="groupe" href="/pme/" data-astro-cid-3axb2k7x>PME et organisations</a><ul data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/logiciels-metier/" data-astro-cid-3axb2k7x>Logiciels métier</a></li><li data-astro-cid-3axb2k7x><a href="/automatisation-devis-en-ligne/" data-astro-cid-3axb2k7x>Automatisation et devis en ligne</a></li><li data-astro-cid-3axb2k7x><a href="/maintenance-site-internet/" data-astro-cid-3axb2k7x>Maintenance</a></li></ul></div><div data-astro-cid-3axb2k7x><a class="groupe" href="/" data-astro-cid-3axb2k7x>Accueil</a><ul data-astro-cid-3axb2k7x><li data-astro-cid-3axb2k7x><a href="/realisations/" data-astro-cid-3axb2k7x>Dernières réalisations</a></li><li data-astro-cid-3axb2k7x><a href="/conseils/" aria-current="page" data-astro-cid-3axb2k7x>Conseils</a></li><li data-astro-cid-3axb2k7x><a href="/devis/" data-astro-cid-3axb2k7x>Demander un devis</a></li></ul></div></div><button type="button" popovertarget="menu" popovertargetaction="hide" data-astro-cid-3axb2k7x>Fermer le menu</button></nav></header><main id="contenu" tabindex="-1" data-astro-cid-hkbrpulz><section class="kc interieur" aria-labelledby="kc-titre" data-astro-cid-y2oua2eg><div class="kc-main" data-astro-cid-y2oua2eg><div class="kc-copy" data-astro-cid-y2oua2eg><h1 id="kc-titre" data-astro-cid-y2oua2eg><span class="kc-tag" data-astro-cid-y2oua2eg>Conseils numériques pour artisans et PME</span><span class="invisible" data-astro-cid-y2oua2eg> : </span>Y voir clair <span class="kc-accent" data-astro-cid-y2oua2eg>avant de décider</span></h1><p class="kc-intro" data-astro-cid-y2oua2eg>Un site à créer, des tableurs à remplacer, des devis qui prennent trop de temps : voici de quoi choisir, avec ou sans nous.</p><div class="kc-suite" data-astro-cid-y2oua2eg></div></div><div class="kc-art" data-astro-cid-y2oua2eg><div class="kc-sky" data-astro-cid-y2oua2eg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -105 840 660" aria-hidden="true">
   <defs>
     <linearGradient id="kc-1" x2="0" y2="1"><stop stop-color="var(--ville-ouest-haut)"/><stop offset="1" stop-color="var(--ville-ouest-bas)"/></linearGradient>
     <linearGradient id="kc1" x2="0" y2="1"><stop stop-color="var(--ville-est-haut)"/><stop offset="1" stop-color="var(--ville-est-bas)"/></linearGradient>

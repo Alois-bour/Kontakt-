@@ -4,14 +4,15 @@
 // Réglages : fichier « kontaktcom-devis.php » placé à côté du dossier public, hors du dépôt (voir README).
 declare(strict_types=1);
 
-function repondre(int $code, string $message): never
+// $consigne : le message dit quoi faire, le formulaire l'affiche tel quel.
+function repondre(int $code, string $message, bool $consigne = false): never
 {
     http_response_code($code);
     header('Cache-Control: no-store');
     header('X-Robots-Tag: noindex');
     if (str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json')) {
         header('Content-Type: application/json; charset=utf-8');
-        exit(json_encode(['message' => $message], JSON_UNESCAPED_UNICODE));
+        exit(json_encode(['message' => $message, 'consigne' => $consigne], JSON_UNESCAPED_UNICODE));
     }
     // Navigateur sans JavaScript
     header('Content-Type: text/html; charset=utf-8');
@@ -132,7 +133,8 @@ if (champ('site_perso', 200) !== '') {
 // Temps passé sur la page, mesuré par le navigateur. Personne ne remplit ce formulaire en moins de trois secondes.
 $duree = champ('duree', 12);
 if (ctype_digit($duree) && (int) $duree < 3000) {
-    repondre(429, 'L’envoi était trop rapide. Attendez quelques secondes, puis réessayez.');
+    // Pas de code 429 : o2switch le retient et le navigateur attend plus d'une minute.
+    repondre(400, 'L’envoi était trop rapide. Attendez quelques secondes, puis réessayez.', true);
 }
 
 $projets = ['site' => 'Site internet', 'vente' => 'Site de vente en ligne', 'logiciel' => 'Logiciel métier', 'les-deux' => 'Site et logiciel', 'maintenance' => 'Maintenance', 'a-definir' => 'À définir'];
@@ -156,7 +158,7 @@ if (!$destinataire || !$expediteur) {
 
 // Au plus 20 demandes par heure. Si le compteur est illisible, la demande passe : mieux vaut un robot qu'un client perdu.
 if (!sousLaLimite('demandes', 20, true)) {
-    repondre(429, 'Trop de demandes arrivent en ce moment. Réessayez dans une heure, ou écrivez à contact@kontaktcom.fr.');
+    repondre(400, 'Trop de demandes arrivent en ce moment. Réessayez dans une heure, ou écrivez à contact@kontaktcom.fr.', true);
 }
 
 $lignes = [

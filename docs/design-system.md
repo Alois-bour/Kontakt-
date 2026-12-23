@@ -8,9 +8,9 @@
 | --- | --- | --- |
 | `:root` | `--marque`, `--graisse-logo`, `--serre-logo`, `--hauteur-logo` | K et signature de navigation |
 | `:root` | `--encre`, `--fond`, `--texte`, `--gouttiere`, `--bloc` | Typographie, couleurs et rythme des pages |
-| `[data-univers]` | `--titres`, `--accent`, `--rayon`, `--surface` | Surcharges rue et verre selon [universDe](../src/data/site.ts) |
-| `.kc` | `--kc-*` | Accueil, texte, actions, parcours et mouvement |
-| `.kc` | `--ville-*` | Routes, fenêtres, façades et grille du SVG intégré |
+| `[data-univers]` | `--accent` | Surcharges rue et verre selon [universDe](../src/data/site.ts) |
+| `:root` | `--kc-*` | Bandeaux, texte, actions, parcours et mouvement |
+| `:root` | `--ville-*` | Routes, fenêtres, façades et grille du SVG intégré |
 
 Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne reçoivent pas la feuille de style. En cas de changement du K, synchroniser les deux signatures, le favicon, Logo.astro et l’enseigne de quartier.mjs.
 
@@ -18,8 +18,14 @@ Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne re�
 
 - [Entête](../src/components/Entete.astro) — le nom en texte donne son nom accessible au lien. Le K est décoratif. Conserver la navigation mobile et le lien de devis.
 - [HeroKontakt](../src/components/HeroKontakt.astro) — une seule occurrence par page, un seul h1. Titre de graisse 550, interligne 1,04 et approche −0,055 em. Les actions utilisent la graisse 600. Aux largeurs ≤ 54 rem, le texte, la ville et les parcours se succèdent. Le seuil reste dans la media query CSS.
-- **Actions** — le bouton orange utilise `--kc-action` et `--kc-encre`. Le lien secondaire est souligné. Le focus utilise `--kc-focus`. Dans les sections claires, conserver `.bouton` et `.bouton.discret`.
+- **Actions** — le bouton orange utilise `--kc-action` et `--kc-encre`. Le lien secondaire est souligné. Le focus sur fond nuit utilise `--kc-focus` et la navigation active utilise `--menu-actif`. Ces deux tokens pointent vers `--kc-action` (orange de marque sur fond nuit), indépendamment de l’univers. Le focus sur fond clair conserve le token `--focus` pour garantir sa visibilité. Dans les sections claires, conserver `.bouton` et `.bouton.discret`.
 - [Quartier](../src/scripts/quartier.mjs) — le SVG est généré à la construction. Garder les coordonnées dans le générateur et les couleurs dans les tokens. Les éléments décoratifs ne portent aucune information indispensable.
+
+### Variantes de page
+
+`HeroKontakt` est commun aux 15 pages. L’accueil montre la ville et ses deux parcours. Les pages commerciales fournissent le début du titre dans `titre` et la suite orange dans `accent`. La scène est choisie par `universDe`. Le slot principal reçoit les actions et le slot `suite` accueille le sélecteur de services PME.
+
+Pour les pages utilitaires, utiliser `<EntetePage compact ... />` avec un titre court. Cette variante retire le dessin et la commande de pause. Les démonstrations interactives restent dans le contenu et utilisent les mêmes couleurs que le bandeau.
 
 ## Mouvement
 

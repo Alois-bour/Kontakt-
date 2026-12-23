@@ -50,7 +50,7 @@ const monde = universDe(Astro.url.pathname);
     .etapes li::before { top: 0; }
     .etapes li:not(:last-child)::after { left: 0; right: 0; top: 1.15rem; bottom: auto; width: auto; height: 1px; }
   }
-  .chemin { background: linear-gradient(#1f2459, var(--nuit)); padding-block: clamp(2.5rem, 5vw, 4rem) var(--bloc); overflow: hidden; }
+  .chemin { background: linear-gradient(var(--kc-horizon), var(--nuit)); padding-block: clamp(2.5rem, 5vw, 4rem) var(--bloc); overflow: hidden; }
   .chemin ol { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
   .chemin li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: end; }
   .chemin li > div { align-self: center; }

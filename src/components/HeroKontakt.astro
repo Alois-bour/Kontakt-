@@ -1,31 +1,48 @@
 ---
+import { universDe } from '../data/site';
 import { quartier } from '../scripts/quartier.mjs';
+interface Props {
+  titre?: string;
+  accent?: string;
+  sujet?: string;
+  texte?: string;
+  compact?: boolean;
+}
+const {
+  titre = 'Sites internet.', accent, sujet = 'Agence digitale à Nancy', texte, compact = false,
+} = Astro.props;
+const accueil = Astro.url.pathname === '/';
+const univers = universDe(Astro.url.pathname);
 ---
-<section class="kc" aria-labelledby="kc-titre">
+<section class:list={["kc", { interieur: !accueil, compact }]} aria-labelledby="kc-titre">
   <div class="kc-main">
     <div class="kc-copy">
-      <p class="kc-tag">Agence digitale à Nancy</p>
-      <h1 id="kc-titre">Sites internet.<br/><span>Logiciels métier.</span></h1>
+      <p class="kc-tag">{sujet}</p>
+      <h1 id="kc-titre">{titre}{accueil ? <><br/><span>Logiciels métier.</span></> : accent && <> <span>{accent}</span></>}</h1>
+      {texte && <p class="kc-intro">{texte}</p>}
+      {accueil ? <>
       <p class="kc-intro">De la vitrine de votre commerce au logiciel qui pilote votre entreprise, un seul interlocuteur à vos côtés.</p>
       <div class="kc-actions">
         <a href="/devis/">Parlons de votre projet <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         <a href="/realisations/">Nos réalisations</a>
       </div>
+      </> : Astro.slots.has('default') && <div class="kc-suite"><slot /></div>}
     </div>
-    <div class="kc-art">
-      <div class="kc-sky" set:html={quartier()}></div>
+    {!compact && <div class="kc-art">
+      <div class="kc-sky" set:html={quartier(univers)}></div>
       <button class="kc-pause" type="button" aria-label="Suspendre l’animation" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
           <path class="kc-bars" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
           <path class="kc-play" d="M6 3v18l15-9z"/>
         </svg>
       </button>
-    </div>
+    </div>}
   </div>
-  <div class="kc-links">
+  {accueil && <div class="kc-links">
     <a href="/petites-entreprises/"><small>01</small> Petites entreprises <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
     <a href="/pme/"><small>02</small> PME et organisations <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-  </div>
+  </div>}
+  <slot name="suite" />
 </section>
 <script>
   const hero = document.querySelector<HTMLElement>('.kc');
@@ -104,5 +121,22 @@ import { quartier } from '../scripts/quartier.mjs';
     .kc-sky :global(svg){max-width:38rem;max-height:min(89vw,28rem)}
     .kc-links a,.kc-links a+a{min-height:4.7rem;border-left:0;padding:0;gap:.75rem}
     .kc-links a+a{border-top:1px solid var(--kc-filet)}
+  }
+  .interieur .kc-main { min-height: clamp(32rem, 73svh, 48rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .interieur h1 { font-size: var(--kc-titre-page); white-space: normal; text-wrap: balance; }
+  .interieur:not(.compact) h1 span { display: block; }
+  .interieur .kc-tag { line-height: 1.5; max-width: 46ch; }
+  .interieur .kc-tag::before { flex: none; }
+  .kc-suite { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
+  .kc-suite :global(.bouton) { padding: .9em 1.35em; font-size: var(--kc-bouton); }
+  .kc-suite :global(.lien) { color: var(--blanc); }
+  .compact .kc-main { display: block; min-height: 0; }
+  .compact .kc-copy { max-width: 62rem; padding-block: clamp(2rem, 5vw, 5rem); }
+  .compact h1 { font-size: var(--t-page); }
+  @media(max-width:54rem) {
+    .interieur .kc-main { min-height: 0; }
+    .interieur:not(.compact) h1 { font-size: var(--kc-titre-page-mobile); }
+    .kc-suite { gap: 1rem; margin-top: 1.35rem; }
+    .kc-suite :global(.bouton) { font-size: var(--kc-bouton-mobile); }
   }
 </style>

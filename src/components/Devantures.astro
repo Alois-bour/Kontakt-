@@ -24,7 +24,7 @@ const lames = Array.from({ length: 12 }, (_, i) => i);
   <div class="trottoir"><div class="cadre"><slot /></div></div>
 </section>
 <style>
-  section { --ligne: rgb(241 227 214 / 0.42); padding-top: var(--bloc); background: linear-gradient(#5a5088, #403b74 45%, #2a2d63 90%); color: #fff; overflow: hidden; }
+  section { --ligne: rgb(241 227 214 / 0.42); padding-top: var(--bloc); background: linear-gradient(var(--kc-ciel), var(--kc-nuit)); color: #fff; overflow: hidden; }
   .chapo { color: #ece8fa; }
   .intro { padding-bottom: 2.5rem; }
   .defile { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
@@ -34,9 +34,9 @@ const lames = Array.from({ length: 12 }, (_, i) => i);
   .store { display: block; width: 100%; fill: none; stroke: #f1e3d6; stroke-opacity: 0.5; }
   .store .pleine { fill: var(--store); fill-opacity: 0.55; }
   /* La vitrine éclaire doucement son texte. */
-  .vitre { display: flex; flex-direction: column; justify-content: space-between; min-height: 15rem; margin: -0.35rem 3.4% 0; padding: 1.1rem 1.1rem 0.6rem; border: solid var(--ligne); border-width: 0 1px; background: linear-gradient(rgb(255 220 156 / 0.2), rgb(255 220 156 / 0.05)); color: #f4f0fb; font-size: var(--t-ui); }
+  .vitre { display: flex; flex-direction: column; justify-content: space-between; min-height: 15rem; margin: -0.35rem 3.4% 0; padding: 1.1rem 1.1rem 0.6rem; border: solid var(--ligne); border-width: 0 1px; background: linear-gradient(rgb(255 137 92 / 0.2), rgb(255 137 92 / 0.05)); color: #f4f0fb; font-size: var(--t-ui); }
   .vitre .lien { align-self: start; padding-block: 0.6rem; background: none; color: var(--accent); font-weight: var(--demi); line-height: 1.3; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
-  .trottoir { padding-block: 1rem; border-top: 1px solid var(--ligne); background: linear-gradient(#2a2d63, #1f2459); }
+  .trottoir { padding-block: 1rem; border-top: 1px solid var(--ligne); background: linear-gradient(var(--kc-nuit), var(--kc-horizon)); }
   :focus-visible { outline-color: #fff; }
   .defile:focus-visible { outline-offset: -4px; }
   @media (min-width: 60rem) { .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: end; } }

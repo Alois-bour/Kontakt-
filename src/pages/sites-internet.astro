@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Aube from '../components/Aube.astro';
+import EntetePage from '../components/EntetePage.astro';
 import Devantures, { type Boutique } from '../components/Devantures.astro';
 import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
@@ -45,9 +45,9 @@ const questions = [
 ];
 ---
 <Base service="Création de site internet" titre="Création de site internet à Nancy" description="Création de sites internet et de sites e-commerce à Nancy, clairs, rapides et adaptés au mobile, avec logo et textes si besoin. Demandez un devis.">
-  <Aube sujet="Création et refonte de site internet à Nancy" titre="Un site qui donne envie de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
+  <EntetePage sujet="Création et refonte de site internet à Nancy" titre="Un site qui donne envie" accent="de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
     <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
-  </Aube>
+  </EntetePage>
   <section class="section"><div class="cadre duo">
     <div>
       <h2>Quel rôle pour votre site ?</h2>
@@ -82,15 +82,14 @@ const questions = [
   <AppelDevis titre="Votre prochain client vous cherche peut-être déjà" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent pour commencer." href="/devis/?projet=site" />
 </Base>
 <style>
-  /* La page suit la fin d'une journée : chaque section est un peu plus tardive que la précédente. */
-  .enseigne { background: linear-gradient(#fdf6f1, #f9e6dc); border-bottom: 1px solid #b9a3b4; overflow: hidden; }
+  .enseigne { background: var(--fond); border-bottom: 1px solid var(--filet); overflow: hidden; }
   .enseigne .cadre { display: grid; gap: 1.5rem; padding-top: clamp(3rem, 6vw, 5.5rem); }
   .enseigne .dit { order: -1; padding-bottom: 1rem; }
   .enseigne ul { display: grid; gap: 1.6rem 2.5rem; margin-top: 2rem; }
-  .enseigne ul p { margin-top: 0.4rem; color: #3a3559; }
+  .enseigne ul p { margin-top: 0.4rem; color: var(--texte-2); }
   .enseigne .dessin { align-self: end; position: relative; }
   .enseigne .dessin :global(svg) { width: 100%; max-width: 27rem; margin-inline: auto; }
-  .sites { background: linear-gradient(#f7f2f9, #e9e2f3); }
+  .sites { background: var(--surface); }
   .vues { margin-top: 2.5rem; }
   .details { padding-bottom: var(--bloc); }
   .details ul { display: grid; gap: 2rem 2.5rem; margin-top: 2.5rem; }

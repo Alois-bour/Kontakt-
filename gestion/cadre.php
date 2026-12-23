@@ -263,7 +263,7 @@ h2 { font-size: 1.0625rem; }
 .icone { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 button, input, select, textarea { font: inherit; color: inherit; }
 input, textarea { caret-color: var(--marque); }
-textarea[hidden], .editeur[hidden] { display: none; }
+textarea[hidden], .editeur[hidden], .bouton[hidden] { display: none; }
 ::placeholder { color: var(--texte-2); opacity: 1; }
 .aide, small { font-size: var(--app-petit); font-weight: 400; color: var(--texte-2); }
 .erreur { margin-top: 0.35rem; font-size: var(--app-petit); font-weight: var(--demi); color: var(--erreur); }
@@ -470,6 +470,10 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .reglages-app :is(fieldset, .champ) { width: 100%; }
 .reglages-app legend { margin-bottom: 0.4rem; }
 .reglages-app details { margin: 0; border-top: 1px solid var(--app-creux); }
+.appareils { margin-top: 1rem; border-top: 1px solid var(--app-creux); }
+.appareils li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.9rem; border-bottom: 1px solid var(--app-creux); }
+.reglages-app .appareils form { margin: 0; }
+[data-notifications]:not(:has(:is(.bouton, [data-info]):not([hidden]))) { display: none !important; }
 .modele { display: grid; gap: 0.9rem; padding-bottom: 1.2rem; }
 .modele textarea { min-height: 9rem; }
 .choix { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.5rem 0; cursor: pointer; }
@@ -673,4 +677,4 @@ dialog::backdrop { background: rgb(16 19 44 / 0.55); }
 /* Une carte qui change de colonne glisse vers sa place. */
 ::view-transition-group(*) { animation-duration: 0.24s; animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-</style></head><body class="KC-GENRE"><header class="rail"><a class="marque" href="/gestion/"><svg viewBox="0 0 108 100" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z" data-astro-cid-f7espo7c></path></svg><span>Kontaktcom</span></a>KC-BARRE</header><main>KC-CONTENU</main><script type="module" src="/_astro/cadre.astro_astro_type_script_index_0_lang.Ds0aaS5q.js"></script></body></html>
+</style></head><body class="KC-GENRE"><header class="rail"><a class="marque" href="/gestion/"><svg viewBox="0 0 108 100" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z" data-astro-cid-f7espo7c></path></svg><span>Kontaktcom</span></a>KC-BARRE</header><main>KC-CONTENU</main><script type="module" src="/_astro/cadre.astro_astro_type_script_index_0_lang.CHfU4-sE.js"></script></body></html>

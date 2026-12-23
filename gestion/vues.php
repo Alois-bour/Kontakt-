@@ -325,8 +325,14 @@ function vueReglages(array $p, array $e): string
     }
     $matin = (int) @file_get_contents(dossierPrive() . '/matin');
     $commande = '(crontab -l 2>/dev/null | grep -v gestion/matin.php; echo "3 8 * * 1-5 $(command -v php) $HOME/public_html/gestion/matin.php") | crontab -';
+    $appareils = '';
+    foreach (lireNotifications()['appareils'] as $a) $appareils .= '<li data-appareil="' . h($a['id']) . '"><span>' . h($a['nom']) . ' <small>depuis le ' . dateCourte($a['ajoute']) . '</small></span><form method="post" action="/gestion/?page=reglages">' . jeton() . '<input type="hidden" name="id" value="' . h($a['id']) . '"><button class="effacer" name="faire" value="appareil-retirer">Désactiver<span class="invisible"> ' . h($a['nom']) . '</span></button></form></li>';
     $choix = fn(string $v, string $nom, string $aide) => "<label class=\"choix\"><input type=\"radio\" name=\"messagerie\" value=\"$v\"" . ($p['messagerie'] === $v ? ' checked' : '') . "><span><b>$nom</b><span>$aide</span></span></label>";
     return '<div class="ecran reglages-app"><header class="tete"><div><h1>Réglages</h1></div></header>' . ($e ? '<p class="alerte" role="alert">' . h(reset($e)) . '</p>' : '')
+        . '<section class="panneau" id="notifications"><h2>Notifications</h2><p>Votre téléphone vous prévient dès qu’une demande arrive par le site, sans afficher le nom du client. Avec l’e-mail du matin, il rappelle aussi ce qu’il y a à faire.</p>'
+        . '<form method="post" action="/gestion/?page=reglages" data-notifications data-cle="' . h(clePublique()) . '">' . jeton() . '<input type="hidden" name="faire" value="appareil"><input type="hidden" name="adresse"><input type="hidden" name="p256dh"><input type="hidden" name="auth"><input type="hidden" name="nom"><p class="aide" data-info>Les notifications demandent un navigateur récent, avec JavaScript.</p><button type="button" class="bouton" hidden>Activer sur cet appareil</button></form>'
+        . ($appareils ? "<ul class=\"appareils\">$appareils</ul>" . '<form method="post" action="/gestion/?page=reglages">' . jeton() . '<button class="bouton discret" name="faire" value="appareil-essai">Envoyer un essai</button></form>' : '') . '</section>'
+        . '<section class="panneau" id="installer"><h2>Installer l’application</h2><p>Sur iPhone, ouvrez cette page dans Safari : bouton Partager, puis « Sur l’écran d’accueil ». Sur Android : menu du navigateur, puis « Installer l’application ».</p></section>'
         . '<section class="panneau" id="reponses"><h2>Répondre à un client</h2><form method="post" action="/gestion/?page=reglages">' . jeton()
         . '<fieldset><legend>Ouvrir les réponses dans</legend>' . $choix('application', 'La messagerie de l’appareil', 'Mail, Outlook ou l’application choisie par défaut.') . $choix('gmail', 'Gmail', 'Dans un nouvel onglet du navigateur.') . '</fieldset>'
         . '<fieldset><legend>Modèles</legend><p class="aide">Ils apparaissent sous « Répondre ». {nom}, {structure}, {projet} et {référence} sont remplacés par ceux du client. Videz un modèle pour le retirer.</p>' . $modeles . '</fieldset>'
@@ -336,8 +342,7 @@ function vueReglages(array $p, array $e): string
             : '<p>Reliez Matomo avec une clé en lecture seule. Elle reste sur votre serveur et ne s’affiche plus ensuite.</p><form method="post" action="/gestion/?page=reglages" autocomplete="off">' . jeton()
                 . champ('cle', 'Clé Matomo', '', $e, 32, '32 lettres et chiffres. Créez-la avec un compte Matomo qui a seulement le droit de voir.', 'password') . '<button class="bouton" name="faire" value="matomo">Relier Matomo</button></form>') . '</section>'
         . '<section class="panneau" id="matin"><h2>E-mail du matin</h2><p>' . ($matin > time() - 4 * 86400 ? 'Actif. Dernier contrôle le ' . dateCourte(date('Y-m-d', $matin)) . '.' : 'Pas encore actif.') . ' Du lundi au vendredi vers 8 h, vous recevez la liste des réponses et des relances à faire. Aucun e-mail si vous êtes à jour.</p>'
-        . '<p class="aide">Pour l’activer, copiez cette ligne dans le terminal du serveur :</p><div class="commande"><code>' . h($commande) . '</code><button type="button" class="bouton discret" data-copier="' . h($commande) . '">Copier</button></div></section>'
-        . '<section class="panneau"><h2>Sur votre téléphone</h2><p>Installez l’application sur l’écran d’accueil. Sur iPhone : bouton Partager, puis « Sur l’écran d’accueil ». Sur Android : menu du navigateur, puis « Installer l’application ».</p></section></div>';
+        . '<p class="aide">Pour l’activer, copiez cette ligne dans le terminal du serveur :</p><div class="commande"><code>' . h($commande) . '</code><button type="button" class="bouton discret" data-copier="' . h($commande) . '">Copier</button></div></section>' . '</div>';
 }
 
 /* Articles */

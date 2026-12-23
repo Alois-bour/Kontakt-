@@ -6,7 +6,7 @@ import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import Pont from '../components/Pont.astro';
 import AppelDevis from '../components/AppelDevis.astro';
-import { kits } from '../data/site';
+import { kits, suiviBoutique } from '../data/site';
 
 const kit = kits.find((k) => k.nom === 'Kit Boutique en ligne')!;
 const essentiel = [
@@ -28,6 +28,7 @@ const etapes = [
 ];
 const questions = [
   { q: 'Combien coûte un site e-commerce ?', r: `Le Kit Boutique en ligne commence à ${kit.prix}, avec le logo, les textes, le site de vente et vingt produits mis en place. Le devis dépend ensuite du nombre de produits et des fonctions demandées.` },
+  { q: 'Combien coûte la maintenance d’une boutique ?', r: `${suiviBoutique}, pour une boutique que nous avons créée : hébergement, mises à jour, sauvegardes, sécurité et 30 minutes de modifications par mois. L’engagement est de douze mois (TVA non applicable, article 293 B du CGI).` },
   { q: 'Pourrai-je ajouter mes produits moi-même ?', r: 'Oui, si vous le souhaitez. Nous vous formons et vous remettons un guide.' },
   { q: 'J’ai déjà un site, peut-on y ajouter la vente ?', r: 'Cela dépend de la façon dont il est construit. Indiquez son adresse dans votre demande pour que nous puissions l’étudier.' },
   { q: 'Et si mes prix dépendent de la demande ?', r: 'Une demande de devis en ligne convient mieux : le client choisit ses produits, vous lui répondez avec votre prix.' },

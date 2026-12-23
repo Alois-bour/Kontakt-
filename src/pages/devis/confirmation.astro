@@ -1,36 +1,91 @@
 ---
 import Base from '../../layouts/Base.astro';
-import EntetePage from '../../components/EntetePage.astro';
-import Etapes from '../../components/Etapes.astro';
+import CadreDevis from '../../components/CadreDevis.astro';
+import EnvoiDevis from '../../components/EnvoiDevis.astro';
 import Projets from '../../components/Projets.astro';
-import { entreprise as e } from '../../data/site';
 const etapes = [
-  { titre: 'Nous lisons', texte: 'Votre demande est étudiée par la personne qui suivra votre projet.' },
-  { titre: 'Nous échangeons', texte: 'Nous revenons vers vous pour préciser ce qui doit l’être.' },
-  { titre: 'Vous décidez', texte: 'Vous recevez un devis qui détaille ce qui est compris. Rien ne commence sans votre accord.' },
+  {
+    titre: 'Nous étudions votre demande',
+    texte: 'La personne qui vous répondra suivra aussi votre projet.',
+    dessin: 'M6 3h8l4 4v4M14 3v5h4M6 3H4v18h7M8 11h3M8 15h1M19 18l3 3',
+    detail: 'M20 15.5a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z',
+  },
+  {
+    titre: 'Nous échangeons avec vous',
+    texte: 'Ensemble, nous précisons vos priorités et les contraintes de votre projet.',
+    dessin: 'M12 16H8l-5 4v-6a7 7 0 0 1 7-11h2a7 7 0 0 1 7 7M7 8h6M7 11h3',
+    detail: 'M17 11a5 5 0 0 1 5 5v5l-3-1h-2a4.5 4.5 0 0 1 0-9Z',
+  },
+  {
+    titre: 'Vous décidez',
+    texte: 'Vous recevez un devis détaillé. Rien ne commence sans votre accord.',
+    dessin: 'M20 11v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11',
+    detail: 'm8 11 4 4 10-11',
+  },
 ];
 ---
 <Base horsIndex titre="Demande envoyée" description="Votre demande de devis a bien été envoyée à Kontaktcom.">
-  <EntetePage compact sujet="Demande de devis envoyée" titre="Merci," accent="le contact est établi" texte="Votre demande est partie. Un e-mail de confirmation vous est envoyé, puis nous vous répondrons à la même adresse.">
-    <a class="bouton discret" href="/">Revenir à l’accueil</a>
-  </EntetePage>
-  <Etapes titre="Et maintenant ?" etapes={etapes} />
-  <section class="section"><div class="cadre duo">
-    <h2>Un oubli, une précision ?</h2>
-    <div>
-      <p class="chapo">Écrivez-nous en rappelant votre nom. Pensez aussi à surveiller vos courriers indésirables : nos messages pourraient s’y glisser.</p>
-      <ul>
-        <li><a class="lien" href={`mailto:${e.email}`}>{e.email}</a></li>
-      </ul>
+  <CadreDevis
+    sujet="Demande de devis envoyée"
+    titre="Merci pour"
+    accent="votre confiance."
+    resume="Nous vous répondrons par e‑mail à l’adresse indiquée. Pensez à vérifier vos courriers indésirables."
+    contact="Un oubli ? Écrivez-nous à"
+  >
+    <EnvoiDevis slot="illustration" />
+    <section class="suite-devis" aria-labelledby="titre-suite">
+      <h2 id="titre-suite">Et maintenant ?</h2>
+      <ol>
+        {etapes.map(({titre, texte, dessin, detail}) => (
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={dessin}/><path d={detail} stroke="var(--marque)" stroke-width="2"/>
+            </svg>
+            <div><h3>{titre}</h3><p>{texte}</p></div>
+          </li>
+        ))}
+      </ol>
+      <div class="actions">
+        <a class="bouton" href="/">Revenir à l’accueil
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="lien" href="#realisations">Voir nos réalisations</a>
+      </div>
+    </section>
+  </CadreDevis>
+  <section class="section" id="realisations" aria-labelledby="titre-projets">
+    <div class="cadre">
+      <h2 id="titre-projets">Nos dernières réalisations</h2>
+      <Projets />
     </div>
-  </div></section>
-  <section class="section suite"><div class="cadre">
-    <h2>En attendant, faites un tour</h2>
-    <div class="vues"><Projets /></div>
-  </div></section>
+  </section>
 </Base>
 <style>
-  ul { display: grid; justify-items: start; gap: 0.25rem; margin-top: 1.4rem; font-size: var(--t-appui); font-weight: var(--demi); }
-  .suite { padding-top: 0; }
-  .vues { margin-top: 2.5rem; }
+  .suite-devis {
+    padding: clamp(1.25rem, 3.2vw, 3rem);
+    background: var(--fond); border-radius: var(--rayon-grand);
+  }
+  #titre-suite { font-size: clamp(1.6rem, 2.6vw, 2.5rem); }
+  ol { margin-block: clamp(1.5rem, 2.6vw, 2.75rem); }
+  li { position: relative; display: grid; grid-template-columns: auto 1fr; gap: clamp(.85rem, 1.5vw, 1.5rem); }
+  li + li { margin-top: 1.8rem; }
+  li:not(:last-child)::after {
+    content: ''; position: absolute; top: 3.5rem; bottom: -1.3rem; left: 1.5rem; width: 1px; background: var(--filet);
+  }
+  li svg { width: 3rem; height: 3rem; padding: .7rem; border-radius: var(--rayon); background: var(--surface); }
+  h3 { font-size: clamp(1.1rem, 1.45vw, 1.35rem); }
+  li p { margin-top: .35rem; font-size: var(--t-ui); color: var(--texte-2); line-height: 1.5; }
+  .actions { display: grid; gap: .75rem; }
+  .bouton { min-height: 3.15rem; gap: .8rem; }
+  .bouton svg { width: 1.2rem; height: 1.2rem; transition: transform var(--net) var(--souple); }
+  @media (hover: hover) { .bouton:hover svg { transform: translateX(3px); } }
+  .lien { justify-self: center; font-size: var(--t-ui); }
+  #titre-projets { margin-bottom: 2rem; }
+  @media (max-width: 35rem) {
+    li + li { margin-top: 1.35rem; }
+    li svg { width: 2.4rem; height: 2.4rem; padding: .5rem; }
+    li:not(:last-child)::after { top: 2.8rem; bottom: -.95rem; left: 1.2rem; }
+    li p { font-size: .95rem; }
+    .actions { gap: .4rem; }
+  }
 </style>

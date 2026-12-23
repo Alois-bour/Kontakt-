@@ -33,8 +33,6 @@ const societe = {
   knowsLanguage: 'fr',
 };
 const monde = universDe(Astro.url.pathname);
-// Pages dont le haut montre des devantures peintes.
-const enseignes = ['/', '/petites-entreprises/', '/sites-internet/', '/site-e-commerce/', '/refonte-site-wordpress/'];
 const estAccueil = Astro.url.pathname === '/';
 const graphe = [
   ...(estAccueil ? [societe, { '@type': 'WebSite', '@id': `${accueil}#site`, name: nom, url: accueil, inLanguage: 'fr', publisher: { '@id': societe['@id'] } }] : []),
@@ -56,11 +54,11 @@ const graphe = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#10132a" />
+    <meta name="theme-color" content="#171c42" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href={police} as="font" type="font/woff2" crossorigin />
-    {enseignes.includes(Astro.url.pathname) && <link rel="preload" href={policeRue} as="font" type="font/woff2" crossorigin />}
+    {monde === 'petites' && <link rel="preload" href={policeRue} as="font" type="font/woff2" crossorigin />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:site_name" content={nom} />

@@ -28,10 +28,11 @@ const monde = universDe(Astro.url.pathname);
   </section>
 )}
 <style>
+  .etapes { background: var(--surface); }
   .etapes ol { counter-reset: etape; display: grid; margin-top: 3rem; }
   .etapes li { counter-increment: etape; position: relative; padding: 0 0 2.25rem 3.75rem; }
-  .etapes li::before { content: counter(etape); position: absolute; left: 0; top: -0.4rem; z-index: 1; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid var(--bord-champ); border-radius: 50%; background: var(--fond); font-family: var(--titres); font-weight: var(--graisse); font-size: var(--t-appui); }
-  .etapes li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 1px; background: var(--bord-champ); }
+  .etapes li::before { content: counter(etape); position: absolute; left: 0; top: -0.4rem; z-index: 1; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid var(--bord-champ); border-radius: 50%; background: var(--surface); color: var(--encre); font-family: var(--titres); font-weight: var(--graisse); font-size: var(--t-appui); }
+  .etapes li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 1px; background: #a3adb9; }
   .etapes p { margin-top: 0.5rem; color: var(--texte-2); }
   .etapes li:not(:last-child)::after { transform-origin: left top; }
   /* Le fil relie les étapes dans l'ordre, au rythme du défilement. */
@@ -49,7 +50,7 @@ const monde = universDe(Astro.url.pathname);
     .etapes li::before { top: 0; }
     .etapes li:not(:last-child)::after { left: 0; right: 0; top: 1.15rem; bottom: auto; width: auto; height: 1px; }
   }
-  .chemin { padding-block: var(--bloc); overflow: hidden; }
+  .chemin { background: linear-gradient(#1f2459, var(--nuit)); padding-block: clamp(2.5rem, 5vw, 4rem) var(--bloc); overflow: hidden; }
   .chemin ol { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
   .chemin li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: end; }
   .chemin li > div { align-self: center; }

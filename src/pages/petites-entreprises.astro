@@ -29,24 +29,27 @@ const questions = [
   <Contenus />
   <section class="section suite"><div class="cadre">
     <h2>Dernières réalisations</h2>
-    <Projets />
+    <div class="vues"><Projets /></div>
   </div></section>
-  <section class="section suite"><div class="cadre">
-    <h2 class="intitule">Pour aller plus loin</h2>
-    <ul class="grandes">
+  <section class="section suite"><div class="cadre duo">
+    <h2>Pour aller plus loin</h2>
+    <ul class="lignes">
       <li><h3><a href="/sites-internet/">Votre site internet</a></h3><p>Ce qu’il peut faire pour vous, étape par étape.</p></li>
       <li><h3><a href="/site-e-commerce/">Votre boutique en ligne</a></h3><p>Catalogue, commande et paiement, avec livraison ou retrait.</p></li>
       <li><h3><a href="/refonte-site-wordpress/">Refaire un ancien site</a></h3><p>Garder l’essentiel, repartir sur une base plus légère.</p></li>
       <li><h3><a href="/maintenance-site-internet/">La maintenance</a></h3><p>Votre site à jour, sauvegardé et protégé chaque mois.</p></li>
     </ul>
   </div></section>
-  <Questions questions={questions} />
+  <div class="bande"><Questions questions={questions} /></div>
   <Pont vers="pme" />
   <AppelDevis titre="Et si on éclairait la vôtre ?" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent." href="/devis/?projet=site" />
 </Base>
 <style>
   .centre { padding: calc(var(--entete) + 1.1rem) var(--gouttiere) 0; text-align: center; }
+  .centre .slogan { font-size: var(--t-page); }
   .intro { max-width: 44rem; margin: 0 auto 1.2rem; }
+  .vues { margin-top: 2.5rem; }
   .suite { padding-top: 0; }
+  .bande { background: var(--surface); }
   @media (min-width: 62rem) and (max-height: 56rem) { .centre { padding-top: calc(var(--entete) + 0.2rem); } .centre .slogan { margin-block: 0.4rem 0.6rem; } }
 </style>

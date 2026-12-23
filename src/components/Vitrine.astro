@@ -69,24 +69,25 @@ import { kits, options } from '../data/site';
 </script>
 
 <style is:global>
+  .vitrine { background: var(--surface); }
   .vitrine form { display: grid; gap: 2.5rem; align-items: center; }
   .vitrine .nom { display: block; margin: 2rem 0 1.2rem; font-weight: var(--demi); }
-  .vitrine .nom input { display: block; width: 100%; min-height: 2.9rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: var(--surface); color: inherit; font: inherit; font-weight: var(--demi); }
+  .vitrine .nom input { display: block; width: 100%; min-height: 2.9rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; font-weight: var(--demi); }
   .kits { display: grid; gap: 0.7rem; }
-  .kits button { display: grid; gap: 0.1rem; width: 100%; padding: 0.95rem 1.2rem; border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--surface); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--vite), box-shadow var(--vite), scale var(--vite) var(--souple); }
+  .kits button { display: grid; gap: 0.1rem; width: 100%; padding: 0.95rem 1.2rem; border: 1px solid var(--filet); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--vite), box-shadow var(--vite), scale var(--vite) var(--souple); }
   .kits b { font: var(--graisse) var(--t-appui)/1.3 var(--titres); letter-spacing: -0.02em; }
   .kits button > span:last-child { color: var(--texte-2); }
   /* Le kit choisi se signale par son contour. */
-  .kits [aria-pressed='true'] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  @media (hover: hover) { .kits button:hover { border-color: var(--bord-champ); } .kits [aria-pressed='true']:hover { border-color: var(--accent); } }
+  .kits [aria-pressed='true'] { border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); }
+  @media (hover: hover) { .kits button:hover { border-color: var(--bord-champ); } .kits [aria-pressed='true']:hover { border-color: var(--encre); } }
   .vitrine fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 1.4rem 0 1.5rem; border: 0; }
   .vitrine legend { margin-bottom: 0.6rem; font-weight: var(--demi); }
   .vitrine fieldset label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.2rem 1rem 0.2rem 0.8rem; border: 1px solid var(--bord-champ); border-radius: 99px; font-size: var(--t-ui); font-weight: var(--fine); cursor: pointer; }
-  .vitrine fieldset label:has(:checked) { border-color: var(--accent); background: var(--surface); }
-  .vitrine [type='checkbox'] { width: 1rem; height: 1rem; margin: 0; accent-color: var(--accent); }
+  .vitrine fieldset label:has(:checked) { border-color: var(--encre); background: #fff; }
+  .vitrine [type='checkbox'] { width: 1rem; height: 1rem; margin: 0; accent-color: var(--encre); }
   .precision { margin-top: 0.9rem; font-size: var(--t-ui); color: var(--texte-2); }
-  .scene { overflow: hidden; border-radius: var(--rayon-grand); background: linear-gradient(var(--surface), #2a2c5c 70%, #45406f); }
-  .scene svg { width: 100%; font-family: var(--enseigne); font-weight: 600; }
+  .scene { overflow: hidden; border-radius: var(--rayon-grand); background: linear-gradient(#2a2f63, #4b467c 60%, #8d7590); }
+  .scene svg { width: 100%; font-family: var(--titres); }
   .scene .vit { stroke: none; fill-opacity: 0.9; transition: fill var(--net); }
   .scene .doux { stroke-opacity: 0.35; }
   .scene .opt { opacity: 0; transform: translateY(8px) scale(0.96); transform-box: fill-box; transform-origin: 50% 100%; transition: opacity var(--net), transform var(--net) var(--souple); }

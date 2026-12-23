@@ -34,12 +34,35 @@ Après un `retour`, la version écartée n'est pas réinstallée. La prochaine p
 
 ### Première installation sur le serveur
 
-```bash
-mkdir -p ~/kontaktcom-deploiement && cd ~/kontaktcom-deploiement
-curl -fsSL -o deployer.sh https://raw.githubusercontent.com/Alois-bour/Kontakt-/main/scripts/deployer.sh
-chmod 700 deployer.sh && ./deployer.sh
-(crontab -l 2>/dev/null | grep -v kontaktcom-deploiement; echo '*/5 * * * * $HOME/kontaktcom-deploiement/deployer.sh >> $HOME/kontaktcom-deploiement/journal.txt 2>&1') | crontab -
-```
+Le dépôt est privé : le serveur le lit avec une clé en lecture seule.
+
+1. Créer la clé, dans le terminal du serveur :
+
+   ```bash
+   mkdir -p ~/kontaktcom-deploiement ~/.ssh && chmod 700 ~/.ssh && cd ~/kontaktcom-deploiement
+   ssh-keygen -t ed25519 -N '' -C 'o2switch kontaktcom' -f cle_github
+   cat >> ~/.ssh/config <<'FIN'
+
+   Host github-kontaktcom
+     HostName github.com
+     User git
+     IdentityFile ~/kontaktcom-deploiement/cle_github
+     IdentitiesOnly yes
+     StrictHostKeyChecking accept-new
+   FIN
+   chmod 600 ~/.ssh/config && cat cle_github.pub
+   ```
+
+2. Dans GitHub, **Settings > Deploy keys**, ajouter la ligne affichée, sans « Allow write access ». Le fichier `cle_github` reste sur le serveur.
+3. Installer le script et le lancer toutes les 5 minutes :
+
+   ```bash
+   cd ~/kontaktcom-deploiement
+   git clone -q --depth 1 github-kontaktcom:Alois-bour/Kontakt-.git copie
+   cp copie/scripts/deployer.sh . && rm -rf copie
+   chmod 700 deployer.sh && ./deployer.sh
+   (crontab -l 2>/dev/null | grep -v kontaktcom-deploiement; echo '*/5 * * * * $HOME/kontaktcom-deploiement/deployer.sh >> $HOME/kontaktcom-deploiement/journal.txt 2>&1') | crontab -
+   ```
 
 ## Mise en ligne à la main et réglage du formulaire
 

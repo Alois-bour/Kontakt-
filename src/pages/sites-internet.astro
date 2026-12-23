@@ -1,32 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nocturne from '../components/Nocturne.astro';
-import Propos from '../components/Propos.astro';
-import Projets from '../components/Projets.astro';
-import Kit from '../components/Kit.astro';
+import Aube from '../components/Aube.astro';
+import Devantures, { type Boutique } from '../components/Devantures.astro';
+import Etapes from '../components/Etapes.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
+import Projets from '../components/Projets.astro';
+import Veille from '../components/Veille.astro';
+import Enseigne from '../components/Enseigne.astro';
 
-
-const services = [
-  ['Site vitrine', 'Qui vous êtes, ce que vous faites, comment vous joindre. En français ou en plusieurs langues.', '/petites-entreprises/#kits'],
-  ['Boutique en ligne', 'Vos produits se commandent et se paient, même quand le rideau est baissé.', '/site-e-commerce/'],
-  ['Devis en ligne', 'Le client choisit ses produits ou compose le sien. Vous recevez une demande complète.', '/automatisation-devis-en-ligne/'],
-  ['Logo et textes', 'Vous racontez votre métier. Nous trouvons les mots et l’image.', '/petites-entreprises/#kits'],
-  ['Refonte', 'Garder ce qui vous sert, reconstruire le reste sur une base plus légère.', '/refonte-site-wordpress/'],
-  ['Maintenance', 'Votre site à jour, sauvegardé et protégé, chaque mois.', '/maintenance-site-internet/'],
+const besoins = [
+  ['Vous lancer', 'Vous n’avez pas encore de site ? Dites clairement qui vous êtes, ce que vous proposez et comment vous joindre.'],
+  ['Recevoir de vraies demandes', 'Un visiteur intéressé ne devrait pas avoir à chercher votre numéro. Chaque page le guide vers le contact.'],
+  ['Remplacer un site dépassé', 'Votre activité a évolué, votre site non. La refonte garde ce qui vous sert et corrige le reste.'],
+  ['Informer un large public', 'Actualités, démarches, documents : chacun trouve vite ce qu’il est venu chercher.'],
+];
+const plus: Boutique[] = [
+  { titre: 'Vente en ligne', texte: 'Présentez vos produits, recevez les commandes et les paiements. Votre boutique reste ouverte quand vous fermez.', lien: { label: 'Vendre en ligne', href: '/site-e-commerce/' }, store: '#e08d78', facade: { etages: 2, baies: 2, toit: 'mansarde', eteintes: [1] } },
+  { titre: 'Devis en ligne', texte: 'Vos clients choisissent plusieurs produits, comme dans un panier, et vous envoient une demande complète.', lien: { label: 'Recevoir des devis en ligne', href: '/automatisation-devis-en-ligne/' }, store: '#86bda9', facade: { etages: 1, baies: 3, toit: 'pente', eteintes: [0] } },
+  { titre: 'Configurateur', texte: 'Votre produit se décline en options ? Le client compose le sien, puis vous le soumet.', store: '#93a9e4', facade: { etages: 2, baies: 3, toit: 'pente', eteintes: [2, 3] } },
+  { titre: 'Refonte WordPress', texte: 'Votre site est lent ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en gardant vos contenus.', lien: { label: 'Refaire un site WordPress', href: '/refonte-site-wordpress/' }, store: '#cf9ac0', facade: { etages: 1, baies: 2, toit: 'mansarde' } },
+  { titre: 'Plusieurs langues', texte: 'Vous travaillez avec des clients étrangers ? Votre site s’adresse à eux dans leur langue.', store: '#dcb07a', facade: { etages: 2, baies: 2, toit: 'pente', eteintes: [2] } },
 ];
 const soin = [
-  ['Lisible sur téléphone', 'Textes confortables, boutons faciles à toucher.'],
-  ['Rapide', 'Une page lente se quitte avant d’être lue.'],
-  ['Clair pour Google', 'Des titres et une structure qui expliquent votre activité.'],
-  ['Ouvert à tous', 'Contrastes, clavier, formulaires : pensés dès la conception.'],
+  ['Agréable sur téléphone', 'Textes lisibles, boutons faciles à toucher : vos pages s’adaptent à tous les écrans.'],
+  ['Rapide', 'Une page lente se quitte avant d’être lue. Les vôtres vont à l’essentiel.'],
+  ['Clair pour Google', 'Titres, structure et descriptions aident les moteurs de recherche à comprendre votre activité.'],
+  ['Ouvert à tous', 'Contrastes, clavier, formulaires : l’accessibilité est prise en compte dès la conception.'],
 ];
 const etapes = [
-  ['Comprendre', 'Votre activité, vos clients, ce que vous attendez du site.'],
-  ['Concevoir', 'Les pages et leur apparence. Vous donnez votre avis, vous validez.'],
-  ['Développer', 'Nous construisons le site et mettons vos contenus en place.'],
-  ['Mettre en ligne', 'Dernières vérifications avec vous, puis le site est publié.'],
+  { titre: 'Comprendre', texte: 'Vous nous parlez de votre activité, de vos clients et de ce que vous attendez du site.' },
+  { titre: 'Concevoir', texte: 'Nous organisons les pages et leur apparence. Vous donnez votre avis et vous validez.' },
+  { titre: 'Développer', texte: 'Nous construisons le site et mettons vos contenus en place.' },
+  { titre: 'Mettre en ligne', texte: 'Nous faisons les dernières vérifications avec vous, puis le site est publié.' },
 ];
 const questions = [
   { q: 'Combien coûte un site internet ?', r: 'Cela dépend du nombre de pages, des textes à écrire et des fonctionnalités. Décrivez votre projet en quelques lignes : le devis indique le prix et ce qui est compris.' },
@@ -39,34 +45,61 @@ const questions = [
 ];
 ---
 <Base service="Création de site internet" titre="Création de site internet à Nancy" description="Création de sites internet et de sites e-commerce à Nancy, clairs, rapides et adaptés au mobile, avec logo et textes si besoin. Demandez un devis.">
-  <Nocturne sujet="Création et refonte de site internet à Nancy" titre="On vous cherche déjà. Allumez la lumière.">
+  <Aube sujet="Création et refonte de site internet à Nancy" titre="Un site qui donne envie de vous choisir" texte="Vos visiteurs doivent comprendre vite ce que vous faites et comment vous joindre. Kontaktcom s’occupe du site, et si besoin du logo et des textes.">
     <a class="bouton" href="/devis/?projet=site">Demander un devis</a>
-    <a class="lien" href="#projets">Voir nos réalisations</a>
-  </Nocturne>
-  <Propos titre="Un site n’est pas une brochure. C’est l’endroit où un inconnu décide de vous appeler." texte="Alors nous allons droit au but : dire ce que vous faites, montrer que vous le faites bien, et rendre le contact évident. Du logo aux textes, du dessin au code, un seul interlocuteur s’occupe de tout." />
-  <section class="cadre services">
-    <h2 class="intitule">Ce que nous faisons</h2>
-    <ul class="grandes">{services.map(([t, d, h]) => <li><h3><a href={h}>{t}</a></h3><p>{d}</p></li>)}</ul>
-    <a class="lien" href="/logiciels-metier/">Relier votre site à un logiciel métier</a>
-  </section>
-  <section class="cadre projets" id="projets">
-    <h2 class="intitule">Trois métiers, trois sites</h2>
-    <Projets vedette />
-  </section>
-  <Kit nom="Kit Vitrine" />
-  <section class="cadre">
-    <h2 class="intitule">Le soin, dans chaque page</h2>
-    <ul class="colonnes">{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
-  </section>
-  <section class="cadre etapes">
-    <h2 class="intitule">De l’idée à la mise en ligne</h2>
-    <ol class="colonnes">{etapes.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
-  </section>
-  <Questions questions={questions} />
-  <AppelDevis titre="Racontez-nous votre métier." texte="" href="/devis/?projet=site" />
+  </Aube>
+  <section class="section"><div class="cadre duo">
+    <div>
+      <h2>Quel rôle pour votre site ?</h2>
+      <a class="lien" href="/realisations/">Voir les sites déjà réalisés</a>
+    </div>
+    <ul class="lignes">{besoins.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <section class="enseigne"><div class="cadre">
+    <div class="dessin"><Enseigne /></div>
+    <div class="dit">
+      <h2>Pas de logo, pas de textes&nbsp;? Nous nous en occupons.</h2>
+      <ul>
+        <li><h3>Logo</h3><p>Une identité facile à reconnaître, sur votre site comme sur vos autres supports.</p></li>
+        <li><h3>Textes</h3><p>Vous racontez votre métier, nous trouvons les mots. Des textes clairs, écrits pour vos clients.</p></li>
+      </ul>
+    </div>
+  </div></section>
+  <section class="section sites"><div class="cadre">
+    <h2>Des sites déjà en ligne</h2>
+    <div class="vues"><Projets vedette /></div>
+  </div></section>
+  <Devantures titre="Et si votre site travaillait davantage ?" texte="Présenter votre activité, c’est la base. Il peut aussi préparer vos ventes." boutiques={plus}>
+    <a class="lien" href="/logiciels-metier/">Le relier à un logiciel métier</a>
+  </Devantures>
+  <Etapes titre="Créer votre site, de l’idée à la mise en ligne" etapes={etapes} />
+  <section class="nuit details"><div class="cadre">
+    <h2>Les détails qui font rester un visiteur</h2>
+    <ul>{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
+  </div></section>
+  <Veille titre="La maintenance de votre site, mois après mois" texte="Un site se surveille et s’entretient. Confiez-nous sa maintenance chaque mois, et gardez l’esprit libre." />
+  <div class="nuit questions"><Questions questions={questions} /></div>
+  <AppelDevis titre="Votre prochain client vous cherche peut-être déjà" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent pour commencer." href="/devis/?projet=site" />
 </Base>
 <style>
-  .services .lien { margin-top: 1.5rem; }
-  .projets { padding-block: var(--air) var(--bloc); }
-  .etapes { padding-top: var(--bloc); }
+  /* La page suit la fin d'une journée : chaque section est un peu plus tardive que la précédente. */
+  .enseigne { background: linear-gradient(#fdf6f1, #f9e6dc); border-bottom: 1px solid #b9a3b4; overflow: hidden; }
+  .enseigne .cadre { display: grid; gap: 1.5rem; padding-top: clamp(3rem, 6vw, 5.5rem); }
+  .enseigne .dit { order: -1; padding-bottom: 1rem; }
+  .enseigne ul { display: grid; gap: 1.6rem 2.5rem; margin-top: 2rem; }
+  .enseigne ul p { margin-top: 0.4rem; color: #3a3559; }
+  .enseigne .dessin { align-self: end; position: relative; }
+  .enseigne .dessin :global(svg) { width: 100%; max-width: 27rem; margin-inline: auto; }
+  .sites { background: linear-gradient(#f7f2f9, #e9e2f3); }
+  .vues { margin-top: 2.5rem; }
+  .details { padding-bottom: var(--bloc); }
+  .details ul { display: grid; gap: 2rem 2.5rem; margin-top: 2.5rem; }
+  .details p { margin-top: 0.4rem; color: var(--texte-nuit); }
+  .questions { --texte-2: var(--texte-nuit); --filet: var(--nuit-2); border-top: 1px solid var(--nuit-2); }
+  @media (min-width: 40rem) { .enseigne ul, .details ul { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 60rem) {
+    .enseigne .cadre { grid-template-columns: 1fr 1.05fr; gap: 5rem; }
+    .enseigne .dit { order: 0; align-self: center; padding-bottom: 3.5rem; }
+    .details ul { grid-template-columns: repeat(4, 1fr); }
+  }
 </style>

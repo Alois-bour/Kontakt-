@@ -8,18 +8,23 @@ import { quartier } from '../scripts/quartier.mjs';
       <h1 id="kc-titre">Sites internet.<br/><span>Logiciels métier.</span></h1>
       <p class="kc-intro">De la vitrine de votre commerce au logiciel qui pilote votre entreprise, un seul interlocuteur à vos côtés.</p>
       <div class="kc-actions">
-        <a href="/devis/">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+        <a href="/devis/">Parlons de votre projet <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         <a href="/realisations/">Nos réalisations</a>
       </div>
     </div>
     <div class="kc-art">
       <div class="kc-sky" set:html={quartier()}></div>
-      <button class="kc-pause" type="button" aria-label="Suspendre l’animation" hidden>Ⅱ</button>
+      <button class="kc-pause" type="button" aria-label="Suspendre l’animation" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+          <path class="kc-bars" d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+          <path class="kc-play" d="M6 3v18l15-9z"/>
+        </svg>
+      </button>
     </div>
   </div>
   <div class="kc-links">
-    <a href="/petites-entreprises/"><small>01</small> Petites entreprises <span aria-hidden="true">↗</span></a>
-    <a href="/pme/"><small>02</small> PME et organisations <span aria-hidden="true">↗</span></a>
+    <a href="/petites-entreprises/"><small>01</small> Petites entreprises <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <a href="/pme/"><small>02</small> PME et organisations <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
   </div>
 </section>
 <script>
@@ -29,7 +34,6 @@ import { quartier } from '../scripts/quartier.mjs';
     pause.hidden=false;
     pause.onclick=()=>{
       const stopped=hero.classList.toggle('kc-stop');
-      pause.textContent=stopped?'▶':'Ⅱ';
       pause.setAttribute('aria-label',stopped?'Reprendre l’animation':'Suspendre l’animation');
     };
     new IntersectionObserver(([entry])=>hero.classList.toggle('kc-away',!entry.isIntersecting)).observe(hero);
@@ -58,17 +62,20 @@ import { quartier } from '../scripts/quartier.mjs';
   .kc-actions a:first-child:hover{background:var(--kc-survol)}
   .kc-actions a:last-child{padding:.25em 0;border-bottom:1px solid var(--kc-lien)}
   .kc-actions a:last-child:hover{border-color:var(--blanc)}
-  .kc span[aria-hidden]{display:inline-block;font:1.35em/1 Arial,sans-serif}
+  .kc-arrow{width:1.15em;height:1.15em;flex:none}
+  .kc-pause svg{width:1.125rem;height:1.125rem;margin:auto}
+  .kc-play,.kc-stop .kc-bars{display:none}
+  .kc-stop .kc-play{display:inline}
   .kc-art{position:relative;min-width:0;align-self:stretch}
   .kc-sky{position:absolute;inset:-5% -12% -5% -12%;display:grid;align-content:center;mask-image:radial-gradient(ellipse closest-side,#000 69%,transparent 100%)}
   .kc-sky :global(svg){width:100%;height:auto;max-height: min(50vw, 48rem);overflow:visible}
-  .kc-pause{position:absolute;right:0;bottom:1.3rem;width:var(--cible);height:var(--cible);border-radius:50%;border:1px solid var(--kc-bord);color:var(--blanc);background:var(--kc-nuit);cursor:pointer;font:var(--kc-fort) var(--t-ui) Arial}
+  .kc-pause{position:absolute;right:0;bottom:1.3rem;width:var(--cible);height:var(--cible);border-radius:50%;border:1px solid var(--kc-bord);color:var(--blanc);background:var(--kc-nuit);cursor:pointer;padding:0}
   .kc-links{border-top:1px solid var(--kc-filet);min-height:var(--kc-bandeau)}
   .kc-links a{display:flex;align-items:center;gap:1rem;font-size:var(--kc-parcours);letter-spacing:var(--kc-serre-liens);font-weight:var(--fine);min-height:3rem;padding-right:2.5rem}
   .kc-links a+a{border-left:1px solid var(--kc-filet);padding:0 0 0 2.5rem}
   .kc-links small{color:var(--kc-rue);font:var(--t-note) monospace}
   .kc-links a+a small{color:var(--kc-verre)}
-  .kc-links span{margin-left:auto}
+  .kc-links .kc-arrow{margin-left:auto}
   .kc-links a:hover{color:var(--kc-rue)}
   .kc-links a+a:hover{color:var(--kc-verre)}
   .kc :focus-visible{outline:2px solid var(--kc-focus);outline-offset:4px}
@@ -78,8 +85,8 @@ import { quartier } from '../scripts/quartier.mjs';
     .kc :global(.kc-trace){animation:kc-drive var(--kc-trajet) linear infinite}
     .kc :global(.kc-rise){animation:kc-build var(--kc-entree) var(--kc-courbe) backwards}
     .kc-stop :global(.kc-trace),.kc-away :global(.kc-trace),.kc-stop :global(.kc-rise){animation-play-state:paused}
-    .kc a span{transition:transform var(--net)}
-    .kc a:hover span{transform:translate(3px,-3px)}
+    .kc a .kc-arrow{transition:transform var(--net)}
+    .kc a:hover .kc-arrow{transform:translate(3px,-3px)}
   }
   @keyframes kc-drive{to{stroke-dashoffset:-100}}
   @keyframes kc-build{from{transform:scaleY(.04);opacity:0}}

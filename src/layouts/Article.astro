@@ -23,7 +23,7 @@ const autres = conseils.filter((c) => c !== article).sort((a, b) => Number(b.the
   <EntetePage compact sujet="Conseils" titre={article.titre} texte={article.resume} />
   <article class="cadre page">
     <div class="tete">
-      <p class="date">Publié le <time datetime={article.publie}>{dateLongue(article.publie)}</time>{article.relu && <>, relu le <time datetime={article.relu}>{dateLongue(article.relu)}</time></>}</p>
+      {article.relu && <p class="date">Mis à jour le <time datetime={article.relu}>{dateLongue(article.relu)}</time></p>}
       <div class="bref"><h2>En bref</h2><p>{bref}</p></div>
     </div>
     <nav class="sommaire" aria-label="Dans cet article">
@@ -47,7 +47,8 @@ const autres = conseils.filter((c) => c !== article).sort((a, b) => Number(b.the
   .tete, .corps { max-width: 44rem; min-width: 0; }
   .corps > :global(h2:first-child) { margin-top: 0; }
   .date { font-size: var(--t-ui); color: var(--texte-2); }
-  .bref { margin-top: 1rem; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--rayon-grand); background: var(--surface); }
+  .date + .bref { margin-top: 1rem; }
+  .bref { padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--rayon-grand); background: var(--surface); }
   .bref h2 { font-size: var(--t-inter); }
   .bref p { margin-top: 0.5rem; font-size: var(--t-appui); }
   .corps > :global(h2) { margin: 3.25rem 0 1rem; font-size: var(--t-sous); }

@@ -44,7 +44,8 @@ function ouvrirSession(): void
     ini_set('session.gc_divisor', '50');
     session_save_path(dossierPrive('sessions'));
     session_name('kc_gestion');
-    session_set_cookie_params(['lifetime' => 0, 'path' => '/gestion/', 'secure' => enHttps(), 'httponly' => true, 'samesite' => 'Strict']);
+    // « Lax » : le lien reçu par e-mail ouvre la fiche sans redemander la connexion. Les envois sont protégés par le jeton.
+    session_set_cookie_params(['lifetime' => 0, 'path' => '/gestion/', 'secure' => enHttps(), 'httponly' => true, 'samesite' => 'Lax']);
     session_start();
     $t = time();
     // Un mot de passe changé ferme toutes les sessions ouvertes.

@@ -1,6 +1,6 @@
 <?php
 // Reçoit le formulaire de devis et l'envoie par e-mail, puis en accuse réception au client.
-// Aucune donnée du formulaire n'est enregistrée sur le serveur.
+// Si l'administration est installée, la demande y est aussi gardée, hors du dossier public (gestion/demandes.php).
 // Réglages : fichier « kontaktcom-devis.php » placé à côté du dossier public, hors du dépôt (voir README).
 declare(strict_types=1);
 
@@ -148,7 +148,15 @@ $lignes = [
 if (!ctype_digit($duree)) {
     $lignes['À vérifier'] = 'Envoyée sans JavaScript. C’est parfois le signe d’un robot.';
 }
-[$texte, $miseEnPage] = notificationAgence($lignes, $besoin, $reference);
+// La fiche est un confort : si elle ne peut pas être écrite, l'e-mail part quand même.
+$fiche = false;
+try {
+    require_once __DIR__ . '/gestion/demandes.php';
+    $fiche = conserverDemande($reference, $lignes, $besoin);
+} catch (Throwable $t) {
+    error_log('devis.php : fiche non enregistrée, ' . $t->getMessage());
+}
+[$texte, $miseEnPage] = notificationAgence($lignes, $besoin, $reference, $fiche ? "https://kontaktcom.fr/gestion/?page=demande&ref=$reference" : null);
 $envoye = envoyer(
     $destinataire,
     $expediteur,
@@ -159,6 +167,8 @@ $envoye = envoyer(
 );
 if (!$envoye) {
     error_log('devis.php : échec de mail()');
+    // Le client est invité à recommencer : sa première fiche ferait doublon.
+    if ($fiche) @unlink(fichierDemande($reference));
     repondre(500, 'L’envoi n’a pas abouti.');
 }
 

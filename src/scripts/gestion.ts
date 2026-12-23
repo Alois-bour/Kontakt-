@@ -1,6 +1,6 @@
 // Aide à la saisie dans l'administration. Tout reste utilisable sans ce script, sauf les boutons de mise en forme.
 const $ = <T extends Element>(s: string, dans: ParentNode = document) => dans.querySelector<T>(s);
-const form = $<HTMLFormElement>('form[data-article], form[enctype]');
+const form = $<HTMLFormElement>('form[data-article], form[data-fiche], form[enctype]');
 const corps = $<HTMLTextAreaElement>('#corps');
 let modifie = false;
 

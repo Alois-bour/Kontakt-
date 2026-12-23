@@ -1,7 +1,7 @@
 <?php
-// Administration du site : articles et réalisations. Mode d'emploi et installation dans docs/back-office.md.
+// Administration du site : demandes de devis, articles et réalisations. Mode d'emploi et installation dans docs/back-office.md.
 declare(strict_types=1);
-foreach (['acces', 'depot', 'contenus', 'vues'] as $f) require_once __DIR__ . "/$f.php";
+foreach (['acces', 'depot', 'contenus', 'demandes', 'vues'] as $f) require_once __DIR__ . "/$f.php";
 
 $nonce = base64_encode(random_bytes(16));
 header('Cache-Control: private, no-store, max-age=0');
@@ -12,7 +12,8 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-$n
 ini_set('display_errors', '0');
 
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$page = is_string($_GET['page'] ?? null) ? $_GET['page'] : 'articles';
+$page = is_string($_GET['page'] ?? null) ? $_GET['page'] : 'demandes';
+$ref = is_string($_GET['ref'] ?? null) && preg_match(MOTIF_REFERENCE, $_GET['ref']) ? $_GET['ref'] : null;
 $versPage = function (string $requete, ?string $avis = null): never {
     if ($avis !== null) $_SESSION['avis'] = $avis;
     header("Location: /gestion/$requete", true, 303);
@@ -40,7 +41,7 @@ try {
             $mdp = is_string($_POST['mot_de_passe'] ?? null) ? $_POST['mot_de_passe'] : '';
             $code = is_string($_POST['code'] ?? null) ? $_POST['code'] : '';
             $message = verifierJeton() ? seConnecter($mdp, $code) : 'La page était ouverte depuis trop longtemps. Recommencez.';
-            if ($message === null) $versPage('');
+            if ($message === null) $versPage($ref ? "?page=demande&ref=$ref" : '');
             http_response_code(403);
         } elseif ($page === 'etat') {
             http_response_code(403);
@@ -49,7 +50,7 @@ try {
             http_response_code(403);
             $message = 'Vous avez été déconnecté et rien n’a été enregistré. Après la connexion, rouvrez la même page : votre texte vous sera proposé.';
         }
-        cadre('Connexion', vueConnexion($message), $nonce, false);
+        cadre('Connexion', vueConnexion($message, $ref), $nonce, false);
     }
 
     // Un envoi trop lourd arrive vide : le jeton manque, mais la cause est la taille des images.
@@ -69,6 +70,41 @@ try {
             // La session est rendue tout de suite : ce contrôle ne retarde pas les autres écrans.
             session_write_close();
             $rendreJson(vueEtat($depot));
+
+        case 'demandes':
+            cadre('Demandes de devis', vueDemandes(lireDemandes(), is_string($_GET['etat'] ?? null) ? $_GET['etat'] : ''), $nonce);
+
+        case 'export':
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename="demandes-' . date('Y-m-d') . '.csv"');
+            exit(exporterDemandes(lireDemandes()));
+
+        case 'demande':
+            $d = $ref ? lireDemande($ref) : null;
+            if (!$d) { http_response_code(404); throw new Incident('Cette demande n’existe pas, ou a été effacée.'); }
+            if ($methode !== 'POST') cadre($d['lignes']['Nom'] ?? $ref, vueDemande($d, []), $nonce);
+            if (($_POST['faire'] ?? '') === 'supprimer') {
+                if (!unlink(fichierDemande($ref))) throw new Incident('La fiche n’a pas pu être effacée.');
+                $versPage('', 'La fiche est effacée. Les e-mails restent dans votre messagerie.');
+            }
+            $avant = $d['etat'];
+            $e = [];
+            $n = ['etat' => saisie('etat', 20), 'relance' => saisie('relance', 10), 'contact' => saisie('contact', 10), 'notes' => saisie('notes', 5000, true)];
+            if (!isset(ETATS_DEMANDE[$n['etat']])) $e['etat'] = 'Choisissez un état.';
+            if ($n['relance'] !== '' && !dateValable($n['relance'])) $e['relance'] = 'Cette date n’existe pas.';
+            if (!dateValable($n['contact']) || $n['contact'] > date('Y-m-d')) $e['contact'] = 'Indiquez une date passée, ou celle d’aujourd’hui.';
+            if (mb_strlen($n['notes']) > 5000) $e['notes'] = 'Trop long : 5000 caractères au plus.';
+            if (saisie('version', 40) !== $d['version']) $e['general'] = 'Cette fiche a été modifiée dans un autre onglet. Copiez vos notes, puis rouvrez-la.';
+            $lue = saisie('version', 40);
+            $d = $n + $d;
+            if ($e) {
+                http_response_code(422);
+                cadre('À corriger', vueDemande(['version' => $lue] + $d, $e), $nonce);
+            }
+            if ($n['etat'] !== $avant) $d['suivi'][] = [date('Y-m-d'), $n['etat']];
+            unset($d['version']);
+            ecrireDemande($d);
+            $versPage("?page=demande&ref=$ref", 'La fiche est enregistrée.');
 
         case 'articles':
             $articles = [];
@@ -98,7 +134,7 @@ try {
             if ($faire === 'supprimer') {
                 if ($publie || $nom === '') throw new Incident('Retirez d’abord cet article du site.');
                 $depot->enregistrer("Administration : supprime le brouillon $nom", [$chemin => null], [$chemin => $lue]);
-                $versPage('', 'Le brouillon est supprimé.');
+                $versPage('?page=articles', 'Le brouillon est supprimé.');
             }
             $a = [];
             foreach (CHAMPS_ARTICLE as $champ => [, $max]) $a[$champ] = saisie($champ, $max, $champ === 'corps');
@@ -128,10 +164,10 @@ try {
                 cadre('Non enregistré', vueArticle($a, $nom, $publie, $lue, ['general' => $i->getMessage()], $nom === '' ? $cible : ''), $nonce);
             }
             $_SESSION['enregistre'] = $nom === '' ? 'nouveau' : $nom;
-            $versPage('', $publier ? 'C’est enregistré. La mise en ligne prend 5 à 10 minutes.' : ($publie ? 'L’article va être retiré du site et reste ici en brouillon.' : 'Le brouillon est enregistré. Il n’est pas visible sur le site.'));
+            $versPage('?page=articles', $publier ? 'C’est enregistré. La mise en ligne prend 5 à 10 minutes.' : ($publie ? 'L’article va être retiré du site et reste ici en brouillon.' : 'Le brouillon est enregistré. Il n’est pas visible sur le site.'));
 
         case 'apercu':
-            if ($methode !== 'POST') $versPage('');
+            if ($methode !== 'POST') $versPage('?page=articles');
             $a = [];
             foreach (CHAMPS_ARTICLE as $champ => [, $max]) $a[$champ] = saisie($champ, $max, $champ === 'corps');
             apercu($a);
@@ -218,7 +254,7 @@ try {
 } catch (Incident $i) {
     if (http_response_code() === 200) http_response_code(502);
     if ($page === 'etat') $rendreJson(['etat' => 'inconnu', 'html' => '<p class="etat">' . h($i->getMessage()) . '</p>']);
-    cadre('Un souci', '<h1>Un souci</h1><p class="alerte" role="alert">' . h($i->getMessage()) . '</p><p><a class="lien" href="/gestion/">Revenir aux articles</a></p>', $nonce, session_status() === PHP_SESSION_ACTIVE && connecte());
+    cadre('Un souci', '<h1>Un souci</h1><p class="alerte" role="alert">' . h($i->getMessage()) . '</p><p><a class="lien" href="/gestion/">Revenir à l’accueil de l’administration</a></p>', $nonce, session_status() === PHP_SESSION_ACTIVE && connecte());
 } catch (Throwable $t) {
     error_log('gestion : ' . $t);
     http_response_code(500);

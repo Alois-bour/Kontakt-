@@ -3,12 +3,12 @@
 // il n'a aucun fichier à charger, donc rien ne peut bloquer le visiteur à la première étape.
 import { entreprise, kits, options } from '../data/site';
 const projets = [
-  ['site', 'Un site internet'],
-  ['vente', 'Un site de vente en ligne'],
-  ['logiciel', 'Un logiciel métier'],
-  ['les-deux', 'Un site et un logiciel'],
-  ['maintenance', 'Une maintenance'],
-  ['a-definir', 'Je ne sais pas encore'],
+  ['site', 'Site internet', 'M4 4h16a1 1 0 0 1 1 1v11H3V5a1 1 0 0 1 1-1ZM12 16v4m-5 0h10'],
+  ['vente', 'E-commerce', 'M5 7h14l2 14H3ZM9 10V6a3 3 0 0 1 6 0v4'],
+  ['logiciel', 'Logiciel métier', 'm12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5'],
+  ['les-deux', 'Site et logiciel', 'M3 3h7v7H3zM14 14h7v7h-7zM14 6h2a2 2 0 0 1 2 2v2M6 14v2a2 2 0 0 0 2 2h2'],
+  ['maintenance', 'Maintenance', 'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8.5 11.5l2.5 2.5 5-5'],
+  ['a-definir', 'À définir', 'M21 11a9 9 0 0 1-9 9q-2 0-4-1l-5 2 1.5-5A9 9 0 1 1 21 11ZM9.5 8.5a2.5 2.5 0 1 1 4 2Q12 11 12 13m0 2.5v.1'],
 ];
 // Ce qu'il est utile de raconter, selon le projet choisi.
 const aides = {
@@ -22,22 +22,29 @@ const donnees = JSON.stringify({ aides, options: options.map(({ id, nom }) => [i
 const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Association', 'Collectivité', 'Autre'];
 ---
 <form method="post" action="/devis.php" data-donnees={donnees}>
-  <div class="fil" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="progression" aria-hidden="true">
+    <div class="etiquettes"><span>Projet</span><span>Besoin</span><span>Coordonnées</span></div>
+    <div class="fil"><span></span><span></span><span></span></div>
+  </div>
   <p class="regle">Les champs sont obligatoires, sauf mention « facultatif ».</p>
 
   <fieldset>
-    <legend tabindex="-1"><span class="rang">Étape 1 sur 3</span>Votre projet</legend>
+    <legend tabindex="-1"><span class="rang">Étape 1 sur 3</span>De quoi avez-vous besoin ?</legend>
     <div class="champ" role="radiogroup" aria-labelledby="l-projet" aria-describedby="e-projet">
-      <span class="etiquette" id="l-projet">De quoi avez-vous besoin ?</span>
+      <span class="invisible" id="l-projet">Type de projet</span>
       <div class="choix">
-        {projets.map(([v, l]) => <label><input type="radio" name="projet" value={v} required /><span>{l}</span></label>)}
+        {projets.map(([v, l, d]) => <label>
+          <input type="radio" name="projet" value={v} required />
+          <span>{l}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d={d}/></svg>
+        </label>)}
       </div>
       <p class="erreur" id="e-projet" data-message="Choisissez un type de projet."></p>
     </div>
     <div class="champ">
-      <label for="profil">Vous êtes</label>
+      <label for="profil">Votre profil</label>
       <select id="profil" name="profil" required aria-describedby="e-profil">
-        <option value="">Choisir</option>
+        <option value="">Sélectionnez votre profil</option>
         {profils.map((p) => <option>{p}</option>)}
       </select>
       <p class="erreur" id="e-profil" data-message="Indiquez votre profil."></p>
@@ -45,7 +52,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   </fieldset>
 
   <fieldset>
-    <legend tabindex="-1"><span class="rang">Étape 2 sur 3</span>Votre besoin</legend>
+    <legend tabindex="-1"><span class="rang">Étape 2 sur 3</span>Parlez-nous de votre projet</legend>
     <div class="champ">
       <label for="besoin">Décrivez votre besoin</label>
       <p class="aide" id="a-besoin">Parlez-nous de votre activité, de ce que vous voulez améliorer et de ce que vous utilisez déjà.</p>
@@ -59,7 +66,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   </fieldset>
 
   <fieldset>
-    <legend tabindex="-1"><span class="rang">Étape 3 sur 3</span>Vos coordonnées</legend>
+    <legend tabindex="-1"><span class="rang">Étape 3 sur 3</span>Comment vous joindre ?</legend>
     <div class="paire">
       <div class="champ">
         <label for="nom">Nom et prénom</label>
@@ -92,7 +99,9 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
 
   <p class="aide confidentialite">Ces informations servent uniquement à traiter votre demande. En savoir plus sur la <a href="/confidentialite/">confidentialité</a>.</p>
   <div class="actions">
-    <button class="bouton suivant" type="button" hidden>Continuer</button>
+    <button class="bouton suivant" type="button" hidden>Continuer
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </button>
     <button class="bouton envoyer" type="submit">Envoyer la demande</button>
     <button class="bouton discret retour" type="button" hidden>Retour</button>
   </div>
@@ -151,7 +160,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
     const resumer = () => {
       const projet = form.querySelector<HTMLInputElement>('[name="projet"]:checked');
       const lignes = [
-        ['Projet', projet?.nextElementSibling?.textContent],
+        ['Projet', projet?.closest('label')?.querySelector('span')?.textContent],
         ['Vous êtes', profil.value],
         ['Besoin', besoin.value.trim()],
         ['Budget', $<HTMLInputElement>('#budget').value.trim()],
@@ -180,7 +189,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
       // Le titre de l'étape est annoncé, et le haut du formulaire revient à l'écran s'il en est sorti.
       etapes[n - 1].querySelector('legend')!.focus({ preventScroll: true });
       const haut = form.getBoundingClientRect().top;
-      if (haut < 0 || haut > innerHeight * 0.6) form.scrollIntoView({ block: 'start' });
+      if (haut < (document.querySelector('header')?.offsetHeight ?? 0) || matchMedia('(max-width: 61.99rem)').matches) form.scrollIntoView({ block: 'start' });
     };
     // Le bouton « précédent » du navigateur revient à l'étape d'avant, sans quitter la page.
     const aller = (n: number) => { history.pushState({ etape: n }, ''); afficher(n); };
@@ -243,21 +252,49 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
 </script>
 
 <style>
-  .choix label:has(input:checked) { box-shadow: inset 0 0 0 1px var(--marque); }
-  form { display: grid; gap: 2rem; padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--rayon-grand); background: var(--surface); }
-  fieldset { min-width: 0; border: 0; display: grid; gap: 1.5rem; }
-  legend { padding: 0; margin-bottom: 1.25rem; font-family: var(--titres); font-weight: var(--graisse); font-size: var(--t-sous); line-height: 1.2; }
+  form {
+    display: grid; min-width: 0; gap: clamp(1.25rem, 2vw, 1.75rem);
+    padding: clamp(1.25rem, 3.2vw, 3rem); color: var(--encre); border-radius: var(--rayon-grand); background: var(--fond);
+  }
+  fieldset { min-width: 0; border: 0; display: grid; gap: 1.4rem; }
+  legend { width: 100%; padding: 0; margin-bottom: 1.15rem; font-weight: var(--graisse); font-size: clamp(1.45rem, 2.25vw, 2.1rem); letter-spacing: var(--serre); line-height: 1.15; text-wrap: pretty; }
   .champ { min-width: 0; }
-  .champ > label, .etiquette { display: block; margin-bottom: 0.4rem; font-weight: var(--demi); }
-  small { font-size: var(--t-ui); font-weight: 400; color: var(--texte-2); }
-  .aide { color: var(--texte-2); font-size: var(--t-ui); }
-  .champ .aide { margin-bottom: 0.5rem; }
-  input:not([type='radio']), select, textarea { width: 100%; min-height: 3rem; padding: 0.65rem 0.8rem; font: inherit; color: inherit; background: #fff; border: 1px solid var(--bord-champ); border-radius: var(--rayon); }
+  .champ > label { display: block; margin-bottom: .45rem; font-weight: var(--demi); font-size: var(--t-ui); }
+  small, .aide, .regle { color: var(--texte-2); font-size: var(--t-note); font-weight: 400; }
+  .champ .aide { margin-bottom: .7rem; }
+  input:not([type='radio']), select, textarea { width: 100%; min-width: 0; min-height: 3.15rem; padding: .7rem .85rem; font: inherit; font-size: var(--t-ui); color: inherit; background: var(--fond); border: 1px solid var(--bord-champ); border-radius: var(--rayon); }
+  select { cursor: pointer; }
+  select:invalid { color: var(--texte-2); }
   textarea { resize: vertical; }
-  .choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.6rem; }
-  .choix label { display: flex; align-items: center; gap: 0.65rem; min-height: 3rem; padding: 0.6rem 0.8rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: #fff; cursor: pointer; }
-  .choix label:has(:checked) { border-color: var(--encre); box-shadow: inset 0 0 0 1px var(--encre); }
-  .choix input { width: 1.15rem; height: 1.15rem; margin: 0; flex: none; accent-color: var(--kc-encre); }
+  .choix { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+  .choix label {
+    position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .65rem;
+    padding: .95rem 1.1rem; border: 1px solid var(--filet); border-radius: var(--rayon);
+    background: var(--surface); cursor: pointer; font-size: var(--t-ui); font-weight: var(--demi); line-height: 1.3;
+    transition: background var(--vite), border-color var(--vite), box-shadow var(--vite);
+  }
+  .choix svg { grid-area: 1 / 1; width: 1.6rem; height: 1.6rem; }
+  .choix span { grid-area: 2 / 1 / 3 / 3; }
+  .choix input {
+    appearance: none; grid-area: 1 / 2; width: 1.15rem; height: 1.15rem; margin: 0; border: 1px solid var(--bord-champ);
+    border-radius: 50%; background: var(--fond); cursor: pointer; display: grid; place-content: center;
+  }
+  .choix input:checked { background: var(--encre); border-color: var(--encre); }
+  .choix input:checked::after { content: ''; width: .48rem; height: .25rem; border: solid var(--blanc); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+  .choix label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .choix label:has(:focus-visible) input { outline: none; }
+  @media (hover: hover) { .choix label:hover { background: var(--fond); border-color: var(--bord-champ); } }
+  .choix label:has(:checked) { border-color: var(--marque); box-shadow: inset 0 0 0 1px var(--marque); background: var(--devis-selection); }
+  @media (forced-colors: active) { .choix input { appearance: auto; } .choix input::after { display: none; } }
+  @media (max-width: 35rem) {
+    .choix { gap: .55rem; }
+    .choix label { padding: .75rem; gap: .5rem; font-size: .94rem; }
+    .choix svg { width: 1.4rem; height: 1.4rem; }
+  }
+  @media (max-width: 23rem) {
+    form { padding: 1rem; }
+    .choix label { padding: .65rem .5rem; font-size: .875rem; }
+  }
   .paire { display: grid; gap: 1.5rem; }
   [aria-invalid] { border-color: var(--erreur) !important; }
   .erreur { color: var(--erreur); font-weight: var(--demi); }
@@ -267,26 +304,42 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   [hidden] { display: none !important; }
   legend:focus { outline: none; }
   /* Une seule page sans JavaScript : ni fil, ni rang. */
-  .fil, .rang { display: none; }
+  .progression, .rang { display: none; }
+  form[data-etape] .progression { display: block; }
+  .etiquettes { display: flex; justify-content: space-between; gap: .3rem; margin-bottom: .65rem; font-size: var(--t-note); color: var(--texte-2); }
+  form[data-etape="1"] .etiquettes span:first-child, form[data-etape="2"] .etiquettes span:nth-child(2), form[data-etape="3"] .etiquettes span:last-child { color: var(--encre); font-weight: var(--kc-fort); }
   form[data-etape] .fil { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
   .fil span { position: relative; height: 3px; overflow: hidden; border-radius: 2px; background: var(--filet); }
   .fil span::before { content: ''; position: absolute; inset: 0; background: var(--marque); transform: scaleX(0); transform-origin: left; transition: transform var(--pose) var(--souple); }
   form[data-etape='1'] .fil span:nth-child(-n + 1)::before, form[data-etape='2'] .fil span:nth-child(-n + 2)::before, form[data-etape='3'] .fil span::before { transform: none; }
-  form[data-etape] .rang { display: block; margin-bottom: 0.3rem; font-family: var(--texte); font-size: var(--t-ui); font-weight: var(--fine); letter-spacing: 0; color: var(--texte-2); }
+  form[data-etape] .rang { display: block; margin-bottom: .5rem; font-family: var(--texte); font-size: var(--t-note); font-weight: var(--fine); letter-spacing: 0; color: var(--texte-2); }
   form:is([data-etape='1'], [data-etape='2']) .confidentialite { display: none; }
   form[data-etape] .regle { display: none; }
   /* Avant même le script, seule la première étape est montrée : la page ne saute pas. */
   @media (scripting: enabled) { form:not([data-etape]) :is(.regle, fieldset ~ fieldset, .confidentialite) { display: none; } }
   form[data-etape] fieldset { animation: venir var(--net) var(--souple); }
   @keyframes venir { from { opacity: 0; transform: translateY(0.5rem); } }
-  .recap { padding-top: 1.5rem; border-top: 1px solid var(--filet); }
+  .recap { min-width: 0; padding: 1.2rem; background: var(--surface); border-radius: var(--rayon); font-size: var(--t-ui); }
   .recap h2 { font-size: var(--t-inter); }
   .recap dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem 1.5rem; margin-top: 0.9rem; }
   .recap :global(dt) { color: var(--texte-2); }
   .recap :global(dd) { white-space: pre-line; overflow-wrap: anywhere; }
   .reprises { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 0.5rem; }
   .reprise { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; cursor: pointer; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .actions .bouton { min-height: 3.15rem; }
+  .suivant, .envoyer { flex: 1 1 auto; gap: .8rem; }
+  .suivant svg { width: 1.2rem; height: 1.2rem; transition: transform var(--net) var(--souple); }
+  @media (hover:hover) { .suivant:hover svg { transform: translateX(3px); } }
+  @media (max-width: 35rem) {
+    form[data-etape] .rang { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+    form { gap: 1rem; }
+    fieldset { gap: 1rem; }
+    legend { margin-bottom: .9rem; }
+    .recap dl { grid-template-columns: minmax(0,1fr); gap: .1rem; }
+    .recap :global(dt:not(:first-child)) { margin-top: .5rem; }
+    .actions .bouton { width: 100%; }
+  }
   .piege { display: none; }
   .bouton { justify-self: start; }
   .bouton:disabled { background: none; border-color: var(--filet); color: var(--texte-2); cursor: not-allowed; }

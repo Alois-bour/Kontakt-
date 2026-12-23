@@ -1,39 +1,54 @@
 ---
-import EntetePage from '../../components/EntetePage.astro';
 import Base from '../../layouts/Base.astro';
 import FormulaireDevis from '../../components/FormulaireDevis.astro';
+import ParcoursDevis from '../../components/ParcoursDevis.astro';
 import { entreprise as e } from '../../data/site';
 ---
 <Base titre="Devis pour un site internet ou un logiciel métier" description="Un site internet à créer, un logiciel à imaginer ? Décrivez votre projet avec vos mots et demandez un devis à Kontaktcom, à Nancy.">
-  <EntetePage compact sujet="Votre projet" titre="Demander un" accent="devis" />
-  <div class="cadre">
-    <div>
-      <p class="chapo">Pas besoin de cahier des charges. Expliquez votre projet avec vos mots, nous étudierons votre demande.</p>
-      <div class="conseils">
-      <h2>Pour un devis plus précis</h2>
-      <ul>
-        <li>Votre activité et vos clients</li>
-        <li>Ce que vous voulez améliorer</li>
-        <li>Ce que vous utilisez déjà : site, logiciel, fichiers</li>
-        <li>Vos contraintes de date ou de budget</li>
-      </ul>
+  <div class="devis">
+    <div class="composition">
+      <div class="intro">
+        <p class="sujet">Demande de devis</p>
+        <h1>Donnons vie à <span>votre projet.</span></h1>
+        <p class="resume">Décrivez votre idée avec vos mots. Pas besoin de cahier des charges.</p>
+        <ParcoursDevis />
       </div>
-    </div>
-    <FormulaireDevis />
-    <div class="direct">
-      <h2>Vous préférez écrire&nbsp;?</h2>
-      <a class="lien" href={`mailto:${e.email}`}>{e.email}</a>
+      <FormulaireDevis />
+      <p class="direct">Vous préférez écrire ? <a class="lien" href={`mailto:${e.email}`}>{e.email}
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a></p>
     </div>
   </div>
 </Base>
 <style>
-  .cadre { display: grid; gap: 3rem; padding-block: clamp(3rem, 6vw, 5rem) var(--bloc); }
-  h2 { margin-top: 2.5rem; font-size: var(--t-sous); }
-  .chapo { margin-top: 0; }
-  .direct { display: grid; justify-items: start; align-content: start; font-size: var(--t-appui); }
-  .direct h2 { margin: 0 0 0.6rem; }
-  li { padding-block: 0.7rem; border-bottom: 1px solid var(--filet); color: var(--texte-2); }
-  /* Sur petit écran, le formulaire passe en premier ; l’aide du champ « besoin » reprend ces conseils. */
-  @media (max-width: 61.99rem) { .conseils { display: none; } }
-  @media (min-width: 62rem) { .cadre { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 2.5rem 5rem; align-items: start; grid-template-rows: auto 1fr; } .cadre > :global(form) { grid-area: 1 / 2 / 3 / 3; } }
+  .devis {
+    background: radial-gradient(ellipse at 24% 57%, var(--kc-ciel), transparent 49%), linear-gradient(var(--kc-nuit), var(--kc-horizon));
+    padding: clamp(1.5rem, 4vw, 4.5rem) var(--gouttiere) clamp(2.5rem, 6vw, 6rem);
+    min-height: calc(100svh - var(--entete));
+    display: grid;
+    align-content: center;
+  }
+  .composition { width: 100%; max-width: 42rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .intro { color: var(--blanc); }
+  .sujet { display: flex; align-items: center; gap: .8rem; font-size: var(--kc-legende-mobile); font-weight: var(--kc-fort); letter-spacing: var(--kc-approche); text-transform: uppercase; }
+  .sujet::before { content: ''; width: 2.4rem; height: 2px; background: var(--marque); }
+  h1 { margin: .85rem 0; font-size: clamp(2.1rem, 10.4vw, 3.8rem); line-height: var(--kc-ligne); letter-spacing: var(--kc-serre); font-weight: var(--kc-graisse); }
+  h1 span { color: var(--kc-action); display: block; }
+  .resume { font-size: var(--kc-texte); color: var(--kc-intro); line-height: var(--kc-ligne-intro); max-width: 25em; }
+  .direct { color: var(--kc-intro); display: flex; align-items: center; flex-wrap: wrap; column-gap: .55rem; font-size: var(--t-ui); }
+  .direct a { color: var(--blanc); gap: .4rem; font-weight: var(--demi); }
+  .direct svg { width: 1em; color: var(--kc-action); }
+  .direct a:focus-visible { outline-color: var(--kc-focus); }
+  @media(min-width: 62rem) {
+    .composition { max-width: 84rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr); gap: .5rem clamp(2.75rem, 6vw, 6.5rem); grid-template-rows: auto 1fr; align-items: start; }
+    .composition > :global(form) { grid-area: 1 / 2 / 3 / 3; }
+    .intro { padding-top: 1.25rem; }
+    .sujet { font-size: var(--kc-legende); }
+    h1 { font-size: min(5.55vw, 5.3rem); margin-block: 1.3rem; }
+  }
+  @media(max-width: 35rem) { .devis { padding: 1.15rem .75rem 2rem; }
+    .intro, .direct { padding-inline: .5rem; }
+    .composition { gap: 1rem; }
+    h1 { margin-block: .65rem; }
+    .resume { font-size: var(--t-ui); } }
 </style>

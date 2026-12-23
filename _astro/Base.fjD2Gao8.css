@@ -341,6 +341,7 @@ header[data-astro-cid-3axb2k7x]:before {
 
 .marque[data-astro-cid-3axb2k7x] {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--ecart-logo);
   min-height: 2.75rem;
@@ -482,6 +483,20 @@ header[data-astro-cid-3axb2k7x] [data-astro-cid-3axb2k7x]:focus-visible {
 
   .ouvrir[data-astro-cid-3axb2k7x]:hover {
     border-color: #ffffff80;
+  }
+}
+
+.devis[data-astro-cid-3axb2k7x] .court[data-astro-cid-3axb2k7x] {
+  display: none;
+}
+
+@media (width <= 34rem) {
+  .devis[data-astro-cid-3axb2k7x] .long[data-astro-cid-3axb2k7x] {
+    display: none;
+  }
+
+  .devis[data-astro-cid-3axb2k7x] .court[data-astro-cid-3axb2k7x] {
+    display: inline;
   }
 }
 

@@ -1,5 +1,5 @@
 ---
-import { kits, suivi } from '../data/site';
+import { kits, suivi, suiviBoutique } from '../data/site';
 import Base from '../layouts/Base.astro';
 import Ville from '../components/Ville.astro';
 import Vitrine from '../components/Vitrine.astro';
@@ -14,7 +14,7 @@ const questions = [
   { q: 'Je n’y connais rien en informatique, est-ce grave ?', r: 'Pas du tout. Nous nous occupons de la technique et de la mise en ligne. Si vous voulez modifier le site vous-même, nous vous formons et vous remettons un guide.' },
   { q: 'Puis-je vendre mes produits en ligne ?', r: 'Oui. Avec le Kit Boutique en ligne, vos clients choisissent, commandent et paient sur votre site. Indiquez dans votre demande le nombre de produits et vos modes de livraison ou de retrait.' },
   { q: 'Le prix du kit est-il définitif ?', r: 'C’est un prix de départ, sans TVA à ajouter. Il correspond au contenu indiqué pour chaque kit. Au-delà, le devis précise ce qui s’ajoute.' },
-  { q: 'Qui s’occupe du site une fois en ligne ?', r: `Avec le Kit Vitrine suivie, c’est nous, pour ${suivi} : hébergement, mises à jour, sauvegardes, sécurité et 30 minutes de modifications par mois. L’engagement est de douze mois. Pour une boutique en ligne, la maintenance fait l’objet d’un devis.` },
+  { q: 'Qui s’occupe du site une fois en ligne ?', r: `Avec le Kit Vitrine suivie, c’est nous, pour ${suivi} : hébergement, mises à jour, sauvegardes, sécurité et 30 minutes de modifications par mois. L’engagement est de douze mois. Pour une boutique en ligne, la maintenance est à ${suiviBoutique}, dans les mêmes conditions.` },
 ];
 ---
 <Base service="Site internet pour commerçants, artisans et associations" titre="Site internet pour commerçants et artisans à Nancy" description={`Commerçants, artisans, associations : logo, textes, site internet ou vente en ligne, créés à Nancy. Composez votre kit avec Kontaktcom, à partir de ${kits[0].prix}.`}>

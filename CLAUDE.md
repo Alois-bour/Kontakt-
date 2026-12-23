@@ -13,7 +13,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 - **Skills d'Emil Kowalski** (`.claude/skills/`, source : github.com/emilkowalski/skills) : à suivre pour créer ou relire une animation. Les règles de ce fichier passent avant : pas de bibliothèque d'animation, courbe commune `--souple`.
 - **Skill Impeccable** (`.claude/skills/impeccable/`, version 4.13.20, source : github.com/pbakaus/impeccable) : consignes seules. Son programme (`scripts/`) et ses hooks ne sont volontairement pas installés : ne pas les télécharger sans accord, suivre le cas « Launcher unavailable » et contrôler avec Playwright et Lighthouse. Ce fichier tient lieu de PRODUCT.md et passe avant ses avis de style.
 - **Taste Skill** (`.claude/skills/design-taste-frontend/` et `taste-copywriting/`, version 2.6, source : github.com/Leonxlnx/taste-skill) : copie réduite, sans hook, scripts ni modèles. Sert à relire la composition, les dessins et les textes ; ce fichier passe avant.
-- **Kits** : contenus et prix dans `src/data/site.ts`. Prix de départ nets fixés par Kontaktcom, en franchise de TVA (n'écrire ni « HT » ni « TTC », mais « TVA non applicable, article 293 B du CGI ») ; le suivi du Kit Vitrine suivie est à prix fixe, les autres maintenances sont sur devis. Le Kit Lancement ne comprend pas de textes.
+- **Kits** : contenus et prix dans `src/data/site.ts`. Prix de départ nets fixés par Kontaktcom, en franchise de TVA (n'écrire ni « HT » ni « TTC », mais « TVA non applicable, article 293 B du CGI ») ; la maintenance d'un site vitrine ou d'une boutique créés par Kontaktcom est à prix fixe, les autres sont sur devis. Le Kit Lancement ne comprend pas de textes.
 
 ## Règle absolue : ne rien inventer
 

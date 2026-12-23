@@ -1,0 +1,41 @@
+# Design system Kontaktcom
+
+[Charte graphique](charte-graphique.md) · [Tokens CSS](../src/styles/tokens.css) · [Styles communs](../src/styles/global.css)
+
+## Choisir la bonne portée
+
+| Portée | Variables | Application |
+| --- | --- | --- |
+| `:root` | `--marque`, `--graisse-logo`, `--serre-logo`, `--hauteur-logo` | K et signature de navigation |
+| `:root` | `--encre`, `--fond`, `--texte`, `--gouttiere`, `--bloc` | Typographie, couleurs et rythme des pages |
+| `[data-univers]` | `--titres`, `--accent`, `--rayon`, `--surface` | Surcharges rue et verre selon [universDe](../src/data/site.ts) |
+| `.kc` | `--kc-*` | Accueil, texte, actions, parcours et mouvement |
+| `.kc` | `--ville-*` | Routes, fenêtres, façades et grille du SVG intégré |
+
+Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne reçoivent pas la feuille de style. En cas de changement du K, synchroniser les deux signatures, le favicon, Logo.astro et l’enseigne de quartier.mjs.
+
+## Composants
+
+- [Entête](../src/components/Entete.astro) — le nom en texte donne son nom accessible au lien. Le K est décoratif. Conserver la navigation mobile et le lien de devis.
+- [HeroKontakt](../src/components/HeroKontakt.astro) — une seule occurrence par page, un seul h1. Titre de graisse 550, interligne 1,04 et approche −0,055 em. Les actions utilisent la graisse 600. Aux largeurs ≤ 54 rem, le texte, la ville et les parcours se succèdent. Le seuil reste dans la media query CSS.
+- **Actions** — le bouton orange utilise `--kc-action` et `--kc-encre`. Le lien secondaire est souligné. Le focus utilise `--kc-focus`. Dans les sections claires, conserver `.bouton` et `.bouton.discret`.
+- [Quartier](../src/scripts/quartier.mjs) — le SVG est généré à la construction. Garder les coordonnées dans le générateur et les couleurs dans les tokens. Les éléments décoratifs ne portent aucune information indispensable.
+
+## Mouvement
+
+| Effet | Réglage |
+| --- | --- |
+| Construction des tours | `--kc-entree` (840 ms), `--kc-courbe`, retard proportionnel à la position via `--kc-decalage` |
+| Flux lumineux | `--kc-trajet-min` (4 s) + fraction de `--kc-trajet-variation` (5 s), déphasage maximal de 8 s |
+| Parallaxe | `--kc-parallaxe` (650 ms), souris uniquement |
+| Survol des actions | `--net` (250 ms) |
+| Transitions de page | [mouvement.css](../src/styles/mouvement.css), `--passage` et `--courbe-passage` |
+
+La pause arrête la ville et la parallaxe. Les flux se suspendent hors écran. Avec la réduction des animations, la scène apparaît complète et statique, sans commande de pause.
+
+## Vérification avant publication
+
+1. Exécuter `npm run check`, `npm run build` puis `npm run verifier:publication`.
+2. Examiner l’accueil à 320 px, de part et d’autre de 54 rem et sur grand écran. Contrôler les retours à la ligne et le menu.
+3. Parcourir les actions au clavier, suspendre puis reprendre la ville. Répéter avec la réduction de mouvement et sans JavaScript.
+4. Comparer les pages petites entreprises et PME. Vérifier leurs polices, surfaces, boutons et états de focus.

@@ -47,7 +47,8 @@ function lireDemande(string $reference): ?array
     return is_array($d) && ($d['reference'] ?? '') === $reference ? $d + ['version' => sha1($source)] : null;
 }
 
-function finDemande(array $d): string { return date('Y-m-d', strtotime($d['contact'] . ' ' . CONSERVATION_DEMANDE)); }
+/** Date d'effacement. Jamais avant la durée annoncée depuis la réception, même si le dernier contact est faux. */
+function finDemande(array $d): string { return date('Y-m-d', strtotime(max($d['contact'], substr($d['recue'], 0, 10)) . ' ' . CONSERVATION_DEMANDE)); }
 
 /** Toutes les fiches, la plus récente d'abord. Celles dont la durée de conservation est passée sont effacées. */
 function lireDemandes(): array

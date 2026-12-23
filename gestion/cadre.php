@@ -485,7 +485,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 
 /* Annonces */
 .annonces { position: fixed; inset: auto 0 1.25rem; z-index: 5; display: grid; justify-items: center; gap: 0.5rem; padding-inline: 1rem; pointer-events: none; }
-.avis { display: flex; align-items: center; gap: 1rem; max-width: 34rem; padding: 0.7rem 1.1rem; border-radius: var(--rayon-grand); background: var(--encre); color: #fff; box-shadow: var(--app-ombre-haute); pointer-events: auto; transition: translate 0.3s var(--souple), opacity 0.2s; }
+.avis { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.1rem; max-width: 34rem; padding: 0.7rem 1.1rem; border-radius: var(--rayon-grand); background: var(--encre); color: #fff; box-shadow: var(--app-ombre-haute); pointer-events: auto; transition: translate 0.3s var(--souple), opacity 0.2s; }
 .avis.part { translate: 0 0.75rem; opacity: 0; }
 @starting-style { .avis { translate: 0 1rem; opacity: 0; } }
 .avis button { flex: none; min-height: 2rem; padding: 0; border: 0; background: none; color: var(--kc-rue); font-weight: 600; cursor: pointer; }
@@ -567,4 +567,4 @@ dialog::backdrop { background: rgb(16 19 44 / 0.55); }
 /* Une carte qui change de colonne glisse vers sa place. */
 ::view-transition-group(*) { animation-duration: 0.24s; animation-timing-function: cubic-bezier(0.2, 0.75, 0.2, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-</style></head><body class="KC-GENRE"><header class="rail"><a class="marque" href="/gestion/"><svg viewBox="0 0 108 100" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z" data-astro-cid-f7espo7c></path></svg><span>Kontaktcom</span></a>KC-BARRE</header><main>KC-CONTENU</main><script type="module" src="/_astro/cadre.astro_astro_type_script_index_0_lang.DyIXAkF7.js"></script></body></html>
+</style></head><body class="KC-GENRE"><header class="rail"><a class="marque" href="/gestion/"><svg viewBox="0 0 108 100" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z" data-astro-cid-f7espo7c></path></svg><span>Kontaktcom</span></a>KC-BARRE</header><main>KC-CONTENU</main><script type="module" src="/_astro/cadre.astro_astro_type_script_index_0_lang.DobcxlEE.js"></script></body></html>

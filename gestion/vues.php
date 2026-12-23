@@ -175,6 +175,10 @@ function vueArticles(array $articles): string
         if (!$ici) continue;
         $s .= "<section class=\"groupe\"><h2>$nom <span>" . count($ici) . '</span></h2><ul class="lignes-app">';
         foreach ($ici as $a) {
+            if (isset($a['souci'])) {
+                $s .= '<li data-texte="' . h($a['nom']) . '"><div><b>' . h($a['nom']) . '</b><span>Illisible ici : ' . h($a['souci']) . ' À corriger dans GitHub.</span></div></li>';
+                continue;
+            }
             $s .= '<li data-texte="' . h(mb_strtolower("$a[titre] $a[resume]")) . '"><a href="/gestion/?page=article&amp;nom=' . h($a['nom']) . '"><b>' . h($a['titre']) . '</b><span>' . h($a['resume'] ?: 'Pas encore de résumé') . '</span></a><p>' . h(THEMES[$a['theme']] ?? 'Sans thème') . '</p><p>' . ($brouillon ? 'Invisible' : dateCourte($a['relu'] ?: $a['publie'])) . '</p>'
                 . ($brouillon ? '' : '<a class="rond" href="/conseils/' . h($a['nom']) . '/" target="_blank" rel="noopener" title="Voir la page">' . icone('site') . '<span class="invisible">Voir la page « ' . h($a['titre']) . ' »</span></a>') . '</li>';
         }

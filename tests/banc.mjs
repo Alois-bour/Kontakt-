@@ -78,8 +78,8 @@ export async function monterBanc() {
       return f && chemin('tmp', f);
     },
     remettreLimites: () => readdirSync(chemin('tmp')).filter((n) => n.startsWith('kontaktcom-limite-')).forEach((n) => unlinkSync(chemin('tmp', n))),
-    /** Avertissements et erreurs de PHP : il ne doit y en avoir aucun. */
-    incidents: () => journal.join('').split('\n').filter((l) => /Warning|Fatal|Deprecated|Notice/.test(l)),
+    /** Avertissements et erreurs de PHP : il ne doit y en avoir aucun. La panne d'e-mail, provoquée par un essai, est signalée par les PHP récents. */
+    incidents: () => journal.join('').split('\n').filter((l) => /Warning|Fatal|Deprecated|Notice/.test(l) && !/mail\(\): Sendmail exited/.test(l)),
     fermer: () => {
       try { process.kill(-php.pid); } catch { /* déjà arrêté */ }
       github.closeAllConnections();

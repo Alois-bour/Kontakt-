@@ -36,7 +36,8 @@ const autres = conseils.filter((c) => c.id !== article.id).sort((a, b) => Number
   .sommaire ol { margin-top: 0.6rem; border-top: 1px solid var(--filet); }
   .sommaire a { display: flex; align-items: center; min-height: 2.75rem; padding-block: 0.4rem; border-bottom: 1px solid var(--filet); font-size: var(--t-ui); line-height: 1.35; color: var(--texte-2); text-decoration: none; }
   .autres { background: var(--surface); }
-  .tete, .corps { max-width: 44rem; min-width: 0; }
+  .tete, .corps { max-width: 40rem; min-width: 0; }
+  .corps { font-size: var(--t-lecture); }
   .corps > :global(h2:first-child) { margin-top: 0; }
   .date { font-size: var(--t-ui); color: var(--texte-2); }
   .date + .bref { margin-top: 1rem; }

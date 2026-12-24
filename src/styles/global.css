@@ -21,7 +21,7 @@ h1, .slogan { font-size: var(--t-page); line-height: 1.08; }
 h1.sujet { margin-bottom: 1rem; font-family: inherit; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--texte-2); }
 .nuit h1.sujet { color: var(--texte-nuit); }
 h2 { font-size: var(--t-section); line-height: 1.12; }
-h3 { font-size: var(--t-inter); line-height: 1.25; letter-spacing: -0.018em; }
+h3 { font-size: var(--t-inter); line-height: 1.25; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }

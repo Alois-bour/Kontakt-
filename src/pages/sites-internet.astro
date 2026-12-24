@@ -1,4 +1,5 @@
 ---
+import { pageRealisations } from '../data/site';
 import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Devantures, { type Boutique } from '../components/Devantures.astro';
@@ -51,7 +52,7 @@ const questions = [
   <section class="section"><div class="cadre duo">
     <div>
       <h2>Quel rôle pour votre site ?</h2>
-      <a class="lien" href="/realisations/">Voir les sites déjà réalisés</a><br />
+      {pageRealisations && <><a class="lien" href="/realisations/">Voir les sites déjà réalisés</a><br /></>}
       <a class="lien" href="/conseils/cout-site-internet-artisan/">Combien coûte un site internet ?</a>
     </div>
     <ul class="lignes">{besoins.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>

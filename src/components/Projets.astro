@@ -1,15 +1,17 @@
 ---
 // Réalisations en aperçu : seule la luminosité de la teinte du client module le fond, son site garde la vedette.
 import { realisations } from '../data/realisations';
+import { pageRealisations } from '../data/site';
 import Capture from './Capture.astro';
 interface Props { /** Met en grand la première réalisation montrée aussi sur téléphone. */ vedette?: boolean }
-const { vedette = false } = Astro.props;
+// À deux, les projets se partagent la largeur : en grand, le premier laisserait un vide à côté du second.
+const vedette = !!Astro.props.vedette && realisations.length !== 2;
 const liste = vedette ? [...realisations].sort((a, b) => Number(!!b.mobile) - Number(!!a.mobile)) : realisations;
 ---
-<ul class:list={{ vedette }}>
+<ul class:list={{ vedette }} style={`--colonnes:${Math.min(3, liste.length)}`}>
   {liste.map((r, i) => (
     <li style={`--teinte:${r.teinte}`}>
-      <a href={`/realisations/#${r.id}`}><b>{r.nom}</b><span>{r.secteur}</span></a>
+      <a href={pageRealisations ? `/realisations/#${r.id}` : r.url}><b>{r.nom}</b><span>{r.secteur}</span></a>
       <div class="vue" data-devoiler={i} style={`view-transition-name:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} page={r.page} sizes={vedette ? (i ? '(min-width: 60rem) 38vw, 90vw' : '(min-width: 60rem) 60vw, 90vw') : '(min-width: 60rem) 30vw, 90vw'} /></div>
       {vedette && i === 0 && r.mobile && <div class="mobile"><Capture fichier={r.mobile} nom={`${r.nom} sur téléphone`} sizes="(min-width: 60rem) 16vw, 25vw" /></div>}
     </li>
@@ -37,7 +39,8 @@ const liste = vedette ? [...realisations].sort((a, b) => Number(!!b.mobile) - Nu
   }
   @media (max-width: 47.99rem) { .mobile { right: 3%; width: 24%; border-width: 0.15rem; border-radius: 0.7rem 0.9rem 0 0; } }
   @media (min-width: 60rem) {
-    ul { grid-template-columns: repeat(3, 1fr); }
+    ul { grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr)); }
+    ul:not(.vedette) li:only-child { max-width: 48rem; }
     .vedette { grid-template-columns: 1fr 1fr; }
     .vedette li:first-child { grid-column: 1 / -1; }
     .vedette li:first-child .vue { width: 82%; }

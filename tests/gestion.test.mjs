@@ -14,8 +14,8 @@ const aller = (suite = '') => page.goto(`${banc.origine}/gestion/${suite}`);
 const publier = () => Promise.all([page.waitForURL(/page=(articles|realisations)$/), page.click('.actions [value=publier]')]);
 const refuser = async () => { await page.click('.actions [value=publier]'); await page.waitForSelector('.alerte'); };
 const clients = () => JSON.parse(banc.lire(LISTE));
-const sites = () => clients().filter((r) => ['site', 'vente'].includes(r.type));
-const indice = (type) => clients().findIndex((r) => (type === 'site' ? ['site', 'vente'] : [type]).includes(r.type));
+const sites = () => clients().filter((r) => ['site', 'vente'].includes(r.type) && !r.masquee);
+const indice = (type) => clients().findIndex((r) => (type === 'site' ? ['site', 'vente'] : [type]).includes(r.type) && !r.masquee);
 const choisir = (type) => page.click(`.quatre label:has([value=${type}])`);
 
 before(async () => {
@@ -132,6 +132,35 @@ test('réalisations : la fiche s’adapte au type, et changer de type ne perd ri
   assert.deepEqual(clients()[n], depart);
 });
 
+test('réalisations : masquer un projet le garde dans l’administration', async (t) => {
+  if (sites().length < 2) return t.skip('un seul site affiché');
+  const n = indice('site');
+  const depart = clients()[n];
+  await aller(`?page=realisation&n=${n}`);
+  await page.locator('#affichee').uncheck({ force: true });
+  await publier();
+  assert.deepEqual(clients()[n], { ...depart, masquee: true });
+  assert.match(await page.innerText(`.galerie li[data-n="${n}"]`), /Masqué/);
+  await aller(`?page=realisation&n=${n}`);
+  assert.equal(await page.isChecked('#affichee'), false);
+  await page.locator('#affichee').check({ force: true });
+  await publier();
+  assert.deepEqual(clients()[n], depart);
+});
+
+test('réalisations : l’interrupteur affiche ou masque la page', async () => {
+  const etat = () => JSON.parse(banc.lire('src/content/affichage.json')).pageRealisations;
+  const depart = etat();
+  for (const attendu of [!depart, depart]) {
+    await aller('?page=realisations');
+    const bouton = page.getByRole('switch', { name: /Afficher la page Réalisations/ });
+    assert.equal(await bouton.getAttribute('aria-checked'), String(!attendu));
+    await bouton.click();
+    await page.waitForSelector(`.interrupteur[aria-checked="${attendu}"]`);
+    assert.equal(etat(), attendu);
+  }
+});
+
 test('réalisations : ajouter une application demande un nom et une phrase', async () => {
   await aller('?page=realisation');
   await choisir('logiciel');
@@ -164,6 +193,10 @@ test('réalisations : il reste toujours un site, sinon la publication échouerai
   await choisir('autre');
   await refuser();
   assert.ok(await page.isVisible('#e-type'));
+  await aller(`?page=realisation&n=${indice('site')}`);
+  await page.locator('#affichee').uncheck({ force: true });
+  await refuser();
+  assert.ok(await page.isVisible('#e-affichee'));
   await aller(`?page=realisation&n=${indice('site')}`);
   await page.click('.fin summary');
   await page.click('.fin button');

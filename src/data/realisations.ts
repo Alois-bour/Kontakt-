@@ -14,6 +14,8 @@ const commun = {
   page: facultatif,
   /** Même écran vu sur téléphone. */
   mobile: facultatif,
+  /** Gardée dans l'administration, absente du site. */
+  masquee: z.boolean().optional(),
 };
 /** Site ou boutique : présenté en grand sur la page Réalisations et en aperçu ailleurs. */
 const Site = z.object({
@@ -31,11 +33,11 @@ const Site = z.object({
 });
 /** Application ou autre projet : une ligne, images facultatives. */
 const Reference = z.object({ ...commun, type: z.enum(['logiciel', 'autre']), capture: facultatif });
-const toutes = z.array(z.discriminatedUnion('type', [Site, Reference], { error: 'Type de projet à choisir' })).parse(liste).map((r) => ({ ...r, /** Ancre dans la page. */ id: adresse(r.nom) }));
+const toutes = z.array(z.discriminatedUnion('type', [Site, Reference], { error: 'Type de projet à choisir' })).parse(liste).map((r) => ({ ...r, /** Ancre dans la page. */ id: adresse(r.nom) })).filter((r) => !r.masquee);
 
 /** Sites et boutiques. */
 export const realisations = toutes.filter((r) => 'url' in r);
 /** Applications, montrées aussi sur les pages PME et Logiciels métier. */
 export const logiciels = toutes.filter((r) => r.type === 'logiciel');
 export const autres = toutes.filter((r) => r.type === 'autre');
-if (!realisations.length) throw new Error('Gardez au moins une réalisation de type site ou vente en ligne.');
+if (!realisations.length) throw new Error('Gardez au moins un site internet ou une vente en ligne affiché.');

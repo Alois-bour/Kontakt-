@@ -46,7 +46,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 | Automatisation et devis en ligne | `/automatisation-devis-en-ligne/` |
 | Refonte WordPress | `/refonte-site-wordpress/` |
 | Maintenance | `/maintenance-site-internet/` |
-| Dernières réalisations | `/realisations/` |
+| Dernières réalisations (masquable dans l'administration : `pageRealisations` à vérifier avant tout nouveau lien vers elle) | `/realisations/` |
 | Conseils (liste des articles) | `/conseils/` |
 | Articles : remplacer Excel, automatiser les devis, coût d'un site, pourquoi et coût du sur-mesure | `/conseils/…/` |
 | Devis | `/devis/` |

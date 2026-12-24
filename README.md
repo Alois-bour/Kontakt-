@@ -116,6 +116,7 @@ La compilation remplace la maquette Astro de confirmation par `devis/confirmatio
 
 - `tests/devis.test.mjs` : envoi, e-mails, refus des robots, limites par heure ;
 - `tests/gestion.test.mjs` : connexion, articles, réalisations, demandes ;
+- `tests/affichage.test.mjs` : site construit avec la page Réalisations masquée ;
 - `tests/parcours.test.mjs` : devis de bout en bout et chaque page, de 320 à 1440 px.
 
 Ils tournent sur chaque pull request et à chaque fusion. Un échec bloque la publication : le site en ligne ne change pas. Ils ne tournent pas pour un enregistrement de l'administration, qui ne change qu'un contenu. Un essai ne doit jamais dépendre d'un article ou d'un client précis.

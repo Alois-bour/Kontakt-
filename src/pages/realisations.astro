@@ -4,10 +4,11 @@ import EntetePage from '../components/EntetePage.astro';
 import Portfolio from '../components/Portfolio.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import { realisations } from '../data/realisations';
+import { pageRealisations } from '../data/site';
 // Nancy d'abord : c'est l'adresse de l'agence.
 const lieux = realisations.filter((r) => r.lieu).sort((a, b) => Number(b.lieu === 'Nancy') - Number(a.lieu === 'Nancy'));
 ---
-<Base titre="Réalisations : sites internet et logiciels en Lorraine" description="Sites internet et logiciels métier conçus à Nancy par Kontaktcom pour des clients de Lorraine. Une sélection de projets, à parcourir en images.">
+<Base horsIndex={!pageRealisations} titre="Réalisations : sites internet et logiciels en Lorraine" description="Sites internet et logiciels métier conçus à Nancy par Kontaktcom pour des clients de Lorraine. Une sélection de projets, à parcourir en images.">
   <div class="titre-court"><EntetePage compact sujet="Sites internet et logiciels métier conçus à Nancy" titre="Dernières réalisations" /></div>
   <Portfolio />
   {lieux.length > 0 && <section class="section lieux"><div class="cadre duo">

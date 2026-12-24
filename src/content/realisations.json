@@ -46,6 +46,7 @@
   {
     "nom": "The Sweet Romance",
     "type": "logiciel",
-    "prestation": "Des acomptes et des cautions réglés en ligne."
+    "prestation": "Des acomptes et des cautions réglés en ligne.",
+    "masquee": true
   }
 ]

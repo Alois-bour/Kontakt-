@@ -26,9 +26,8 @@ const Site = z.object({
   capture: texte('capture du site'),
   /** Couleur relevée sur le site du client : elle teinte légèrement son fond. */
   teinte: z.string().regex(/^#[0-9a-f]{6}$/i, { error: 'Couleur à vérifier, par exemple #d6b56e' }),
-  /** Lieu et phrase affichés au bas de la page des réalisations. */
+  /** Lieu affiché au bas de la page des réalisations. */
   lieu: facultatif,
-  lieuTexte: facultatif,
 });
 /** Application ou autre projet : une ligne, images facultatives. */
 const Reference = z.object({ ...commun, type: z.enum(['logiciel', 'autre']), capture: facultatif });

@@ -9,8 +9,7 @@
     "capture": "/src/assets/realisations/le-bouillon-rousselet.jpg",
     "page": "Page « À propos »",
     "teinte": "#0f0d09",
-    "lieu": "Nancy",
-    "lieuTexte": "Le Bouillon Rousselet, restaurant de cuisine française traditionnelle. Le site présente sa carte et mène à la réservation."
+    "lieu": "Nancy"
   },
   {
     "nom": "Ouvran",
@@ -22,8 +21,7 @@
     "capture": "/src/assets/realisations/ouvran.jpg",
     "mobile": "/src/assets/realisations/ouvran-mobile.jpg",
     "teinte": "#c91a08",
-    "lieu": "En Lorraine",
-    "lieuTexte": "Ouvran, portes, fenêtres et menuiserie. Le site sépare l’espace des particuliers et celui des professionnels."
+    "lieu": "En Lorraine"
   },
   {
     "nom": "Optimise Patrimoine",
@@ -34,8 +32,7 @@
     "prestation": "Création du site internet, du logo et des textes. Le site présente le cabinet, ses solutions et ses actualités, avec un formulaire de contact.",
     "capture": "/src/assets/realisations/optimise-patrimoine.jpg",
     "teinte": "#d6b56e",
-    "lieu": "Secteur de Metz",
-    "lieuTexte": "Optimise Patrimoine, cabinet de conseil en gestion de patrimoine. Le site présente ses solutions et ses actualités."
+    "lieu": "Secteur de Metz"
   },
   {
     "nom": "Maison Anamé",

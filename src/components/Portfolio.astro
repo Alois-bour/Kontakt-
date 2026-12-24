@@ -1,15 +1,14 @@
 ---
 import Capture from './Capture.astro';
 import { realisations, logiciels, autres } from '../data/realisations';
-const projets = [...realisations, ...logiciels, ...autres];
-const familles = [
-  { id: 'tous', label: 'Tous les projets' },
-  { id: 'sites', label: 'Sites internet' },
-  ...(logiciels.length ? [{ id: 'logiciels', label: 'Logiciels métier' }] : []),
-  ...(autres.length ? [{ id: 'autres', label: 'Autres projets' }] : []),
-];
-const famille = (r: typeof projets[number]) => 'url' in r ? 'sites' : r.type === 'logiciel' ? 'logiciels' : 'autres';
-const secteur = (r: typeof projets[number]) => 'secteur' in r ? r.secteur : r.type === 'logiciel' ? 'Logiciel métier' : 'Autre projet';
+const tous = [...realisations, ...logiciels, ...autres];
+// Avec une capture, le projet s'ouvre en grand. Sans capture, une ligne suffit : pas de cadre vide.
+const projets = tous.filter((r) => r.capture);
+const lignes = tous.filter((r) => !r.capture);
+const famille = (r: typeof tous[number]) => 'url' in r ? 'sites' : r.type === 'logiciel' ? 'logiciels' : 'autres';
+const secteur = (r: typeof tous[number]) => 'secteur' in r ? r.secteur : r.type === 'logiciel' ? 'Logiciel métier' : 'Autre projet';
+const noms = { sites: 'Sites internet', logiciels: 'Logiciels métier', autres: 'Autres projets' };
+const familles = [{ id: 'tous', label: 'Tous les projets' }, ...Object.entries(noms).filter(([id]) => projets.some((r) => famille(r) === id)).map(([id, label]) => ({ id, label }))];
 ---
 <section class="nuit portfolio" data-portfolio aria-label="Portfolio des réalisations">
   <div class="cadre">
@@ -17,13 +16,12 @@ const secteur = (r: typeof projets[number]) => 'secteur' in r ? r.secteur : r.ty
       <div role="group" aria-label="Filtrer les projets">
         {familles.map((f) => <button type="button" data-filtre={f.id} aria-pressed={f.id === 'tous'}>{f.label}</button>)}
       </div>
-      <p class="compteur" aria-live="polite"></p>
+      <p class="annonce invisible" aria-live="polite"></p>
     </div>
     <div class="grille">
       <nav class="index" aria-label="Choisir un projet">
-        <ul>{projets.map((r, i) => <li data-famille={famille(r)}>
+        <ul>{projets.map((r) => <li data-famille={famille(r)}>
           <a data-choix={r.id} href={`#${r.id}`}>
-            <span class="rang" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <span><strong>{r.nom}</strong><small>{secteur(r)}</small></span>
             <span class="fleche" aria-hidden="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
           </a>
@@ -32,20 +30,20 @@ const secteur = (r: typeof projets[number]) => 'secteur' in r ? r.secteur : r.ty
       <div class="apercus">
         {projets.map((r, i) => (
           <article id={r.id} data-projet data-famille={famille(r)} aria-labelledby={`titre-${r.id}`}>
-            {r.capture && <figure class="image">
+            <figure class="image">
               <div class="visuel" data-ordinateur>
-                <Capture fichier={r.capture} nom={r.nom} page={r.page} alt={`Capture de ${r.nom} sur ordinateur`} sizes="(min-width: 60rem) 64vw, 90vw" prioritaire={i === 0} />
+                <Capture fichier={r.capture!} nom={r.nom} page={r.page} alt={`Capture de ${r.nom} sur ordinateur`} sizes="(min-width: 60rem) 64vw, 90vw" prioritaire={i === 0} />
               </div>
               {r.mobile && <div class="visuel mobile" data-telephone>
                 <Capture fichier={r.mobile} nom={r.nom} alt={`Capture de ${r.nom} sur téléphone`} sizes="(min-width: 60rem) 20rem, 75vw" />
               </div>}
               {r.mobile && <div class="vues" hidden role="group" aria-label="Format de la capture">
                 <button type="button" data-vue="ordinateur" aria-pressed="true">Ordinateur</button>
-                <button type="button" data-vue="telephone" aria-pressed="false">Mobile</button>
+                <button type="button" data-vue="telephone" aria-pressed="false">Téléphone</button>
               </div>}
               {!('url' in r) && r.page && <figcaption>{r.page}</figcaption>}
-            </figure>}
-            <div class:list={['description', { 'sans-image': !r.capture }]}>
+            </figure>
+            <div class="description">
               <div>
                 <h2 id={`titre-${r.id}`}>{r.nom}</h2>
                 {'activite' in r && <p>{r.activite}</p>}
@@ -56,12 +54,14 @@ const secteur = (r: typeof projets[number]) => 'secteur' in r ? r.secteur : r.ty
           </article>
         ))}
       </div>
+      {lignes.length > 0 && <ul class="simples">{lignes.map((r) => (
+        <li id={r.id} data-famille={famille(r)}><h2>{r.nom}</h2><small>{secteur(r)}</small><p>{r.prestation}</p></li>
+      ))}</ul>}
       <nav class="pellicule" aria-label="Aperçus des projets" hidden>
         <ul>{projets.map((r) => <li data-famille={famille(r)}>
           <a data-choix={r.id} href={`#${r.id}`}>
             <div class="miniature">
-              {r.capture ? <Capture fichier={r.capture} nom={r.nom} alt="" sizes="(min-width: 60rem) 16vw, 9rem" />
-                : <svg aria-hidden="true" width="38" height="32" viewBox="0 0 38 32" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="5" width="34" height="23" rx="4"/><path d="M2 12h34M8 21h9"/></svg>}
+              <Capture fichier={r.capture!} nom={r.nom} alt="" sizes="9rem" />
             </div>
             <span>{r.nom}</span>
           </a>
@@ -76,7 +76,7 @@ const secteur = (r: typeof projets[number]) => 'secteur' in r ? r.secteur : r.ty
     const projets = [...galerie.querySelectorAll<HTMLElement>('[data-projet]')];
     const liens = [...galerie.querySelectorAll<HTMLAnchorElement>('[data-choix]')];
     const filtres = [...galerie.querySelectorAll<HTMLButtonElement>('[data-filtre]')];
-    const compteur = galerie.querySelector<HTMLElement>('.compteur')!;
+    const annonce = galerie.querySelector<HTMLElement>('.annonce')!;
     const pellicule = galerie.querySelector<HTMLElement>('.pellicule')!;
     let famille = 'tous';
     let actif = '';
@@ -93,7 +93,7 @@ const secteur = (r: typeof projets[number]) => 'secteur' in r ? r.secteur : r.ty
         if (a.dataset.choix === actif) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       });
-      compteur.textContent = `${liste.indexOf(projet) + 1} / ${liste.length}`;
+      annonce.textContent = `${projet.querySelector('h2')!.textContent}, ${liste.indexOf(projet) + 1} sur ${liste.length}`;
       if (change && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         projet.getAnimations().forEach(a => a.cancel());
         projet.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 180, easing: getComputedStyle(galerie!).getPropertyValue('--souple').trim() || 'ease-out' });
@@ -166,27 +166,26 @@ const secteur = (r: typeof projets[number]) => 'secteur' in r ? r.secteur : r.ty
   .filtres button { border-bottom: 2px solid transparent; }
   button[aria-pressed="true"] { color: var(--blanc); font-weight: var(--demi); }
   .filtres button[aria-pressed="true"] { border-color: var(--marque); }
-  .compteur { font-size: var(--t-note); color: var(--texte-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .grille { display: grid; gap: clamp(1.25rem, 3vw, 2.75rem); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
   .grille > * { min-width: 0; }
   .index ul { border-top: 1px solid var(--filet); }
   .index li { border-bottom: 1px solid var(--filet); }
-  .index a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .85rem; padding: 1rem .1rem; text-decoration: none; min-height: 4.5rem; border-bottom: 1px solid transparent; }
+  .index a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .85rem; padding: 1rem .1rem; text-decoration: none; min-height: 4.5rem; border-bottom: 1px solid transparent; }
   .index strong { font-weight: var(--demi); font-size: var(--t-inter); line-height: 1.18; letter-spacing: var(--serre); display: block; }
   .index small { display: block; margin-top: .2rem; color: var(--texte-2); font-size: var(--t-note); }
-  .rang { font-size: var(--t-note); color: var(--texte-2); font-variant-numeric: tabular-nums; }
   .fleche { opacity: 0; color: var(--marque); }
   .index a[aria-current] { border-color: var(--marque); }
-  a[aria-current] .rang, .description a span:first-child { color: var(--marque); }
+  .description a span:first-child { color: var(--marque); }
   a[aria-current] .fleche { opacity: 1; }
   article { scroll-margin-top: 1rem; min-width: 0; }
   article + article { margin-top: 3rem; }
   [data-active] article + article { margin-top: 0; }
-  .image { background: var(--nuit-2); }
-  .visuel { aspect-ratio: 1.85; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; }
-  .visuel :global(img) { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
-  .visuel.mobile { aspect-ratio: 1.85; }
-  .visuel.mobile :global(img) { width: auto; max-width: 100%; }
+  .image { border: 1px solid var(--filet); }
+  /* La capture remplit le cadre, calée en haut : c'est le début de la page qu'on veut voir. */
+  .visuel { aspect-ratio: 1.8; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: hidden; }
+  .visuel :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; min-height: 0; }
+  .visuel.mobile { padding-top: 1.5rem; background: var(--surface); }
+  .visuel.mobile :global(img) { width: auto; max-width: 100%; object-fit: contain; }
   .vues { display: flex; justify-content: center; gap: 1.5rem; border-top: 1px solid var(--filet); }
   .vues button[aria-pressed="true"] { text-decoration: underline; text-decoration-color: var(--marque); text-underline-offset: .35rem; }
   figcaption { padding: .45rem .8rem; color: var(--texte-2); font-size: var(--t-note); }
@@ -195,25 +194,29 @@ const secteur = (r: typeof projets[number]) => 'secteur' in r ? r.secteur : r.ty
   .description h2 { font-size: var(--t-sous); margin-bottom: .35rem; }
   .description p { color: var(--texte-2); font-size: var(--t-ui); margin-top: .35rem; max-width: 55ch; }
   .description a { gap: .55rem; white-space: nowrap; }
-  .sans-image { min-height: 12rem; border: 1px solid var(--filet); padding: clamp(1.25rem, 4vw, 3rem); align-items: center; }
+  .simples li { display: grid; padding: 1rem .1rem; border-bottom: 1px solid var(--filet); }
+  .simples h2 { font-size: var(--t-inter); font-weight: var(--demi); line-height: 1.18; }
+  .simples small { margin-top: .2rem; color: var(--texte-2); font-size: var(--t-note); }
+  .simples p { margin-top: .5rem; color: var(--texte-2); }
   .pellicule ul { display: flex; gap: .85rem; overflow-x: auto; padding: .35rem .25rem .6rem; }
-  .pellicule li { flex: 1 0 8rem; min-width: 0; }
+  .pellicule li { flex: 0 0 8rem; min-width: 0; }
   .pellicule a { display: block; text-decoration: none; color: var(--texte-2); font-size: var(--t-note); }
   .miniature { background: var(--surface); display: grid; place-items: center; aspect-ratio: 2; overflow: hidden; border: 1px solid var(--filet); margin-bottom: .6rem; }
   .miniature :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .pellicule a[aria-current] { color: var(--blanc); }
   .pellicule a[aria-current] .miniature { outline: 2px solid var(--marque); outline-offset: 2px; }
   @media (min-width: 60rem) {
-    .grille { grid-template-columns: minmax(15rem, 28%) minmax(0, 1fr); }
-    .pellicule { grid-column: 1 / -1; }
+    /* La liste suffit pour choisir : les miniatures sont pour le téléphone. */
+    .pellicule { display: none; }
+    .grille { grid-template: auto 1fr / minmax(15rem, 28%) minmax(0, 1fr); row-gap: 0; }
+    .apercus { grid-area: 1 / 2 / 3 / 3; }
     .index a { min-height: 5.3rem; }
   }
   @media (max-width: 59.99rem) {
     [data-active] .index { display: none; }
     .pellicule { grid-row: 1; }
-    .pellicule li { flex: 0 0 8rem; }
-    .filtres { align-items: start; }
-    .compteur { margin-top: .85rem; }
+    .simples { border-top: 1px solid var(--filet); }
+    .filtres > div { column-gap: 1.1rem; }
     .filtres button { font-size: var(--t-note); }
   }
 </style>

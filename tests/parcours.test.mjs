@@ -113,6 +113,22 @@ test('portfolio : filtrer, sélectionner et retrouver une réalisation par son a
   await page.context().close();
 });
 
+test('portfolio : la première capture se voit dès l’arrivée, et rien ne s’étire en filtrant', async () => {
+  for (const [width, height] of [[1440, 900], [390, 844]]) {
+    const page = await visiteur({ viewport: { width, height } });
+    await page.goto(`${banc.origine}/realisations/`);
+    await page.waitForSelector('[data-active]');
+    const cadre = await page.locator('[data-projet]:visible .visuel').first().boundingBox();
+    assert.ok(cadre.y + cadre.height * 0.75 < height, `${width} px : la capture finit à ${Math.round(cadre.y + cadre.height)} px`);
+    for (const filtre of await page.locator('[data-filtre]').all()) {
+      await filtre.click();
+      assert.equal(await page.locator('[data-projet]:visible img:visible').count(), 1);
+      for (const m of await page.locator('.miniature:visible').all()) assert.ok((await m.boundingBox()).width < 160);
+    }
+    await page.context().close();
+  }
+});
+
 test('portfolio : sur mobile et sans JavaScript, les projets restent accessibles', async () => {
   const page = await visiteur({ hasTouch: true });
   await page.goto(`${banc.origine}/realisations/`);

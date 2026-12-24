@@ -93,13 +93,13 @@ function boutonCourriel(string $adresse, string $objet, string $texte): string
 function accuseClient(string $projet, string $reference): array
 {
     $etapes = [
-        'Nous étudions votre demande' => 'La personne qui vous répondra suivra aussi votre projet.',
+        'Nous étudions votre demande' => 'Nous lisons votre message et notons ce qu’il reste à préciser.',
         'Nous échangeons avec vous' => 'Ensemble, nous précisons vos priorités et les contraintes de votre projet.',
         'Vous décidez' => 'Vous recevez un devis détaillé. Rien ne commence sans votre accord.',
     ];
-    $intro = 'Nous avons bien reçu votre demande de devis. Nous vous répondrons à cette adresse.';
+    $intro = 'Nous vous répondrons à cette adresse, par e-mail.';
     $note = 'Si vous n’avez pas fait cette demande, vous pouvez ignorer ce message.';
-    $texte = "Bonjour,\n\nMerci pour votre confiance. $intro\n\nProjet : $projet\nRéférence : $reference\n\nEt maintenant ?\n";
+    $texte = "Bonjour,\n\nVotre demande de devis est bien arrivée. $intro\n\nProjet : $projet\nRéférence : $reference\n\nEt maintenant ?\n";
     $bloc = '<p style="margin:0 0 18px">Bonjour,</p><p style="margin:0 0 22px">' . $intro . '</p>'
         . '<p style="margin:0 0 26px;padding:14px 16px;background:#f2f4f7;border-radius:8px;color:#4f5768">Votre projet &nbsp; <strong style="color:#141b2d">' . html($projet) . '</strong></p>'
         . '<h2 style="margin:0 0 18px;font-size:23px;letter-spacing:-.6px;line-height:1.25">Et maintenant ?</h2>'
@@ -116,7 +116,7 @@ function accuseClient(string $projet, string $reference): array
     $bloc .= '</table><p style="margin:4px 0 16px">Un détail à ajouter ? Répondez directement à cet e-mail.</p>'
         . boutonCourriel('contact@kontaktcom.fr', "Précision sur ma demande $reference", 'Ajouter une précision');
     $texte .= "\nUn détail à ajouter ? Répondez à cet e-mail ou écrivez à contact@kontaktcom.fr en rappelant la référence $reference.\n\nKontaktcom · Agence digitale à Nancy\nhttps://kontaktcom.fr/\n\n$note";
-    return [$texte, gabarit("Votre demande $reference a bien été reçue. Découvrez la suite.", 'Merci pour', 'votre confiance.', $reference, $bloc, $note)];
+    return [$texte, gabarit("Votre demande $reference a bien été reçue. Découvrez la suite.", 'Votre demande', 'est bien arrivée.', $reference, $bloc, $note)];
 }
 
 function notificationAgence(array $lignes, string $besoin, string $reference, ?string $fiche = null): array

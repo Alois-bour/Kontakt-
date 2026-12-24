@@ -633,6 +633,12 @@ dialog::backdrop { background: rgb(20 27 45 / 0.55); }
   .reglages { position: static; height: auto; width: 100%; max-width: 50rem; margin: 0 auto 2rem; border: 0; border-radius: var(--rayon-grand); box-shadow: var(--app-ombre); }
   .feuille { padding-bottom: 2.5rem; }
 }
+/* Tablette droite : la place manque à côté du menu, les barres et les montants doivent rester justes. */
+@media (max-width: 59.99rem) {
+  .graphes { grid-template-columns: minmax(0, 1fr); }
+  .chiffres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chiffres > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
 /* Téléphone : la navigation passe sous le pouce, la fiche prend tout l'écran. */
 @media (max-width: 47.99rem) {
   .app { --bas: calc(3.75rem + env(safe-area-inset-bottom)); display: block; padding-bottom: var(--bas); }

@@ -1,11 +1,11 @@
 ---
-interface Props { questions: { q: string; r: string }[] }
+interface Props { questions: { q: string; r: string; /** Page qui prolonge la réponse. */ lien?: { href: string; label: string } }[] }
 const { questions } = Astro.props;
 ---
 <section class="section">
   <div class="cadre duo">
     <h2>Questions fréquentes</h2>
-    <div class="liste">{questions.map((x) => <details><summary><span>{x.q.split(/(e-commerce)/).map((m) => (m === 'e-commerce' ? <span class="uni">{m}</span> : m))}</span></summary><p>{x.r}</p></details>)}</div>
+    <div class="liste">{questions.map((x) => <details><summary><span>{x.q.split(/(e-commerce)/).map((m) => (m === 'e-commerce' ? <span class="uni">{m}</span> : m))}</span></summary><p>{x.r}{x.lien && <><br /><a class="lien" href={x.lien.href}>{x.lien.label}</a></>}</p></details>)}</div>
   </div>
 </section>
 <style>

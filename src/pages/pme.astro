@@ -5,7 +5,7 @@ import Outils from '../components/Outils.astro';
 import Suivi from '../components/Suivi.astro';
 import Etapes from '../components/Etapes.astro';
 import Coupe from '../components/Coupe.astro';
-import Projets from '../components/Projets.astro';
+import References from '../components/References.astro';
 import Pont from '../components/Pont.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 
@@ -45,17 +45,14 @@ const etapes = [
   </HeroKontakt>
   <Outils />
   <Suivi />
-  <Coupe titre="Ce que nous construisons" texte="Un seul interlocuteur suit votre projet, du premier échange à la mise en service." etages={[
+  <Coupe titre="Ce que nous construisons" texte="Un outil complet, une tâche automatisée ou un site relié : commencez par ce qui vous manque." etages={[
     { titre: 'Logiciels métier', texte: 'Suivi de clients, planning, stock, tableaux de bord : un outil conçu pour vos étapes.', href: '/logiciels-metier/', scene: 'suivi' },
     { titre: 'Automatisation et devis en ligne', texte: 'E-mails, fichiers, demandes : ce qui se répète peut se faire tout seul.', href: '/automatisation-devis-en-ligne/', scene: 'courrier' },
     { titre: 'Sites reliés à vos outils', texte: 'Une demande faite sur le site peut arriver directement dans votre suivi.', href: '/sites-internet/', scene: 'site' },
     { titre: 'Maintenance', texte: 'Mises à jour, sauvegardes, sécurité et petites modifications, chaque mois.', href: '/maintenance-site-internet/', scene: 'machines' },
   ]} />
   <Etapes titre="Un outil construit avec vous" etapes={etapes} />
-  <section class="section"><div class="cadre">
-    <h2>Dernières réalisations</h2>
-    <div class="vues"><Projets /></div>
-  </div></section>
+  <References />
   <Pont vers="petites" />
   <AppelDevis titre="Posons la première pierre." texte="Racontez-nous la tâche qui vous coûte le plus de temps. C’est le meilleur point de départ." href="/devis/?projet=logiciel" />
 </Base>
@@ -76,5 +73,4 @@ const etapes = [
     .services { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: center; }
     .dit { min-height: 0; margin: 0; }
   }
-  .vues { margin-top: 2.5rem; }
 </style>

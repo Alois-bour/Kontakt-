@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Comparateur from '../components/Comparateur.astro';
 import Etapes from '../components/Etapes.astro';
+import References from '../components/References.astro';
 import Vitrage from '../components/Vitrage.astro';
 import Questions from '../components/Questions.astro';
 import AppelDevis from '../components/AppelDevis.astro';
@@ -24,7 +25,7 @@ const etapes = [
 ];
 const questions = [
   { q: 'Pourquoi ne pas prendre un logiciel existant ?', r: 'S’il répond bien à votre besoin, prenez-le. Le sur-mesure devient intéressant quand vous passez votre temps à contourner l’outil, ou à en utiliser plusieurs pour une seule tâche.' },
-  { q: 'Combien coûte un logiciel sur mesure ?', r: 'Le prix dépend des fonctions, des types d’utilisateurs et des liens avec vos autres outils. Décrivez votre besoin : le devis sera établi sur cette base.' },
+  { q: 'Combien coûte un logiciel sur mesure ?', r: 'Le prix dépend des fonctions, des types d’utilisateurs et des liens avec vos autres outils. Décrivez votre besoin : le devis sera établi sur cette base.', lien: { href: '/conseils/cout-logiciel-sur-mesure/', label: 'Voir comment estimer votre budget' } },
   { q: 'Peut-on commencer petit ?', r: 'Oui, et c’est souvent une bonne idée. On règle d’abord la tâche la plus pénible, puis on enrichit l’outil une fois qu’il est utilisé.' },
   { q: 'Que se passe-t-il une fois le logiciel en service ?', r: 'Nous pouvons en assurer la maintenance chaque mois : mises à jour, sauvegardes, sécurité et petites modifications. Les nouvelles fonctions importantes font l’objet d’un devis.' },
   { q: 'Que deviennent nos données actuelles ?', r: 'Elles peuvent souvent être reprises, selon leur format et leur qualité. Précisez où elles se trouvent aujourd’hui : tableur, logiciel ou papier.' },
@@ -43,6 +44,7 @@ const questions = [
     <ul class="lignes">{situations.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
   <Comparateur titre="Du tableur au bon outil" texte="Faites glisser la barre pour mettre de l’ordre." />
+  <References captures />
   <Vitrage titre="Des outils pour tous les jours" texte="Votre besoin n’est pas dans la liste ? C’est justement l’intérêt du sur-mesure." vitres={outils}>
     <a class="lien" href="/automatisation-devis-en-ligne/">Automatisation et devis en ligne</a>
     <a class="lien" href="/conseils/remplacer-excel-outil-centralise/">Remplacer ses fichiers Excel</a>

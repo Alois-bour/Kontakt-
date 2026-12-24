@@ -55,7 +55,7 @@ Le sur-mesure peut aussi compléter ce que vous avez déjà. Vous gardez votre l
 | Seulement les fonctions utiles | De choisir, donc de renoncer à certaines idées |
 | La possibilité de le faire évoluer | Un budget pour ces évolutions |
 | Des échanges possibles avec vos autres outils | De vérifier que ces outils le permettent |
-| Un interlocuteur qui connaît votre cas | De prévoir la suite s’il n’est plus disponible |
+| Un prestataire qui connaît votre cas | De prévoir la suite s’il n’est plus disponible |
 
 ## Les questions à se poser avant
 

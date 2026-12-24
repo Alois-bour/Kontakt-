@@ -51,4 +51,6 @@ Le noir donne sa profondeur à la page. Les titres blancs et les gris de la vill
 
 **Corps de page.** Alterner noir et gris graphite. Utiliser une action principale corail à texte sombre et des actions secondaires soulignées ou à filet. Garder les couleurs propres aux projets clients dans leurs captures.
 
+**Appel au devis.** Un bandeau blanc sépare le contenu du pied de page noir. Titre noir, texte gris foncé et bouton corail à flèche noire. Sur téléphone, le bouton occupe la largeur disponible.
+
 [Consulter les composants et les variables](design-system.md)

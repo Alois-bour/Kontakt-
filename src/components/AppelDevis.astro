@@ -6,17 +6,29 @@ const {
   href = '/devis/',
 } = Astro.props;
 ---
-  <section class="nuit section">
+  <section class="appel-devis support-clair">
     <div class="cadre">
       <div>
         <h2>{titre}</h2>
         <p class="chapo">{texte}</p>
       </div>
-      <a class="bouton" href={href}>Demander un devis</a>
+      <a class="bouton" href={href}>
+        Demander un devis
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 19 19 5M5 5h14v14" />
+        </svg>
+      </a>
     </div>
   </section>
 
 <style>
-  .cadre { display: grid; gap: 2.25rem; justify-items: start; }
-  @media (min-width: 60rem) { .cadre { grid-template-columns: 1fr auto; align-items: end; } }
+  .appel-devis { background: var(--fond); padding-block: clamp(3rem, 6vw, 6rem); }
+  .cadre { display: grid; gap: 1.75rem; justify-items: start; }
+  h2 { font-size: clamp(2rem, 4vw, 3.75rem); max-width: 24ch; }
+  .bouton { gap: 1em; min-height: 3.5rem; font-size: var(--kc-bouton); }
+  .bouton svg { width: 1.15em; height: 1.15em; flex: none; }
+  @media (max-width: 32rem) { .bouton { width: 100%; } }
+  @media (min-width: 60rem) {
+    .cadre { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4rem; }
+  }
 </style>

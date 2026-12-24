@@ -76,11 +76,13 @@
   --capture: 0.4s;
   --entete: clamp(4.5rem, 6vw, 5.25rem);
   --gouttiere: clamp(1.25rem, 4.5vw, 4rem);
+  /* Largeur commune, gouttières comprises : en-tête, bandeaux, contenus et pied démarrent sur le même bord. */
+  --largeur: 90rem;
   --bloc: clamp(4.25rem, 8vw, 7.5rem);
 }
 /* Identité partagée par les pages et les illustrations. */
 :root {
-  --kc-titre-page: min(5.15vw, 5.65rem);
+  --kc-titre-page: min(5.15vw, 4.65rem);
   --kc-titre-page-mobile: min(10.6vw, 4.75rem);
   /* Accueil nocturne */
   --kc-ciel: #1f2a45;
@@ -118,16 +120,15 @@
   --ville-grille: #3a465f;
 
   /* Typographie et composition */
-  --kc-largeur: 100rem;
-  --kc-titre: min(6.14vw,6.65rem);
+  --kc-largeur: calc(var(--largeur) - 2 * var(--gouttiere));
+  --kc-titre: min(6.14vw,5.5rem);
   --kc-titre-mobile: min(11.9vw,5.6rem);
-  --kc-texte: clamp(1.05rem,1.42vw,1.42rem);
-  --kc-bouton: clamp(.94rem,1.2vw,1.15rem);
+  --kc-texte: clamp(1.05rem,1.42vw,1.3rem);
+  --kc-bouton: clamp(.94rem,1.2vw,1.08rem);
   --kc-bouton-mobile: clamp(.81rem,3.55vw,1rem);
-  --kc-parcours: clamp(1.2rem,1.9vw,2rem);
-  --kc-legende: .81rem;
-  --kc-legende-mobile: .72rem;
-  --kc-approche: .13em;
+  --kc-parcours: clamp(1.2rem,1.9vw,1.75rem);
+  --kc-legende: 1.0625rem;
+  --kc-legende-mobile: .95rem;
   --kc-serre: -.055em;
   --kc-serre-liens: -.035em;
 
@@ -179,12 +180,13 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .nuit :focus-visible { outline-color: var(--focus-nuit); }
 
-.cadre { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: var(--gouttiere); }
+.cadre { width: 100%; max-width: var(--largeur); margin-inline: auto; padding-inline: var(--gouttiere); }
 .section { padding-block: var(--bloc); }
 .nuit { background: var(--nuit); color: var(--blanc); }
 .chapo { font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--texte-2); max-width: 38rem; }
 .nuit .chapo { color: var(--texte-nuit); }
 h2 + .chapo { margin-top: 1rem; }
+h2 + .lien { margin-top: 0.6rem; }
 
 /* Deux niveaux : l'action principale est pleine, les autres (.discret) tiennent dans un filet. */
 .bouton {
@@ -227,6 +229,7 @@ h2 + .chapo { margin-top: 1rem; }
 
 .evitement { position: absolute; left: 1rem; top: -5rem; z-index: 10; padding: 0.75rem 1rem; background: var(--nuit); color: var(--blanc); }
 .evitement:focus { top: 1rem; }
+.evitement:focus-visible { outline-color: var(--focus-nuit); outline-offset: -4px; }
 .invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (min-width: 48rem) {

@@ -10,7 +10,7 @@ Adresse : <https://kontaktcom.fr/gestion/>. Elle est installée sur le serveur o
 
 **Répondre avec un modèle.** « Répondre » propose un message vide et vos modèles. Ils se modifient dans « Réglages », où vous choisissez aussi d'ouvrir les réponses dans Gmail. Relisez avant d'envoyer.
 
-**L'e-mail du matin.** Du lundi au vendredi vers 8 h, la liste des réponses et des relances à faire, seulement s'il y en a. Il s'active avec la commande affichée dans « Réglages ». Pour l'essayer : `php ~/public_html/gestion/matin.php essai`. Pour l'arrêter : `crontab -l | grep -v gestion/matin.php | crontab -`.
+**L'e-mail du matin.** Du lundi au vendredi vers 8 h, la liste des réponses et des relances à faire, seulement s'il y en a. Il s'active avec la commande affichée dans « Réglages ». Pour l'essayer : `php ~/public_html/gestion/matin.php essai`. Pour l'arrêter : `t=$(crontab -l) && echo "$t" | grep -v gestion/matin.php | crontab -`.
 
 **Les notifications.** Dans « Réglages », « Activer sur cet appareil ». Sur iPhone et iPad, installez d'abord l'application sur l'écran d'accueil et ouvrez-la depuis son icône. Une notification arrive à chaque demande envoyée depuis le site, sans le nom du client, et le matin si l'e-mail du matin est actif. Désactivez dans la même liste un appareil perdu ou vendu.
 

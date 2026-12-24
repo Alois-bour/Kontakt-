@@ -73,8 +73,11 @@ Le dépôt est privé : le serveur le lit avec une clé en lecture seule.
    git clone -q --depth 1 github-kontaktcom:Alois-bour/Kontakt-.git copie
    cp copie/scripts/deployer.sh . && rm -rf copie
    chmod 700 deployer.sh && ./deployer.sh
-   (crontab -l 2>/dev/null | grep -v kontaktcom-deploiement; echo '*/5 * * * * $HOME/kontaktcom-deploiement/deployer.sh >> $HOME/kontaktcom-deploiement/journal.txt 2>&1') | crontab -
+   t=$(crontab -l) && { echo "$t" | grep -v kontaktcom-deploiement; echo '*/5 * * * * $HOME/kontaktcom-deploiement/deployer.sh >> $HOME/kontaktcom-deploiement/journal.txt 2>&1'; } | crontab -
+   crontab -l
    ```
+
+   La dernière commande doit afficher la ligne de `deployer.sh` et les tâches déjà présentes. Si le crontab ne peut pas être lu, rien n'est modifié. Seulement si le message est `no crontab for …` (aucune tâche sur ce compte), lancer `crontab /dev/null`, puis reprendre les deux dernières lignes.
 
 ## Mise en ligne à la main et réglage du formulaire
 

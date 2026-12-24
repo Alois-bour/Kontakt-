@@ -324,7 +324,8 @@ function vueReglages(array $p, array $e): string
             . "<div class=\"champ\"><label for=\"m$k-texte\">Texte</label><textarea id=\"m$k-texte\" name=\"modeles[$k][texte]\" maxlength=\"1500\">" . h($m['texte']) . '</textarea></div></div></details>';
     }
     $matin = (int) @file_get_contents(dossierPrive() . '/matin');
-    $commande = '(crontab -l 2>/dev/null | grep -v gestion/matin.php; echo "3 8 * * 1-5 $(command -v php) $HOME/public_html/gestion/matin.php") | crontab -';
+    // Si le crontab ne peut pas être lu, rien n'est écrit : les autres tâches (déploiement) seraient effacées.
+    $commande = 't=$(crontab -l) && { echo "$t" | grep -v gestion/matin.php; echo "3 8 * * 1-5 $(command -v php) $HOME/public_html/gestion/matin.php"; } | crontab -';
     $appareils = '';
     foreach (lireNotifications()['appareils'] as $a) $appareils .= '<li data-appareil="' . h($a['id']) . '"><span>' . h($a['nom']) . ' <small>depuis le ' . dateCourte($a['ajoute']) . '</small></span><form method="post" action="/gestion/?page=reglages">' . jeton() . '<input type="hidden" name="id" value="' . h($a['id']) . '"><button class="effacer" name="faire" value="appareil-retirer">Désactiver<span class="invisible"> ' . h($a['nom']) . '</span></button></form></li>';
     $choix = fn(string $v, string $nom, string $aide) => "<label class=\"choix\"><input type=\"radio\" name=\"messagerie\" value=\"$v\"" . ($p['messagerie'] === $v ? ' checked' : '') . "><span><b>$nom</b><span>$aide</span></span></label>";

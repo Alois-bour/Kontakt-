@@ -27,7 +27,6 @@ const lieux = realisations.filter((r) => r.lieu && r.lieuTexte).sort((a, b) => N
   <section class="section lieux"><div class="cadre duo">
     <div>
       <h2>Une agence à Nancy, des clients en Lorraine</h2>
-      <p class="chapo">Du premier échange à la mise en ligne, vous parlez toujours à la même personne.</p>
     </div>
     <ul class="lignes">{lieux.map((r) => <li><h3>{r.lieu}</h3><p>{r.lieuTexte}</p></li>)}</ul>
   </div></section>

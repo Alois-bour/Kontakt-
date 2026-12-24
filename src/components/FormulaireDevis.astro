@@ -224,6 +224,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
       // La touche Entrée fait avancer d'une étape avant d'envoyer.
       if (envoyer.disabled) return;
       if (etape < 3) return avancer();
+      statut.classList.remove('echec');
       statut.textContent = '';
       if (premiereErreur(champs)) return;
 
@@ -259,7 +260,15 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
         }
         return;
       } catch {
-        statut.textContent = consigne || statut.dataset.echec!;
+        statut.classList.add('echec');
+        // L'adresse e-mail du message devient un lien.
+        statut.replaceChildren(...(consigne || statut.dataset.echec!).split(/([\w.]+@[\w.]+\w)/).map((t) => {
+          if (!t.includes('@')) return t;
+          const a = document.createElement('a');
+          a.href = `mailto:${t}`;
+          a.textContent = t;
+          return a;
+        }));
       }
       reactiverEnvoi();
       statut.focus();
@@ -316,6 +325,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   .erreur { color: var(--erreur); font-weight: var(--demi); }
   .erreur:not(:empty) { margin-top: 0.4rem; }
   .statut { font-weight: var(--demi); }
+  .statut.echec { padding: 1rem 1.15rem; border: 1px solid var(--erreur); border-radius: var(--rayon); color: var(--erreur); }
   .statut:empty { display: none; }
   [hidden] { display: none !important; }
   legend:focus { outline: none; }

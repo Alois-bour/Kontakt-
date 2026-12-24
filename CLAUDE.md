@@ -1,6 +1,6 @@
 # Kontaktcom : site vitrine
 
-Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et des logiciels métier. Dire « agence digitale » en rappelant « un seul interlocuteur » : ne pas laisser croire à une grande équipe.
+Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et des logiciels métier. Dire « agence digitale », sans laisser croire à une grande équipe et sans parler d’interlocuteur unique (demande de Kontaktcom).
 
 - **Objectif principal** : obtenir des demandes de devis.
 - **Offres** : sites internet et sites de vente en ligne (logo, textes, devis en ligne, configurateur, refonte WordPress, multilingue, formation à la mise à jour), logiciels métier (dont automatisation), et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications).
@@ -25,7 +25,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 ## Règle absolue : ne rien inventer
 
 - Aucun avis client, chiffre, référence, logo, label, prix ou délai qui n'a pas été fourni par Kontaktcom.
-- Seules réalisations autorisées : Optimise Patrimoine, Le Bouillon Rousselet, Ouvran (ouvran.fr).
+- Seules réalisations autorisées : Optimise Patrimoine, Le Bouillon Rousselet, Ouvran (ouvran.fr) pour les sites ; Maison Anamé (espace traiteur et espace de gestion) et The Sweet Romance (acomptes et cautions) pour les logiciels et l’automatisation. Simple référence : une ligne par client, sans détail sur l’outil, et deux captures au plus, avec des données fictives signalées.
 - La page s'intitule « Dernières réalisations » : c'est une sélection, pas une liste complète.
 - Ne décrire une réalisation (prestation, fonctionnalités, résultats) qu'avec des faits confirmés par Kontaktcom.
 - Information manquante : écrire `[À COMPLÉTER : …]` et la signaler dans la pull request. Ne jamais la deviner, surtout dans les pages légales.

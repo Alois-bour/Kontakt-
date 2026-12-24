@@ -35,7 +35,7 @@ const etapes = [
   { titre: 'Mettre en ligne', texte: 'Nous faisons les dernières vérifications avec vous, puis le site est publié.' },
 ];
 const questions = [
-  { q: 'Combien coûte un site internet ?', r: 'Cela dépend du nombre de pages, des textes à écrire et des fonctionnalités. Décrivez votre projet en quelques lignes : le devis indique le prix et ce qui est compris.' },
+  { q: 'Combien coûte un site internet ?', r: 'Cela dépend du nombre de pages, des textes à écrire et des fonctionnalités. Décrivez votre projet en quelques lignes : le devis indique le prix et ce qui est compris. Pour situer votre budget, l’État publie des fourchettes. Ce ne sont pas nos tarifs.', lien: { href: '/conseils/cout-site-internet-artisan/', label: 'Voir les fourchettes publiées par France Num' } },
   { q: 'Je n’ai ni textes ni logo, est-ce un problème ?', r: 'Non. Nous pouvons rédiger les textes et créer le logo. Indiquez ce dont vous disposez déjà, photos comprises, pour en tenir compte dans le devis.' },
   { q: 'Créez-vous des sites e-commerce ?', r: 'Oui. Nous créons des sites de vente en ligne, du catalogue au paiement. Indiquez le nombre de produits et vos modes de livraison ou de retrait dans votre demande.' },
   { q: 'Mon site peut-il être relié à mon logiciel ?', r: 'Oui, si le logiciel le permet. Une demande envoyée depuis le site peut par exemple arriver directement dans votre outil de suivi.' },
@@ -78,7 +78,7 @@ const questions = [
     <h2>Les détails qui font rester un visiteur</h2>
     <ul>{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
-  <Veille titre="La maintenance de votre site, mois après mois" texte="Un site se surveille et s’entretient. Confiez-nous sa maintenance chaque mois, et gardez l’esprit libre." />
+  <Veille titre="La maintenance de votre site, mois après mois" texte="Un site se surveille et s’entretient. Confiez-nous sa maintenance : vous signalez, nous corrigeons." />
   <Questions questions={questions} />
   <AppelDevis titre="Votre prochain client vous cherche peut-être déjà" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent pour commencer." href="/devis/?projet=site" />
 </Base>

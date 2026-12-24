@@ -3,7 +3,7 @@
 Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et des logiciels métier. Dire « agence digitale », sans laisser croire à une grande équipe et sans parler d’interlocuteur unique (demande de Kontaktcom).
 
 - **Objectif principal** : obtenir des demandes de devis.
-- **Offres** : sites internet et sites de vente en ligne (logo, textes, devis en ligne, configurateur, refonte WordPress, multilingue, formation à la mise à jour), logiciels métier (dont automatisation), et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications).
+- **Offres** : sites internet et sites de vente en ligne (logo, textes, devis en ligne, configurateur, refonte WordPress, multilingue, formation à la mise à jour), logiciels métier (dont automatisation), et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications, et hébergement si le client en a besoin).
 - **Contact** : formulaire de devis et adresse e-mail. Ne pas afficher le téléphone, sauf dans les mentions légales, où la loi le demande.
 - **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
 - **Langue** : français uniquement (`lang="fr"`), vouvoiement.

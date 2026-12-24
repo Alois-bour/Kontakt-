@@ -1,5 +1,5 @@
 <?php if (!function_exists('cadre')) { http_response_code(404); exit; } ?>
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#141b2d"><title>KC-TITRE | Kontaktcom</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/gestion/application.webmanifest"><meta name="apple-mobile-web-app-title" content="Kontaktcom"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>/* instrument-sans-latin-ext-wght-normal */
+<!DOCTYPE html><html class="support-clair" lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#080808"><title>KC-TITRE | Kontaktcom</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/gestion/application.webmanifest"><meta name="apple-mobile-web-app-title" content="Kontaktcom"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><style>/* instrument-sans-latin-ext-wght-normal */
 @font-face {
   font-family: 'Instrument Sans Variable';
   font-style: normal;
@@ -18,24 +18,25 @@
   src: url(/_astro/instrument-sans-latin-wght-normal.BbzFLZTg.woff2) format('woff2-variations');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }:root {
-  /* Pages, cartes et champs blancs ; bandes et encadrés teintés de bleu nuit. Le perle reste sur le fond nuit (--blanc). */
-  --fond: #fff;
-  --surface: #f2f4f7;
-  --panneau: #fff;
-  --encre: var(--kc-nuit);
+  /* Noir et blanc. Orange pour la signature, les actions et les signaux ponctuels. */
+  color-scheme: dark;
+  --fond: #0b0b0b;
+  --surface: #141414;
+  --panneau: #202020;
+  --encre: var(--blanc);
   --nuit: var(--kc-nuit);
   --nuit-2: var(--kc-ciel);
-  --texte-2: #4f5768;
-  --texte-nuit: #d0d2d8;
-  --filet: #d5dae3;
-  --bord-champ: #70778a;
-  --focus: #2f4c8f;
+  --texte-2: #c4c4c4;
+  --texte-nuit: #d8d8d8;
+  --filet: #383838;
+  --bord-champ: #838383;
+  --focus: var(--kc-focus);
   --focus-nuit: var(--kc-focus);
   --accent: var(--kc-rue);
-  --erreur: #b91c1c;
-  --marque: #ff5a4e;
-  --blanc: #f4f1ea;
-  --fond-entete: rgb(20 27 45 / 0.98);
+  --erreur: #ff9770;
+  --marque: var(--kc-action);
+  --blanc: #ffffff;
+  --fond-entete: rgb(10 10 10 / 0.98);
   --graisse-logo: 700;
   --serre-logo: -0.055em;
   --ecart-logo: 0.22em;
@@ -87,39 +88,40 @@
   --kc-titre-page: min(4.8vw, 4.33rem);
   --kc-titre-page-mobile: min(10.6vw, 4.75rem);
   /* Accueil nocturne */
-  --kc-ciel: #1f2a45;
-  --kc-nuit: #141b2d;
-  --kc-horizon: #0d1220;
-  --kc-action: #ff5a4e;
+  --kc-ciel: #111111;
+  --kc-nuit: #060606;
+  --kc-horizon: #030303;
+  --kc-action: #ff6a24;
   --devis-selection: color-mix(in srgb, var(--kc-action) 9%, var(--panneau));
-  --kc-survol: #ff7b71;
-  --kc-encre: #141b2d;
-  --kc-intro: #c8ccd6;
-  --kc-lien: #8f97a9;
-  --kc-bord: #646e84;
-  --kc-filet: #f4f1ea36;
-  --kc-rue: #ff8a80;
-  --kc-verre: #b3d0ee;
+  --kc-survol: #ff854d;
+  --kc-encre: #080808;
+  --kc-intro: #dedede;
+  --kc-lien: #adadad;
+  --kc-bord: #707070;
+  --kc-filet: #ffffff36;
+  --kc-rue: #eeeeee;
+  --kc-verre: #dedede;
   --kc-focus: var(--kc-action);
+  --signal: var(--kc-action);
   --menu-actif: var(--kc-action);
 
   /* Ville SVG */
-  --ville-glace: #abc9ea;
-  --ville-route: #465069;
-  --ville-voie: #6b4145;
-  --ville-ombre: #131a2b;
-  --ville-contour: #6f7f9d;
-  --ville-fenetre: #587092;
-  --ville-trame: #65799a;
-  --ville-arete: #899dbf;
-  --ville-toit: #27334d;
-  --ville-ligne: #657594;
-  --ville-antenne: #b6c6de;
-  --ville-ouest-haut: #202d47;
-  --ville-ouest-bas: #131929;
-  --ville-est-haut: #141b2e;
-  --ville-est-bas: #0a0e19;
-  --ville-grille: #3a465f;
+  --ville-glace: #ffffff;
+  --ville-route: #555555;
+  --ville-voie: #393939;
+  --ville-ombre: #101010;
+  --ville-contour: #999999;
+  --ville-fenetre: #606060;
+  --ville-trame: #686868;
+  --ville-arete: #c0c0c0;
+  --ville-toit: #383838;
+  --ville-ligne: #707070;
+  --ville-antenne: #dddddd;
+  --ville-ouest-haut: #242424;
+  --ville-ouest-bas: #111111;
+  --ville-est-haut: #141414;
+  --ville-est-bas: #070707;
+  --ville-grille: #303030;
 
   /* Typographie et composition */
   --kc-largeur: calc(var(--largeur) - 2 * var(--gouttiere));
@@ -152,6 +154,28 @@
 
 [data-univers='pme'] { --accent: var(--kc-verre); }
 
+/* Les fonds des projets reprennent uniquement la luminosité de la couleur du client. */
+.ecran, .rendu {
+  --fond-projet: #141414;
+}
+@supports (color: oklch(from white l 0 0)) {
+  .ecran, .rendu { --fond-projet: color-mix(in oklab, oklch(from var(--teinte) l 0 0) 9%, #0b0b0b); }
+}
+
+/* Outils de gestion et simulations sur papier. */
+.support-clair {
+  color-scheme: light;
+  --fond: #fff;
+  --surface: #f4f4f4;
+  --panneau: #fff;
+  --encre: var(--kc-encre);
+  --texte-2: #535353;
+  --filet: #d7d7d7;
+  --bord-champ: #737373;
+  --focus: #272727;
+  --erreur: #982e08;
+  color: var(--encre);
+}
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--entete) + 1rem); -webkit-text-size-adjust: 100%; }
 body {
@@ -177,7 +201,7 @@ h3 { font-size: var(--t-inter); line-height: 1.25; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-::selection { background: var(--kc-rue); color: var(--encre); }
+::selection { background: var(--kc-action); color: var(--kc-encre); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 .nuit :focus-visible { outline-color: var(--focus-nuit); }
 
@@ -257,9 +281,9 @@ svg[data-astro-cid-f7espo7c] {
   --app-corps: 0.9375rem;
   --app-petit: 0.84375rem;
   /* Couleurs d'état : gagnée. Les autres reprennent la palette. */
-  --app-gagne: #17734a;
-  --app-ombre: 0 1px 2px rgb(20 27 45 / 0.07), 0 4px 12px rgb(20 27 45 / 0.05);
-  --app-ombre-haute: 0 2px 6px rgb(20 27 45 / 0.08), 0 18px 48px rgb(20 27 45 / 0.18);
+  --app-gagne: #303030;
+  --app-ombre: 0 1px 2px rgb(27 27 27 / 0.07), 0 4px 12px rgb(27 27 27 / 0.05);
+  --app-ombre-haute: 0 2px 6px rgb(27 27 27 / 0.08), 0 18px 48px rgb(27 27 27 / 0.18);
 }
 html { scroll-padding-top: 5rem; }
 body { background: var(--app-fond); font-size: var(--app-corps); line-height: 1.5; -webkit-font-smoothing: antialiased; }
@@ -342,7 +366,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 #resultat { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; color: var(--encre); }
 #resultat[hidden], #resume[hidden] { display: none; }
 .effacer { min-height: 2rem; padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
-::highlight(trouve) { background-color: #ffd9d4; color: #141b2d; }
+::highlight(trouve) { background-color: #e4e4e4; color: var(--kc-encre); }
 .colonne .vide { padding: 0.25rem 0.95rem 1rem; font-size: var(--app-petit); color: var(--texte-2); }
 .colonne.cible { background: color-mix(in srgb, var(--kc-verre) 38%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--focus); }
 .carte { position: relative; padding: 0.8rem 0.9rem; border-radius: var(--rayon); background: var(--panneau); box-shadow: var(--app-ombre); cursor: grab; transition: box-shadow var(--vite), opacity var(--vite); }
@@ -356,7 +380,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .carte .bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; margin-top: 0.6rem; }
 .carte .somme { margin-top: 0.4rem; color: var(--encre); font-weight: 600; font-variant-numeric: tabular-nums; }
 .carte strong { font-weight: var(--demi); color: var(--encre); }
-.carte .presse { color: #b23a2f; }
+.carte .presse { color: #474747; }
 .carte.tenue { opacity: 0.4; }
 .carte[hidden], .lignes-app [hidden] { display: none; }
 
@@ -387,7 +411,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .segments span { display: grid; place-items: center; min-height: 2.5rem; padding: 0.2rem; border-radius: calc(var(--rayon-grand) - 3px); font-size: var(--app-petit); text-align: center; line-height: 1.2; color: var(--texte-2); cursor: pointer; transition: background var(--vite), color var(--vite), box-shadow var(--vite); }
 .segments input:checked + span { background: var(--panneau); color: var(--encre); font-weight: 600; box-shadow: var(--app-ombre); }
 .segments input[value='a-repondre']:checked + span { background: var(--kc-action); color: var(--kc-encre); }
-.segments input[value='en-discussion']:checked + span { background: #ffd9d4; color: var(--encre); }
+.segments input[value='en-discussion']:checked + span { background: #e4e4e4; color: var(--encre); }
 .segments input[value='devis-envoye']:checked + span { background: var(--kc-verre); }
 .segments input[value='gagnee']:checked + span { background: var(--app-gagne); color: var(--blanc); }
 .segments input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -426,7 +450,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .calme .icone { color: var(--app-gagne); }
 .lignes-app.faire li { grid-template-columns: minmax(0, 1fr) auto; }
 .faire p { text-align: right; }
-.faire .presse { color: #b23a2f; font-weight: var(--demi); }
+.faire .presse { color: #474747; font-weight: var(--demi); }
 .suite { margin-top: 0.6rem; font-size: var(--app-petit); }
 .chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 0; }
 .chiffres > div + div { padding-left: 1.35rem; border-left: 1px solid var(--filet); }
@@ -589,7 +613,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .vignette { display: grid; place-items: center; height: 9rem; margin-bottom: 0.65rem; border-radius: var(--rayon); background: var(--surface); color: var(--texte-2); overflow: hidden; }
 .vignette img { width: 100%; height: 100%; object-fit: contain; }
 .case { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; font-size: var(--app-petit); }
-.rendu { margin: 0.75rem 0 1.25rem; border-radius: var(--rayon-grand); background: color-mix(in oklab, var(--teinte) 9%, var(--fond)); overflow: hidden; }
+.rendu { margin: 0.75rem 0 1.25rem; border-radius: var(--rayon-grand); background: var(--fond-projet); color: var(--blanc); overflow: hidden; }
 .rendu > div { padding: 1.25rem 1.25rem 0; }
 .rendu b { font-size: 1.375rem; font-weight: var(--graisse); letter-spacing: -0.035em; line-height: 1.1; overflow-wrap: anywhere; }
 .rendu p { margin-top: 0.5rem; font-size: 0.8rem; overflow-wrap: anywhere; }
@@ -608,7 +632,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 dialog { padding: 0; border: 0; border-radius: var(--rayon-grand); color: inherit; box-shadow: var(--app-ombre-haute); transition: opacity 0.2s, scale 0.2s var(--souple), overlay 0.2s allow-discrete, display 0.2s allow-discrete; opacity: 0; scale: 0.98; }
 dialog[open] { opacity: 1; scale: 1; }
 @starting-style { dialog[open] { opacity: 0; scale: 0.98; } }
-dialog::backdrop { background: rgb(20 27 45 / 0.55); }
+dialog::backdrop { background: rgb(27 27 27 / 0.55); }
 .petit { width: min(26rem, 100vw - 2rem); padding: 1.35rem; }
 .petit form { display: grid; gap: 1.1rem; }
 .plein { width: min(84rem, 100vw - 1.5rem); max-width: none; height: calc(100dvh - 1.5rem); max-height: none; overflow: hidden; }
@@ -627,7 +651,7 @@ dialog::backdrop { background: rgb(20 27 45 / 0.55); }
 .entree .bouton { min-height: 2.75rem; }
 
 @media (hover: hover) and (pointer: fine) {
-  .carte:hover, .galerie li:hover { box-shadow: 0 2px 4px rgb(20 27 45 / 0.08), 0 8px 24px rgb(20 27 45 / 0.12); }
+  .carte:hover, .galerie li:hover { box-shadow: 0 2px 4px rgb(27 27 27 / 0.08), 0 8px 24px rgb(27 27 27 / 0.12); }
   .carte:has([aria-current]):hover { box-shadow: 0 0 0 2px var(--focus); }
   .rond:not(:disabled):hover, .lignes-app li:hover, .outils button:hover, .rapides button:hover, .date button:hover { background: var(--app-survol); }
   .rond:not(:disabled):hover { color: var(--encre); }

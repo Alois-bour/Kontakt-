@@ -612,6 +612,17 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .depot .aide { display: block; }
 .vignette { display: grid; place-items: center; height: 9rem; margin-bottom: 0.65rem; border-radius: var(--rayon); background: var(--surface); color: var(--texte-2); overflow: hidden; }
 .vignette img { width: 100%; height: 100%; object-fit: contain; }
+/* Interrupteur : un bouton qui enregistre aussitôt, ou une case dans un formulaire. */
+.interrupteur { display: flex; align-items: center; gap: 1rem; width: 100%; min-height: var(--cible); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.interrupteur > span { flex: 1; }
+.interrupteur b { display: block; font-weight: 600; }
+.interrupteur span span { display: block; max-width: 42rem; margin-top: 0.15rem; font-size: var(--app-petit); color: var(--texte-2); }
+.interrupteur input { position: absolute; opacity: 0; }
+.interrupteur::after { content: ''; flex: none; width: 3rem; height: 1.75rem; border-radius: var(--capsule); background: radial-gradient(circle at 0.875rem 50%, #fff 0.625rem, transparent 0.67rem) var(--bord-champ); transition: background-color var(--vite), background-position var(--vite); }
+.interrupteur:is([aria-checked='true'], :has(:checked))::after { background: radial-gradient(circle at 2.125rem 50%, #fff 0.625rem, transparent 0.67rem) var(--app-gagne); }
+.interrupteur:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--rayon); }
+.tete + form.panneau { margin-bottom: 1.5rem; }
+.galerie .masquee > :is(img, .sans-image) { opacity: 0.35; filter: grayscale(1); }
 .case { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; font-size: var(--app-petit); }
 .rendu { margin: 0.75rem 0 1.25rem; border-radius: var(--rayon-grand); background: var(--fond-projet); color: var(--blanc); overflow: hidden; }
 .rendu > div { padding: 1.25rem 1.25rem 0; }

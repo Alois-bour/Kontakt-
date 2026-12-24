@@ -26,6 +26,14 @@
     "lieuTexte": "Ouvran, portes, fenêtres et menuiserie. Le site sépare l’espace des particuliers et celui des professionnels."
   },
   {
+    "nom": "Maison Anamé",
+    "type": "logiciel",
+    "prestation": "Un espace pour ses traiteurs, un autre pour son équipe.",
+    "capture": "/src/assets/realisations/maison-aname.png",
+    "mobile": "/src/assets/realisations/maison-aname-mobile.png",
+    "page": "Données fictives."
+  },
+  {
     "nom": "Optimise Patrimoine",
     "type": "site",
     "secteur": "Conseil en gestion de patrimoine",
@@ -36,14 +44,6 @@
     "teinte": "#d6b56e",
     "lieu": "Secteur de Metz",
     "lieuTexte": "Optimise Patrimoine, cabinet de conseil en gestion de patrimoine. Le site présente ses solutions et ses actualités."
-  },
-  {
-    "nom": "Maison Anamé",
-    "type": "logiciel",
-    "prestation": "Un espace pour ses traiteurs, un autre pour son équipe.",
-    "capture": "/src/assets/realisations/maison-aname.png",
-    "mobile": "/src/assets/realisations/maison-aname-mobile.png",
-    "page": "Données fictives."
   },
   {
     "nom": "The Sweet Romance",

@@ -30,6 +30,8 @@ Pour les réalisations, conserver les couleurs originales des captures. Les fond
 - **Actions** — associer `--kc-action` à `--kc-encre` sur le bouton principal, puis `--kc-survol` au survol. Pour les actions secondaires, choisir `.lien` ou `.bouton.discret`. Conserver le focus visible sur les deux types de fond.
 - [Quartier](../src/scripts/quartier.mjs) — le SVG est généré à la construction. Garder les coordonnées dans le générateur et les couleurs dans les tokens. Les éléments décoratifs ne portent aucune information indispensable.
 
+- [Pied](../src/components/Pied.astro) — navigation issue de `plan`, panorama WebP chargé à la demande et fenêtres SVG superposées dans le même repère. Conserver le centrage sur la statue à petite largeur. Les quatre baies utilisent `--signal` et s’allument une seule fois à l’entrée dans le champ de vision. Sans JavaScript ou avec réduction des mouvements, elles restent éclairées.
+
 - [AppelDevis](../src/components/AppelDevis.astro) — bandeau final sur fond blanc avec `.support-clair`. Utiliser le focus sombre et conserver le lien contextualisé vers le devis. À partir de 60 rem, aligner le bouton et le texte côte à côte.
 
 - [CadreDevis](../src/components/CadreDevis.astro) — cadre commun au formulaire et à sa confirmation. Une colonne avant 62 rem, puis deux. Le titre, le résumé et le lien de contact restent visibles à toutes les largeurs. Le slot nommé `illustration` reçoit le dessin et le slot principal le formulaire ou le panneau de confirmation.

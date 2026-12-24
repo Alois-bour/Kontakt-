@@ -78,13 +78,14 @@
   /* Arrondis : commandes, puis panneaux. Les capsules sont à 99px. */
   --rayon: 0.5rem;
   --rayon-grand: 0.75rem;
-  /* Tailles : note, interface, texte appuyé, intertitre, sous-titre, titre de section, titre de page. */
+  /* Tailles : note, interface, lecture longue, texte appuyé, intertitre, sous-titre, titre de section, titre de page. */
   --t-note: 0.875rem;
   --t-ui: 1rem;
+  --t-lecture: 1.125rem;
   --t-appui: 1.1875rem;
   --t-inter: 1.3125rem;
   --t-sous: 1.625rem;
-  --t-section: clamp(1.9rem, 1.45rem + 1.6vw, 2.75rem);
+  --t-section: clamp(1.8rem, 1.35rem + 1.7vw, 2.65rem);
   --t-page: clamp(2.3rem, 1.4rem + 2.7vw, 3.75rem);
   /* Hauts de page de nuit : grand titre, puis très grand titre. */
   --t-heros: clamp(2.7rem, 1.2rem + 5.4vw, 6.25rem);
@@ -97,7 +98,8 @@
   --graisse: 550;
   --demi: 560;
   --fine: 500;
-  --serre: -0.045em;
+  /* Approche des titres : elle se resserre avec la taille (−0,012 em à 21 px, −0,03 em à 44 px, −0,038 em à 88 px). */
+  --serre: calc(0.045rem - 0.046em);
   /* Mouvement : une courbe, et trois durées. Appui et survol, changement d'état, panneau. */
   --souple: cubic-bezier(0.2, 0.75, 0.2, 1);
   --vite: 0.15s;
@@ -115,7 +117,7 @@
 }
 /* Identité partagée par les pages et les illustrations. */
 :root {
-  --kc-titre-page: min(5.15vw, 4.65rem);
+  --kc-titre-page: min(4.8vw, 4.33rem);
   --kc-titre-page-mobile: min(10.6vw, 4.75rem);
   /* Accueil nocturne */
   --kc-ciel: #1f2a45;
@@ -158,11 +160,10 @@
   --kc-titre-mobile: min(11.9vw,5.6rem);
   --kc-texte: clamp(1.05rem,1.42vw,1.3rem);
   --kc-bouton: clamp(.94rem,1.2vw,1.08rem);
-  --kc-bouton-mobile: clamp(.81rem,3.55vw,1rem);
+  --kc-bouton-mobile: clamp(.9375rem,3.55vw,1rem);
   --kc-parcours: clamp(1.2rem,1.9vw,1.75rem);
   --kc-legende: 1.0625rem;
   --kc-legende-mobile: .95rem;
-  --kc-serre: -.055em;
   --kc-serre-liens: -.035em;
 
   --kc-graisse: 550;
@@ -205,7 +206,7 @@ h1, .slogan { font-size: var(--t-page); line-height: 1.08; }
 h1.sujet { margin-bottom: 1rem; font-family: inherit; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--texte-2); }
 .nuit h1.sujet { color: var(--texte-nuit); }
 h2 { font-size: var(--t-section); line-height: 1.12; }
-h3 { font-size: var(--t-inter); line-height: 1.25; letter-spacing: -0.018em; }
+h3 { font-size: var(--t-inter); line-height: 1.25; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -472,7 +473,7 @@ header[data-astro-cid-3axb2k7x] [data-astro-cid-3axb2k7x]:focus-visible {
   border-bottom: 1px solid var(--nuit-2);
   font-size: var(--t-sous);
   font-weight: var(--demi);
-  letter-spacing: -.03em;
+  letter-spacing: var(--serre);
 }
 
 #menu[data-astro-cid-3axb2k7x] ul[data-astro-cid-3axb2k7x] {
@@ -969,7 +970,7 @@ h3[data-astro-cid-sxssii2d] {
 .kc[data-astro-cid-y2oua2eg] h1[data-astro-cid-y2oua2eg] {
   font-size: var(--kc-titre);
   font-weight: var(--kc-graisse);
-  letter-spacing: var(--kc-serre);
+  letter-spacing: var(--serre);
   line-height: var(--kc-ligne);
   margin: 1.6rem 0;
 }

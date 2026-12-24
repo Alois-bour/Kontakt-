@@ -72,8 +72,8 @@ const univers = universDe(Astro.url.pathname);
   .kc-main,.kc-links{max-width:var(--kc-largeur);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center}
   .kc-main{min-height:clamp(34rem,calc(100svh - var(--entete) - var(--kc-bandeau)),52rem)}
   .kc-copy{position:relative;z-index:1;padding:4rem 0}
-  .kc-tag{display:flex;align-items:center;gap:.8rem;font-size:var(--kc-legende);font-weight:var(--kc-fort);letter-spacing:var(--kc-approche);text-transform:uppercase}
-  .kc-tag:before{content:'';width:2.4rem;height:2px;background:var(--marque)}
+  .kc-tag{display:flex;align-items:center;gap:.8rem;font-size:var(--kc-legende);font-weight:var(--fine);letter-spacing:0;color:var(--kc-intro)}
+  .kc-tag:before{content:'';flex:none;width:2.4rem;height:2px;background:var(--marque)}
   .kc h1{font-size:var(--kc-titre);font-weight:var(--kc-graisse);letter-spacing:var(--kc-serre);line-height:var(--kc-ligne);margin:1.6rem 0;white-space:nowrap;text-wrap:nowrap}
   .kc h1 .kc-tag{margin-bottom:1.6rem;line-height:1.6;white-space:normal;text-wrap:pretty}
   .kc:not(.compact) h1{margin-top:0}
@@ -90,7 +90,7 @@ const univers = universDe(Astro.url.pathname);
   .kc-play,.kc-stop .kc-bars{display:none}
   .kc-stop .kc-play{display:inline}
   .kc-art{position:relative;min-width:0;align-self:stretch}
-  .kc-sky{position:absolute;inset:-5% -12% -5% -12%;display:grid;align-content:center;mask-image:radial-gradient(ellipse closest-side,#000 69%,transparent 100%)}
+  .kc-sky{position:absolute;inset:-5% -14% -5% -7%;display:grid;align-content:center;mask-image:radial-gradient(ellipse closest-side,#000 69%,transparent 100%)}
   .kc-sky :global(svg){width:100%;height:auto;max-height: min(50vw, 48rem);overflow:visible}
   .kc-pause{position:absolute;right:0;bottom:1.3rem;width:var(--cible);height:var(--cible);border-radius:50%;border:1px solid var(--kc-bord);color:var(--blanc);background:var(--kc-nuit);cursor:pointer;padding:0}
   .kc-links{border-top:1px solid var(--kc-filet);min-height:var(--kc-bandeau)}
@@ -130,8 +130,7 @@ const univers = universDe(Astro.url.pathname);
   .interieur .kc-main { min-height: clamp(32rem, 73svh, 48rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .interieur h1 { font-size: var(--kc-titre-page); white-space: normal; text-wrap: balance; }
   .interieur:not(.compact) h1 .kc-accent { display: block; }
-  .interieur .kc-tag, .interieur h1 .kc-tag { line-height: 1.5; max-width: 46ch; }
-  .interieur .kc-tag::before { flex: none; }
+  .interieur .kc-tag, .interieur h1 .kc-tag { line-height: 1.5; }
   .kc-suite { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem; }
   .kc-suite :global(.bouton) { padding: .9em 1.35em; font-size: var(--kc-bouton); }
   .kc-suite :global(.lien) { color: var(--blanc); }

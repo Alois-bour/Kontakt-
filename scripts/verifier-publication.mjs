@@ -21,6 +21,9 @@ for (const fichier of fichiers) pages.set(fichier, await readFile(`dist/${fichie
 
 for (const [fichier, html] of pages) {
   for (const m of html.matchAll(/\[À COMPLÉTER[^\]]*\]/g)) problemes.push(`${fichier} : ${m[0]}`);
+  // Signalé sans bloquer : un signe seul en début de ligne n'empêche pas de publier.
+  const texte = html.replace(/<(script|style)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '\n');
+  for (const m of texte.matchAll(/[^\n]{0,40}\p{L} [:;?!»](?=\s|$)/gu)) console.warn(`${fichier} : espace insécable à mettre avant le signe, « ${m[0].trim()} »`);
   // Un article retiré ou un nom de client modifié dans l'administration ne doit pas laisser de lien cassé.
   // Mêmes règles dans liensAbsents() de public/gestion/contenus.php.
   for (const lien of new Set([...html.matchAll(/<a\b[^>]*?\shref="([^"]*)"/g)].map((m) => m[1]))) {

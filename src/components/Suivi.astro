@@ -61,6 +61,7 @@ const fiches = [['Refaire trois fenêtres', 'Demande du site', 0], ['Contrat à 
   .barre { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.6rem; padding: 1rem 1.3rem; border-bottom: 1px solid var(--filet); }
   .barre strong { margin-right: auto; font-size: var(--t-appui); }
   .barre span b { font-size: var(--t-inter); }
+  @media (max-width: 40rem) { .barre strong { flex-basis: 100%; } }
   .cols { display: grid; gap: 1px; background: var(--filet); }
   .col { display: flex; flex-direction: column; gap: 0.6rem; min-height: 11rem; padding: 1rem; background: var(--surface); }
   .col h3 { font-size: var(--t-ui); letter-spacing: 0; }

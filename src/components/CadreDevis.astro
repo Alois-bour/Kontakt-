@@ -33,7 +33,7 @@ const { sujet, titre, accent, resume, contact } = Astro.props;
   }
   .composition { width: 100%; max-width: 42rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
   .intro { color: var(--blanc); }
-  .sujet { display: flex; align-items: center; gap: .8rem; font-size: var(--kc-legende-mobile); font-weight: var(--kc-fort); letter-spacing: var(--kc-approche); text-transform: uppercase; }
+  .sujet { display: flex; align-items: center; gap: .8rem; font-size: var(--kc-legende-mobile); font-weight: var(--fine); color: var(--kc-intro); }
   .sujet::before { content: ''; width: 2.4rem; height: 2px; background: var(--marque); }
   h1 { margin: .85rem 0; font-size: clamp(2.1rem, 10.4vw, 3.8rem); line-height: var(--kc-ligne); letter-spacing: var(--kc-serre); font-weight: var(--kc-graisse); }
   h1 span { color: var(--kc-action); display: block; }
@@ -43,11 +43,11 @@ const { sujet, titre, accent, resume, contact } = Astro.props;
   .direct svg { width: 1em; color: var(--kc-action); }
   .direct a:focus-visible { outline-color: var(--kc-focus); }
   @media(min-width: 62rem) {
-    .composition { max-width: 84rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr); gap: .5rem clamp(2.75rem, 6vw, 6.5rem); grid-template-rows: auto 1fr; align-items: start; }
+    .composition { max-width: var(--kc-largeur); grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr); gap: .5rem clamp(2.75rem, 6vw, 6.5rem); grid-template-rows: auto 1fr; align-items: start; }
     .composition > :global(:is(form, .suite-devis)) { grid-area: 1 / 2 / 3 / 3; }
     .intro { padding-top: 1.25rem; }
     .sujet { font-size: var(--kc-legende); }
-    h1 { font-size: min(5.55vw, 5.3rem); margin-block: 1.3rem; }
+    h1 { font-size: min(5.55vw, 5rem); margin-block: 1.3rem; }
   }
   @media(max-width: 35rem) { .devis { padding: 1.15rem .75rem 2rem; }
     .intro, .direct { padding-inline: .5rem; }

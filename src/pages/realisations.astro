@@ -4,31 +4,22 @@ import EntetePage from '../components/EntetePage.astro';
 import Portfolio from '../components/Portfolio.astro';
 import AppelDevis from '../components/AppelDevis.astro';
 import { realisations } from '../data/realisations';
-const lieux = realisations.filter((r) => r.lieu && r.lieuTexte).sort((a, b) => Number(b.lieu === 'Nancy') - Number(a.lieu === 'Nancy'));
+// Nancy d'abord : c'est l'adresse de l'agence.
+const lieux = realisations.filter((r) => r.lieu).sort((a, b) => Number(b.lieu === 'Nancy') - Number(a.lieu === 'Nancy'));
 ---
-<Base titre="Dernières réalisations de sites internet en Lorraine" description="Sites internet, logos et textes créés en Lorraine par Kontaktcom : un restaurant à Nancy, un cabinet de patrimoine près de Metz, un spécialiste des fenêtres.">
-  <div class="hero-portfolio">
-    <EntetePage sujet="Dernières" titre="Réalisations." texte="Sites internet et logiciels métier conçus à Nancy." />
-  </div>
+<Base titre="Réalisations : sites internet et logiciels en Lorraine" description="Sites internet et logiciels métier conçus à Nancy par Kontaktcom pour des clients de Lorraine. Une sélection de projets, à parcourir en images.">
+  <div class="titre-court"><EntetePage compact sujet="Sites internet et logiciels métier conçus à Nancy" titre="Dernières réalisations" /></div>
   <Portfolio />
-  <section class="section lieux"><div class="cadre duo">
-    <div><h2>Une agence à Nancy, des clients en Lorraine</h2></div>
-    <ul class="lignes">{lieux.map((r) => <li><h3>{r.lieu}</h3><p>{r.lieuTexte}</p></li>)}</ul>
-  </div></section>
+  {lieux.length > 0 && <section class="section lieux"><div class="cadre duo">
+    <h2>Une agence à Nancy, des clients en Lorraine</h2>
+    <ul class="lignes">{lieux.map((r) => <li><h3>{r.nom}</h3><p>{r.lieu}</p></li>)}</ul>
+  </div></section>}
   <AppelDevis titre="Parlons de votre projet" />
 </Base>
 <style>
-  .hero-portfolio.hero-portfolio :global(.kc h1 .kc-tag) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .hero-portfolio.hero-portfolio :global(.kc.interieur h1) { font-size: var(--t-affiche); }
-  .hero-portfolio.hero-portfolio :global(.kc-intro) { max-width: 39rem; }
-  @media (min-width: 54.01rem) {
-    .hero-portfolio.hero-portfolio :global(.kc.interieur .kc-main) { min-height: clamp(20rem, 27vw, 25rem); grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
-    .hero-portfolio.hero-portfolio :global(.kc-sky svg) { max-height: 24rem; }
-    .hero-portfolio.hero-portfolio :global(.kc.interieur .kc-copy) { padding-block: 3rem; }
-  }
-  @media (max-width: 54rem) {
-    .hero-portfolio.hero-portfolio :global(.kc.interieur h1) { font-size: clamp(2.6rem, 10.1vw, 5rem); }
-    .hero-portfolio.hero-portfolio :global(.kc.interieur .kc-art) { height: min(57vw, 20rem); }
-  }
-  .lieux { padding-block: clamp(2.5rem, 5vw, 5rem); }
+  /* Les projets des clients sont la vedette : le haut de page leur laisse la place. La classe répétée passe devant la variante compacte. */
+  .titre-court.titre-court.titre-court :global(.kc-copy) { max-width: none; padding-block: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.25rem, 2vw, 1.75rem); }
+  .titre-court.titre-court.titre-court :global(h1) { margin-block: 0.6rem 0; font-size: var(--kc-titre-page-mobile); }
+  .lieux { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+  @media (min-width: 54.01rem) { .titre-court.titre-court.titre-court :global(h1) { font-size: var(--kc-titre-page); } }
 </style>

@@ -21,11 +21,11 @@ const CHAMPS_ARTICLE = [
 /** Le type décide où la réalisation apparaît et quels champs elle demande. */
 const TYPES_REALISATION = ['site' => 'Site internet', 'vente' => 'Vente en ligne', 'logiciel' => 'Application', 'autre' => 'Autre'];
 /** Champs réservés aux sites et aux boutiques, présentés en grand. */
-const CHAMPS_SITE = ['secteur', 'url', 'activite', 'teinte', 'lieu', 'lieuTexte'];
+const CHAMPS_SITE = ['secteur', 'url', 'activite', 'teinte', 'lieu'];
 const CHAMPS_REALISATION = [
     'nom' => ['Nom du client', 60, true], 'type' => ['Type de projet', 20, true], 'secteur' => ['Secteur', 60, true], 'url' => ['Adresse du site', 200, true], 'activite' => ['Activité du client', 300, true],
     'prestation' => ['Travail réalisé', 600, true], 'page' => ['Légende de la capture', 60, false], 'teinte' => ['Couleur du client', 7, true],
-    'lieu' => ['Lieu', 40, false], 'lieuTexte' => ['Phrase sous le lieu', 250, false],
+    'lieu' => ['Lieu', 40, false],
 ];
 
 function adresse(string $t): string
@@ -228,7 +228,6 @@ function erreursRealisation(array $r, array $autres): array
     if ($site && !isset($e['teinte']) && !preg_match('/^#[0-9a-f]{6}$/i', $r['teinte'])) $e['teinte'] = 'Choisissez une couleur, par exemple #d6b56e.';
     if (!isset($e['nom']) && adresse($r['nom']) === '') $e['nom'] = 'Écrivez un nom avec des lettres.';
     if (!isset($e['nom']) && in_array(adresse($r['nom']), array_map(fn($a) => adresse($a['nom']), $autres), true)) $e['nom'] = 'Ce client est déjà dans la liste.';
-    if ($site && ($r['lieu'] === '') !== ($r['lieuTexte'] === '')) $e[$r['lieu'] === '' ? 'lieu' : 'lieuTexte'] = 'Remplissez le lieu et sa phrase, ou aucun des deux.';
     return $e;
 }
 

@@ -24,7 +24,7 @@ Adresse : <https://kontaktcom.fr/gestion/>. Elle est installée sur le serveur o
 
 **Retirer un article.** En bas des réglages, « Retirer du site » : il redevient un brouillon. Si une autre page du site y mène encore, l'administration refuse et la nomme.
 
-**Ajouter un client.** « Réalisations », puis « Ajouter un client ». Choisissez d'abord le type : il décide où le projet apparaît. Un site internet ou une vente en ligne est présenté en grand. Une application tient en une ligne sur les pages Réalisations, PME et Logiciels métier, avec les images de la première qui en a. Un projet « Autre » tient en une ligne sur la page Réalisations. Changer de type ne supprime rien. Le rendu sur le site s'affiche pendant la saisie. Les images font 8 Mo au plus. Glissez une carte ou utilisez les flèches pour changer l'ordre. N'écrivez que des faits confirmés.
+**Ajouter un client.** « Réalisations », puis « Ajouter un client ». Choisissez d'abord le type : il décide où le projet apparaît. Un site internet ou une vente en ligne est présenté en grand. Une application est présentée en grand sur la page Réalisations si elle a une capture, sinon en une ligne ; elle tient en une ligne sur les pages PME et Logiciels métier, avec les images de la première qui en a. Un projet « Autre » tient en une ligne sur la page Réalisations. Changer de type ne supprime rien. Le rendu sur le site s'affiche pendant la saisie. Les images font 8 Mo au plus. Glissez une carte ou utilisez les flèches pour changer l'ordre. N'écrivez que des faits confirmés.
 
 **Suivre la mise en ligne.** L'état s'affiche en bas du menu. Si une publication est refusée, le site en ligne ne change pas.
 

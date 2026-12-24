@@ -34,9 +34,9 @@ const { sujet, titre, accent, resume, contact } = Astro.props;
   .composition { width: 100%; max-width: 42rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
   .intro { color: var(--blanc); }
   .sujet { display: flex; align-items: center; gap: .8rem; font-size: var(--kc-legende-mobile); font-weight: var(--fine); color: var(--kc-intro); }
-  .sujet::before { content: ''; width: 2.4rem; height: 2px; background: var(--marque); }
+  .sujet::before { content: ''; width: 2.4rem; height: 2px; background: var(--blanc); }
   h1 { margin: .85rem 0; font-size: clamp(2.1rem, 10.4vw, 3.8rem); line-height: var(--kc-ligne); letter-spacing: var(--serre); font-weight: var(--kc-graisse); }
-  h1 span { color: var(--kc-action); display: block; }
+  h1 span { display: block; }
   .resume { font-size: var(--kc-texte); color: var(--kc-intro); line-height: var(--kc-ligne-intro); max-width: 25em; }
   .direct { color: var(--kc-intro); display: flex; align-items: center; flex-wrap: wrap; column-gap: .55rem; font-size: var(--t-ui); }
   .direct a { color: var(--blanc); gap: .4rem; font-weight: var(--demi); }

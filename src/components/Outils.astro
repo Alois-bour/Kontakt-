@@ -100,13 +100,13 @@ const droite = ['Devis', 'Planning', 'Stock', 'Suivi client'];
 </script>
 
 <style>
-  .bascule { display: inline-flex; margin-top: 1.8rem; gap: 0.25rem; padding: 0.2rem; border: 1px solid rgb(159 208 255 / 0.28); border-radius: var(--rayon-grand); }
+  .bascule { display: inline-flex; margin-top: 1.8rem; gap: 0.25rem; padding: 0.2rem; border: 1px solid rgb(208 208 208 / 0.28); border-radius: var(--rayon-grand); }
   .bascule button { min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid transparent; border-radius: var(--rayon); background: none; color: var(--texte-nuit); font: inherit; font-size: var(--t-ui); font-weight: var(--fine); cursor: pointer; transition: background var(--vite), border-color var(--vite), color var(--vite); }
-  .bascule [aria-pressed='true'] { border-color: var(--accent); background: rgb(159 208 255 / 0.12); color: var(--blanc); }
+  .bascule [aria-pressed='true'] { border-color: var(--accent); background: rgb(208 208 208 / 0.12); color: var(--blanc); }
   .flux { position: relative; height: 35rem; margin-top: 2rem; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .noeud { position: absolute; translate: -50% -50%; padding: 0.7rem 1.05rem; border: 1px solid rgb(159 208 255 / 0.4); border-radius: var(--rayon); background: #1f2d46; font-size: var(--t-ui); font-weight: var(--demi); white-space: nowrap; }
-  .moyeu { left: 50%; top: 50%; padding: 1.2rem 1.6rem; border: 0; background: #fff; color: var(--encre); font-size: var(--t-inter); font-weight: var(--demi); letter-spacing: -0.02em; opacity: 0; scale: 0.94; transition: opacity var(--pose), scale var(--pose) var(--souple); }
+  .noeud { position: absolute; translate: -50% -50%; padding: 0.7rem 1.05rem; border: 1px solid rgb(208 208 208 / 0.4); border-radius: var(--rayon); background: #2c2c2c; font-size: var(--t-ui); font-weight: var(--demi); white-space: nowrap; }
+  .moyeu { left: 50%; top: 50%; padding: 1.2rem 1.6rem; border: 0; background: #fff; color: var(--kc-encre); font-size: var(--t-inter); font-weight: var(--demi); letter-spacing: -0.02em; opacity: 0; scale: 0.94; transition: opacity var(--pose), scale var(--pose) var(--souple); }
   .ordre .moyeu { opacity: 1; scale: 1; }
   @media (max-width: 61.99rem) { .flux { height: 32rem; } .noeud { padding: 0.5rem 0.6rem; font-size: var(--t-note); } .moyeu { padding: 1rem 0.8rem; font-size: var(--t-ui); } }
 </style>

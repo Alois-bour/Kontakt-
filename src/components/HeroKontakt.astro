@@ -73,11 +73,10 @@ const univers = universDe(Astro.url.pathname);
   .kc-main{min-height:clamp(34rem,calc(100svh - var(--entete) - var(--kc-bandeau)),52rem)}
   .kc-copy{position:relative;z-index:1;padding:4rem 0}
   .kc-tag{display:flex;align-items:center;gap:.8rem;font-size:var(--kc-legende);font-weight:var(--fine);letter-spacing:0;color:var(--kc-intro)}
-  .kc-tag:before{content:'';flex:none;width:2.4rem;height:2px;background:var(--marque)}
+  .kc-tag:before{content:'';flex:none;width:2.4rem;height:2px;background:var(--blanc)}
   .kc h1{font-size:var(--kc-titre);font-weight:var(--kc-graisse);letter-spacing:var(--serre);line-height:var(--kc-ligne);margin:1.6rem 0}
   .kc h1 .kc-tag{margin-bottom:1.6rem;line-height:1.6;white-space:normal;text-wrap:pretty}
   .kc:not(.compact) h1{margin-top:0}
-  .kc h1 .kc-accent{color:var(--kc-action)}
   .kc-intro{max-width:25em;width:92%;font-size:var(--kc-texte);color:var(--kc-intro);line-height:var(--kc-ligne-intro)}
   .kc a{color:inherit;text-decoration:none}
   .kc-actions{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.5rem);margin-top:2.3rem;flex-wrap:wrap;font-weight:var(--kc-fort);font-size:var(--kc-bouton)}
@@ -97,18 +96,19 @@ const univers = universDe(Astro.url.pathname);
   .kc-links a{display:flex;align-items:center;gap:1rem;font-size:var(--kc-parcours);letter-spacing:var(--kc-serre-liens);font-weight:var(--fine);min-height:3rem;padding-right:2.5rem}
   .kc-links a+a{border-left:1px solid var(--kc-filet);padding:0 0 0 2.5rem}
   .kc-links .kc-arrow{margin-left:auto}
-  .kc-links a:hover{color:var(--kc-rue)}
-  .kc-links a+a:hover{color:var(--kc-verre)}
+  .kc-links a:hover{color:var(--kc-action)}
   .kc :focus-visible{outline:2px solid var(--kc-focus);outline-offset:4px}
   .kc :global(.kc-trace){stroke-dasharray:6 94;stroke-linecap:round}
   @media(prefers-reduced-motion:no-preference){
     .kc-sky{transition:transform var(--kc-parallaxe) ease-out}
     .kc :global(.kc-trace){animation:kc-drive var(--kc-trajet) linear infinite}
     .kc :global(.kc-rise){animation:kc-build var(--kc-entree) var(--kc-courbe) backwards}
-    .kc-stop :global(.kc-trace),.kc-away :global(.kc-trace),.kc-stop :global(.kc-rise){animation-play-state:paused}
+    .kc :global(.kc-fil){stroke-dasharray:1;animation:kc-relier var(--kc-entree) var(--kc-courbe) 1.5s backwards}
+    .kc-stop :global(.kc-fil),.kc-stop :global(.kc-trace),.kc-away :global(.kc-trace),.kc-stop :global(.kc-rise){animation-play-state:paused}
     .kc a .kc-arrow{transition:transform var(--net)}
     .kc a:hover .kc-arrow{transform:translate(3px,-3px)}
   }
+  @keyframes kc-relier{from{stroke-dashoffset:1}}
   @keyframes kc-drive{to{stroke-dashoffset:-100}}
   @keyframes kc-build{from{transform:scaleY(.04);opacity:0}}
   @media(prefers-reduced-motion:reduce){.kc-pause{display:none}.kc-sky{transform:none!important}}

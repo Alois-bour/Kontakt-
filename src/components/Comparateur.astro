@@ -10,7 +10,7 @@ const copie = [['Client', 'Tél.', 'Suivi'], ['?', '', 'relancer'], ['', 'à voi
   <div class="cadre">
     <h2>{titre}</h2>
     <p class="chapo">{texte}</p>
-    <div class="comparateur">
+    <div class="comparateur support-clair">
       <div class="face" aria-hidden="true">
         <div class="tableur un"><b>planning_final_v3 (2).xls</b><div>{planning.flat().map((c) => <span>{c}</span>)}</div></div>
         <div class="tableur deux"><b>copie de planning NE PAS TOUCHER.xls</b><div>{copie.flat().map((c) => <span>{c}</span>)}</div></div>
@@ -60,19 +60,19 @@ const copie = [['Client', 'Tél.', 'Suivi'], ['?', '', 'relancer'], ['', 'à voi
 
 <style>
   .bande { background: var(--surface); }
-  .comparateur { --p: 22%; position: relative; height: clamp(25rem, 38vw, 31rem); margin-top: 2.5rem; overflow: hidden; background: #fff; border: 1px solid #c9cfd6; }
+  .comparateur { --p: 22%; position: relative; height: clamp(25rem, 38vw, 31rem); margin-top: 2.5rem; overflow: hidden; background: #fff; border: 1px solid #cecece; }
   .comparateur:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; }
   .face { position: absolute; inset: 0; }
   .apres { padding: clamp(1.1rem, 3vw, 2.75rem); padding-left: 27%; background: var(--nuit); color: var(--blanc); clip-path: inset(0 0 0 var(--p)); }
   .repere { position: absolute; left: 1.1rem; bottom: 1.1rem; padding: 0.3rem 0.75rem; background: var(--encre); color: var(--blanc); font-size: var(--t-note); }
   .apres .repere { left: auto; right: 1.1rem; background: #fff; color: var(--encre); }
-  .tableur { position: absolute; border: 1px solid #9aa5b1; background: #fff; font-size: 0.8125rem; line-height: 1.3; }
-  .tableur b { display: block; padding: 0.45rem 0.6rem; border-bottom: 1px solid #9aa5b1; background: #e4e8ec; font-weight: var(--demi); white-space: nowrap; }
+  .tableur { position: absolute; border: 1px solid #a4a4a4; background: #fff; font-size: 0.8125rem; line-height: 1.3; }
+  .tableur b { display: block; padding: 0.45rem 0.6rem; border-bottom: 1px solid #a4a4a4; background: #e7e7e7; font-weight: var(--demi); white-space: nowrap; }
   .tableur div { display: grid; grid-template-columns: repeat(3, 5.4rem); }
-  .tableur span { height: 1.85rem; padding: 0.35rem 0.45rem; border: 1px solid #e0e4e8; border-width: 0 1px 1px 0; color: var(--texte-2); }
+  .tableur span { height: 1.85rem; padding: 0.35rem 0.45rem; border: 1px solid #e3e3e3; border-width: 0 1px 1px 0; color: var(--texte-2); }
   .un { left: 4%; top: 9%; rotate: -3deg; }
   .deux { left: 41%; top: 26%; rotate: 2deg; }
-  .note { position: absolute; width: 10rem; padding: 0.75rem 1rem; background: #dde3ea; font-size: var(--t-ui); line-height: 1.35; }
+  .note { position: absolute; width: 10rem; padding: 0.75rem 1rem; background: #e2e2e2; font-size: var(--t-ui); line-height: 1.35; }
   .trois { left: 7%; top: 60%; rotate: -2deg; }
   .quatre { left: 55%; top: 68%; rotate: 3deg; }
   .jour { margin-bottom: 1.1rem; font-family: var(--titres); font-weight: var(--graisse); font-size: var(--t-sous); line-height: 1.1; }
@@ -82,8 +82,8 @@ const copie = [['Client', 'Tél.', 'Suivi'], ['?', '', 'relancer'], ['', 'à voi
   /* Sur iPhone, seul le curseur se saisit : il occupe toute la hauteur, sous la poignée dessinée. */
   input::-webkit-slider-thumb { appearance: none; width: 4rem; height: 31rem; }
   input::-moz-range-thumb { width: 4rem; height: 31rem; border: 0; }
-  .barre { position: absolute; top: 0; bottom: 0; left: var(--p); width: 1px; background: #6f8fb5; }
-  .barre::after { content: ''; position: absolute; left: -1.5rem; top: calc(50% - 1.5rem); width: 3rem; height: 3rem; border: 1px solid var(--encre); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23141b2d' stroke-width='1.6'%3E%3Cpath d='M19 17l-7 7 7 7M29 17l7 7-7 7'/%3E%3C/svg%3E"); }
+  .barre { position: absolute; top: 0; bottom: 0; left: var(--p); width: 1px; background: #8b8b8b; }
+  .barre::after { content: ''; position: absolute; left: -1.5rem; top: calc(50% - 1.5rem); width: 3rem; height: 3rem; border: 1px solid var(--encre); border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23080808' stroke-width='1.6'%3E%3Cpath d='M19 17l-7 7 7 7M29 17l7 7-7 7'/%3E%3C/svg%3E"); }
   @media (max-width: 48rem) {
     .deux { display: none; }
     .barre::after { top: 73%; }

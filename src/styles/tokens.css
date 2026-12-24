@@ -1,22 +1,23 @@
 :root {
-  /* Pages, cartes et champs blancs ; bandes et encadrés teintés de bleu nuit. Le perle reste sur le fond nuit (--blanc). */
-  --fond: #fff;
-  --surface: #f2f4f7;
-  --panneau: #fff;
-  --encre: var(--kc-nuit);
+  /* Noir et blanc. Orange pour la signature, les actions et les signaux ponctuels. */
+  color-scheme: dark;
+  --fond: #0b0b0b;
+  --surface: #141414;
+  --panneau: #202020;
+  --encre: var(--blanc);
   --nuit: var(--kc-nuit);
   --nuit-2: var(--kc-ciel);
-  --texte-2: #4f5768;
-  --texte-nuit: #d0d2d8;
-  --filet: #d5dae3;
-  --bord-champ: #70778a;
-  --focus: #2f4c8f;
+  --texte-2: #c4c4c4;
+  --texte-nuit: #d8d8d8;
+  --filet: #383838;
+  --bord-champ: #838383;
+  --focus: var(--kc-focus);
   --focus-nuit: var(--kc-focus);
   --accent: var(--kc-rue);
-  --erreur: #b91c1c;
-  --marque: #ff5a4e;
-  --blanc: #f4f1ea;
-  --fond-entete: rgb(20 27 45 / 0.98);
+  --erreur: #ff9770;
+  --marque: var(--kc-action);
+  --blanc: #ffffff;
+  --fond-entete: rgb(10 10 10 / 0.98);
   --graisse-logo: 700;
   --serre-logo: -0.055em;
   --ecart-logo: 0.22em;
@@ -68,39 +69,40 @@
   --kc-titre-page: min(4.8vw, 4.33rem);
   --kc-titre-page-mobile: min(10.6vw, 4.75rem);
   /* Accueil nocturne */
-  --kc-ciel: #1f2a45;
-  --kc-nuit: #141b2d;
-  --kc-horizon: #0d1220;
-  --kc-action: #ff5a4e;
+  --kc-ciel: #111111;
+  --kc-nuit: #060606;
+  --kc-horizon: #030303;
+  --kc-action: #ff6a24;
   --devis-selection: color-mix(in srgb, var(--kc-action) 9%, var(--panneau));
-  --kc-survol: #ff7b71;
-  --kc-encre: #141b2d;
-  --kc-intro: #c8ccd6;
-  --kc-lien: #8f97a9;
-  --kc-bord: #646e84;
-  --kc-filet: #f4f1ea36;
-  --kc-rue: #ff8a80;
-  --kc-verre: #b3d0ee;
+  --kc-survol: #ff854d;
+  --kc-encre: #080808;
+  --kc-intro: #dedede;
+  --kc-lien: #adadad;
+  --kc-bord: #707070;
+  --kc-filet: #ffffff36;
+  --kc-rue: #eeeeee;
+  --kc-verre: #dedede;
   --kc-focus: var(--kc-action);
+  --signal: var(--kc-action);
   --menu-actif: var(--kc-action);
 
   /* Ville SVG */
-  --ville-glace: #abc9ea;
-  --ville-route: #465069;
-  --ville-voie: #6b4145;
-  --ville-ombre: #131a2b;
-  --ville-contour: #6f7f9d;
-  --ville-fenetre: #587092;
-  --ville-trame: #65799a;
-  --ville-arete: #899dbf;
-  --ville-toit: #27334d;
-  --ville-ligne: #657594;
-  --ville-antenne: #b6c6de;
-  --ville-ouest-haut: #202d47;
-  --ville-ouest-bas: #131929;
-  --ville-est-haut: #141b2e;
-  --ville-est-bas: #0a0e19;
-  --ville-grille: #3a465f;
+  --ville-glace: #ffffff;
+  --ville-route: #555555;
+  --ville-voie: #393939;
+  --ville-ombre: #101010;
+  --ville-contour: #999999;
+  --ville-fenetre: #606060;
+  --ville-trame: #686868;
+  --ville-arete: #c0c0c0;
+  --ville-toit: #383838;
+  --ville-ligne: #707070;
+  --ville-antenne: #dddddd;
+  --ville-ouest-haut: #242424;
+  --ville-ouest-bas: #111111;
+  --ville-est-haut: #141414;
+  --ville-est-bas: #070707;
+  --ville-grille: #303030;
 
   /* Typographie et composition */
   --kc-largeur: calc(var(--largeur) - 2 * var(--gouttiere));
@@ -132,3 +134,26 @@
 }
 
 [data-univers='pme'] { --accent: var(--kc-verre); }
+
+/* Les fonds des projets reprennent uniquement la luminosité de la couleur du client. */
+.ecran, .rendu {
+  --fond-projet: #141414;
+}
+@supports (color: oklch(from white l 0 0)) {
+  .ecran, .rendu { --fond-projet: color-mix(in oklab, oklch(from var(--teinte) l 0 0) 9%, #0b0b0b); }
+}
+
+/* Outils de gestion et simulations sur papier. */
+.support-clair {
+  color-scheme: light;
+  --fond: #fff;
+  --surface: #f4f4f4;
+  --panneau: #fff;
+  --encre: var(--kc-encre);
+  --texte-2: #535353;
+  --filet: #d7d7d7;
+  --bord-champ: #737373;
+  --focus: #272727;
+  --erreur: #982e08;
+  color: var(--encre);
+}

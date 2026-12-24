@@ -279,7 +279,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
 <style>
   form {
     display: grid; min-width: 0; gap: clamp(1.25rem, 2vw, 1.75rem);
-    padding: clamp(1.25rem, 3.2vw, 3rem); color: var(--encre); border-radius: var(--rayon-grand); background: var(--fond);
+    padding: clamp(1.25rem, 3.2vw, 3rem); color: var(--encre); border-radius: var(--rayon-grand); background: var(--surface); border: 1px solid var(--filet);
   }
   fieldset { min-width: 0; border: 0; display: grid; gap: 1.4rem; }
   legend { width: 100%; padding: 0; margin-bottom: 1.15rem; font-weight: var(--graisse); font-size: clamp(1.45rem, 2.25vw, 2.1rem); letter-spacing: var(--serre); line-height: 1.15; text-wrap: pretty; }
@@ -295,7 +295,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   .choix label {
     position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .65rem;
     padding: .95rem 1.1rem; border: 1px solid var(--filet); border-radius: var(--rayon);
-    background: var(--surface); cursor: pointer; font-size: var(--t-ui); font-weight: var(--demi); line-height: 1.3;
+    background: var(--panneau); cursor: pointer; font-size: var(--t-ui); font-weight: var(--demi); line-height: 1.3;
     transition: background var(--vite), border-color var(--vite), box-shadow var(--vite);
   }
   .choix svg { grid-area: 1 / 1; width: 1.6rem; height: 1.6rem; }
@@ -305,7 +305,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
     border-radius: 50%; background: var(--panneau); cursor: pointer; display: grid; place-content: center;
   }
   .choix input:checked { background: var(--encre); border-color: var(--encre); }
-  .choix input:checked::after { content: ''; width: .48rem; height: .25rem; border: solid var(--blanc); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+  .choix input:checked::after { content: ''; width: .48rem; height: .25rem; border: solid var(--kc-encre); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
   .choix label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
   .choix label:has(:focus-visible) input { outline: none; }
   @media (hover: hover) { .choix label:hover { background: var(--panneau); border-color: var(--bord-champ); } }
@@ -345,7 +345,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   @media (scripting: enabled) { form:not([data-etape]) :is(.regle, fieldset ~ fieldset, .confidentialite) { display: none; } }
   form[data-etape] fieldset { animation: venir var(--net) var(--souple); }
   @keyframes venir { from { opacity: 0; transform: translateY(0.5rem); } }
-  .recap { min-width: 0; padding: 1.2rem; background: var(--surface); border-radius: var(--rayon); font-size: var(--t-ui); }
+  .recap { min-width: 0; padding: 1.2rem; background: var(--panneau); border-radius: var(--rayon); font-size: var(--t-ui); }
   .recap h2 { font-size: var(--t-inter); }
   .recap dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem 1.5rem; margin-top: 0.9rem; }
   .recap :global(dt) { color: var(--texte-2); }

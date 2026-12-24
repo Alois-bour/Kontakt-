@@ -40,7 +40,8 @@
     "prestation": "Un espace pour ses traiteurs, un autre pour son équipe.",
     "capture": "/src/assets/realisations/maison-aname.png",
     "mobile": "/src/assets/realisations/maison-aname-mobile.png",
-    "page": "Données fictives."
+    "page": "Données fictives.",
+    "masquee": true
   },
   {
     "nom": "The Sweet Romance",

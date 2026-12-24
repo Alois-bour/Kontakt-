@@ -7,7 +7,7 @@
 | Portée | Variables | Application |
 | --- | --- | --- |
 | `:root` | `--marque`, `--graisse-logo`, `--serre-logo`, `--hauteur-logo` | K et signature de navigation |
-| `:root` | `--fond` (perle), `--surface` (sable), `--panneau` (blanc : cartes et champs), `--encre`, `--texte`, `--gouttiere`, `--bloc` | Typographie, couleurs et rythme des pages |
+| `:root` | `--fond` (blanc), `--surface` (brume : bandes et encadrés), `--panneau` (cartes et champs), `--blanc` (perle, sur fond nuit), `--encre`, `--texte`, `--gouttiere`, `--bloc` | Typographie, couleurs et rythme des pages |
 | `[data-univers]` | `--accent` | Surcharges rue et verre selon [universDe](../src/data/site.ts) |
 | `:root` | `--kc-*` | Bandeaux, texte, actions, parcours et mouvement |
 | `:root` | `--ville-*` | Routes, fenêtres, façades et grille du SVG intégré |
@@ -27,7 +27,7 @@ Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne re�
 - [Formulaire de devis](../src/components/FormulaireDevis.astro) — trois étapes (projet, besoin, coordonnées). Le fil indique la progression et le rang reste annoncé avec la légende. Les six cartes sont des boutons radio natifs, avec icône, coche et fond `--devis-selection`. Une action pleine par étape, « Retour » en filet. L’aide s’adapte au choix du projet. Sans JavaScript, les trois groupes sont présentés ensemble.
 - [Parcours de devis](../src/components/ParcoursDevis.astro) — dès 62 rem, le dessin isométrique accompagne le formulaire sur fond nuit. Chaque étape révèle sa liaison à l’aide de `data-etape` et de CSS. Aucune animation en boucle. Sur petit écran, la présentation courte précède directement les choix.
 
-- [Administration](../src/styles/gestion.css) — application privée, à part du site public : navigation de nuit, fond perle, panneaux blancs, tailles de texte fixes. Le corail signale l'action principale et ce qui attend une réponse, le bleu glace un devis envoyé, `--app-gagne` un projet gagné. Icônes au trait de `icone()` dans `public/gestion/vues.php`.
+- [Administration](../src/styles/gestion.css) — application privée, à part du site public : navigation de nuit, fond brume, panneaux blancs, tailles de texte fixes. Le corail signale l'action principale et ce qui attend une réponse, le bleu glace un devis envoyé, `--app-gagne` un projet gagné. Icônes au trait de `icone()` dans `public/gestion/vues.php`.
 
 ### Variantes de page
 

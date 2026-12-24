@@ -1,14 +1,14 @@
 :root {
-  /* Blanc perle pour les pages, un ton plus soutenu pour les bandes, blanc pur pour les cartes et les champs. */
-  --fond: #f4f1ea;
-  --surface: #ebe7dd;
+  /* Pages, cartes et champs blancs ; bandes et encadrés teintés de bleu nuit. Le perle reste sur le fond nuit (--blanc). */
+  --fond: #fff;
+  --surface: #f2f4f7;
   --panneau: #fff;
   --encre: var(--kc-nuit);
   --nuit: var(--kc-nuit);
   --nuit-2: var(--kc-ciel);
   --texte-2: #4f5768;
   --texte-nuit: #d0d2d8;
-  --filet: #d6d0c3;
+  --filet: #d5dae3;
   --bord-champ: #70778a;
   --focus: #2f4c8f;
   --focus-nuit: var(--kc-focus);

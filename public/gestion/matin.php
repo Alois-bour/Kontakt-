@@ -29,7 +29,7 @@ foreach ($faire as [, $quoi, $d]) {
     $lien = 'https://kontaktcom.fr/gestion/?page=demande&ref=' . $d['reference'];
     $qui = implode(', ', array_filter([$d['lignes']['Nom'], $d['lignes']['Structure'] ?? '']));
     $texte .= "- $qui : $quoi\n  $lien\n";
-    $lignes .= '<tr><td style="padding:12px 0;border-bottom:1px solid #d6d0c3"><a style="color:#141b2d;font-weight:bold;text-decoration:underline" href="' . html($lien) . '">' . html($qui) . '</a><div style="color:#4f5768;margin-top:3px;font-size:15px">' . html($quoi) . '</div></td></tr>';
+    $lignes .= '<tr><td style="padding:12px 0;border-bottom:1px solid #d5dae3"><a style="color:#141b2d;font-weight:bold;text-decoration:underline" href="' . html($lien) . '">' . html($qui) . '</a><div style="color:#4f5768;margin-top:3px;font-size:15px">' . html($quoi) . '</div></td></tr>';
 }
 $html = gabarit($titre, 'À faire', 'aujourd’hui.', '', $lignes ? "<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\">$lignes</table>" : '<p style="margin:0">Vous êtes à jour. Cet e-mail d’essai confirme que l’envoi fonctionne.</p>',
     'Envoyé par votre administration les matins où il y a quelque chose à faire.');

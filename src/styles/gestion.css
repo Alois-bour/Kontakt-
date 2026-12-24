@@ -1,8 +1,8 @@
 /* Application d'administration. Couleurs, rayons et courbes viennent de tokens.css ; tailles fixes, comme dans un outil. */
 :root {
   --app-rail: 14.5rem;
-  --app-fond: var(--fond);
-  --app-creux: color-mix(in srgb, var(--filet) 34%, var(--fond));
+  --app-fond: var(--surface);
+  --app-creux: color-mix(in srgb, var(--filet) 34%, var(--surface));
   --app-survol: color-mix(in srgb, var(--encre) 5%, transparent);
   --app-titre: 1.5rem;
   --app-corps: 0.9375rem;

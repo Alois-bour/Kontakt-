@@ -57,9 +57,9 @@ function gabarit(string $apercu, string $titre, string $accent, string $referenc
         }
       </style>
     </head>
-    <body style="margin:0;padding:0;background:#f4f1ea;color:#141b2d;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55">
+    <body style="margin:0;padding:0;background:#f2f4f7;color:#141b2d;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55">
     <div style="display:none;max-height:0;overflow:hidden;mso-hide:all">$apercu</div>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f4f1ea"><tr>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f2f4f7"><tr>
     <td class="marge" align="center" style="padding:28px 12px">
     <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:600px;table-layout:fixed;border-radius:14px;text-align:left;color:#141b2d;font-family:Arial,Helvetica,sans-serif">
@@ -72,7 +72,7 @@ function gabarit(string $apercu, string $titre, string $accent, string $referenc
       $ligneReference
     </td></tr>
     <tr><td class="bloc" style="padding:30px 36px;overflow-wrap:anywhere;word-break:break-word">$contenu</td></tr>
-    <tr><td class="bloc" style="padding:22px 36px 26px;border-top:1px solid #d6d0c3;color:#4f5768;font-size:14px;line-height:1.5">
+    <tr><td class="bloc" style="padding:22px 36px 26px;border-top:1px solid #d5dae3;color:#4f5768;font-size:14px;line-height:1.5">
       <a style="color:#141b2d;font-weight:bold;text-decoration:underline" href="https://kontaktcom.fr/">Kontaktcom</a> &nbsp;·&nbsp; Agence digitale à Nancy
       <p style="margin:8px 0 0">$note</p>
     </td></tr></table>
@@ -101,7 +101,7 @@ function accuseClient(string $projet, string $reference): array
     $note = 'Si vous n’avez pas fait cette demande, vous pouvez ignorer ce message.';
     $texte = "Bonjour,\n\nMerci pour votre confiance. $intro\n\nProjet : $projet\nRéférence : $reference\n\nEt maintenant ?\n";
     $bloc = '<p style="margin:0 0 18px">Bonjour,</p><p style="margin:0 0 22px">' . $intro . '</p>'
-        . '<p style="margin:0 0 26px;padding:14px 16px;background:#f4f1ea;border-radius:8px;color:#4f5768">Votre projet &nbsp; <strong style="color:#141b2d">' . html($projet) . '</strong></p>'
+        . '<p style="margin:0 0 26px;padding:14px 16px;background:#f2f4f7;border-radius:8px;color:#4f5768">Votre projet &nbsp; <strong style="color:#141b2d">' . html($projet) . '</strong></p>'
         . '<h2 style="margin:0 0 18px;font-size:23px;letter-spacing:-.6px;line-height:1.25">Et maintenant ?</h2>'
         . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">';
     $i = 0;
@@ -109,7 +109,7 @@ function accuseClient(string $projet, string $reference): array
         ++$i;
         $texte .= "\n$i. $titre\n$detail\n";
         $bloc .= '<tr><td width="38" valign="top" style="padding:0 10px 18px 0">'
-            . '<div style="background:#f4f1ea;border-bottom:2px solid #ff5a4e;border-radius:6px;color:#141b2d;font-weight:bold;width:32px;text-align:center;line-height:32px">' . $i . '</div></td>'
+            . '<div style="background:#f2f4f7;border-bottom:2px solid #ff5a4e;border-radius:6px;color:#141b2d;font-weight:bold;width:32px;text-align:center;line-height:32px">' . $i . '</div></td>'
             . '<td valign="top" style="padding:0 0 18px;line-height:1.45"><strong>' . html($titre) . '</strong>'
             . '<div style="color:#4f5768;margin-top:3px;font-size:15px">' . html($detail) . '</div></td></tr>';
     }
@@ -126,12 +126,12 @@ function notificationAgence(array $lignes, string $besoin, string $reference, ?s
     foreach ($lignes as $intitule => $valeur) {
         if ($valeur === '') continue;
         $texte .= "$intitule : $valeur\n";
-        $rangees .= '<tr><th class="champ" width="28%" align="left" valign="top" style="padding:10px 8px 10px 0;border-bottom:1px solid #d6d0c3;font-size:14px;font-weight:normal;color:#4f5768">' . html($intitule)
-            . '</th><td class="valeur" valign="top" style="padding:10px 0;border-bottom:1px solid #d6d0c3;font-size:15px;font-weight:bold;word-break:break-word;overflow-wrap:anywhere">' . html($valeur) . '</td></tr>';
+        $rangees .= '<tr><th class="champ" width="28%" align="left" valign="top" style="padding:10px 8px 10px 0;border-bottom:1px solid #d5dae3;font-size:14px;font-weight:normal;color:#4f5768">' . html($intitule)
+            . '</th><td class="valeur" valign="top" style="padding:10px 0;border-bottom:1px solid #d5dae3;font-size:15px;font-weight:bold;word-break:break-word;overflow-wrap:anywhere">' . html($valeur) . '</td></tr>';
     }
     $texte .= "\nBesoin exprimé :\n$besoin\n\nRépondre directement à ce message pour contacter le client." . ($fiche ? "\n\nFiche de suivi : $fiche" : '');
     $bloc = '<h2 style="margin:0 0 10px;font-size:21px;letter-spacing:-.5px">Besoin exprimé</h2>'
-        . '<div style="margin:0 0 24px;padding:16px;background:#f4f1ea;border-radius:8px;line-height:1.55;word-break:break-word;overflow-wrap:anywhere">' . nl2br(html($besoin)) . '</div>'
+        . '<div style="margin:0 0 24px;padding:16px;background:#f2f4f7;border-radius:8px;line-height:1.55;word-break:break-word;overflow-wrap:anywhere">' . nl2br(html($besoin)) . '</div>'
         . '<h2 style="margin:0 0 6px;font-size:21px;letter-spacing:-.5px">Détails de la demande</h2>'
         . '<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;table-layout:fixed">' . $rangees . '</table>'
         . boutonCourriel($lignes['E-mail'], "Votre demande de devis $reference", 'Répondre au client')

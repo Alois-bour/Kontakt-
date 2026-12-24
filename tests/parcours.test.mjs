@@ -102,7 +102,8 @@ test('portfolio : filtrer, sélectionner et retrouver une réalisation par son a
     assert.equal(await projets.getAttribute('id'), id);
     await cible.focus();
     await page.keyboard.press('Enter');
-    assert.ok(page.url().endsWith('#' + id));
+    // L'adresse change un instant après la touche : l'attendre, sinon l'essai échoue au hasard.
+    await page.waitForURL((u) => u.hash === '#' + id);
     await page.reload();
     await page.waitForSelector('[data-active]');
     assert.equal(await projets.getAttribute('id'), id);

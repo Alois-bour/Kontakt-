@@ -28,12 +28,12 @@ const { titre, texte, etages } = Astro.props;
   </div>
 </section>
 <style>
-  section { --ligne: rgb(159 208 255 / 0.42); padding-block: var(--bloc) 0; background: linear-gradient(var(--kc-nuit), var(--kc-ciel)); overflow: hidden; }
+  section { --ligne: rgb(208 208 208 / 0.42); padding-block: var(--bloc) 0; background: linear-gradient(var(--kc-nuit), var(--kc-ciel)); overflow: hidden; }
   .cadre { display: grid; gap: 3rem; }
-  svg { display: block; width: 100%; height: auto; fill: none; stroke: #bfe0ff; stroke-opacity: 0.75; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+  svg { display: block; width: 100%; height: auto; fill: none; stroke: var(--ville-glace); stroke-opacity: 0.75; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
   .doux { stroke-opacity: 0.22; }
-  .lumiere { fill: #9fd0ff; fill-opacity: 0.1; stroke: none; }
-  .plein { fill: #9fd0ff; fill-opacity: 0.45; stroke: none; }
+  .lumiere { fill: var(--ville-glace); fill-opacity: 0.1; stroke: none; }
+  .plein { fill: var(--ville-glace); fill-opacity: 0.45; stroke: none; }
   .colonne { stroke: var(--accent); stroke-opacity: 0.9; }
   .noeud { fill: var(--accent); stroke: none; }
   ul { border: solid var(--ligne); border-width: 0 1px; }
@@ -43,7 +43,7 @@ const { titre, texte, etages } = Astro.props;
   h3 a::after { content: ''; position: absolute; inset: 0; }
   .dit :global(.lien) { margin-top: 1rem; }
   li p { margin-top: 0.35rem; color: var(--texte-nuit); font-size: var(--t-ui); }
-  @media (hover: hover) { li:has(a):hover { background: rgb(159 208 255 / 0.08); } }
+  @media (hover: hover) { li:has(a):hover { background: rgb(208 208 208 / 0.08); } }
   /* Étages de même hauteur : la colonne reste d'aplomb. */
   @media (min-width: 48rem) { ul { display: grid; grid-auto-rows: 1fr; } li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; } li svg { height: 100%; border-right: 1px solid var(--ligne); } li > div { padding-inline: 1.9rem; } }
   @media (min-width: 62rem) { .cadre { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 5rem; } .dit { padding-top: 5.5rem; } }

@@ -10,7 +10,7 @@ const monde = universDe(Astro.url.pathname);
   <section class="nuit chemin">
     <div class="cadre">
       <h2>{titre}</h2>
-      <svg class="def" width="0" height="0" aria-hidden="true"><radialGradient id="lueur"><stop stop-color="#ffdf9a" stop-opacity=".55" /><stop offset="1" stop-color="#ffdf9a" stop-opacity="0" /></radialGradient><linearGradient id="faisceau" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdf9a" stop-opacity=".3" /><stop offset="1" stop-color="#ffdf9a" stop-opacity="0" /></linearGradient></svg>
+      <svg class="def" width="0" height="0" aria-hidden="true"><radialGradient id="lueur"><stop stop-color="var(--ville-glace)" stop-opacity=".55" /><stop offset="1" stop-color="var(--ville-glace)" stop-opacity="0" /></radialGradient><linearGradient id="faisceau" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--ville-glace)" stop-opacity=".3" /><stop offset="1" stop-color="var(--ville-glace)" stop-opacity="0" /></linearGradient></svg>
       <ol>{etapes.map((e, i) => (
         <li style={`--i:${i}`}>
           <svg viewBox="-60 -14 120 220" aria-hidden="true"><path class="cone" d="M-7 38h14l42 168h-98z" fill="url(#faisceau)" /><circle class="halo" cy="24" r="38" fill="url(#lueur)" /><path class="verre" d="M-8 36l-3-22h22l-3 22z" /><path class="fer" d="M-8 36l-3-22h22l-3 22zM-13 14h26M-10 14Q-8 5 0 3 8 5 10 14M0 3v-6M0 14v22M-6 36l3 6h6l3-6M-1.500 42v158M1.500 42v158M-5 56h10M-4 200h8l3 6h-14z" /></svg>
@@ -32,7 +32,7 @@ const monde = universDe(Astro.url.pathname);
   .etapes ol { counter-reset: etape; display: grid; margin-top: 3rem; }
   .etapes li { counter-increment: etape; position: relative; padding: 0 0 2.25rem 3.75rem; }
   .etapes li::before { content: counter(etape); position: absolute; left: 0; top: -0.4rem; z-index: 1; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border: 1px solid var(--bord-champ); border-radius: 50%; background: var(--surface); color: var(--encre); font-family: var(--titres); font-weight: var(--graisse); font-size: var(--t-appui); }
-  .etapes li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 1px; background: #a3adb9; }
+  .etapes li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 0; bottom: 0; width: 1px; background: #acacac; }
   .etapes p { margin-top: 0.5rem; color: var(--texte-2); }
   .etapes li:not(:last-child)::after { transform-origin: left top; }
   /* Le fil relie les étapes dans l'ordre, au rythme du défilement. */
@@ -57,8 +57,8 @@ const monde = universDe(Astro.url.pathname);
   .chemin li p { margin-top: 0.4rem; color: var(--texte-nuit); }
   .chemin svg { width: 100%; overflow: visible; }
   .chemin .def { position: absolute; width: 0; }
-  .chemin .fer { fill: none; stroke: #c3c8ec; stroke-width: 1; stroke-linejoin: round; }
-  .chemin .verre { fill: #ffe7b4; }
+  .chemin .fer { fill: none; stroke: #c9c9c9; stroke-width: 1; stroke-linejoin: round; }
+  .chemin .verre { fill: var(--ville-glace); }
   @media (min-width: 60rem) {
     .chemin ol { grid-template-columns: repeat(4, 1fr); gap: 0; }
     .chemin li { align-content: start; grid-template-columns: 1fr; gap: 0; align-items: start; }
@@ -74,5 +74,5 @@ const monde = universDe(Astro.url.pathname);
     }
   }
   @keyframes allumer { from { opacity: 0; } }
-  @keyframes eclairer { from { fill: #3b4c6b; } }
+  @keyframes eclairer { from { fill: #4b4b4b; } }
 </style>

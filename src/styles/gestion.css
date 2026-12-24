@@ -8,9 +8,9 @@
   --app-corps: 0.9375rem;
   --app-petit: 0.84375rem;
   /* Couleurs d'état : gagnée. Les autres reprennent la palette. */
-  --app-gagne: #17734a;
-  --app-ombre: 0 1px 2px rgb(20 27 45 / 0.07), 0 4px 12px rgb(20 27 45 / 0.05);
-  --app-ombre-haute: 0 2px 6px rgb(20 27 45 / 0.08), 0 18px 48px rgb(20 27 45 / 0.18);
+  --app-gagne: #303030;
+  --app-ombre: 0 1px 2px rgb(27 27 27 / 0.07), 0 4px 12px rgb(27 27 27 / 0.05);
+  --app-ombre-haute: 0 2px 6px rgb(27 27 27 / 0.08), 0 18px 48px rgb(27 27 27 / 0.18);
 }
 html { scroll-padding-top: 5rem; }
 body { background: var(--app-fond); font-size: var(--app-corps); line-height: 1.5; -webkit-font-smoothing: antialiased; }
@@ -93,7 +93,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 #resultat { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; color: var(--encre); }
 #resultat[hidden], #resume[hidden] { display: none; }
 .effacer { min-height: 2rem; padding: 0; border: 0; background: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
-::highlight(trouve) { background-color: #ffd9d4; color: #141b2d; }
+::highlight(trouve) { background-color: #e4e4e4; color: var(--kc-encre); }
 .colonne .vide { padding: 0.25rem 0.95rem 1rem; font-size: var(--app-petit); color: var(--texte-2); }
 .colonne.cible { background: color-mix(in srgb, var(--kc-verre) 38%, var(--surface)); box-shadow: inset 0 0 0 1.5px var(--focus); }
 .carte { position: relative; padding: 0.8rem 0.9rem; border-radius: var(--rayon); background: var(--panneau); box-shadow: var(--app-ombre); cursor: grab; transition: box-shadow var(--vite), opacity var(--vite); }
@@ -107,7 +107,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .carte .bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; margin-top: 0.6rem; }
 .carte .somme { margin-top: 0.4rem; color: var(--encre); font-weight: 600; font-variant-numeric: tabular-nums; }
 .carte strong { font-weight: var(--demi); color: var(--encre); }
-.carte .presse { color: #b23a2f; }
+.carte .presse { color: #474747; }
 .carte.tenue { opacity: 0.4; }
 .carte[hidden], .lignes-app [hidden] { display: none; }
 
@@ -138,7 +138,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .segments span { display: grid; place-items: center; min-height: 2.5rem; padding: 0.2rem; border-radius: calc(var(--rayon-grand) - 3px); font-size: var(--app-petit); text-align: center; line-height: 1.2; color: var(--texte-2); cursor: pointer; transition: background var(--vite), color var(--vite), box-shadow var(--vite); }
 .segments input:checked + span { background: var(--panneau); color: var(--encre); font-weight: 600; box-shadow: var(--app-ombre); }
 .segments input[value='a-repondre']:checked + span { background: var(--kc-action); color: var(--kc-encre); }
-.segments input[value='en-discussion']:checked + span { background: #ffd9d4; color: var(--encre); }
+.segments input[value='en-discussion']:checked + span { background: #e4e4e4; color: var(--encre); }
 .segments input[value='devis-envoye']:checked + span { background: var(--kc-verre); }
 .segments input[value='gagnee']:checked + span { background: var(--app-gagne); color: var(--blanc); }
 .segments input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -177,7 +177,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .calme .icone { color: var(--app-gagne); }
 .lignes-app.faire li { grid-template-columns: minmax(0, 1fr) auto; }
 .faire p { text-align: right; }
-.faire .presse { color: #b23a2f; font-weight: var(--demi); }
+.faire .presse { color: #474747; font-weight: var(--demi); }
 .suite { margin-top: 0.6rem; font-size: var(--app-petit); }
 .chiffres { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 0; }
 .chiffres > div + div { padding-left: 1.35rem; border-left: 1px solid var(--filet); }
@@ -340,7 +340,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .vignette { display: grid; place-items: center; height: 9rem; margin-bottom: 0.65rem; border-radius: var(--rayon); background: var(--surface); color: var(--texte-2); overflow: hidden; }
 .vignette img { width: 100%; height: 100%; object-fit: contain; }
 .case { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; font-size: var(--app-petit); }
-.rendu { margin: 0.75rem 0 1.25rem; border-radius: var(--rayon-grand); background: color-mix(in oklab, var(--teinte) 9%, var(--fond)); overflow: hidden; }
+.rendu { margin: 0.75rem 0 1.25rem; border-radius: var(--rayon-grand); background: var(--fond-projet); color: var(--blanc); overflow: hidden; }
 .rendu > div { padding: 1.25rem 1.25rem 0; }
 .rendu b { font-size: 1.375rem; font-weight: var(--graisse); letter-spacing: -0.035em; line-height: 1.1; overflow-wrap: anywhere; }
 .rendu p { margin-top: 0.5rem; font-size: 0.8rem; overflow-wrap: anywhere; }
@@ -359,7 +359,7 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 dialog { padding: 0; border: 0; border-radius: var(--rayon-grand); color: inherit; box-shadow: var(--app-ombre-haute); transition: opacity 0.2s, scale 0.2s var(--souple), overlay 0.2s allow-discrete, display 0.2s allow-discrete; opacity: 0; scale: 0.98; }
 dialog[open] { opacity: 1; scale: 1; }
 @starting-style { dialog[open] { opacity: 0; scale: 0.98; } }
-dialog::backdrop { background: rgb(20 27 45 / 0.55); }
+dialog::backdrop { background: rgb(27 27 27 / 0.55); }
 .petit { width: min(26rem, 100vw - 2rem); padding: 1.35rem; }
 .petit form { display: grid; gap: 1.1rem; }
 .plein { width: min(84rem, 100vw - 1.5rem); max-width: none; height: calc(100dvh - 1.5rem); max-height: none; overflow: hidden; }
@@ -378,7 +378,7 @@ dialog::backdrop { background: rgb(20 27 45 / 0.55); }
 .entree .bouton { min-height: 2.75rem; }
 
 @media (hover: hover) and (pointer: fine) {
-  .carte:hover, .galerie li:hover { box-shadow: 0 2px 4px rgb(20 27 45 / 0.08), 0 8px 24px rgb(20 27 45 / 0.12); }
+  .carte:hover, .galerie li:hover { box-shadow: 0 2px 4px rgb(27 27 27 / 0.08), 0 8px 24px rgb(27 27 27 / 0.12); }
   .carte:has([aria-current]):hover { box-shadow: 0 0 0 2px var(--focus); }
   .rond:not(:disabled):hover, .lignes-app li:hover, .outils button:hover, .rapides button:hover, .date button:hover { background: var(--app-survol); }
   .rond:not(:disabled):hover { color: var(--encre); }

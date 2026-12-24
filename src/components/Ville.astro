@@ -32,15 +32,15 @@ const boutiques = {
 <style is:global>
   @property --heure { syntax: '<number>'; inherits: true; initial-value: 0.7; }
   /* Le dessin grandit avec l'écran : la hauteur suit, pour que la mairie reste sous le titre. */
-  .ville { position: relative; height: max(clamp(36rem, 75svh, 46rem), max(100vw, 1500px) * 0.33 + 11rem); overflow: hidden; isolation: isolate; background: #233049; color: var(--blanc); }
+  .ville { position: relative; height: max(clamp(36rem, 75svh, 46rem), max(100vw, 1500px) * 0.33 + 11rem); overflow: hidden; isolation: isolate; background: #2f2f2f; color: var(--blanc); }
   .ville .plan { position: absolute; inset: 0; }
 
-  .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--encre); font-size: var(--t-ui); line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity var(--vite); pointer-events: none; }
+  .ville .bulle { position: absolute; z-index: 3; width: max-content; max-width: 18rem; padding: 0.9rem 1.1rem; border-radius: var(--rayon); background: #fff; color: var(--kc-encre); font-size: var(--t-ui); line-height: 1.35; translate: -50% 0; opacity: 0; transition: opacity var(--vite); pointer-events: none; }
   .ville .bulle b { display: block; }
   .ville .bulle.visible { opacity: 1; }
 
   /* Rue commerçante : tout suit une seule variable, l'heure */
-  .rue { overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(color-mix(in oklab, #abc0e6, var(--kc-nuit) calc(var(--heure) * 108%)), color-mix(in oklab, #d9cbee, var(--kc-ciel) calc(var(--heure) * 104%)) 38%, color-mix(in oklab, #ffcfae, var(--kc-nuit) calc(var(--heure) * 100%)) 74%); }
+  .rue { filter: grayscale(1); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; background: linear-gradient(color-mix(in oklab, #bebebe, var(--kc-nuit) calc(var(--heure) * 108%)), color-mix(in oklab, #d0d0d0, var(--kc-ciel) calc(var(--heure) * 104%)) 38%, color-mix(in oklab, #d7d7d7, var(--kc-nuit) calc(var(--heure) * 100%)) 74%); }
   /* Plus large que l'écran, la rue se fait glisser du doigt. Sur un écran peu haut, elle descend un peu : le drapeau de la mairie reste sous le bouton. */
   .rue svg { position: absolute; left: 0; bottom: clamp(-3.5rem, 100svh - 56rem, 0rem); width: max(100%, 1500px); height: auto; max-width: none; overflow: visible; font-family: var(--enseigne); }
   /* La dernière boutique dépasse du dessin : cette cale laisse glisser jusqu'à elle. */
@@ -65,9 +65,9 @@ const boutiques = {
   .figee .gens { animation-play-state: paused; }
   @keyframes marcher { from { transform: translateX(-90px); } to { transform: translateX(190px); } }
 
-  .heure { position: absolute; z-index: 4; right: max(var(--gouttiere), 5.25rem); bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 99px; background: rgb(13 18 32 / 0.72); font-size: var(--t-ui); white-space: nowrap; }
+  .heure { position: absolute; z-index: 4; right: max(var(--gouttiere), 5.25rem); bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; padding: 0 1rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 99px; background: rgb(18 18 18 / 0.72); font-size: var(--t-ui); white-space: nowrap; }
   .heure input { width: 11rem; height: 2.6rem; accent-color: var(--marque); }
-  .pause { position: absolute; z-index: 4; left: var(--gouttiere); bottom: 1.2rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 50%; background: rgb(13 18 32 / 0.5); color: var(--blanc); cursor: pointer; }
+  .pause { position: absolute; z-index: 4; left: var(--gouttiere); bottom: 1.2rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 50%; background: rgb(18 18 18 / 0.5); color: var(--blanc); cursor: pointer; }
   .pause svg { width: 0.8rem; fill: currentColor; }
   .ville :focus-visible { outline-color: var(--blanc); }
 

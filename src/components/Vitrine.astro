@@ -36,7 +36,7 @@ import { kits, options } from '../data/site';
   const boutons = $$<HTMLButtonElement>('[data-avec]', form);
   const champ = $<HTMLInputElement>('[name="nom"]', form);
   const [enseigne, site, initiale, achat] = ['#b-nom', '#b-site', '#b-init', '#b-achat'].map((s) => $<SVGTextElement>(s, form));
-  $<SVGGElement>('#store', form).innerHTML = Array.from({ length: 12 }, (_, k) => `<path d="M${80 + k * 30} 392h30v24q-15 17-30 0z" ${k % 2 ? '' : 'fill="#e08d78" fill-opacity=".6"'}/>`).join('');
+  $<SVGGElement>('#store', form).innerHTML = Array.from({ length: 12 }, (_, k) => `<path d="M${80 + k * 30} 392h30v24q-15 17-30 0z" ${k % 2 ? '' : 'fill="#9d9d9d" fill-opacity=".6"'}/>`).join('');
   const dessiner = () => {
     const avec = cases.filter((c) => c.checked).map((c) => c.value);
     $$('[data-o]', form).forEach((g) => g.classList.toggle('la', avec.includes(g.dataset.o!)));
@@ -45,7 +45,7 @@ import { kits, options } from '../data/site';
     initiale.textContent = nom[0].toUpperCase();
     enseigne.setAttribute('font-size', String(Math.min(31, 560 / nom.length)));
     site.setAttribute('font-size', String(Math.min(25, 215 / nom.length)));
-    const lumiere = avec.includes('site') ? '#ffdc9c' : avec.length ? '#a89a86' : '#546586';
+    const lumiere = avec.includes('site') ? '#dfdfdf' : avec.length ? '#9c9c9c' : '#646464';
     $$('.vit', form).forEach((v) => v.setAttribute('fill', lumiere));
     const kit = kits.find((k) => k.avec.join() === avec.join());
     $<HTMLInputElement>('[name="projet"]', form).value = avec.includes('vente') ? 'vente' : 'site';
@@ -72,9 +72,9 @@ import { kits, options } from '../data/site';
   .vitrine { background: var(--surface); }
   .vitrine form { display: grid; gap: 2.5rem; align-items: center; }
   .vitrine .nom { display: block; margin: 2rem 0 1.2rem; font-weight: var(--demi); }
-  .vitrine .nom input { display: block; width: 100%; min-height: 2.9rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; font-weight: var(--demi); }
+  .vitrine .nom input { display: block; width: 100%; min-height: 2.9rem; margin-top: 0.4rem; padding: 0.5rem 1rem; border: 1px solid var(--bord-champ); border-radius: var(--rayon); background: var(--panneau); color: inherit; font: inherit; font-weight: var(--demi); }
   .kits { display: grid; gap: 0.7rem; }
-  .kits button { display: grid; gap: 0.1rem; width: 100%; padding: 0.95rem 1.2rem; border: 1px solid var(--filet); border-radius: var(--rayon); background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--vite), box-shadow var(--vite), scale var(--vite) var(--souple); }
+  .kits button { display: grid; gap: 0.1rem; width: 100%; padding: 0.95rem 1.2rem; border: 1px solid var(--filet); border-radius: var(--rayon); background: var(--panneau); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color var(--vite), box-shadow var(--vite), scale var(--vite) var(--souple); }
   .kits b { font: var(--graisse) var(--t-appui)/1.3 var(--titres); letter-spacing: -0.02em; }
   .kits button > span:last-child { color: var(--texte-2); }
   /* Le kit choisi se signale par son contour. */
@@ -83,10 +83,10 @@ import { kits, options } from '../data/site';
   .vitrine fieldset { display: flex; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 1.4rem 0 1.5rem; border: 0; }
   .vitrine legend { margin-bottom: 0.6rem; font-weight: var(--demi); }
   .vitrine fieldset label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.2rem 1rem 0.2rem 0.8rem; border: 1px solid var(--bord-champ); border-radius: 99px; font-size: var(--t-ui); font-weight: var(--fine); cursor: pointer; }
-  .vitrine fieldset label:has(:checked) { border-color: var(--encre); background: #fff; }
+  .vitrine fieldset label:has(:checked) { border-color: var(--encre); background: var(--panneau); }
   .vitrine [type='checkbox'] { width: 1rem; height: 1rem; margin: 0; accent-color: var(--encre); }
   .precision { margin-top: 0.9rem; font-size: var(--t-ui); color: var(--texte-2); }
-  .scene { overflow: hidden; border-radius: var(--rayon-grand); background: linear-gradient(var(--kc-horizon), var(--kc-ciel)); }
+  .scene { filter: grayscale(1); overflow: hidden; border-radius: var(--rayon-grand); background: linear-gradient(var(--kc-horizon), var(--kc-ciel)); }
   .scene svg { width: 100%; font-family: var(--titres); }
   .scene .vit { stroke: none; fill-opacity: 0.9; transition: fill var(--net); }
   .scene .doux { stroke-opacity: 0.35; }

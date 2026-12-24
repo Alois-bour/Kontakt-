@@ -78,4 +78,4 @@ Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent
 
 - Proposer un plan et attendre la validation avant de coder une évolution importante.
 - Travailler sur une branche, puis ouvrir une pull request. Ne jamais pousser directement sur `main` ; seuls les enregistrements de l'administration y vont sans pull request.
-- Avant la pull request : vérifier les types, construire le site, contrôler les pages sur mobile et ordinateur.
+- Avant la pull request : vérifier les types, construire le site, lancer `npm test`, contrôler les pages sur mobile et ordinateur. Un changement du formulaire ou de l'administration s'accompagne de son essai dans `tests/`.

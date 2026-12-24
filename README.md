@@ -102,13 +102,25 @@ Le formulaire se remplit en trois étapes (projet, besoin, coordonnées), ou en 
 
 Si l'administration est installée, chaque demande acceptée crée aussi une fiche de suivi sur le serveur, hors du dossier public ([détails](docs/back-office.md)).
 
-Contre les robots, sans captcha : champ piège, refus des envois venus d'un autre site ou partis en moins de 3 secondes, au plus 20 demandes et 10 accusés de réception par heure. Une demande envoyée sans JavaScript arrive avec la ligne « À vérifier ».
+Contre les robots, sans captcha : champ piège, refus des envois venus d'un autre site ou partis en moins de 3 secondes, et une limite par heure : 5 demandes et 3 accusés de réception par visiteur, 60 et 30 en tout. Le visiteur est reconnu par une empreinte de son adresse IP, dont la clé change chaque heure (page Confidentialité à garder d'accord avec `devis.php`). Une demande envoyée sans JavaScript arrive avec la ligne « À vérifier ».
 
 Le formulaire est traité par `public/devis.php` (PHP 8.1 ou plus). Il ne fonctionne pas avec `npm run dev`, qui n'exécute pas PHP.
 
 Après acceptation du premier e-mail par le serveur de messagerie, le client reçoit un lien de redirection à usage unique, valable cinq minutes. Le dossier temporaire PHP contient uniquement la référence de la demande, supprimée à la lecture ou nettoyée lors d’un prochain envoi après expiration. En cas d’indisponibilité de ce dossier, le formulaire confirme directement l’envoi. Les deux modèles de `public/emails-devis.php` reprennent la référence dans leur objet et leurs versions texte et HTML. L’accusé client reste soumis à la limite horaire.
 
 La compilation remplace la maquette Astro de confirmation par `devis/confirmation/index.php`. En installation manuelle, supprimer l’ancien `devis/confirmation/index.html`. Pour tester la redirection, servir `dist/` avec PHP et une messagerie de test. L’accès direct, un rechargement ou un reçu expiré doivent ramener à `/devis/`.
+
+## Tests automatiques
+
+`npm run build`, puis `npm test` (une vingtaine de secondes). Il faut PHP et Chrome ; `CHROME=/chemin/chrome npm test` en choisit un autre. Les essais travaillent sur une copie du site construit, avec un faux envoi d'e-mails et un faux GitHub : rien n'est envoyé ni enregistré.
+
+- `tests/devis.test.mjs` : envoi, e-mails, refus des robots, limites par heure ;
+- `tests/gestion.test.mjs` : connexion, articles, réalisations, demandes ;
+- `tests/parcours.test.mjs` : devis de bout en bout et chaque page, de 320 à 1440 px.
+
+Ils tournent sur chaque pull request et à chaque fusion. Un échec bloque la publication : le site en ligne ne change pas. Ils ne tournent pas pour un enregistrement de l'administration, qui ne change qu'un contenu. Un essai ne doit jamais dépendre d'un article ou d'un client précis.
+
+`playwright-core` pilote Chrome pour ces essais. C'est une dépendance de développement : rien n'arrive sur le site.
 
 ## Articles et réalisations
 

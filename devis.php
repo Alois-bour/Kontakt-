@@ -34,25 +34,52 @@ if ($origine !== '') {
     }
 }
 
-// Compte les envois de l'heure en cours, tous visiteurs confondus, et dit s'il en reste. Le compteur ne contient aucune
-// donnée personnelle. S'il est illisible, la réponse est $sinon.
-function sousLaLimite(string $quoi, int $max, bool $sinon): bool
+// Empreinte du visiteur pour l'heure en cours, ou null si son adresse ne le distingue pas des autres.
+function empreinteVisiteur(string $sel): ?string
 {
-    $f = @fopen(sys_get_temp_dir() . "/kontaktcom-$quoi-" . substr(sha1(__DIR__), 0, 12), 'c+');
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    // Adresse interne : le serveur voit un relais, pas le visiteur. Le limiter bloquerait tout le monde.
+    if ($ip === ($_SERVER['SERVER_ADDR'] ?? null) || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+        return null;
+    }
+    // En IPv6, un même accès dispose de milliards d'adresses : seule sa première moitié compte.
+    $octets = (string) inet_pton($ip);
+    return substr(hash_hmac('sha256', strlen($octets) === 16 ? substr($octets, 0, 8) : $octets, $sel), 0, 16);
+}
+
+// Compte les envois de l'heure en cours, par visiteur puis tous ensemble. Rend null si celui-ci passe, sinon la limite
+// atteinte : « visiteur » ou « tous ». Un envoi refusé ne compte pas : un visiteur bloqué ne peut pas bloquer les autres.
+// Le registre ne contient aucune adresse, seulement des empreintes. Sa clé change chaque heure et tout est alors effacé.
+// S'il est illisible, la réponse est $sinon.
+function limiteAtteinte(string $quoi, int $parVisiteur, int $enTout, ?string $sinon): ?string
+{
+    $f = @fopen(sys_get_temp_dir() . "/kontaktcom-limite-$quoi-" . substr(sha1(__DIR__), 0, 12), 'c+');
     if (!$f || !flock($f, LOCK_EX)) {
         return $sinon;
     }
     $heure = date('YmdH');
-    [$quand, $nombre] = array_pad(explode(' ', (string) stream_get_contents($f)), 2, '0');
-    $nombre = $quand === $heure ? (int) $nombre : 0;
-    $permis = $nombre < $max;
-    if ($permis) {
+    $r = json_decode((string) stream_get_contents($f), true);
+    if (($r['heure'] ?? null) !== $heure) {
+        $r = ['heure' => $heure, 'sel' => bin2hex(random_bytes(16)), 'total' => 0, 'visiteurs' => []];
+    }
+    $qui = empreinteVisiteur($r['sel']);
+    $limite = match (true) {
+        $qui !== null && ($r['visiteurs'][$qui] ?? 0) >= $parVisiteur => 'visiteur',
+        $r['total'] >= $enTout => 'tous',
+        default => null,
+    };
+    if ($limite === null) {
+        $r['total']++;
+        if ($qui !== null) {
+            $r['visiteurs'][$qui] = ($r['visiteurs'][$qui] ?? 0) + 1;
+        }
         ftruncate($f, 0);
         rewind($f);
-        fwrite($f, $heure . ' ' . ($nombre + 1));
+        fwrite($f, json_encode($r));
+        @chmod(stream_get_meta_data($f)['uri'], 0600);
     }
     fclose($f);
-    return $permis;
+    return $limite;
 }
 
 function champ(string $nom, int $max, bool $multiligne = false): string
@@ -101,9 +128,11 @@ if (!$destinataire || !$expediteur) {
     repondre(503, 'L’envoi est momentanément indisponible.');
 }
 
-// Au plus 20 demandes par heure. Si le compteur est illisible, la demande passe : mieux vaut un robot qu'un client perdu.
-if (!sousLaLimite('demandes', 20, true)) {
-    repondre(400, 'Trop de demandes arrivent en ce moment. Réessayez dans une heure, ou écrivez à contact@kontaktcom.fr.', true);
+// Au plus 5 demandes par visiteur et 60 en tout, par heure. Registre illisible : la demande passe, mieux vaut un robot qu'un client perdu.
+$limite = limiteAtteinte('demandes', 5, 60, null);
+if ($limite !== null) {
+    $raison = $limite === 'visiteur' ? 'Vous avez déjà envoyé plusieurs demandes.' : 'Trop de demandes arrivent en ce moment.';
+    repondre(400, "$raison Réessayez dans une heure, ou écrivez à contact@kontaktcom.fr.", true);
 }
 
 $reference = 'KC-' . strtoupper(bin2hex(random_bytes(5)));
@@ -156,7 +185,7 @@ if ($fiche) {
 }
 
 // L'e-mail à l'agence a été accepté. Ne jamais inciter à renvoyer en cas d'échec de l'accusé.
-if (sousLaLimite('accuses', 10, false)) {
+if (limiteAtteinte('accuses', 3, 30, 'tous') === null) {
     [$accuse, $accuseHtml] = accuseClient($projet, $reference);
     envoyer($email, $expediteur, "Votre demande de devis a bien été reçue · $reference", $accuse, $accuseHtml,
         ['Auto-Submitted' => 'auto-replied', 'Reply-To' => 'contact@kontaktcom.fr'])

@@ -13,7 +13,7 @@ Viser environ 95 % de noir, blanc et gris. Réserver les 5 % de corail électriq
 | `:root` | `--marque`, `--graisse-logo`, `--serre-logo`, `--hauteur-logo` | K et signature de navigation |
 | `:root` | `--fond`, `--surface`, `--panneau` | Noir, graphite et champs. Texte blanc avec `--encre` et précisions avec `--texte-2` |
 | `:root` | `--kc-action` | Corail électrique #FF5A4E commun à `--marque`, `--signal`, `--kc-focus` et `--menu-actif` |
-| `.support-clair` | `--encre`, `--surface`, `--panneau`, `--focus` | Administration et simulation de documents papier |
+| `.support-clair` | `--encre`, `--surface`, `--panneau`, `--focus` | Appel final au devis, administration et simulation de documents papier |
 | `[data-univers]` | `--accent` | Nuances de gris rue et verre selon [universDe](../src/data/site.ts) |
 | `:root` | `--largeur` | Largeur commune, gouttières comprises. En-tête, bandeaux, contenus et pied démarrent sur le même bord gauche à toutes les tailles |
 | `:root` | `--kc-*` | Bandeaux, texte, actions, parcours et mouvement |
@@ -29,6 +29,8 @@ Pour les réalisations, conserver les couleurs originales des captures. Les fond
 - [HeroKontakt](../src/components/HeroKontakt.astro) — une seule occurrence par page, un seul h1. Hors variante compacte, la petite ligne `sujet` fait partie du h1 : y nommer le métier et la ville. L'écrire en minuscules, sans espacement de lettres. Titre de graisse 550, interligne 1,04 et approche `--serre`, calculée selon la taille du titre. Les actions utilisent la graisse 600. Aux largeurs ≤ 54 rem, le texte, la ville et les parcours se succèdent. Le seuil reste dans la media query CSS.
 - **Actions** — associer `--kc-action` à `--kc-encre` sur le bouton principal, puis `--kc-survol` au survol. Pour les actions secondaires, choisir `.lien` ou `.bouton.discret`. Conserver le focus visible sur les deux types de fond.
 - [Quartier](../src/scripts/quartier.mjs) — le SVG est généré à la construction. Garder les coordonnées dans le générateur et les couleurs dans les tokens. Les éléments décoratifs ne portent aucune information indispensable.
+
+- [AppelDevis](../src/components/AppelDevis.astro) — bandeau final sur fond blanc avec `.support-clair`. Utiliser le focus sombre et conserver le lien contextualisé vers le devis. À partir de 60 rem, aligner le bouton et le texte côte à côte.
 
 - [CadreDevis](../src/components/CadreDevis.astro) — cadre commun au formulaire et à sa confirmation. Une colonne avant 62 rem, puis deux. Le titre, le résumé et le lien de contact restent visibles à toutes les largeurs. Le slot nommé `illustration` reçoit le dessin et le slot principal le formulaire ou le panneau de confirmation.
 - [EnvoiDevis](../src/components/EnvoiDevis.astro) — illustration de confirmation sur ordinateur. La lettre, la coche et l’avion s’animent une fois en CSS, sans mouvement si la préférence de réduction est active. Conserver `horsIndex` sur la page de confirmation et son exclusion du sitemap.

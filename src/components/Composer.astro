@@ -48,7 +48,7 @@ const regles = `@supports selector(:has(a)) {
   label { display: block; }
   select {
     max-width: 100%; field-sizing: content; appearance: none; padding: 0 1em 0.04em 0; border: 0; border-bottom: 1px solid var(--accent); border-radius: 0; cursor: pointer;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff895c' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") right center / 0.55em no-repeat;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a80' stroke-width='2'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") right center / 0.55em no-repeat;
     color: var(--accent); font: inherit; letter-spacing: inherit; transition: border-color var(--vite);
   }
   option { background: #fff; color: var(--encre); font: 1.0625rem var(--texte); }
@@ -63,7 +63,7 @@ const regles = `@supports selector(:has(a)) {
     }
   }
   @keyframes elargir { from { clip-path: inset(0 var(--gouttiere)); } to { clip-path: inset(0); } }
-  @media (hover: hover) { select:hover { border-color: #fff; } }
+  @media (hover: hover) { select:hover { border-color: var(--blanc); } }
   @media (max-width: 47.99rem) { select { display: block; } label + label { margin-top: 0.75rem; } .reponses { min-height: 11.5rem; } }
   @media (min-width: 48rem) { .phrase { font-size: clamp(2.3rem, 4.4vw, 3.9rem); } .suite { grid-template-columns: 1fr auto; align-items: end; } .reponses { min-height: 7rem; } }
 </style>

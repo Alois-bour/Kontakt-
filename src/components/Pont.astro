@@ -8,10 +8,10 @@ const [texte, href, bouton] = vers === 'pme'
 ---
 <aside class={vers}><div class="cadre"><p>{texte}</p><a class="bouton discret" href={href}>{bouton}</a></div></aside>
 <style>
-  aside { padding-block: clamp(2.75rem, 5vw, 4.25rem); color: #fff; }
+  aside { padding-block: clamp(2.75rem, 5vw, 4.25rem); color: var(--blanc); }
   .pme { background: linear-gradient(110deg, var(--kc-nuit), var(--kc-ciel)); }
   .petites { background: linear-gradient(110deg, var(--kc-horizon), var(--kc-nuit)); }
   .cadre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; }
   p { max-width: 34ch; font-size: var(--t-sous); font-weight: var(--demi); line-height: 1.2; letter-spacing: -0.03em; }
-  :focus-visible { outline-color: #fff; }
+  :focus-visible { outline-color: var(--blanc); }
 </style>

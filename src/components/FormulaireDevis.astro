@@ -278,7 +278,7 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   .champ > label { display: block; margin-bottom: .45rem; font-weight: var(--demi); font-size: var(--t-ui); }
   small, .aide, .regle { color: var(--texte-2); font-size: var(--t-note); font-weight: 400; }
   .champ .aide { margin-bottom: .7rem; }
-  input:not([type='radio']), select, textarea { width: 100%; min-width: 0; min-height: 3.15rem; padding: .7rem .85rem; font: inherit; font-size: var(--t-ui); color: inherit; background: var(--fond); border: 1px solid var(--bord-champ); border-radius: var(--rayon); }
+  input:not([type='radio']), select, textarea { width: 100%; min-width: 0; min-height: 3.15rem; padding: .7rem .85rem; font: inherit; font-size: var(--t-ui); color: inherit; background: var(--panneau); border: 1px solid var(--bord-champ); border-radius: var(--rayon); }
   select { cursor: pointer; }
   select:invalid { color: var(--texte-2); }
   textarea { resize: vertical; }
@@ -293,13 +293,13 @@ const profils = ['Artisan', 'Commerçant', 'PME', 'Grande entreprise', 'Associat
   .choix span { grid-area: 2 / 1 / 3 / 3; }
   .choix input {
     appearance: none; grid-area: 1 / 2; width: 1.15rem; height: 1.15rem; margin: 0; border: 1px solid var(--bord-champ);
-    border-radius: 50%; background: var(--fond); cursor: pointer; display: grid; place-content: center;
+    border-radius: 50%; background: var(--panneau); cursor: pointer; display: grid; place-content: center;
   }
   .choix input:checked { background: var(--encre); border-color: var(--encre); }
   .choix input:checked::after { content: ''; width: .48rem; height: .25rem; border: solid var(--blanc); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
   .choix label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
   .choix label:has(:focus-visible) input { outline: none; }
-  @media (hover: hover) { .choix label:hover { background: var(--fond); border-color: var(--bord-champ); } }
+  @media (hover: hover) { .choix label:hover { background: var(--panneau); border-color: var(--bord-champ); } }
   .choix label:has(:checked) { border-color: var(--marque); box-shadow: inset 0 0 0 1px var(--marque); background: var(--devis-selection); }
   @media (forced-colors: active) { .choix input { appearance: auto; } .choix input::after { display: none; } }
   @media (max-width: 35rem) {

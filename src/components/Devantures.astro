@@ -24,8 +24,8 @@ const lames = Array.from({ length: 12 }, (_, i) => i);
   <div class="trottoir"><div class="cadre"><slot /></div></div>
 </section>
 <style>
-  section { --ligne: rgb(241 227 214 / 0.42); padding-top: var(--bloc); background: linear-gradient(var(--kc-ciel), var(--kc-nuit)); color: #fff; overflow: hidden; }
-  .chapo { color: #ece8fa; }
+  section { --ligne: rgb(241 227 214 / 0.42); padding-top: var(--bloc); background: linear-gradient(var(--kc-ciel), var(--kc-nuit)); color: var(--blanc); overflow: hidden; }
+  .chapo { color: var(--texte-nuit); }
   .intro { padding-bottom: 2.5rem; }
   .defile { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   ul { display: flex; align-items: flex-end; width: max-content; min-width: 100%; padding-inline: calc(var(--gouttiere) - 0.4rem); }
@@ -37,7 +37,7 @@ const lames = Array.from({ length: 12 }, (_, i) => i);
   .vitre { display: flex; flex-direction: column; justify-content: space-between; min-height: 15rem; margin: -0.35rem 3.4% 0; padding: 1.1rem 1.1rem 0.6rem; border: solid var(--ligne); border-width: 0 1px; background: linear-gradient(rgb(255 137 92 / 0.2), rgb(255 137 92 / 0.05)); color: #f4f0fb; font-size: var(--t-ui); }
   .vitre .lien { align-self: start; padding-block: 0.6rem; background: none; color: var(--accent); font-weight: var(--demi); line-height: 1.3; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
   .trottoir { padding-block: 1rem; border-top: 1px solid var(--ligne); background: linear-gradient(var(--kc-nuit), var(--kc-horizon)); }
-  :focus-visible { outline-color: #fff; }
+  :focus-visible { outline-color: var(--blanc); }
   .defile:focus-visible { outline-offset: -4px; }
   @media (min-width: 60rem) { .intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: end; } }
   @media (min-width: 82rem) { ul { width: 100%; max-width: 80rem; margin-inline: auto; } li { flex: 1 1 0; } }

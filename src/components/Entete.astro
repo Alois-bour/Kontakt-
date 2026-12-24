@@ -82,14 +82,14 @@ const monde = universDe(chemin);
   }
   @media (max-width: 25.5rem) { .marque { font-size: var(--t-appui); } .devis, .ouvrir { padding-inline: 0.7rem; font-size: 0.8125rem; } }
   @media (max-width: 21.5rem) { .barre { gap: 0.35rem; padding-inline: 0.9rem; } .marque { gap: 0.3rem; font-size: var(--t-ui); } .devis, .ouvrir { padding-inline: 0.55rem; } }
-  @media (hover: hover) { #menu a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em; } }
+  @media (hover: hover) { #menu a:hover { color: var(--blanc); text-decoration: underline; text-underline-offset: 0.25em; } }
   @media (min-width: 62rem) {
     .large { display: flex; }
     .ouvrir { margin-right: -1.15rem; }
     /* Grand écran : le menu descend sous la barre, qui reste visible et le referme. */
     #menu { inset: var(--entete) 0 auto; height: auto; max-height: calc(100dvh - var(--entete)); padding-block: clamp(2rem, 3.5vw, 3.25rem) clamp(2.25rem, 4vw, 3.75rem); border-top: 1px solid var(--nuit-2); }
     #menu button { display: none; }
-    #menu::backdrop { inset: var(--entete) 0 0; background: rgb(10 14 32 / 0.45); }
+    #menu::backdrop { inset: var(--entete) 0 0; background: rgb(13 18 32 / 0.45); }
     .groupes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; max-width: 80rem; margin-inline: auto; }
     header:has(#menu:popover-open) .fermee { visibility: hidden; }
     header:has(#menu:popover-open) .ouverte { visibility: visible; }

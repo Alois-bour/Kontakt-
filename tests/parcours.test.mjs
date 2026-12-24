@@ -108,7 +108,9 @@ test('portfolio : filtrer, sélectionner et retrouver une réalisation par son a
     await page.waitForSelector('[data-active]');
     assert.equal(await projets.getAttribute('id'), id);
   }
-  await page.locator('[data-filtre=sites]').click();
+  const filtre = page.locator('[data-filtre=sites]');
+  // Sans autre type de projet affiché, il n'y a pas de filtre.
+  if (await filtre.count()) await filtre.click();
   assert.equal(await projets.getAttribute('data-famille'), 'sites');
   assert.equal(await page.locator('.index li[data-famille=logiciels]:visible').count(), 0);
   await page.context().close();

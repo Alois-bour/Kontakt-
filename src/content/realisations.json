@@ -8,8 +8,7 @@
     "prestation": "Création du site internet, du logo et des textes. Le site présente le restaurant et sa carte, avec un accès à la réservation.",
     "capture": "/src/assets/realisations/le-bouillon-rousselet.jpg",
     "page": "Page « À propos »",
-    "teinte": "#0f0d09",
-    "lieu": "Nancy"
+    "teinte": "#0f0d09"
   },
   {
     "nom": "Ouvran",
@@ -20,8 +19,7 @@
     "prestation": "Création du site internet, du logo et des textes. Le site comprend un espace pour les particuliers et un espace pour les professionnels.",
     "capture": "/src/assets/realisations/ouvran.jpg",
     "mobile": "/src/assets/realisations/ouvran-mobile.jpg",
-    "teinte": "#c91a08",
-    "lieu": "En Lorraine"
+    "teinte": "#c91a08"
   },
   {
     "nom": "Optimise Patrimoine",
@@ -31,8 +29,7 @@
     "activite": "Cabinet de conseil en gestion de patrimoine, dans le secteur de Metz.",
     "prestation": "Création du site internet, du logo et des textes. Le site présente le cabinet, ses solutions et ses actualités, avec un formulaire de contact.",
     "capture": "/src/assets/realisations/optimise-patrimoine.jpg",
-    "teinte": "#d6b56e",
-    "lieu": "Secteur de Metz"
+    "teinte": "#d6b56e"
   },
   {
     "nom": "Maison Anamé",

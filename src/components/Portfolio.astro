@@ -12,12 +12,13 @@ const familles = [{ id: 'tous', label: 'Tous les projets' }, ...Object.entries(n
 ---
 <section class="nuit portfolio" data-portfolio aria-label="Portfolio des réalisations">
   <div class="cadre">
-    <div class="filtres" hidden>
+    <p class="annonce invisible" aria-live="polite"></p>
+    {/* Un seul type de projet affiché : rien à filtrer. */}
+    {familles.length > 2 && <div class="filtres" hidden>
       <div role="group" aria-label="Filtrer les projets">
         {familles.map((f) => <button type="button" data-filtre={f.id} aria-pressed={f.id === 'tous'}>{f.label}</button>)}
       </div>
-      <p class="annonce invisible" aria-live="polite"></p>
-    </div>
+    </div>}
     <div class="grille">
       <nav class="index" aria-label="Choisir un projet">
         <ul>{projets.map((r) => <li data-famille={famille(r)}>
@@ -149,7 +150,7 @@ const familles = [{ id: 'tous', label: 'Tous les projets' }, ...Object.entries(n
       }));
     });
     galerie.dataset.active = '';
-    galerie.querySelector<HTMLElement>('.filtres')!.hidden = false;
+    galerie.querySelector<HTMLElement>('.filtres')?.removeAttribute('hidden');
     pellicule.hidden = false;
     depuisAdresse();
     if (location.hash && projets.some(p => '#' + p.id === location.hash)) requestAnimationFrame(() => { galerie!.scrollIntoView({ block: 'start' }); });
@@ -159,7 +160,7 @@ const familles = [{ id: 'tous', label: 'Tous les projets' }, ...Object.entries(n
 </script>
 <style>
   [hidden] { display: none !important; }
-  .portfolio { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .portfolio { display: flow-root; padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
   .filtres { border-block: 1px solid var(--filet); display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
   .filtres > div { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 2.5vw, 2rem); }
   button { font: inherit; background: none; color: var(--texte-2); border: 0; cursor: pointer; min-height: var(--cible); padding: .5rem 0; }

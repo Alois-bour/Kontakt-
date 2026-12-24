@@ -33,6 +33,9 @@ jobs:
       - run: npm run build
       - run: npm run verifier:publication
       - run: php -l public/devis.php
+      # Formulaire, administration et parcours. Inutile pour un enregistrement de l'administration : seul un contenu change.
+      - run: npm test
+        if: ${{ !startsWith(github.event.head_commit.message, 'Administration :') }}
       - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main'
         with:

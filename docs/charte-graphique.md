@@ -53,4 +53,6 @@ Le noir donne sa profondeur à la page. Les titres blancs et les gris de la vill
 
 **Appel au devis.** Un bandeau blanc sépare le contenu du pied de page noir. Titre noir, texte gris foncé et bouton corail à flèche noire. Sur téléphone, le bouton occupe la largeur disponible.
 
+**Pied de page.** La signature et l’adresse de contact ouvrent le pied noir. Le panorama monochrome de la place Stanislas relie les trois groupes de liens aux mentions légales. La statue est de face, bras droit tendu vers la gauche du dessin. Les quatre fenêtres et la flèche de contact reprennent le corail électrique.
+
 [Consulter les composants et les variables](design-system.md)

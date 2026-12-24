@@ -4,7 +4,7 @@
 
 ## Répartition des couleurs
 
-Viser environ 95 % de noir, blanc et gris. Réserver les 5 % d’orange au K, à une action principale par groupe, aux états actifs et à quelques détails animés. Les deux lignes du titre et le trait d’introduction restent blancs. Le nom de la propriété `accent` indique la coupure du titre.
+Viser environ 95 % de noir, blanc et gris. Réserver les 5 % de corail électrique au K, à une action principale par groupe, aux états actifs et à quelques détails animés. Les deux lignes du titre et le trait d’introduction restent blancs. Le nom de la propriété `accent` indique la coupure du titre.
 
 ## Choisir la bonne portée
 
@@ -12,7 +12,7 @@ Viser environ 95 % de noir, blanc et gris. Réserver les 5 % d’orange au K, à
 | --- | --- | --- |
 | `:root` | `--marque`, `--graisse-logo`, `--serre-logo`, `--hauteur-logo` | K et signature de navigation |
 | `:root` | `--fond`, `--surface`, `--panneau` | Noir, graphite et champs. Texte blanc avec `--encre` et précisions avec `--texte-2` |
-| `:root` | `--kc-action` | Orange #FF6A24 commun à `--marque`, `--signal`, `--kc-focus` et `--menu-actif` |
+| `:root` | `--kc-action` | Corail électrique #FF5A4E commun à `--marque`, `--signal`, `--kc-focus` et `--menu-actif` |
 | `.support-clair` | `--encre`, `--surface`, `--panneau`, `--focus` | Administration et simulation de documents papier |
 | `[data-univers]` | `--accent` | Nuances de gris rue et verre selon [universDe](../src/data/site.ts) |
 | `:root` | `--largeur` | Largeur commune, gouttières comprises. En-tête, bandeaux, contenus et pied démarrent sur le même bord gauche à toutes les tailles |
@@ -36,7 +36,7 @@ Pour les réalisations, conserver les couleurs originales des captures. Les fond
 - [Formulaire de devis](../src/components/FormulaireDevis.astro) — trois étapes (projet, besoin, coordonnées). Le fil indique la progression et le rang reste annoncé avec la légende. Les six cartes sont des boutons radio natifs, avec icône, coche et fond `--devis-selection`. Une action pleine par étape, « Retour » en filet. L’aide s’adapte au choix du projet. Sans JavaScript, les trois groupes sont présentés ensemble.
 - [Parcours de devis](../src/components/ParcoursDevis.astro) — dès 62 rem, le dessin isométrique accompagne le formulaire sur fond nuit. Chaque étape révèle sa liaison à l’aide de `data-etape` et de CSS. Aucune animation en boucle. Sur petit écran, la présentation courte précède directement les choix.
 
-- [Administration](../src/styles/gestion.css) — navigation noire, panneaux blancs. L’orange indique l’action principale et les demandes à traiter. Les libellés, les icônes et les nuances de gris distinguent les autres états.
+- [Administration](../src/styles/gestion.css) — navigation noire, panneaux blancs. Le corail indique l’action principale et les demandes à traiter. Les libellés, les icônes et les nuances de gris distinguent les autres états.
 
 ### Variantes de page
 

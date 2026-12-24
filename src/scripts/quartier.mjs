@@ -20,7 +20,7 @@ export function quartier(univers = 'commun') {
   }
   const relais = []
   function tower(x,y,b,h,mode,service) {
-    // Une seule fenêtre orange sur la façade ouest des bâtiments repères.
+    // Une seule fenêtre corail sur la façade ouest des bâtiments repères.
     const roof=`M0 0L${-b} ${-.46*b}v${-h}l${b} ${-.46*b} ${b} ${.46*b}v${h}Z`
     let s=`<path d="${roof}" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/>`
     for(const sign of [-1,1]){

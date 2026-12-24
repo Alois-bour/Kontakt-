@@ -84,7 +84,7 @@ function gabarit(string $apercu, string $titre, string $accent, string $referenc
 function boutonCourriel(string $adresse, string $objet, string $texte): string
 {
     $lien = html('mailto:' . str_replace('%40', '@', rawurlencode($adresse)) . '?subject=' . rawurlencode($objet));
-    return '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#ff6a24" style="border-radius:48px;mso-padding-alt:14px 22px">'
+    return '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#ff5a4e" style="border-radius:48px;mso-padding-alt:14px 22px">'
         . '<a style="display:inline-block;padding:14px 22px;color:#080808;font-size:16px;font-weight:bold;line-height:1.3;text-decoration:none" href="' . $lien . '">' . html($texte) . ' &rarr;</a></td></tr></table>';
 }
 
@@ -109,7 +109,7 @@ function accuseClient(string $projet, string $reference): array
         ++$i;
         $texte .= "\n$i. $titre\n$detail\n";
         $bloc .= '<tr><td width="38" valign="top" style="padding:0 10px 18px 0">'
-            . '<div style="background:#f4f4f4;border-bottom:2px solid #ff6a24;border-radius:6px;color:#080808;font-weight:bold;width:32px;text-align:center;line-height:32px">' . $i . '</div></td>'
+            . '<div style="background:#f4f4f4;border-bottom:2px solid #ff5a4e;border-radius:6px;color:#080808;font-weight:bold;width:32px;text-align:center;line-height:32px">' . $i . '</div></td>'
             . '<td valign="top" style="padding:0 0 18px;line-height:1.45"><strong>' . html($titre) . '</strong>'
             . '<div style="color:#535353;margin-top:3px;font-size:15px">' . html($detail) . '</div></td></tr>';
     }

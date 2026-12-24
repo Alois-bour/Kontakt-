@@ -1,5 +1,5 @@
 :root {
-  /* Noir et blanc. Orange pour la signature, les actions et les signaux ponctuels. */
+  /* Noir et blanc. Corail électrique pour la signature, les actions et les signaux ponctuels. */
   color-scheme: dark;
   --fond: #0b0b0b;
   --surface: #141414;
@@ -14,7 +14,7 @@
   --focus: var(--kc-focus);
   --focus-nuit: var(--kc-focus);
   --accent: var(--kc-rue);
-  --erreur: #ff9770;
+  --erreur: #ff938b;
   --marque: var(--kc-action);
   --blanc: #ffffff;
   --fond-entete: rgb(10 10 10 / 0.98);
@@ -72,9 +72,9 @@
   --kc-ciel: #111111;
   --kc-nuit: #060606;
   --kc-horizon: #030303;
-  --kc-action: #ff6a24;
+  --kc-action: #ff5a4e;
   --devis-selection: color-mix(in srgb, var(--kc-action) 9%, var(--panneau));
-  --kc-survol: #ff854d;
+  --kc-survol: #ff7b71;
   --kc-encre: #080808;
   --kc-intro: #dedede;
   --kc-lien: #adadad;
@@ -154,6 +154,6 @@
   --filet: #d7d7d7;
   --bord-champ: #737373;
   --focus: #272727;
-  --erreur: #982e08;
+  --erreur: #982620;
   color: var(--encre);
 }

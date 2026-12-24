@@ -795,34 +795,33 @@ footer[data-astro-cid-f5dh2kh2] {
 .haut[data-astro-cid-f5dh2kh2] {
   display: grid;
   gap: 2rem;
-  padding-block: clamp(2.5rem, 5vw, 5rem) 1.5rem;
+  padding-block: calc(clamp(2.5rem, 4vw, 4rem) + 1rem) .5rem;
 }
 
 footer[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2kh2] {
   display: inline-flex;
   align-items: center;
-  min-height: var(--cible);
+  min-height: 2rem;
   text-decoration: none;
   line-height: 1.3;
 }
 
-.marque[data-astro-cid-f5dh2kh2] {
-  gap: var(--ecart-logo);
-  font-size: clamp(2.25rem, 3.25vw, 3.05rem);
-  font-weight: var(--graisse-logo);
-  letter-spacing: var(--serre-logo);
-  line-height: 1;
+.identite[data-astro-cid-f5dh2kh2] p[data-astro-cid-f5dh2kh2], nav[data-astro-cid-f5dh2kh2] li[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2kh2] {
+  font-size: clamp(.9375rem, 1.15vw, 1rem);
+  color: var(--texte-2);
 }
 
 .identite[data-astro-cid-f5dh2kh2] p[data-astro-cid-f5dh2kh2] {
-  margin-block: 1rem;
-  color: var(--texte-nuit);
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  line-height: 1.4;
 }
 
 address[data-astro-cid-f5dh2kh2] {
   font-style: normal;
-  font-size: clamp(1.15rem, 1.55vw, 1.5rem);
-  font-weight: var(--kc-fort);
+  font-size: var(--t-ui);
+  font-weight: var(--fine);
 }
 
 address[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2kh2] {
@@ -851,13 +850,16 @@ nav[data-astro-cid-f5dh2kh2] div[data-astro-cid-f5dh2kh2]:last-child ul[data-ast
 }
 
 .titre[data-astro-cid-f5dh2kh2] {
-  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
-  font-weight: var(--kc-fort);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  font-weight: var(--demi);
+  letter-spacing: -.02em;
+  margin-bottom: .35rem;
 }
 
-nav[data-astro-cid-f5dh2kh2] li[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2kh2] {
-  color: var(--texte-nuit);
-  font-size: clamp(.9375rem, 1.24vw, 1.125rem);
+@media (pointer: coarse) {
+  footer[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2kh2] {
+    min-height: 2.375rem;
+  }
 }
 
 .panorama[data-astro-cid-f5dh2kh2] {
@@ -928,12 +930,11 @@ nav[data-astro-cid-f5dh2kh2] li[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2k
 @media (width <= 47.99rem) {
   .haut[data-astro-cid-f5dh2kh2] {
     gap: 1.25rem;
-    padding-block: 2rem 1rem;
+    padding-block: 2.5rem .5rem;
   }
 
-  .identite[data-astro-cid-f5dh2kh2] p[data-astro-cid-f5dh2kh2] {
-    margin-block: .5rem;
-    font-size: var(--t-ui);
+  .titre[data-astro-cid-f5dh2kh2] {
+    margin-bottom: .15rem;
   }
 
   nav[data-astro-cid-f5dh2kh2] {
@@ -941,7 +942,7 @@ nav[data-astro-cid-f5dh2kh2] li[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2k
   }
 
   nav[data-astro-cid-f5dh2kh2] li[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2kh2] {
-    min-height: 2.5rem;
+    padding-block: .25rem;
   }
 
   .base[data-astro-cid-f5dh2kh2] .cadre[data-astro-cid-f5dh2kh2] {
@@ -972,10 +973,6 @@ nav[data-astro-cid-f5dh2kh2] li[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2k
   nav[data-astro-cid-f5dh2kh2] div[data-astro-cid-f5dh2kh2]:last-child ul[data-astro-cid-f5dh2kh2] {
     display: block;
   }
-
-  .base[data-astro-cid-f5dh2kh2] .cadre[data-astro-cid-f5dh2kh2] {
-    font-size: var(--t-ui);
-  }
 }
 
 @media (width >= 64rem) {
@@ -983,14 +980,10 @@ nav[data-astro-cid-f5dh2kh2] li[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2k
     grid-template-columns: 32% minmax(0, 1fr);
     gap: 3%;
   }
-
-  .identite[data-astro-cid-f5dh2kh2] p[data-astro-cid-f5dh2kh2] {
-    font-size: clamp(1rem, 1.25vw, 1.2rem);
-  }
 }
 
 @media (hover: hover) {
-  footer[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2kh2]:not(.marque):hover {
+  footer[data-astro-cid-f5dh2kh2] a[data-astro-cid-f5dh2kh2]:hover {
     color: var(--blanc);
     text-decoration: underline;
   }
@@ -1676,4 +1669,4 @@ h2[data-astro-cid-eduygsij] {
 <li><strong>Désignez une personne pour répondre aux questions.</strong> Les décisions qui traînent rallongent le projet.</li>
 </ul>
 <p>Si vous n’êtes pas encore sûr d’avoir besoin d’un outil sur mesure, commencez par <a href="/conseils/pourquoi-logiciel-sur-mesure/">comparer avec un logiciel du marché</a>.</p>
-</div></article><section class="section autres" data-astro-cid-bnohfldf><div class="cadre duo" data-astro-cid-bnohfldf><div data-astro-cid-bnohfldf><h2 data-astro-cid-bnohfldf>À lire aussi</h2><a class="lien" href="/conseils/" data-astro-cid-bnohfldf>Tous les conseils</a></div><ul class="lignes" data-astro-cid-bnohfldf><li data-astro-cid-bnohfldf><h3 data-astro-cid-bnohfldf><a href="/conseils/automatiser-gestion-devis/" data-astro-cid-bnohfldf>Automatiser la gestion de ses devis</a></h3><p data-astro-cid-bnohfldf>Ce qui peut se faire tout seul, ce qui doit rester entre vos mains, et par où commencer.</p></li><li data-astro-cid-bnohfldf><h3 data-astro-cid-bnohfldf><a href="/conseils/pourquoi-logiciel-sur-mesure/" data-astro-cid-bnohfldf>Pourquoi choisir un logiciel métier sur mesure ?</a></h3><p data-astro-cid-bnohfldf>Les cas où un logiciel du marché suffit, ceux où le sur-mesure se justifie, et ce qu’il vous demande.</p></li><li data-astro-cid-bnohfldf><h3 data-astro-cid-bnohfldf><a href="/conseils/remplacer-excel-outil-centralise/" data-astro-cid-bnohfldf>Remplacer plusieurs fichiers Excel par un seul outil</a></h3><p data-astro-cid-bnohfldf>Reconnaître le moment où les tableurs freinent, choisir la solution et changer sans tout arrêter.</p></li></ul></div></section><section class="appel-devis support-clair" data-astro-cid-eduygsij><div class="cadre" data-astro-cid-eduygsij><div data-astro-cid-eduygsij><h2 data-astro-cid-eduygsij>Combien coûterait le vôtre ?</h2><p class="chapo" data-astro-cid-eduygsij>Dites-nous quelle tâche vous voulez alléger, qui la fait et avec quels outils. Le devis indique le prix et ce qui est compris.</p></div><a class="bouton" href="/devis/?projet=logiciel" data-astro-cid-eduygsij>Demander un devis<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-eduygsij><path d="M5 19 19 5M5 5h14v14" data-astro-cid-eduygsij></path></svg></a></div></section></main><footer class="nuit" data-astro-cid-f5dh2kh2><div class="cadre haut" data-astro-cid-f5dh2kh2><div class="identite" data-astro-cid-f5dh2kh2><a class="marque" href="/" data-astro-cid-f5dh2kh2><svg viewBox="0 0 108 100" aria-hidden="true" focusable="false" data-astro-cid-f7espo7c><path fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z" data-astro-cid-f7espo7c></path></svg>Kontaktcom</a><p data-astro-cid-f5dh2kh2>Agence digitale à Nancy depuis 2010.</p><address data-astro-cid-f5dh2kh2><a href="mailto:contact@kontaktcom.fr" data-astro-cid-f5dh2kh2>contact@kontaktcom.fr<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-f5dh2kh2><path d="M5 19 19 5M5 5h14v14" data-astro-cid-f5dh2kh2></path></svg></a></address></div><nav aria-label="Pied de page" data-astro-cid-f5dh2kh2><div data-astro-cid-f5dh2kh2><a class="titre" href="/petites-entreprises/" data-astro-cid-f5dh2kh2>Petites entreprises</a><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/petites-entreprises/#kits" data-astro-cid-f5dh2kh2>Kits</a></li><li data-astro-cid-f5dh2kh2><a href="/sites-internet/" data-astro-cid-f5dh2kh2>Sites internet</a></li><li data-astro-cid-f5dh2kh2><a href="/site-e-commerce/" data-astro-cid-f5dh2kh2>Site e-commerce</a></li><li data-astro-cid-f5dh2kh2><a href="/refonte-site-wordpress/" data-astro-cid-f5dh2kh2>Refonte WordPress</a></li></ul></div><div data-astro-cid-f5dh2kh2><a class="titre" href="/pme/" data-astro-cid-f5dh2kh2>PME et organisations</a><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/logiciels-metier/" data-astro-cid-f5dh2kh2>Logiciels métier</a></li><li data-astro-cid-f5dh2kh2><a href="/automatisation-devis-en-ligne/" data-astro-cid-f5dh2kh2>Automatisation et devis en ligne</a></li><li data-astro-cid-f5dh2kh2><a href="/maintenance-site-internet/" data-astro-cid-f5dh2kh2>Maintenance</a></li></ul></div><div data-astro-cid-f5dh2kh2><a class="titre" href="/" data-astro-cid-f5dh2kh2>L’agence</a><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/realisations/" data-astro-cid-f5dh2kh2>Dernières réalisations</a></li><li data-astro-cid-f5dh2kh2><a href="/conseils/" data-astro-cid-f5dh2kh2>Conseils</a></li><li data-astro-cid-f5dh2kh2><a href="/devis/" data-astro-cid-f5dh2kh2>Demander un devis</a></li></ul></div></nav></div><div class="panorama" aria-hidden="true" data-astro-cid-f5dh2kh2><div class="place" data-astro-cid-f5dh2kh2><img src="/_astro/stanislas.nALeanMG.webp" width="2172" height="330" alt="" loading="lazy" decoding="async" data-astro-cid-f5dh2kh2><svg viewBox="0 0 2172 330" focusable="false" data-astro-cid-f5dh2kh2><g transform="translate(680 192)" style="--ordre:0" data-astro-cid-f5dh2kh2><path d="M0 31V8a8 8 0 0 1 16 0v23Z" data-astro-cid-f5dh2kh2></path><path d="M8 0V31M0 9H16M0 20H16" stroke="black" stroke-opacity=".4" fill="none" data-astro-cid-f5dh2kh2></path></g><g transform="translate(1209 192)" style="--ordre:1" data-astro-cid-f5dh2kh2><path d="M0 31V8a8 8 0 0 1 16 0v23Z" data-astro-cid-f5dh2kh2></path><path d="M8 0V31M0 9H16M0 20H16" stroke="black" stroke-opacity=".4" fill="none" data-astro-cid-f5dh2kh2></path></g><g transform="translate(806 244)" style="--ordre:2" data-astro-cid-f5dh2kh2><path d="M0 31V8a8 8 0 0 1 16 0v23Z" data-astro-cid-f5dh2kh2></path><path d="M8 0V31M0 9H16M0 20H16" stroke="black" stroke-opacity=".4" fill="none" data-astro-cid-f5dh2kh2></path></g><g transform="translate(1426 192)" style="--ordre:3" data-astro-cid-f5dh2kh2><path d="M0 31V8a8 8 0 0 1 16 0v23Z" data-astro-cid-f5dh2kh2></path><path d="M8 0V31M0 9H16M0 20H16" stroke="black" stroke-opacity=".4" fill="none" data-astro-cid-f5dh2kh2></path></g></svg></div></div><div class="base" data-astro-cid-f5dh2kh2><div class="cadre" data-astro-cid-f5dh2kh2><p data-astro-cid-f5dh2kh2>© 2026 Kontaktcom, Aloïs Bour EI</p><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/mentions-legales/" data-astro-cid-f5dh2kh2>Mentions légales</a></li><li data-astro-cid-f5dh2kh2><a href="/confidentialite/" data-astro-cid-f5dh2kh2>Confidentialité</a></li></ul></div></div></footer><script type="module">var e=document.querySelector(`footer .place`);if(e&&`IntersectionObserver`in window&&!matchMedia(`(prefers-reduced-motion: reduce)`).matches){let t=new IntersectionObserver(([n])=>{n.isIntersecting&&(e.classList.add(`eclairee`),t.disconnect())},{threshold:.1});t.observe(e)}</script><a class="remonter" href="#haut" aria-label="Remonter en haut de la page" data-astro-cid-6mmfg2tx><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-6mmfg2tx><path d="M12 19V5m-6 6 6-6 6 6" data-astro-cid-6mmfg2tx></path></svg></a><script type="module">document.querySelector(`.remonter`)?.addEventListener(`click`,e=>{e.preventDefault(),scrollTo({top:0,behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`instant`:`smooth`}),document.querySelector(`.evitement`)?.focus({preventScroll:!0}),document.activeElement?.blur()});</script><script type="module">var e=[{clipPath:`inset(100% 0 0 0)`},{clipPath:`inset(0)`}],t=[{opacity:0,transform:`translateY(1.25rem)`},{opacity:1,transform:`none`}],n=e=>e.matches(`ul, ol`)||e.querySelector(`:scope > :is(h2, ul, ol)`)?[...e.children].flatMap(e.matches(`ul, ol`)?e=>[e]:n):[e];if(!matchMedia(`(prefers-reduced-motion: reduce)`).matches){let r=new Map,i=new IntersectionObserver(e=>{let t=0;for(let{isIntersecting:n,target:a}of e){if(!n)continue;let e=r.get(a);a.hasAttribute(`data-devoiler`)||e?.effect?.updateTiming({delay:Math.min(t++,5)*60}),e?.play(),r.delete(a),i.unobserve(a)}},{rootMargin:`0px 0px -8% 0px`}),a=(e,t,n)=>{for(let a of e.filter(e=>e.getBoundingClientRect().top>innerHeight)){let e=a.animate(t,{duration:600,delay:n(a),easing:`cubic-bezier(0.2, 0.75, 0.2, 1)`,fill:`backwards`});e.pause(),r.set(a,e),i.observe(a)}};a([...document.querySelectorAll(`[data-devoiler]`)],e,e=>Number(e.dataset.devoiler)*60),a([...document.querySelectorAll(`main :is(section, aside) .cadre`)].filter(e=>!e.closest(`.kc`)).flatMap(e=>[...e.children].flatMap(n)).filter(e=>!e.matches(`:has([data-devoiler]), script, style, input`)),t,()=>0),addEventListener(`beforeprint`,()=>r.forEach(e=>e.finish()))}</script></body></html>
+</div></article><section class="section autres" data-astro-cid-bnohfldf><div class="cadre duo" data-astro-cid-bnohfldf><div data-astro-cid-bnohfldf><h2 data-astro-cid-bnohfldf>À lire aussi</h2><a class="lien" href="/conseils/" data-astro-cid-bnohfldf>Tous les conseils</a></div><ul class="lignes" data-astro-cid-bnohfldf><li data-astro-cid-bnohfldf><h3 data-astro-cid-bnohfldf><a href="/conseils/automatiser-gestion-devis/" data-astro-cid-bnohfldf>Automatiser la gestion de ses devis</a></h3><p data-astro-cid-bnohfldf>Ce qui peut se faire tout seul, ce qui doit rester entre vos mains, et par où commencer.</p></li><li data-astro-cid-bnohfldf><h3 data-astro-cid-bnohfldf><a href="/conseils/pourquoi-logiciel-sur-mesure/" data-astro-cid-bnohfldf>Pourquoi choisir un logiciel métier sur mesure ?</a></h3><p data-astro-cid-bnohfldf>Les cas où un logiciel du marché suffit, ceux où le sur-mesure se justifie, et ce qu’il vous demande.</p></li><li data-astro-cid-bnohfldf><h3 data-astro-cid-bnohfldf><a href="/conseils/remplacer-excel-outil-centralise/" data-astro-cid-bnohfldf>Remplacer plusieurs fichiers Excel par un seul outil</a></h3><p data-astro-cid-bnohfldf>Reconnaître le moment où les tableurs freinent, choisir la solution et changer sans tout arrêter.</p></li></ul></div></section><section class="appel-devis support-clair" data-astro-cid-eduygsij><div class="cadre" data-astro-cid-eduygsij><div data-astro-cid-eduygsij><h2 data-astro-cid-eduygsij>Combien coûterait le vôtre ?</h2><p class="chapo" data-astro-cid-eduygsij>Dites-nous quelle tâche vous voulez alléger, qui la fait et avec quels outils. Le devis indique le prix et ce qui est compris.</p></div><a class="bouton" href="/devis/?projet=logiciel" data-astro-cid-eduygsij>Demander un devis<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-astro-cid-eduygsij><path d="M5 19 19 5M5 5h14v14" data-astro-cid-eduygsij></path></svg></a></div></section></main><footer class="nuit" data-astro-cid-f5dh2kh2><div class="cadre haut" data-astro-cid-f5dh2kh2><div class="identite" data-astro-cid-f5dh2kh2><a class="titre" href="/" data-astro-cid-f5dh2kh2>Kontaktcom</a><p data-astro-cid-f5dh2kh2>Agence digitale à Nancy depuis 2010.</p><address data-astro-cid-f5dh2kh2><a href="mailto:contact@kontaktcom.fr" data-astro-cid-f5dh2kh2>contact@kontaktcom.fr<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-f5dh2kh2><path d="M5 19 19 5M5 5h14v14" data-astro-cid-f5dh2kh2></path></svg></a></address></div><nav aria-label="Pied de page" data-astro-cid-f5dh2kh2><div data-astro-cid-f5dh2kh2><a class="titre" href="/petites-entreprises/" data-astro-cid-f5dh2kh2>Petites entreprises</a><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/petites-entreprises/#kits" data-astro-cid-f5dh2kh2>Kits</a></li><li data-astro-cid-f5dh2kh2><a href="/sites-internet/" data-astro-cid-f5dh2kh2>Sites internet</a></li><li data-astro-cid-f5dh2kh2><a href="/site-e-commerce/" data-astro-cid-f5dh2kh2>Site e-commerce</a></li><li data-astro-cid-f5dh2kh2><a href="/refonte-site-wordpress/" data-astro-cid-f5dh2kh2>Refonte WordPress</a></li></ul></div><div data-astro-cid-f5dh2kh2><a class="titre" href="/pme/" data-astro-cid-f5dh2kh2>PME et organisations</a><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/logiciels-metier/" data-astro-cid-f5dh2kh2>Logiciels métier</a></li><li data-astro-cid-f5dh2kh2><a href="/automatisation-devis-en-ligne/" data-astro-cid-f5dh2kh2>Automatisation et devis en ligne</a></li><li data-astro-cid-f5dh2kh2><a href="/maintenance-site-internet/" data-astro-cid-f5dh2kh2>Maintenance</a></li></ul></div><div data-astro-cid-f5dh2kh2><a class="titre" href="/" data-astro-cid-f5dh2kh2>L’agence</a><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/realisations/" data-astro-cid-f5dh2kh2>Dernières réalisations</a></li><li data-astro-cid-f5dh2kh2><a href="/conseils/" data-astro-cid-f5dh2kh2>Conseils</a></li><li data-astro-cid-f5dh2kh2><a href="/devis/" data-astro-cid-f5dh2kh2>Demander un devis</a></li></ul></div></nav></div><div class="panorama" aria-hidden="true" data-astro-cid-f5dh2kh2><div class="place" data-astro-cid-f5dh2kh2><img src="/_astro/stanislas.nALeanMG.webp" width="2172" height="330" alt="" loading="lazy" decoding="async" data-astro-cid-f5dh2kh2><svg viewBox="0 0 2172 330" focusable="false" data-astro-cid-f5dh2kh2><g transform="translate(680 192)" style="--ordre:0" data-astro-cid-f5dh2kh2><path d="M0 31V8a8 8 0 0 1 16 0v23Z" data-astro-cid-f5dh2kh2></path><path d="M8 0V31M0 9H16M0 20H16" stroke="black" stroke-opacity=".4" fill="none" data-astro-cid-f5dh2kh2></path></g><g transform="translate(1209 192)" style="--ordre:1" data-astro-cid-f5dh2kh2><path d="M0 31V8a8 8 0 0 1 16 0v23Z" data-astro-cid-f5dh2kh2></path><path d="M8 0V31M0 9H16M0 20H16" stroke="black" stroke-opacity=".4" fill="none" data-astro-cid-f5dh2kh2></path></g><g transform="translate(806 244)" style="--ordre:2" data-astro-cid-f5dh2kh2><path d="M0 31V8a8 8 0 0 1 16 0v23Z" data-astro-cid-f5dh2kh2></path><path d="M8 0V31M0 9H16M0 20H16" stroke="black" stroke-opacity=".4" fill="none" data-astro-cid-f5dh2kh2></path></g><g transform="translate(1426 192)" style="--ordre:3" data-astro-cid-f5dh2kh2><path d="M0 31V8a8 8 0 0 1 16 0v23Z" data-astro-cid-f5dh2kh2></path><path d="M8 0V31M0 9H16M0 20H16" stroke="black" stroke-opacity=".4" fill="none" data-astro-cid-f5dh2kh2></path></g></svg></div></div><div class="base" data-astro-cid-f5dh2kh2><div class="cadre" data-astro-cid-f5dh2kh2><p data-astro-cid-f5dh2kh2>© 2026 Kontaktcom</p><ul data-astro-cid-f5dh2kh2><li data-astro-cid-f5dh2kh2><a href="/mentions-legales/" data-astro-cid-f5dh2kh2>Mentions légales</a></li><li data-astro-cid-f5dh2kh2><a href="/confidentialite/" data-astro-cid-f5dh2kh2>Confidentialité</a></li></ul></div></div></footer><script type="module">var e=document.querySelector(`footer .place`);if(e&&`IntersectionObserver`in window&&!matchMedia(`(prefers-reduced-motion: reduce)`).matches){let t=new IntersectionObserver(([n])=>{n.isIntersecting&&(e.classList.add(`eclairee`),t.disconnect())},{threshold:.1});t.observe(e)}</script><a class="remonter" href="#haut" aria-label="Remonter en haut de la page" data-astro-cid-6mmfg2tx><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-6mmfg2tx><path d="M12 19V5m-6 6 6-6 6 6" data-astro-cid-6mmfg2tx></path></svg></a><script type="module">document.querySelector(`.remonter`)?.addEventListener(`click`,e=>{e.preventDefault(),scrollTo({top:0,behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`instant`:`smooth`}),document.querySelector(`.evitement`)?.focus({preventScroll:!0}),document.activeElement?.blur()});</script><script type="module">var e=[{clipPath:`inset(100% 0 0 0)`},{clipPath:`inset(0)`}],t=[{opacity:0,transform:`translateY(1.25rem)`},{opacity:1,transform:`none`}],n=e=>e.matches(`ul, ol`)||e.querySelector(`:scope > :is(h2, ul, ol)`)?[...e.children].flatMap(e.matches(`ul, ol`)?e=>[e]:n):[e];if(!matchMedia(`(prefers-reduced-motion: reduce)`).matches){let r=new Map,i=new IntersectionObserver(e=>{let t=0;for(let{isIntersecting:n,target:a}of e){if(!n)continue;let e=r.get(a);a.hasAttribute(`data-devoiler`)||e?.effect?.updateTiming({delay:Math.min(t++,5)*60}),e?.play(),r.delete(a),i.unobserve(a)}},{rootMargin:`0px 0px -8% 0px`}),a=(e,t,n)=>{for(let a of e.filter(e=>e.getBoundingClientRect().top>innerHeight)){let e=a.animate(t,{duration:600,delay:n(a),easing:`cubic-bezier(0.2, 0.75, 0.2, 1)`,fill:`backwards`});e.pause(),r.set(a,e),i.observe(a)}};a([...document.querySelectorAll(`[data-devoiler]`)],e,e=>Number(e.dataset.devoiler)*60),a([...document.querySelectorAll(`main :is(section, aside) .cadre`)].filter(e=>!e.closest(`.kc`)).flatMap(e=>[...e.children].flatMap(n)).filter(e=>!e.matches(`:has([data-devoiler]), script, style, input`)),t,()=>0),addEventListener(`beforeprint`,()=>r.forEach(e=>e.finish()))}</script></body></html>

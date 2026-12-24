@@ -301,8 +301,9 @@ try {
             $fichiers = [];
             $liensPerdus = fn(array $l) => implode(', ', partiesCitees('/realisations', array_map(fn($c) => adresse($c['nom']), $l), textesPublies($depot)));
             if (($_POST['faire'] ?? '') === 'supprimer') {
-                if ($n === null || count($liste) < 2) throw new Incident('Gardez au moins une réalisation.');
+                if ($n === null) $versPage('?page=realisations');
                 array_splice($liste, $n, 1);
+                if (!array_filter($liste, 'estSite')) throw new Incident('Gardez au moins un site internet ou une vente en ligne.');
                 if ($perdues = $liensPerdus($liste)) throw new Incident("Un article mène encore à ce client. Modifiez d’abord ce lien : $perdues");
                 $message = "retire la réalisation $actuelle[nom]";
             } else {
@@ -310,21 +311,23 @@ try {
                 $r = $actuelle;
                 foreach (array_keys(CHAMPS_REALISATION) as $champ) $r[$champ] = saisie($champ);
                 $e = erreursRealisation($r, array_values(array_filter($liste, fn($i) => $i !== $n, ARRAY_FILTER_USE_KEY)));
+                // Les champs masqués pour ce type gardent leur ancienne valeur : changer de type ne perd rien.
+                if (!estSite($r)) foreach (CHAMPS_SITE as $champ) $r[$champ] = $actuelle[$champ] ?? '';
                 foreach (['capture' => 1200, 'mobile' => 350] as $champ => $largeur) {
                     $souci = null;
                     $image = imageRecue($champ, (adresse($r['nom']) ?: 'client') . ($champ === 'mobile' ? '-mobile' : ''), $largeur, $souci);
                     if ($souci) $e[$champ] = $souci;
                     if ($image) { $r[$champ] = "/$image[0]"; $fichiers[$image[0]] = $image[1]; }
-                    elseif ($champ === 'mobile' && !empty($_POST['sans_mobile'])) unset($r['mobile']);
+                    elseif (!empty($_POST["sans_$champ"]) && ($champ === 'mobile' || !estSite($r))) unset($r[$champ]);
                 }
                 if (!isset($e['nom']) && $n !== null && ($perdues = $liensPerdus(array_replace($liste, [$n => $r])))) $e['nom'] = "Un article mène à ce client sous son ancien nom. Modifiez d’abord ce lien : $perdues";
-                if (empty($r['capture'])) $e['capture'] ??= 'Ajoutez une capture du site.';
+                if (empty($r['capture']) && (estSite($r) || !empty($r['mobile']))) $e['capture'] ??= estSite($r) ? 'Ajoutez une capture du site.' : 'Ajoutez aussi une capture sur ordinateur, ou retirez celle du téléphone.';
                 if ($e) {
                     if ($fichiers) $e['general'] = 'Choisissez de nouveau vos images : elles n’ont pas été gardées.';
                     http_response_code(422);
                     cadre('À corriger', vueRealisation(['capture' => $actuelle['capture'] ?? null, 'mobile' => $actuelle['mobile'] ?? null] + $r, $n, $lue, $e), $nonce);
                 }
-                foreach (['page', 'lieu', 'lieuTexte'] as $f) if ($r[$f] === '') unset($r[$f]);
+                foreach (['page', ...CHAMPS_SITE] as $f) if ($r[$f] === '') unset($r[$f]);
                 if ($n === null) $liste[] = $r; else $liste[$n] = $r;
                 $message = ($n === null ? 'ajoute' : 'modifie') . " la réalisation $r[nom]";
             }

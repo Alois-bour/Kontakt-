@@ -25,7 +25,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 ## Règle absolue : ne rien inventer
 
 - Aucun avis client, chiffre, référence, logo, label, prix ou délai qui n'a pas été fourni par Kontaktcom.
-- Seules réalisations autorisées : Optimise Patrimoine, Le Bouillon Rousselet, Ouvran (ouvran.fr) pour les sites ; Maison Anamé (espace traiteur et espace de gestion) et The Sweet Romance (acomptes et cautions) pour les logiciels et l’automatisation. Simple référence : une ligne par client, sans détail sur l’outil, et deux captures au plus, avec des données fictives signalées.
+- Seules réalisations autorisées : Optimise Patrimoine, Le Bouillon Rousselet, Ouvran (ouvran.fr) pour les sites ; Maison Anamé (espace traiteur et espace de gestion) et The Sweet Romance (acomptes et cautions) pour les logiciels et l’automatisation. Simple référence : une ligne par client, sans détail sur l’outil, et deux captures au plus, avec des données fictives signalées. Chaque fiche a un type (`site`, `vente`, `logiciel`, `autre`) qui décide où elle apparaît ; tout se modifie dans l’administration, rien en dur dans les pages.
 - La page s'intitule « Dernières réalisations » : c'est une sélection, pas une liste complète.
 - Ne décrire une réalisation (prestation, fonctionnalités, résultats) qu'avec des faits confirmés par Kontaktcom.
 - Information manquante : écrire `[À COMPLÉTER : …]` et la signaler dans la pull request. Ne jamais la deviner, surtout dans les pages légales.

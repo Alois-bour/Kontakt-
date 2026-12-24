@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Capture from '../components/Capture.astro';
 import AppelDevis from '../components/AppelDevis.astro';
-import { realisations } from '../data/realisations';
+import References from '../components/References.astro';
+import { autres, logiciels, realisations } from '../data/realisations';
 // Nancy d'abord : c'est l'adresse de l'agence.
 const lieux = realisations.filter((r) => r.lieu && r.lieuTexte).sort((a, b) => Number(b.lieu === 'Nancy') - Number(a.lieu === 'Nancy'));
 ---
@@ -24,6 +25,8 @@ const lieux = realisations.filter((r) => r.lieu && r.lieuTexte).sort((a, b) => N
       </article>
     ))}
   </div>
+  <References titre="Logiciels et applications" liste={logiciels} ancres />
+  <References titre="Autres projets" liste={autres} ancres />
   <section class="section lieux"><div class="cadre duo">
     <div>
       <h2>Une agence à Nancy, des clients en Lorraine</h2>

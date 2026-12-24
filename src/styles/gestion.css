@@ -322,6 +322,15 @@ summary::after { content: ''; width: 0.45rem; height: 0.45rem; margin: 0 0.25rem
 .client legend { float: left; font-size: 1.0625rem; }
 .client legend + * { clear: both; }
 .paire, .depots { display: grid; gap: 1.1rem; }
+/* La fiche ne montre que ce qui sert à son type. */
+.client:has([name='type']:is([value='logiciel'], [value='autre']):checked) [data-site],
+.client:has([name='type']:is([value='site'], [value='vente']):checked) [data-ligne],
+.client:not(:has([name='type'][value='logiciel']:checked)) [data-type='logiciel'],
+.client:not(:has([name='type'][value='autre']:checked)) [data-type='autre'],
+.client:has([name='type'][value='autre']:checked) [data-image] { display: none; }
+.segments.quatre { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.segments.quatre label:last-child { grid-column: auto; }
+.sans-image { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--surface); color: var(--texte-2); }
 .depot { position: relative; min-width: 0; }
 .depot > label:first-child { display: block; padding: 0.75rem; border: 1px dashed var(--bord-champ); border-radius: var(--rayon-grand); cursor: pointer; transition: background var(--vite), border-color var(--vite); }
 .depot > input { position: absolute; width: 1px; height: 1px; opacity: 0; }

@@ -1,6 +1,7 @@
 [
   {
     "nom": "Le Bouillon Rousselet",
+    "type": "site",
     "secteur": "Restaurant à Nancy",
     "url": "https://www.bouillon-rousselet.fr/",
     "activite": "Restaurant de cuisine française traditionnelle à Nancy.",
@@ -13,6 +14,7 @@
   },
   {
     "nom": "Optimise Patrimoine",
+    "type": "site",
     "secteur": "Conseil en gestion de patrimoine",
     "url": "https://www.optimisepatrimoine.fr/",
     "activite": "Cabinet de conseil en gestion de patrimoine, dans le secteur de Metz.",
@@ -24,6 +26,7 @@
   },
   {
     "nom": "Ouvran",
+    "type": "site",
     "secteur": "Portes, fenêtres et menuiserie",
     "url": "https://www.ouvran.fr/",
     "activite": "Portes, fenêtres et menuiserie pour l’habitat et l’industrie, en Lorraine.",
@@ -33,5 +36,18 @@
     "teinte": "#c91a08",
     "lieu": "En Lorraine",
     "lieuTexte": "Ouvran, portes, fenêtres et menuiserie. Le site sépare l’espace des particuliers et celui des professionnels."
+  },
+  {
+    "nom": "Maison Anamé",
+    "type": "logiciel",
+    "prestation": "Un espace pour ses traiteurs, un autre pour son équipe.",
+    "capture": "/src/assets/realisations/maison-aname.png",
+    "mobile": "/src/assets/realisations/maison-aname-mobile.png",
+    "page": "Données fictives."
+  },
+  {
+    "nom": "The Sweet Romance",
+    "type": "logiciel",
+    "prestation": "Des acomptes et des cautions réglés en ligne."
   }
 ]

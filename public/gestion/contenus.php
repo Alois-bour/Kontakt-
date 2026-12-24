@@ -18,9 +18,13 @@ const CHAMPS_ARTICLE = [
     'appel_titre' => ['Titre de l’invitation', 90, true], 'appel_texte' => ['Texte de l’invitation', 250, true], 'appel_projet' => ['Projet coché d’avance', 20, false],
     'corps' => ['Article', 60000, true],
 ];
+/** Le type décide où la réalisation apparaît et quels champs elle demande. */
+const TYPES_REALISATION = ['site' => 'Site internet', 'vente' => 'Vente en ligne', 'logiciel' => 'Application', 'autre' => 'Autre'];
+/** Champs réservés aux sites et aux boutiques, présentés en grand. */
+const CHAMPS_SITE = ['secteur', 'url', 'activite', 'teinte', 'lieu', 'lieuTexte'];
 const CHAMPS_REALISATION = [
-    'nom' => ['Nom du client', 60, true], 'secteur' => ['Secteur', 60, true], 'url' => ['Adresse du site', 200, true], 'activite' => ['Activité du client', 300, true],
-    'prestation' => ['Travail réalisé', 600, true], 'page' => ['Page montrée sur la capture', 60, false], 'teinte' => ['Couleur du client', 7, true],
+    'nom' => ['Nom du client', 60, true], 'type' => ['Type de projet', 20, true], 'secteur' => ['Secteur', 60, true], 'url' => ['Adresse du site', 200, true], 'activite' => ['Activité du client', 300, true],
+    'prestation' => ['Travail réalisé', 600, true], 'page' => ['Légende de la capture', 60, false], 'teinte' => ['Couleur du client', 7, true],
     'lieu' => ['Lieu', 40, false], 'lieuTexte' => ['Phrase sous le lieu', 250, false],
 ];
 
@@ -202,19 +206,29 @@ function ecrireRealisations(array $l): string
     return preg_replace_callback('/^( {4})+/m', fn($m) => str_repeat('  ', intdiv(strlen($m[0]), 4)), $json) . "\n";
 }
 
+/** Site ou boutique. Une fiche d'avant les types est un site. */
+function estSite(array $r): bool
+{
+    return in_array($r['type'] ?? 'site', ['site', 'vente'], true);
+}
+
 function erreursRealisation(array $r, array $autres): array
 {
     $e = [];
+    $site = estSite($r);
     foreach (CHAMPS_REALISATION as $nom => [$intitule, $max, $requis]) {
+        if (!$site && in_array($nom, CHAMPS_SITE, true)) continue;
         if ($requis && $r[$nom] === '') $e[$nom] = 'À remplir.';
         elseif (mb_strlen($r[$nom]) > $max) $e[$nom] = "Trop long : $max caractères au plus.";
         elseif (str_contains($r[$nom], '[À COMPLÉTER')) $e[$nom] = 'Il reste un passage « [À COMPLÉTER] ».';
     }
-    if (!isset($e['url']) && (!str_starts_with($r['url'], 'https://') || !filter_var($r['url'], FILTER_VALIDATE_URL))) $e['url'] = 'L’adresse complète commence par https://';
-    if (!isset($e['teinte']) && !preg_match('/^#[0-9a-f]{6}$/i', $r['teinte'])) $e['teinte'] = 'Choisissez une couleur, par exemple #d6b56e.';
+    if (!isset($e['type']) && !isset(TYPES_REALISATION[$r['type']])) $e['type'] = 'Choisissez un type.';
+    if (!isset($e['type']) && !$site && !array_filter($autres, 'estSite')) $e['type'] = 'Gardez au moins un site internet ou une vente en ligne.';
+    if ($site && !isset($e['url']) && (!str_starts_with($r['url'], 'https://') || !filter_var($r['url'], FILTER_VALIDATE_URL))) $e['url'] = 'L’adresse complète commence par https://';
+    if ($site && !isset($e['teinte']) && !preg_match('/^#[0-9a-f]{6}$/i', $r['teinte'])) $e['teinte'] = 'Choisissez une couleur, par exemple #d6b56e.';
     if (!isset($e['nom']) && adresse($r['nom']) === '') $e['nom'] = 'Écrivez un nom avec des lettres.';
     if (!isset($e['nom']) && in_array(adresse($r['nom']), array_map(fn($a) => adresse($a['nom']), $autres), true)) $e['nom'] = 'Ce client est déjà dans la liste.';
-    if (($r['lieu'] === '') !== ($r['lieuTexte'] === '')) $e[$r['lieu'] === '' ? 'lieu' : 'lieuTexte'] = 'Remplissez le lieu et sa phrase, ou aucun des deux.';
+    if ($site && ($r['lieu'] === '') !== ($r['lieuTexte'] === '')) $e[$r['lieu'] === '' ? 'lieu' : 'lieuTexte'] = 'Remplissez le lieu et sa phrase, ou aucun des deux.';
     return $e;
 }
 

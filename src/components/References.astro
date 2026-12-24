@@ -1,40 +1,37 @@
 ---
-// Références logicielles : le client et l'objet de l'outil, sans détail. Deux captures au plus, sur une seule page.
-import { Image } from 'astro:assets';
-import commandes from '../assets/outils/maison-aname-commandes.png';
-import traiteur from '../assets/outils/maison-aname-traiteur.png';
-interface Props { captures?: boolean }
-const { captures = false } = Astro.props;
-const references = [
-  ['Maison Anamé', 'Un espace pour ses traiteurs, un autre pour son équipe.'],
-  ['The Sweet Romance', 'Des acomptes et des cautions réglés en ligne.'],
-];
+// Références sans grande présentation : une ligne par client. Les captures ne s'affichent que sur la page Logiciels métier.
+import Capture from './Capture.astro';
+import { logiciels } from '../data/realisations';
+interface Props { titre?: string; captures?: boolean; liste?: { id: string; nom: string; prestation: string }[]; /** Pose les ancres : page Réalisations seulement. */ ancres?: boolean }
+const { titre = 'Conçus pour nos clients', captures = false, liste = logiciels, ancres = false } = Astro.props;
+// Deux images au plus : l'ordinateur et le téléphone de la première application illustrée.
+const montre = logiciels.find((r) => r.capture);
 ---
-<section class="section" id="references"><div class="cadre">
+{liste.length > 0 && <section class="section" id={captures ? 'references' : undefined}><div class="cadre">
   <div class="duo">
-    <h2>Conçus pour nos clients</h2>
+    <h2>{titre}</h2>
     <div>
-      <ul class="lignes">{references.map(([client, outil]) => <li><h3>{client}</h3><p>{outil}</p></li>)}</ul>
-      {!captures && <a class="lien" href="/logiciels-metier/#references">Voir l’outil de Maison Anamé</a>}
+      <ul class="lignes">{liste.map((r) => <li id={ancres ? r.id : undefined}><h3>{r.nom}</h3><p>{r.prestation}</p></li>)}</ul>
+      {!captures && montre && liste === logiciels && <a class="lien" href="/logiciels-metier/#references">Voir l’outil de {montre.nom}</a>}
     </div>
   </div>
-  {captures && <figure>
-    <div class="ecrans">
-      <Image src={commandes} alt="Espace de l’équipe de Maison Anamé : la liste des commandes et leur statut." widths={[640, 960, 1360, 2040]} sizes="(min-width: 48rem) 52rem, 40rem" />
-      <Image src={traiteur} alt="Espace traiteur sur téléphone : une demande envoyée et son avancement." widths={[352, 528, 704, 1056]} sizes="(min-width: 48rem) 34rem, 22rem" />
+  {captures && montre?.capture && <figure>
+    <div class:list={['ecrans', { deux: montre.mobile }]}>
+      <Capture fichier={montre.capture} nom={montre.nom} alt={`Écran de l’outil conçu pour ${montre.nom}`} sizes="(min-width: 48rem) 52rem, 40rem" />
+      {montre.mobile && <Capture fichier={montre.mobile} nom={montre.nom} alt={`Le même outil sur téléphone`} sizes="(min-width: 48rem) 34rem, 22rem" />}
     </div>
-    <figcaption>L’outil de Maison Anamé, avec des données fictives.</figcaption>
+    <figcaption>L’outil de {montre.nom}. {montre.page}</figcaption>
   </figure>}
-</div></section>
+</div></section>}
 <style>
   .lien { margin-top: 1rem; }
+  li { scroll-margin-top: 6rem; }
   figure { margin: 3rem 0 0; }
-  .ecrans { display: grid; gap: 1.25rem; justify-items: center; }
+  .ecrans { display: grid; gap: 1.25rem; justify-items: center; align-items: start; }
   .ecrans :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--filet); border-radius: var(--rayon-grand); }
   .ecrans :global(img + img) { max-width: 22rem; border-radius: 1.25rem; }
-  /* Sur téléphone, la liste est recadrée : entière, elle serait illisible. */
+  /* Sur téléphone, l'écran d'ordinateur est recadré : entier, il serait illisible. */
   @media (max-width: 47.99rem) { .ecrans :global(img:first-child) { height: 24rem; object-fit: cover; object-position: 0 0; } }
   figcaption { margin-top: 0.75rem; font-size: var(--t-note); color: var(--texte-2); }
-  /* Même hauteur pour les deux écrans. */
-  @media (min-width: 48rem) { .ecrans { grid-template-columns: 1.37fr 0.9fr; gap: 1.5rem; } .ecrans :global(img + img) { max-width: none; } }
+  @media (min-width: 48rem) { .deux { grid-template-columns: 1.37fr 0.9fr; gap: 1.5rem; } .ecrans :global(img + img) { max-width: none; } }
 </style>

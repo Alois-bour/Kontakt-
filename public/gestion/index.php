@@ -280,6 +280,12 @@ try {
 
         case 'realisations':
             $liste = lireRealisations($depot->lire(REALISATIONS));
+            if ($methode === 'POST' && ($_POST['faire'] ?? '') === 'page') {
+                $afficher = saisie('afficher') === '1';
+                $json = json_encode(['pageRealisations' => $afficher], JSON_THROW_ON_ERROR | JSON_PRETTY_PRINT);
+                $depot->enregistrer('Administration : ' . ($afficher ? 'affiche' : 'masque') . ' la page Réalisations', [AFFICHAGE => str_replace('    ', '  ', $json) . "\n"], [AFFICHAGE => saisie('version_affichage') ?: null]);
+                $versPage('?page=realisations', 'La page Réalisations sera ' . ($afficher ? 'affichée' : 'masquée') . ' dans 5 à 10 minutes.');
+            }
             if ($methode === 'POST') {
                 $n = (int) ($_POST['n'] ?? -1);
                 $vers = isset($_POST['vers']) ? (int) $_POST['vers'] : $n + (($_POST['faire'] ?? '') === 'monter' ? -1 : 1);
@@ -288,7 +294,7 @@ try {
                 $depot->enregistrer('Administration : change l’ordre des réalisations', [REALISATIONS => ecrireRealisations($liste)], [REALISATIONS => saisie('version')]);
                 $versPage('?page=realisations', 'Le nouvel ordre est enregistré. La mise en ligne prend 5 à 10 minutes.');
             }
-            cadre('Réalisations', vueRealisations($liste, (string) $depot->version(REALISATIONS)), $nonce);
+            cadre('Réalisations', vueRealisations($liste, (string) $depot->version(REALISATIONS), lireAffichage($depot->lire(AFFICHAGE))['pageRealisations'], (string) $depot->version(AFFICHAGE)), $nonce);
 
         case 'realisation':
             $liste = lireRealisations($depot->lire(REALISATIONS));
@@ -299,17 +305,19 @@ try {
 
             $lue = saisie('version');
             $fichiers = [];
-            $liensPerdus = fn(array $l) => implode(', ', partiesCitees('/realisations', array_map(fn($c) => adresse($c['nom']), $l), textesPublies($depot)));
+            $liensPerdus = fn(array $l) => implode(', ', partiesCitees('/realisations', array_map(fn($c) => adresse($c['nom']), array_filter($l, fn($c) => empty($c['masquee']))), textesPublies($depot)));
             if (($_POST['faire'] ?? '') === 'supprimer') {
                 if ($n === null) $versPage('?page=realisations');
                 array_splice($liste, $n, 1);
-                if (!array_filter($liste, 'estSite')) throw new Incident('Gardez au moins un site internet ou une vente en ligne.');
+                if (!array_filter($liste, 'siteAffiche')) throw new Incident('Gardez au moins un site internet ou une vente en ligne affiché.');
                 if ($perdues = $liensPerdus($liste)) throw new Incident("Un article mène encore à ce client. Modifiez d’abord ce lien : $perdues");
                 $message = "retire la réalisation $actuelle[nom]";
             } else {
                 // Les champs inconnus de l'administration sont conservés.
                 $r = $actuelle;
                 foreach (array_keys(CHAMPS_REALISATION) as $champ) $r[$champ] = saisie($champ);
+                unset($r['masquee']);
+                if (empty($_POST['affichee'])) $r['masquee'] = true;
                 $e = erreursRealisation($r, array_values(array_filter($liste, fn($i) => $i !== $n, ARRAY_FILTER_USE_KEY)));
                 // Les champs masqués pour ce type gardent leur ancienne valeur : changer de type ne perd rien.
                 if (!estSite($r)) foreach (CHAMPS_SITE as $champ) $r[$champ] = $actuelle[$champ] ?? '';
@@ -320,7 +328,7 @@ try {
                     if ($image) { $r[$champ] = "/$image[0]"; $fichiers[$image[0]] = $image[1]; }
                     elseif (!empty($_POST["sans_$champ"]) && ($champ === 'mobile' || !estSite($r))) unset($r[$champ]);
                 }
-                if (!isset($e['nom']) && $n !== null && ($perdues = $liensPerdus(array_replace($liste, [$n => $r])))) $e['nom'] = "Un article mène à ce client sous son ancien nom. Modifiez d’abord ce lien : $perdues";
+                if (!isset($e['nom']) && $n !== null && ($perdues = $liensPerdus(array_replace($liste, [$n => $r])))) $e[isset($r['masquee']) ? 'affichee' : 'nom'] = 'Un article mène à ce client' . (isset($r['masquee']) ? '' : ' sous son ancien nom') . ". Modifiez d’abord ce lien : $perdues";
                 if (empty($r['capture']) && (estSite($r) || !empty($r['mobile']))) $e['capture'] ??= estSite($r) ? 'Ajoutez une capture du site.' : 'Ajoutez aussi une capture sur ordinateur, ou retirez celle du téléphone.';
                 if ($e) {
                     if ($fichiers) $e['general'] = 'Choisissez de nouveau vos images : elles n’ont pas été gardées.';

@@ -1,3 +1,4 @@
+import affichage from '../content/affichage.json';
 export const nom = 'Kontaktcom';
 
 /** Les deux entrées du site. */
@@ -37,6 +38,10 @@ export const kits = [
 ];
 
 /** Toutes les pages, rangées par clientèle : menu et pied de page. */
+/** Réglé dans l'administration. Masquée, la page reste à son adresse, hors du menu, des liens et de Google. */
+export const pageRealisations: boolean = affichage.pageRealisations;
+const visible = (l: { href: string }) => pageRealisations || l.href !== '/realisations/';
+
 export const plan = [
   { titre: 'Petites entreprises', href: '/petites-entreprises/', liens: [
     { href: '/petites-entreprises/#kits', label: 'Kits' },
@@ -53,7 +58,7 @@ export const plan = [
     { href: '/realisations/', label: 'Dernières réalisations' },
     { href: '/conseils/', label: 'Conseils' },
     { href: '/devis/', label: 'Demander un devis' },
-  ] },
+  ].filter(visible) },
 ];
 
 export const navigation = [
@@ -61,7 +66,7 @@ export const navigation = [
   { href: '/logiciels-metier/', label: 'Logiciels métier' },
   { href: '/realisations/', label: 'Dernières réalisations' },
   { href: '/conseils/', label: 'Conseils' },
-];
+].filter(visible);
 
 /**
  * Informations légales. `null` = non fournie : la page affiche « [À COMPLÉTER : …] ».

@@ -1,5 +1,5 @@
 ---
-import { universDe } from '../data/site';
+import { pageRealisations, universDe } from '../data/site';
 import { automatisation } from '../scripts/automatisation.mjs';
 import { sceneMetier, type SceneMetier } from '../scripts/scenes-metiers.mjs';
 import { quartier } from '../scripts/quartier.mjs';
@@ -28,7 +28,7 @@ const univers = universDe(Astro.url.pathname);
       <p class="kc-intro">Nous créons la vitrine de votre commerce et le logiciel qui pilote votre entreprise.</p>
       <div class="kc-actions">
         <a href="/devis/">Parlons de votre projet <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-        <a href="/realisations/">Nos réalisations</a>
+        {pageRealisations && <a href="/realisations/">Nos réalisations</a>}
       </div>
       </> : Astro.slots.has('default') && <div class="kc-suite"><slot /></div>}
     </div>
@@ -82,8 +82,8 @@ const univers = universDe(Astro.url.pathname);
   .kc-actions{display:flex;align-items:center;gap:clamp(1rem,2.2vw,2.5rem);margin-top:2.3rem;flex-wrap:wrap;font-weight:var(--kc-fort);font-size:var(--kc-bouton)}
   .kc-actions a:first-child{background:var(--kc-action);color:var(--kc-encre);padding:.9em 1.35em;border-radius:var(--capsule);display:flex;align-items:center;gap:1em;transition:background var(--net)}
   .kc-actions a:first-child:hover{background:var(--kc-survol)}
-  .kc-actions a:last-child{padding:.25em 0;border-bottom:1px solid var(--kc-lien)}
-  .kc-actions a:last-child:hover{border-color:var(--blanc)}
+  .kc-actions a+a{padding:.25em 0;border-bottom:1px solid var(--kc-lien)}
+  .kc-actions a+a:hover{border-color:var(--blanc)}
   .kc-arrow{width:1.15em;height:1.15em;flex:none}
   .kc-pause svg{width:1.125rem;height:1.125rem;margin:auto}
   .kc-play,.kc-stop .kc-bars{display:none}

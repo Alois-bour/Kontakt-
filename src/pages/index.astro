@@ -1,4 +1,5 @@
 ---
+import { pageRealisations } from '../data/site';
 import Base from '../layouts/Base.astro';
 import HeroKontakt from '../components/HeroKontakt.astro';
 import Composer from '../components/Composer.astro';
@@ -30,9 +31,9 @@ import Maintenance from '../components/Maintenance.astro';
       <div class="tete">
         <div>
           <h2>Dernières réalisations</h2>
-          <p class="chapo">Un cabinet de gestion de patrimoine, un restaurant, un spécialiste des portes et fenêtres : trois métiers, trois sites.</p>
+          <p class="chapo">Des sites créés pour des entreprises de Lorraine.</p>
         </div>
-        <a class="lien" href="/realisations/">Découvrir ces projets</a>
+        {pageRealisations && <a class="lien" href="/realisations/">Découvrir ces projets</a>}
       </div>
       <Projets />
     </div>

@@ -24,7 +24,11 @@ Adresse : <https://kontaktcom.fr/gestion/>. Elle est installée sur le serveur o
 
 **Retirer un article.** En bas des réglages, « Retirer du site » : il redevient un brouillon. Si une autre page du site y mène encore, l'administration refuse et la nomme.
 
-**Ajouter un client.** « Réalisations », puis « Ajouter un client ». Choisissez d'abord le type : il décide où le projet apparaît. Un site internet ou une vente en ligne est présenté en grand. Une application est présentée en grand sur la page Réalisations si elle a une capture, sinon en une ligne ; elle tient en une ligne sur les pages PME et Logiciels métier, avec les images de la première qui en a. Un projet « Autre » tient en une ligne sur la page Réalisations. Changer de type ne supprime rien. Le rendu sur le site s'affiche pendant la saisie. Les images font 8 Mo au plus. Glissez une carte ou utilisez les flèches pour changer l'ordre. N'écrivez que des faits confirmés.
+**Ajouter un client.** « Réalisations », puis « Ajouter un client ». Choisissez d'abord le type : il décide où le projet apparaît. Un site internet ou une vente en ligne est présenté en grand. Une application est présentée en grand sur la page Réalisations si elle a une capture, sinon en une ligne ; elle tient en une ligne sur les pages PME et Logiciels métier, avec les images de la première qui en a. Un projet « Autre » tient en une ligne sur la page Réalisations. Changer de type ne supprime rien.
+
+**Masquer un projet ou la page.** Dans une fiche, « Afficher sur le site » met un projet de côté sans l'effacer. En haut de la liste, « Afficher la page Réalisations » retire la page du menu, des liens et de Google ; son adresse fonctionne toujours et les aperçus des autres pages mènent au site de chaque client. Il reste toujours au moins un site affiché.
+
+**Images et ordre.** Le rendu sur le site s'affiche pendant la saisie. Les images font 8 Mo au plus. Glissez une carte ou utilisez les flèches pour changer l'ordre. N'écrivez que des faits confirmés.
 
 **Suivre la mise en ligne.** L'état s'affiche en bas du menu. Si une publication est refusée, le site en ligne ne change pas.
 
@@ -76,7 +80,7 @@ Utilisez un compte Matomo qui peut seulement voir les statistiques, jamais le co
 - `src/styles/gestion.css` (habillage), `src/scripts/gestion.ts` (comportement) et `src/scripts/editeur.ts` (éditeur, qui garde du Markdown). Un article que l'éditeur ne saurait pas rendre à l'identique s'ouvre en texte brut.
 - Le tableau des demandes se met à jour en relisant la page rendue par PHP : garder les repères `.tableau`, `.volet`, `[data-fiche]` et `.sauvegarde`.
 - `src/pages/gestion/` : cadre et modèle d'aperçu en Astro, transformés en PHP par `scripts/preparer-gestion.mjs`. Garder les repères `KC-…`.
-- Contenus : `src/content/conseils/*.md`, `src/content/brouillons/*.md` (hors du site) et `src/content/realisations.json`.
+- Contenus : `src/content/conseils/*.md`, `src/content/brouillons/*.md` (hors du site), `src/content/realisations.json` et `src/content/affichage.json` (page Réalisations affichée ou non).
 - Demandes : `demandes.php`, appelé aussi par `public/devis.php`. Les calculs de l'accueil sont dans `statistiquesDemandes()`. Une fiche par fichier dans `~/kontaktcom-gestion/demandes/`, jamais dans le dépôt. Une fiche impossible à écrire ne doit jamais empêcher l'e-mail de partir. La durée de conservation est écrite dans `demandes.php`, `src/data/site.ts` et la page Confidentialité.
 - `visites.php` interroge l'API de Matomo en une requête, clé dans le corps. `preferences.php` garde les modèles et les réglages. `matin.php` ne se lance qu'en ligne de commande. `emails-devis.php` contient l'envoi d'e-mail, partagé avec `devis.php`.
 - `notifications.php` chiffre et envoie les notifications (Web Push) ; `service.js` les affiche. La clé du site et les appareils sont dans `~/kontaktcom-gestion/notifications.json` : sans ce fichier, chaque appareil doit s'inscrire de nouveau. L'envoi se fait après la réponse au client et ne peut pas bloquer une demande.

@@ -6,6 +6,8 @@ declare(strict_types=1);
 const ARTICLES = 'src/content/conseils/';
 const BROUILLONS = 'src/content/brouillons/';
 const REALISATIONS = 'src/content/realisations.json';
+/** Pages que Kontaktcom peut masquer (src/data/site.ts). */
+const AFFICHAGE = 'src/content/affichage.json';
 const CAPTURES = 'src/assets/realisations/';
 const INSECABLE = "\u{00A0}";
 const THEMES = ['site' => 'Site internet', 'logiciel' => 'Logiciel métier'];
@@ -212,6 +214,15 @@ function estSite(array $r): bool
     return in_array($r['type'] ?? 'site', ['site', 'vente'], true);
 }
 
+/** Il en faut toujours un : l'accueil et les pages des sites montrent au moins un exemple. */
+function siteAffiche(array $r): bool { return estSite($r) && empty($r['masquee']); }
+
+function lireAffichage(?string $source): array
+{
+    $a = json_decode((string) $source, true);
+    return ['pageRealisations' => ($a['pageRealisations'] ?? true) !== false];
+}
+
 function erreursRealisation(array $r, array $autres): array
 {
     $e = [];
@@ -223,7 +234,7 @@ function erreursRealisation(array $r, array $autres): array
         elseif (str_contains($r[$nom], '[À COMPLÉTER')) $e[$nom] = 'Il reste un passage « [À COMPLÉTER] ».';
     }
     if (!isset($e['type']) && !isset(TYPES_REALISATION[$r['type']])) $e['type'] = 'Choisissez un type.';
-    if (!isset($e['type']) && !$site && !array_filter($autres, 'estSite')) $e['type'] = 'Gardez au moins un site internet ou une vente en ligne.';
+    if (!isset($e['type']) && !siteAffiche($r) && !array_filter($autres, 'siteAffiche')) $e[$site ? 'affichee' : 'type'] = 'Gardez au moins un site internet ou une vente en ligne affiché.';
     if ($site && !isset($e['url']) && (!str_starts_with($r['url'], 'https://') || !filter_var($r['url'], FILTER_VALIDATE_URL))) $e['url'] = 'L’adresse complète commence par https://';
     if ($site && !isset($e['teinte']) && !preg_match('/^#[0-9a-f]{6}$/i', $r['teinte'])) $e['teinte'] = 'Choisissez une couleur, par exemple #d6b56e.';
     if (!isset($e['nom']) && adresse($r['nom']) === '') $e['nom'] = 'Écrivez un nom avec des lettres.';

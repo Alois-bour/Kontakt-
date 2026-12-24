@@ -36,7 +36,13 @@ Dans le terminal du serveur :
 tail ~/kontaktcom-deploiement/journal.txt     # voir les dernières installations
 ```
 
-Après un `retour`, la version écartée n'est pas réinstallée. La prochaine publication reprend normalement. Si `scripts/deployer.sh` change dans le dépôt, il faut recopier le fichier sur le serveur.
+Après un `retour`, la version écartée n'est pas réinstallée. La prochaine publication reprend normalement. Si `scripts/deployer.sh` change dans le dépôt, il faut recopier le fichier sur le serveur :
+
+```bash
+cd ~/kontaktcom-deploiement && rm -rf copie && git clone -q --depth 1 github-kontaktcom:Alois-bour/Kontakt-.git copie && install -m 700 copie/scripts/deployer.sh deployer.sh; rm -rf copie
+```
+
+Le journal signale une connexion à GitHub qui échoue ou une installation bloquée. Pour voir ce qui la bloque : `ps -ef | grep -v grep | grep -E 'deployer|kontaktcom'`.
 
 ### Première installation sur le serveur
 

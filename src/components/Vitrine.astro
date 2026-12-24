@@ -45,7 +45,7 @@ import { kits, options } from '../data/site';
     initiale.textContent = nom[0].toUpperCase();
     enseigne.setAttribute('font-size', String(Math.min(31, 560 / nom.length)));
     site.setAttribute('font-size', String(Math.min(25, 215 / nom.length)));
-    const lumiere = avec.includes('site') ? '#ffdc9c' : avec.length ? '#a89a86' : '#4a5390';
+    const lumiere = avec.includes('site') ? '#ffdc9c' : avec.length ? '#a89a86' : '#546586';
     $$('.vit', form).forEach((v) => v.setAttribute('fill', lumiere));
     const kit = kits.find((k) => k.avec.join() === avec.join());
     $<HTMLInputElement>('[name="projet"]', form).value = avec.includes('vente') ? 'vente' : 'site';

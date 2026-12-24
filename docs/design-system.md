@@ -7,18 +7,18 @@
 | Portée | Variables | Application |
 | --- | --- | --- |
 | `:root` | `--marque`, `--graisse-logo`, `--serre-logo`, `--hauteur-logo` | K et signature de navigation |
-| `:root` | `--encre`, `--fond`, `--texte`, `--gouttiere`, `--bloc` | Typographie, couleurs et rythme des pages |
+| `:root` | `--fond` (blanc), `--surface` (brume : bandes et encadrés), `--panneau` (cartes et champs), `--blanc` (perle, sur fond nuit), `--encre`, `--texte`, `--gouttiere`, `--bloc` | Typographie, couleurs et rythme des pages |
 | `[data-univers]` | `--accent` | Surcharges rue et verre selon [universDe](../src/data/site.ts) |
 | `:root` | `--kc-*` | Bandeaux, texte, actions, parcours et mouvement |
 | `:root` | `--ville-*` | Routes, fenêtres, façades et grille du SVG intégré |
 
-Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne reçoivent pas la feuille de style. En cas de changement du K, synchroniser les deux signatures, le favicon, Logo.astro et l’enseigne de quartier.mjs.
+Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne reçoivent pas la feuille de style. En cas de changement du K, synchroniser les deux signatures, le favicon, Logo.astro et l’enseigne de quartier.mjs. Un changement de couleur touche aussi les images `logo.png`, `apple-touch-icon.png`, `og.jpg` et les icônes de `public/gestion/`, son manifeste, les balises `theme-color` et le gabarit des e-mails.
 
 ## Composants
 
 - [Entête](../src/components/Entete.astro) — le nom en texte donne son nom accessible au lien. Le K est décoratif. La barre montre les deux clientèles (Petites entreprises, PME et organisations) et le devis, rien de plus. Le bouton « Menu », présent à toutes les largeurs, ouvre toutes les pages, rangées selon `plan` dans `src/data/site.ts`, comme le pied de page.
 - [HeroKontakt](../src/components/HeroKontakt.astro) — une seule occurrence par page, un seul h1. Hors variante compacte, la petite ligne `sujet` fait partie du h1 : y nommer le métier et la ville. Titre de graisse 550, interligne 1,04 et approche −0,055 em. Les actions utilisent la graisse 600. Aux largeurs ≤ 54 rem, le texte, la ville et les parcours se succèdent. Le seuil reste dans la media query CSS.
-- **Actions** — le bouton orange utilise `--kc-action` et `--kc-encre`. Le lien secondaire est souligné. Le focus sur fond nuit utilise `--kc-focus` et la navigation active utilise `--menu-actif`. Ces deux tokens pointent vers `--kc-action` (orange de marque sur fond nuit), indépendamment de l’univers. Le focus sur fond clair conserve le token `--focus` pour garantir sa visibilité. Dans les sections claires, conserver `.bouton` et `.bouton.discret`.
+- **Actions** — le bouton corail utilise `--kc-action` et `--kc-encre`. Le lien secondaire est souligné. Le focus sur fond nuit utilise `--kc-focus` et la navigation active utilise `--menu-actif`. Ces deux tokens pointent vers `--kc-action` (corail de marque sur fond nuit), indépendamment de l’univers. Le focus sur fond clair conserve le token `--focus` pour garantir sa visibilité. Dans les sections claires, conserver `.bouton` et `.bouton.discret`.
 - [Quartier](../src/scripts/quartier.mjs) — le SVG est généré à la construction. Garder les coordonnées dans le générateur et les couleurs dans les tokens. Les éléments décoratifs ne portent aucune information indispensable.
 
 - [CadreDevis](../src/components/CadreDevis.astro) — cadre commun au formulaire et à sa confirmation. Une colonne avant 62 rem, puis deux. Le titre, le résumé et le lien de contact restent visibles à toutes les largeurs. Le slot nommé `illustration` reçoit le dessin et le slot principal le formulaire ou le panneau de confirmation.
@@ -27,11 +27,11 @@ Modifier les valeurs dans tokens.css. Les SVG autonomes du dossier public ne re�
 - [Formulaire de devis](../src/components/FormulaireDevis.astro) — trois étapes (projet, besoin, coordonnées). Le fil indique la progression et le rang reste annoncé avec la légende. Les six cartes sont des boutons radio natifs, avec icône, coche et fond `--devis-selection`. Une action pleine par étape, « Retour » en filet. L’aide s’adapte au choix du projet. Sans JavaScript, les trois groupes sont présentés ensemble.
 - [Parcours de devis](../src/components/ParcoursDevis.astro) — dès 62 rem, le dessin isométrique accompagne le formulaire sur fond nuit. Chaque étape révèle sa liaison à l’aide de `data-etape` et de CSS. Aucune animation en boucle. Sur petit écran, la présentation courte précède directement les choix.
 
-- [Administration](../src/styles/gestion.css) — application privée, à part du site public : navigation de nuit, fond pâle, panneaux blancs, tailles de texte fixes. L'orange signale l'action principale et ce qui attend une réponse, le bleu glace un devis envoyé, `--app-gagne` un projet gagné. Icônes au trait de `icone()` dans `public/gestion/vues.php`.
+- [Administration](../src/styles/gestion.css) — application privée, à part du site public : navigation de nuit, fond brume, panneaux blancs, tailles de texte fixes. Le corail signale l'action principale et ce qui attend une réponse, le bleu glace un devis envoyé, `--app-gagne` un projet gagné. Icônes au trait de `icone()` dans `public/gestion/vues.php`.
 
 ### Variantes de page
 
-`HeroKontakt` est commun aux pages du site. L’accueil montre la ville et ses deux parcours. Les pages commerciales fournissent le début du titre dans `titre` et la suite orange dans `accent`. La scène est choisie par `universDe` par défaut. Pour une page métier, `scene="automatisation"` sélectionne le générateur dédié `src/scripts/automatisation.mjs` : formulaire, traitement et devis à valider, liés par des flux animés. Les cinq autres scènes métier sont définies dans [scenes-metiers.mjs](../src/scripts/scenes-metiers.mjs), avec des primitives SVG partagées. Les scènes dédiées utilisent les mêmes tokens et commandes de pause. Le slot principal reçoit les actions et le slot `suite` accueille le sélecteur de services PME.
+`HeroKontakt` est commun aux pages du site. L’accueil montre la ville et ses deux parcours. Les pages commerciales fournissent le début du titre dans `titre` et la suite corail dans `accent`. La scène est choisie par `universDe` par défaut. Pour une page métier, `scene="automatisation"` sélectionne le générateur dédié `src/scripts/automatisation.mjs` : formulaire, traitement et devis à valider, liés par des flux animés. Les cinq autres scènes métier sont définies dans [scenes-metiers.mjs](../src/scripts/scenes-metiers.mjs), avec des primitives SVG partagées. Les scènes dédiées utilisent les mêmes tokens et commandes de pause. Le slot principal reçoit les actions et le slot `suite` accueille le sélecteur de services PME.
 
 | Valeur de `scene` | Page | Illustration |
 | --- | --- | --- |

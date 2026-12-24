@@ -4,7 +4,7 @@ export function quartier(univers = 'commun') {
   const rand=()=> (seed=seed*16807%2147483647)/2147483647
   const project=(x,y,z=0)=>[420+x-y,334+(x+y)*.46-z].map(Math.round).join(' ')
   const line=(d,c,w=1,extra='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" ${extra}/>`
-  const orange='var(--marque)', ice='var(--ville-glace)'
+  const corail='var(--marque)', ice='var(--ville-glace)'
   let grid='',blocks='',lights=''
   for(let n=-600;n<=600;n+=25){
     grid+='M'+project(-650,n)+'L'+project(650,n)+'M'+project(n,-650)+'L'+project(n,650)
@@ -15,11 +15,11 @@ export function quartier(univers = 'commun') {
     for(const road of [path,cross]){
       let d=road(6*dir)
       lights+=line(road(14*dir),'var(--ville-route)',.75)+line(d,'var(--ville-voie)',.9)
-      lights+=line(d,dir>0?orange:ice,2.1,`class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -${rand()});animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * ${rand()})"`)
+      lights+=line(d,dir>0?corail:ice,2.1,`class="kc-trace" pathLength="100" style="animation-delay:calc(var(--kc-dephasage) * -${rand()});animation-duration:calc(var(--kc-trajet-min) + var(--kc-trajet-variation) * ${rand()})"`)
     }
   }
   function tower(x,y,b,h,mode,service) {
-    const color=mode===1?orange:ice
+    const color=mode===1?corail:ice
     const roof=`M0 0L${-b} ${-.46*b}v${-h}l${b} ${-.46*b} ${b} ${.46*b}v${h}Z`
     let s=`<path d="${roof}" fill="var(--ville-ombre)" stroke="var(--ville-contour)"/>`
     for(const sign of [-1,1]){
@@ -44,12 +44,12 @@ export function quartier(univers = 'commun') {
         ${line(lines,'var(--ville-trame)',.55,'opacity=".65"')}
         ${mode===3 ? boutique(b,h) : ''}
         ${mode===2&&sign===-1?'<path transform="translate(65 18) scale(-.45 .45)" fill="var(--marque)" d="M0 0H34V100H0ZM40 35L68 0H108L68 46H40ZM40 54H68L108 100H68L40 65Z"/>':''}
-        ${line('M0 0H'+b+'V'+h,mode===2?orange:'var(--ville-arete)',1.25)}
+        ${line('M0 0H'+b+'V'+h,mode===2?corail:'var(--ville-arete)',1.25)}
       </g>`
     }
     s+=`<path d="M0 ${-h}l${-b} ${-.46*b} ${b} ${-.46*b} ${b} ${.46*b}Z" fill="var(--ville-toit)" stroke="${color}"/>`
     for(let i=1;i<=3;i++)s+=line('M'+(-b*i/4)+' '+(-h-.46*b*i/4)+'l'+b+' '+(-.46*b),'var(--ville-ligne)',.65)
-    if(h>145)s+=line('M0 '+(-h-b*.46)+'v-38m-5 38v-21','var(--ville-antenne)',1)+line('M0 '+(-h-b*.46-38)+'v-5',orange,2)
+    if(h>145)s+=line('M0 '+(-h-b*.46)+'v-38m-5 38v-21','var(--ville-antenne)',1)+line('M0 '+(-h-b*.46-38)+'v-5',corail,2)
     return `<g transform="translate(${project(x,y)})"><g class="kc-rise${service ? ` tour-${service}` : ''}" style="animation-delay:calc(var(--kc-decalage) * ${x+y+380})">${s}</g></g>`
   }
   // Façade dans le repère local de chaque face du bâtiment.
@@ -57,10 +57,10 @@ export function quartier(univers = 'commun') {
     const largeur = b / 8
     let store = ''
     for (let i=0; i<8; i++) {
-      store += `<path d="M${i*largeur} 0h${largeur}l4 10v4h-${largeur}v-4Z" fill="${i%2 ? 'var(--kc-nuit)' : orange}" stroke="${orange}" stroke-width=".7"/>`
+      store += `<path d="M${i*largeur} 0h${largeur}l4 10v4h-${largeur}v-4Z" fill="${i%2 ? 'var(--kc-nuit)' : corail}" stroke="${corail}" stroke-width=".7"/>`
     }
     return `<g transform="translate(0 ${h-56})">
-      <rect width="${b}" height="56" fill="var(--kc-horizon)" stroke="${orange}"/>
+      <rect width="${b}" height="56" fill="var(--kc-horizon)" stroke="${corail}"/>
       <rect x="4" y="16" width="${b-8}" height="36" fill="var(--kc-rue)" opacity=".8"/>
       ${line('M'+b*.36+' 15v38M'+b*.68+' 15v38M2 25h'+(b-4),'var(--kc-nuit)',3)}
       ${store}

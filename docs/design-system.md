@@ -78,3 +78,12 @@ La pause arrête la ville et la parallaxe. Les flux se suspendent hors écran. A
 2. Examiner l’accueil à 320 px, de part et d’autre de 54 rem et sur grand écran. Contrôler les retours à la ligne et le menu.
 3. Parcourir les actions au clavier, suspendre puis reprendre la ville. Répéter avec la réduction de mouvement et sans JavaScript.
 4. Comparer les pages petites entreprises et PME. Vérifier leurs polices, surfaces, boutons et états de focus.
+
+### Portfolio des réalisations
+
+La page Réalisations utilise `Portfolio.astro` sur fond nuit. Le hero de ville garde son animation, avec une hauteur plus courte pour donner la place aux projets. Le catalogue est construit à partir de `src/data/realisations.ts` ; les fiches continuent d'être administrées dans la gestion.
+
+- Ordinateur : index à gauche, grande capture originale à droite, miniatures en bas. Le survol prévisualise un projet ; un clic ou la validation au clavier sélectionne son ancre.
+- Mobile : miniatures défilantes horizontalement et aperçu en dessous. Les boutons de filtre limitent les projets par type, et un sélecteur ordinateur/mobile apparaît lorsque les deux captures existent.
+- Le corail souligne uniquement la sélection active. Les captures restent dans leurs couleurs originales, sans montage ni contenu inventé. Les applications sans capture restent identifiées par leur nom et leur prestation.
+- Sans JavaScript, l'index et toutes les fiches sont accessibles par les ancres existantes. La transition d'opacité respecte la préférence de réduction des animations. Le bandeau de devis blanc et le pied de page commun restent inchangés.

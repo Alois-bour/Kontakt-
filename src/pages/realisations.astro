@@ -1,70 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
-import Capture from '../components/Capture.astro';
+import Portfolio from '../components/Portfolio.astro';
 import AppelDevis from '../components/AppelDevis.astro';
-import References from '../components/References.astro';
-import { autres, logiciels, realisations } from '../data/realisations';
-// Nancy d'abord : c'est l'adresse de l'agence.
+import { realisations } from '../data/realisations';
 const lieux = realisations.filter((r) => r.lieu && r.lieuTexte).sort((a, b) => Number(b.lieu === 'Nancy') - Number(a.lieu === 'Nancy'));
 ---
-<Base titre="Dernières réalisations de sites internet en Lorraine" description="Sites internet, logos et textes créés en Lorraine par Kontaktcom : un restaurant à Nancy, un cabinet de patrimoine près de Metz, un spécialiste des fenêtres.">
-  <EntetePage sujet="Sites internet en Lorraine" titre="Dernières" accent="réalisations" texte="Une sélection de projets menés par Kontaktcom. À chaque métier, un site qui lui ressemble." />
-  <div class="pile" style={`--plans:${realisations.map((_, i) => `--plan-${i}`).join()}`}>
-    {realisations.map((r, i) => (
-      <article id={r.id} style={`--teinte:${r.teinte};--plan:--plan-${i};--suivant:--plan-${i + 1}`}>
-        <div class="ecran">
-          <div class="texte">
-            <h2>{r.nom}</h2>
-            <p>{r.activite}</p>
-            <p>{r.prestation}</p>
-            <a class="lien" href={r.url}>Visiter {new URL(r.url).hostname.replace('www.', '')}</a>
-          </div>
-          <div class="vue" data-devoiler="0" style={`--nom:capture-${r.id}`}><Capture fichier={r.capture} nom={r.nom} page={r.page} prioritaire={i === 0} sizes="(min-width: 60rem) 75vw, 110vw" /></div>
-        </div>
-      </article>
-    ))}
+<Base titre="Dernières réalisations de sites internet en Lorraine" description="Sites internet, logos et textes créés en Lorraine par Kontaktcom : un restaurant à Nancy, un cabinet de patrimoine près de Metz, un spécialiste des fenêtres.">
+  <div class="hero-portfolio">
+    <EntetePage sujet="Dernières" titre="Réalisations." texte="Sites internet et logiciels métier conçus à Nancy." />
   </div>
-  <References titre="Logiciels et applications" liste={logiciels} ancres />
-  <References titre="Autres projets" liste={autres} ancres />
+  <Portfolio />
   <section class="section lieux"><div class="cadre duo">
-    <div>
-      <h2>Une agence à Nancy, des clients en Lorraine</h2>
-    </div>
+    <div><h2>Une agence à Nancy, des clients en Lorraine</h2></div>
     <ul class="lignes">{lieux.map((r) => <li><h3>{r.lieu}</h3><p>{r.lieuTexte}</p></li>)}</ul>
   </div></section>
-  <AppelDevis titre="À votre tour" />
+  <AppelDevis titre="Parlons de votre projet" />
 </Base>
 <style>
-  article { overflow: hidden; background: var(--nuit); }
-  .ecran { display: grid; gap: 2rem; padding-top: clamp(2.5rem, 6vw, 5rem); background: var(--fond-projet); }
-  .texte { display: grid; align-content: start; justify-items: start; gap: 1rem; padding-inline: var(--gouttiere); }
-  h2 { font-size: var(--t-page); }
-  .vue { margin-left: var(--gouttiere); overflow: hidden; view-transition-class: capture; }
-  .vue :global(img) { width: 100%; height: auto; min-height: 14rem; object-fit: cover; object-position: left top; }
-  /* Seul le projet demandé prolonge l'image cliquée : les autres sont sous la pile. */
-  article:target .vue { view-transition-name: var(--nom); }
-  article { scroll-margin-top: -1rem; }
-  article :focus-visible { outline-color: currentColor; }
-  @media (min-width: 60rem) {
-    .ecran { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; min-height: 36rem; padding-left: max(var(--gouttiere), (100vw - var(--largeur)) / 2 + var(--gouttiere)); }
-    .texte { padding: 0 0 clamp(2.5rem, 6vw, 5rem); align-self: end; }
-    .vue { margin: 0; }
-    .vue :global(img) { height: 100%; }
+  .hero-portfolio.hero-portfolio :global(.kc h1 .kc-tag) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hero-portfolio.hero-portfolio :global(.kc.interieur h1) { font-size: var(--t-affiche); }
+  .hero-portfolio.hero-portfolio :global(.kc-intro) { max-width: 39rem; }
+  @media (min-width: 54.01rem) {
+    .hero-portfolio.hero-portfolio :global(.kc.interieur .kc-main) { min-height: clamp(20rem, 27vw, 25rem); grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+    .hero-portfolio.hero-portfolio :global(.kc-sky svg) { max-height: 24rem; }
+    .hero-portfolio.hero-portfolio :global(.kc.interieur .kc-copy) { padding-block: 3rem; }
   }
-  /* Grand écran : chaque réalisation reste en place pendant que la suivante la recouvre. */
-  @media (min-width: 60rem) and (min-height: 43rem) and (prefers-reduced-motion: no-preference) {
-    article { position: sticky; top: var(--entete); }
-    .ecran { height: calc(100svh - var(--entete)); max-height: 62rem; }
-    /* Au clavier, plus de superposition : l'élément actif n'est jamais caché. */
-    .pile:has(:focus-visible) article { position: static; }
-    @supports (animation-timeline: view()) {
-      .pile { timeline-scope: var(--plans); }
-      article { view-timeline: var(--plan); }
-      article:not(:last-child) .ecran { animation: reculer linear both; animation-timeline: var(--suivant); animation-range: entry 0% entry 100%; }
-    }
+  @media (max-width: 54rem) {
+    .hero-portfolio.hero-portfolio :global(.kc.interieur h1) { font-size: clamp(2.6rem, 10.1vw, 5rem); }
+    .hero-portfolio.hero-portfolio :global(.kc.interieur .kc-art) { height: min(57vw, 20rem); }
   }
-  .lieux { position: relative; background: var(--fond); }
-  .lieux h2 { font-size: var(--t-section); }
-  @keyframes reculer { to { transform: scale(0.93); opacity: 0.45; } }
+  .lieux { padding-block: clamp(2.5rem, 5vw, 5rem); }
 </style>

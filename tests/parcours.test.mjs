@@ -88,6 +88,45 @@ test('chaque page : un seul grand titre, aucun débordement, aucune image cassé
   }));
 });
 
+test('portfolio : filtrer, sélectionner et retrouver une réalisation par son ancre', async () => {
+  const page = await visiteur({ viewport: { width: 1440, height: 900 } });
+  await page.goto(`${banc.origine}/realisations/`);
+  await page.waitForSelector('[data-active]');
+  const projets = page.locator('[data-projet]:visible');
+  assert.equal(await projets.count(), 1);
+  const cibles = page.locator('.index a');
+  if (await cibles.count() > 1) {
+    const cible = cibles.nth(1);
+    const id = await cible.getAttribute('data-choix');
+    await cible.hover();
+    assert.equal(await projets.getAttribute('id'), id);
+    await cible.focus();
+    await page.keyboard.press('Enter');
+    assert.ok(page.url().endsWith('#' + id));
+    await page.reload();
+    await page.waitForSelector('[data-active]');
+    assert.equal(await projets.getAttribute('id'), id);
+  }
+  await page.locator('[data-filtre=sites]').click();
+  assert.equal(await projets.getAttribute('data-famille'), 'sites');
+  assert.equal(await page.locator('.index li[data-famille=logiciels]:visible').count(), 0);
+  await page.context().close();
+});
+
+test('portfolio : sur mobile et sans JavaScript, les projets restent accessibles', async () => {
+  const page = await visiteur({ hasTouch: true });
+  await page.goto(`${banc.origine}/realisations/`);
+  await page.waitForSelector('[data-active]');
+  const premier = page.locator('.pellicule a').first();
+  await premier.tap();
+  assert.equal(await page.locator('[data-projet]:visible').getAttribute('id'), await premier.getAttribute('data-choix'));
+  await page.context().close();
+  const statique = await visiteur({ javaScriptEnabled: false });
+  await statique.goto(`${banc.origine}/realisations/`);
+  assert.equal(await statique.locator('[data-projet]:visible').count(), await statique.locator('.index a').count());
+  await statique.context().close();
+});
+
 test('aucune erreur JavaScript ni PHP', () => {
   assert.deepEqual(erreurs, []);
   assert.deepEqual(banc.incidents(), []);

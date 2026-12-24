@@ -1,5 +1,4 @@
 ---
-import Logo from './Logo.astro';
 import place from '../assets/ville/stanislas.webp';
 import { entreprise, nom, plan } from '../data/site';
 const annee = new Date().getFullYear();
@@ -9,7 +8,7 @@ const fenetres = [[680, 192], [1209, 192], [806, 244], [1426, 192]];
 <footer class="nuit">
   <div class="cadre haut">
     <div class="identite">
-      <a class="marque" href="/"><Logo />{nom}</a>
+      <a class="titre" href="/">{nom}</a>
       <p>Agence digitale à Nancy depuis 2010.</p>
       {entreprise.email && (
         <address>
@@ -45,7 +44,7 @@ const fenetres = [[680, 192], [1209, 192], [806, 244], [1426, 192]];
   </div>
   <div class="base">
     <div class="cadre">
-      <p>© {annee} {nom}, {entreprise.directeurPublication} EI</p>
+      <p>© {annee} {nom}</p>
       <ul>
         <li><a href="/mentions-legales/">Mentions légales</a></li>
         <li><a href="/confidentialite/">Confidentialité</a></li>
@@ -68,18 +67,18 @@ const fenetres = [[680, 192], [1209, 192], [806, 244], [1426, 192]];
 
 <style>
   footer { border-top: 1px solid var(--nuit-2); }
-  .haut { display: grid; gap: 2rem; padding-block: clamp(2.5rem, 5vw, 5rem) 1.5rem; }
-  footer a { display: inline-flex; align-items: center; min-height: var(--cible); text-decoration: none; line-height: 1.3; }
-  .marque { gap: var(--ecart-logo); font-size: clamp(2.25rem, 3.25vw, 3.05rem); font-weight: var(--graisse-logo); letter-spacing: var(--serre-logo); line-height: 1; }
-  .identite p { margin-block: 1rem; color: var(--texte-nuit); }
-  address { font-style: normal; font-size: clamp(1.15rem, 1.55vw, 1.5rem); font-weight: var(--kc-fort); }
+  .haut { display: grid; gap: 2rem; padding-block: calc(clamp(2.5rem, 4vw, 4rem) + 1rem) .5rem; }
+  footer a { display: inline-flex; align-items: center; min-height: 2rem; text-decoration: none; line-height: 1.3; }
+  .identite p, nav li a { font-size: clamp(.9375rem, 1.15vw, 1rem); color: var(--texte-2); }
+  .identite p { display: flex; align-items: center; min-height: 2rem; line-height: 1.4; }
+  address { font-style: normal; font-size: var(--t-ui); font-weight: var(--fine); }
   address a { gap: .55em; }
   address svg { width: 1em; color: var(--marque); }
   nav { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   nav div:last-child { grid-column: 1 / -1; }
   nav div:last-child ul, .base ul { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
-  .titre { font-size: clamp(1.05rem, 1.5vw, 1.4rem); font-weight: var(--kc-fort); }
-  nav li a { color: var(--texte-nuit); font-size: clamp(.9375rem, 1.24vw, 1.125rem); }
+  .titre { font-size: clamp(1.05rem, 1.35vw, 1.2rem); font-weight: var(--demi); letter-spacing: -.02em; margin-bottom: .35rem; }
+  @media (pointer: coarse) { footer a { min-height: 2.375rem; } }
   .panorama { overflow: hidden; display: grid; justify-items: center; grid-template-columns: minmax(0, 1fr); }
   .place { position: relative; width: max(100%, 47rem); }
   .place img { width: 100%; height: auto; mix-blend-mode: screen; }
@@ -93,10 +92,10 @@ const fenetres = [[680, 192], [1209, 192], [806, 244], [1426, 192]];
   .base .cadre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding-block: 1.25rem; font-size: var(--t-note); color: var(--texte-nuit); }
   .base .cadre { padding-right: max(var(--gouttiere), 5.25rem); }
   @media (max-width: 47.99rem) {
-    .haut { gap: 1.25rem; padding-block: 2rem 1rem; }
-    .identite p { margin-block: .5rem; font-size: var(--t-ui); }
+    .haut { gap: 1.25rem; padding-block: 2.5rem .5rem; }
+    .titre { margin-bottom: .15rem; }
     nav { gap: 1rem; }
-    nav li a { min-height: 2.5rem; }
+    nav li a { padding-block: .25rem; }
     .base .cadre { padding-block: 1rem; }
   }
   @media (max-width: 24rem) { nav { gap: 1rem .75rem; } .base ul { column-gap: .75rem; } }
@@ -104,11 +103,9 @@ const fenetres = [[680, 192], [1209, 192], [806, 244], [1426, 192]];
     nav { grid-template-columns: auto auto auto; justify-content: space-between; }
     nav div:last-child { grid-column: auto; }
     nav div:last-child ul { display: block; }
-    .base .cadre { font-size: var(--t-ui); }
   }
   @media (min-width: 64rem) {
     .haut { grid-template-columns: 32% minmax(0, 1fr); gap: 3%; }
-    .identite p { font-size: clamp(1rem, 1.25vw, 1.2rem); }
   }
-  @media (hover: hover) { footer a:not(.marque):hover { color: var(--blanc); text-decoration: underline; } }
+  @media (hover: hover) { footer a:hover { color: var(--blanc); text-decoration: underline; } }
 </style>

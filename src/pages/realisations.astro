@@ -31,7 +31,7 @@ const lieux = realisations.filter((r) => r.lieu && r.lieuTexte).sort((a, b) => N
     </div>
     <ul class="lignes">{lieux.map((r) => <li><h3>{r.lieu}</h3><p>{r.lieuTexte}</p></li>)}</ul>
   </div></section>
-  <AppelDevis titre="Et si le prochain projet était le vôtre ?" />
+  <AppelDevis titre="À votre tour" />
 </Base>
 <style>
   article { overflow: hidden; background: var(--nuit); }
@@ -45,7 +45,7 @@ const lieux = realisations.filter((r) => r.lieu && r.lieuTexte).sort((a, b) => N
   article { scroll-margin-top: -1rem; }
   article :focus-visible { outline-color: currentColor; }
   @media (min-width: 60rem) {
-    .ecran { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; min-height: 36rem; padding-left: max(var(--gouttiere), (100vw - 80rem) / 2 + var(--gouttiere)); }
+    .ecran { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 4rem; min-height: 36rem; padding-left: max(var(--gouttiere), (100vw - var(--largeur)) / 2 + var(--gouttiere)); }
     .texte { padding: 0 0 clamp(2.5rem, 6vw, 5rem); align-self: end; }
     .vue { margin: 0; }
     .vue :global(img) { height: 100%; }

@@ -31,7 +31,7 @@ const monde = universDe(chemin);
   /* Le flou est posé sur un calque : sur l'en-tête, il décalerait le menu mobile. */
   header::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--fond-entete); backdrop-filter: blur(18px); }
   @media (max-height: 30rem) { header { position: static; } }
-  .barre { display: flex; align-items: center; gap: 1.1rem; min-height: var(--entete); padding-inline: var(--gouttiere); }
+  .barre { display: flex; align-items: center; gap: 1.1rem; width: 100%; max-width: var(--largeur); min-height: var(--entete); margin-inline: auto; padding-inline: var(--gouttiere); }
   .marque { display: flex; flex-shrink: 0; align-items: center; gap: var(--ecart-logo); min-height: 2.75rem; margin-right: auto; font-size: var(--t-sous); font-weight: var(--graisse-logo); letter-spacing: var(--serre-logo); line-height: 1; text-decoration: none; }
   .large { display: none; align-items: center; gap: 1.6rem; }
   .choix { display: flex; gap: 0.25rem; }
@@ -90,7 +90,7 @@ const monde = universDe(chemin);
     #menu { inset: var(--entete) 0 auto; height: auto; max-height: calc(100dvh - var(--entete)); padding-block: clamp(2rem, 3.5vw, 3.25rem) clamp(2.25rem, 4vw, 3.75rem); border-top: 1px solid var(--nuit-2); }
     #menu button { display: none; }
     #menu::backdrop { inset: var(--entete) 0 0; background: rgb(13 18 32 / 0.45); }
-    .groupes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; max-width: 80rem; margin-inline: auto; }
+    .groupes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem; max-width: var(--kc-largeur); margin-inline: auto; }
     header:has(#menu:popover-open) .fermee { visibility: hidden; }
     header:has(#menu:popover-open) .ouverte { visibility: visible; }
     header:has(#menu:popover-open) .traits::before { transform: translateY(0.2rem) rotate(45deg); }

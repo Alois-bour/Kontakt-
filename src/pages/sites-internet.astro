@@ -18,9 +18,9 @@ const besoins = [
 const plus: Boutique[] = [
   { titre: 'Vente en ligne', texte: 'Présentez vos produits, recevez les commandes et les paiements. Votre boutique reste ouverte quand vous fermez.', lien: { label: 'Vendre en ligne', href: '/site-e-commerce/' }, store: '#e08d78', facade: { etages: 2, baies: 2, toit: 'mansarde', eteintes: [1] } },
   { titre: 'Devis en ligne', texte: 'Vos clients choisissent plusieurs produits, comme dans un panier, et vous envoient une demande complète.', lien: { label: 'Recevoir des devis en ligne', href: '/automatisation-devis-en-ligne/' }, store: '#86bda9', facade: { etages: 1, baies: 3, toit: 'pente', eteintes: [0] } },
-  { titre: 'Configurateur', texte: 'Votre produit se décline en options ? Le client compose le sien, puis vous le soumet.', store: '#9eb3d9', facade: { etages: 2, baies: 3, toit: 'pente', eteintes: [2, 3] } },
-  { titre: 'Refonte WordPress', texte: 'Votre site est lent ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en gardant vos contenus.', lien: { label: 'Refaire un site WordPress', href: '/refonte-site-wordpress/' }, store: '#cf9ac0', facade: { etages: 1, baies: 2, toit: 'mansarde' } },
-  { titre: 'Plusieurs langues', texte: 'Vous travaillez avec des clients étrangers ? Votre site s’adresse à eux dans leur langue.', store: '#dcb07a', facade: { etages: 2, baies: 2, toit: 'pente', eteintes: [2] } },
+  { titre: 'Configurateur', texte: 'Votre produit se décline en options ? Le client compose le sien, puis vous le soumet.', store: '#9eb3d9', facade: { etages: 2, baies: 3, toit: 'pente', eteintes: [2, 3] } },
+  { titre: 'Refonte WordPress', texte: 'Votre site est lent ou difficile à modifier ? Nous le reconstruisons sur une base plus légère, en gardant vos contenus.', lien: { label: 'Refaire un site WordPress', href: '/refonte-site-wordpress/' }, store: '#cf9ac0', facade: { etages: 1, baies: 2, toit: 'mansarde' } },
+  { titre: 'Plusieurs langues', texte: 'Vous travaillez avec des clients étrangers ? Votre site s’adresse à eux dans leur langue.', store: '#dcb07a', facade: { etages: 2, baies: 2, toit: 'pente', eteintes: [2] } },
 ];
 const soin = [
   ['Agréable sur téléphone', 'Textes lisibles, boutons faciles à toucher : vos pages s’adaptent à tous les écrans.'],
@@ -50,7 +50,7 @@ const questions = [
   </EntetePage>
   <section class="section"><div class="cadre duo">
     <div>
-      <h2>Quel rôle pour votre site ?</h2>
+      <h2>Quel rôle pour votre site ?</h2>
       <a class="lien" href="/realisations/">Voir les sites déjà réalisés</a><br />
       <a class="lien" href="/conseils/cout-site-internet-artisan/">Combien coûte un site internet ?</a>
     </div>
@@ -70,7 +70,7 @@ const questions = [
     <h2>Des sites déjà en ligne</h2>
     <div class="vues"><Projets vedette /></div>
   </div></section>
-  <Devantures titre="Et si votre site travaillait davantage ?" texte="Présenter votre activité, c’est la base. Il peut aussi préparer vos ventes." boutiques={plus}>
+  <Devantures titre="Faites travailler votre site" texte="Présenter votre activité, c’est la base. Il peut aussi préparer vos ventes." boutiques={plus}>
     <a class="lien" href="/logiciels-metier/">Le relier à un logiciel métier</a>
   </Devantures>
   <Etapes titre="Créer votre site, de l’idée à la mise en ligne" etapes={etapes} />
@@ -79,7 +79,7 @@ const questions = [
     <ul>{soin.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul>
   </div></section>
   <Veille titre="La maintenance de votre site, mois après mois" texte="Un site se surveille et s’entretient. Confiez-nous sa maintenance chaque mois, et gardez l’esprit libre." />
-  <div class="nuit questions"><Questions questions={questions} /></div>
+  <Questions questions={questions} />
   <AppelDevis titre="Votre prochain client vous cherche peut-être déjà" texte="Dites-nous ce que vous faites et ce que vous attendez de votre site. Quelques lignes suffisent pour commencer." href="/devis/?projet=site" />
 </Base>
 <style>
@@ -95,7 +95,6 @@ const questions = [
   .details { padding-bottom: var(--bloc); }
   .details ul { display: grid; gap: 2rem 2.5rem; margin-top: 2.5rem; }
   .details p { margin-top: 0.4rem; color: var(--texte-nuit); }
-  .questions { --texte-2: var(--texte-nuit); --filet: var(--nuit-2); border-top: 1px solid var(--nuit-2); }
   @media (min-width: 40rem) { .enseigne ul, .details ul { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 60rem) {
     .enseigne .cadre { grid-template-columns: 1fr 1.05fr; gap: 5rem; }

@@ -6,6 +6,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 - **Offres** : sites internet et sites de vente en ligne (logo, textes, devis en ligne, configurateur, refonte WordPress, multilingue, formation à la mise à jour), logiciels métier (dont automatisation), et maintenance mensuelle des deux (mises à jour, sauvegardes, sécurité, petites modifications, et hébergement si le client en a besoin).
 - **Contact** : formulaire de devis et adresse e-mail. Ne pas afficher le téléphone, sauf dans les mentions légales, où la loi le demande.
 - **Clients visés** : artisans, commerçants, PME, grandes entreprises, associations et collectivités.
+- **Classement** : par besoin (logiciels métier d’abord, puis sites internet), jamais par taille d’entreprise dans le menu, l’accueil et le pied de page. Kontaktcom veut attirer davantage de PME : ce sont les exemples qui leur parlent. Les pages `/petites-entreprises/` et `/pme/` restent en ligne.
 - **Langue** : français uniquement (`lang="fr"`), vouvoiement.
 - **Ton** : direct et concret. Partir du problème du client, montrer le bénéfice, amener au devis. « Nous » pour Kontaktcom, phrases courtes, pas de jargon ni de promesse de résultat.
 - **Références** — [Charte graphique](docs/charte-graphique.md) et [design system](docs/design-system.md). Les variables de `src/styles/tokens.css` sont importées par `global.css`. Vérifier les deux univers avant de modifier un token global.

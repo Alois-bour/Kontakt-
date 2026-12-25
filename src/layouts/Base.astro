@@ -71,7 +71,7 @@ const graphe = [
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kontaktcom, agence digitale à Nancy : boutiques et tours de verre au crépuscule" />
+    <meta property="og:image:alt" content="Kontaktcom, agence digitale à Nancy : la ville de nuit et la tour K" />
     <meta name="twitter:card" content="summary_large_image" />
     {graphe.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe })} />}
     <script is:inline>
@@ -80,7 +80,7 @@ const graphe = [
       addEventListener('pagereveal', (e) => {
         if (!e.viewTransition) return;
         const c = document.documentElement.classList;
-        const sens = { '/pme/': 'vers-tours', '/petites-entreprises/': 'vers-rue' }[location.pathname] ?? 'simple';
+        const sens = { '/logiciels-metier/': 'vers-tours', '/sites-internet/': 'vers-rue' }[location.pathname] ?? 'simple';
         c.add('passage', sens);
         e.viewTransition.finished.finally(() => c.remove('passage', sens));
       });

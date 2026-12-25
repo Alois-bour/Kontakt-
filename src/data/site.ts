@@ -1,10 +1,10 @@
 import affichage from '../content/affichage.json';
 export const nom = 'Kontaktcom';
 
-/** Les deux entrées du site. */
+/** Les deux entrées du site : on choisit par besoin, jamais par taille d'entreprise. */
 export const univers = [
-  { id: 'petites', href: '/petites-entreprises/', label: 'Petites entreprises' },
-  { id: 'pme', href: '/pme/', label: 'PME et organisations' },
+  { id: 'pme', href: '/logiciels-metier/', label: 'Logiciels métier' },
+  { id: 'petites', href: '/sites-internet/', label: 'Sites internet' },
 ];
 
 /** Univers d'une page : il fixe ses couleurs, ses lettres et son illustration. */
@@ -37,24 +37,23 @@ export const kits = [
   ] },
 ];
 
-/** Toutes les pages, rangées par clientèle : menu et pied de page. */
+/** Toutes les pages, rangées par besoin : menu et pied de page. */
 /** Réglé dans l'administration. Masquée, la page reste à son adresse, hors du menu, des liens et de Google. */
 export const pageRealisations: boolean = affichage.pageRealisations;
 const visible = (l: { href: string }) => pageRealisations || l.href !== '/realisations/';
 
 export const plan = [
-  { titre: 'Petites entreprises', href: '/petites-entreprises/', liens: [
-    { href: '/petites-entreprises/#kits', label: 'Kits' },
-    { href: '/sites-internet/', label: 'Sites internet' },
+  { titre: 'Logiciels métier', href: '/logiciels-metier/', liens: [
+    { href: '/automatisation-devis-en-ligne/', label: 'Automatisation et devis en ligne' },
+    { href: '/pme/', label: 'Des outils pour chaque service' },
+  ] },
+  { titre: 'Sites internet', href: '/sites-internet/', liens: [
     { href: '/site-e-commerce/', label: 'Site e-commerce' },
     { href: '/refonte-site-wordpress/', label: 'Refonte WordPress' },
-  ] },
-  { titre: 'PME et organisations', href: '/pme/', liens: [
-    { href: '/logiciels-metier/', label: 'Logiciels métier' },
-    { href: '/automatisation-devis-en-ligne/', label: 'Automatisation et devis en ligne' },
-    { href: '/maintenance-site-internet/', label: 'Maintenance' },
+    { href: '/petites-entreprises/#kits', label: 'Kits' },
   ] },
   { titre: 'Kontaktcom', href: '/', liens: [
+    { href: '/maintenance-site-internet/', label: 'Maintenance' },
     { href: '/realisations/', label: 'Dernières réalisations' },
     { href: '/conseils/', label: 'Conseils' },
     { href: '/devis/', label: 'Demander un devis' },
@@ -62,8 +61,7 @@ export const plan = [
 ];
 
 export const navigation = [
-  { href: '/sites-internet/', label: 'Sites internet' },
-  { href: '/logiciels-metier/', label: 'Logiciels métier' },
+  ...univers.map(({ href, label }) => ({ href, label })),
   { href: '/realisations/', label: 'Dernières réalisations' },
   { href: '/conseils/', label: 'Conseils' },
 ].filter(visible);

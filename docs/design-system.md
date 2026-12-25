@@ -25,7 +25,7 @@ Pour les réalisations, conserver les couleurs originales des captures. Les fond
 
 ## Composants
 
-- [Entête](../src/components/Entete.astro) — le nom en texte donne son nom accessible au lien. Le K est décoratif. La barre montre les deux clientèles (Petites entreprises, PME et organisations) et le devis, rien de plus. Le bouton « Menu », présent à toutes les largeurs, ouvre toutes les pages, rangées selon `plan` dans `src/data/site.ts`, comme le pied de page.
+- [Entête](../src/components/Entete.astro) — le nom en texte donne son nom accessible au lien. Le K est décoratif. La barre montre les deux métiers (Logiciels métier, Sites internet) et le devis, rien de plus. Le bouton « Menu », présent à toutes les largeurs, ouvre toutes les pages, rangées selon `plan` dans `src/data/site.ts`, comme le pied de page.
 - [HeroKontakt](../src/components/HeroKontakt.astro) — une seule occurrence par page, un seul h1. Hors variante compacte, la petite ligne `sujet` fait partie du h1 : y nommer le métier et la ville. L'écrire en minuscules, sans espacement de lettres. Titre de graisse 550, interligne 1,04 et approche `--serre`, calculée selon la taille du titre. Les actions utilisent la graisse 600. Aux largeurs ≤ 54 rem, le texte, la ville et les parcours se succèdent. Le seuil reste dans la media query CSS.
 - **Actions** — associer `--kc-action` à `--kc-encre` sur le bouton principal, puis `--kc-survol` au survol. Pour les actions secondaires, choisir `.lien` ou `.bouton.discret`. Conserver le focus visible sur les deux types de fond.
 - [Quartier](../src/scripts/quartier.mjs) — le SVG est généré à la construction. Garder les coordonnées dans le générateur et les couleurs dans les tokens. Les éléments décoratifs ne portent aucune information indispensable.
@@ -44,7 +44,7 @@ Pour les réalisations, conserver les couleurs originales des captures. Les fond
 
 ### Variantes de page
 
-`HeroKontakt` est commun aux pages du site. L’accueil montre la ville et ses deux parcours. Les pages commerciales fournissent le début du titre dans `titre` et la suite du titre dans `accent`. La scène est choisie par `universDe` par défaut. Pour une page métier, `scene="automatisation"` sélectionne le générateur dédié `src/scripts/automatisation.mjs` : formulaire, traitement et devis à valider, liés par des flux animés. Les cinq autres scènes métier sont définies dans [scenes-metiers.mjs](../src/scripts/scenes-metiers.mjs), avec des primitives SVG partagées. Les scènes dédiées utilisent les mêmes tokens et commandes de pause. Le slot principal reçoit les actions et le slot `suite` accueille le sélecteur de services PME.
+`HeroKontakt` est commun aux pages du site. L’accueil montre la ville, puis les deux métiers juste en dessous : leurs titres se voient dès le premier écran. Les pages commerciales fournissent le début du titre dans `titre` et la suite du titre dans `accent`. La scène est choisie par `universDe` par défaut. Pour une page métier, `scene="automatisation"` sélectionne le générateur dédié `src/scripts/automatisation.mjs` : formulaire, traitement et devis à valider, liés par des flux animés. Les cinq autres scènes métier sont définies dans [scenes-metiers.mjs](../src/scripts/scenes-metiers.mjs), avec des primitives SVG partagées. Les scènes dédiées utilisent les mêmes tokens et commandes de pause. Le slot principal reçoit les actions et le slot `suite` accueille le sélecteur de services PME.
 
 | Valeur de `scene` | Page | Illustration |
 | --- | --- | --- |

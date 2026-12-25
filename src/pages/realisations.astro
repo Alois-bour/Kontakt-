@@ -6,10 +6,10 @@ import AppelDevis from '../components/AppelDevis.astro';
 import { logiciels } from '../data/realisations';
 import { pageRealisations } from '../data/site';
 // Le texte suit ce qui est affiché : les logiciels peuvent être masqués dans l'administration.
-const quoi = logiciels.length ? { court: 'Sites internet et logiciels', long: 'Sites internet et logiciels métier' } : { court: 'Sites internet', long: 'Sites internet' };
+const quoi = logiciels.length ? 'Sites internet et logiciels métier' : 'Sites internet';
 ---
-<Base horsIndex={!pageRealisations} titre={`Dernières réalisations : ${quoi.court.toLowerCase()} en Lorraine`} description={`${quoi.long} conçus à Nancy par Kontaktcom pour des clients de Lorraine. Une sélection de projets, à parcourir en images.`}>
-  <div class="titre-court"><EntetePage compact sujet={`${quoi.long} conçus à Nancy`} titre="Dernières réalisations" /></div>
+<Base horsIndex={!pageRealisations} titre="Dernières réalisations en Lorraine" description={`${quoi} conçus à Nancy par Kontaktcom pour des clients de Lorraine. Une sélection de projets, à parcourir en images.`}>
+  <div class="titre-court"><EntetePage compact sujet={`${quoi} conçus à Nancy`} titre="Dernières réalisations" /></div>
   <Portfolio />
   <AppelDevis titre="Parlons de votre projet" />
 </Base>

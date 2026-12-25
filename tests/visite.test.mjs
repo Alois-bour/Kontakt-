@@ -12,6 +12,8 @@ after(async () => { await navigateur?.close(); banc?.fermer(); });
 
 const ouvrir = async (chemin, options = {}) => {
   const contexte = await navigateur.newContext({ viewport: { width: 390, height: 700 }, reducedMotion: 'no-preference', ...options });
+  // Sans carte graphique, la page refuserait la 3D : on lève cette limite pour vérifier les autres.
+  await contexte.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t) { return g.call(this, t); }; });
   const page = await nouvellePage(contexte, erreurs);
   await page.goto(banc.origine + chemin);
   return page;
@@ -28,8 +30,14 @@ test('la visite s’affiche, avec un seul grand titre et sans débordement', { t
   await page.context().close();
 });
 
+test('à la demande, la visite s’ouvre malgré les animations réduites', async () => {
+  const page = await ouvrir('/?visite', { reducedMotion: 'reduce' });
+  assert.equal(await page.locator('.visite').count(), 1);
+  await page.context().close();
+});
+
 for (const [cas, chemin, options] of [
-  ['animations réduites', '/?visite', { reducedMotion: 'reduce' }],
+  ['animations réduites', '/', { reducedMotion: 'reduce' }],
   ['version simple', '/?simple', {}],
   ['sans JavaScript', '/?visite', { javaScriptEnabled: false }],
 ]) test(`${cas} : l’accueil habituel reste en place`, async () => {

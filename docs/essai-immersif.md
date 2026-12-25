@@ -5,7 +5,7 @@ Branche `essai-immersif`, à ne pas fusionner sans accord. Seul l'accueil change
 - **Parcours** : arrivée, rue commerçante (sites internet), tour K (logiciels métier), avenue des réalisations, ville éclairée (maintenance), place Stanislas (demande de devis).
 - **Version simple** : l'accueil habituel reste dans la page. Il s'affiche sans JavaScript, sans 3D matérielle, avec les animations réduites, ou à l'adresse `/?simple`.
 - **Réalisations** : les cinq premières de l'administration, avec leurs captures.
-- `/?visite` force la 3D au maximum de sa qualité, pour les captures.
+- `/?visite` ouvre la 3D même avec les animations réduites ; `/?visite=max` garde en plus toute la qualité, pour les captures.
 
 ## Fichiers
 

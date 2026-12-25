@@ -9,11 +9,11 @@ import Maintenance from '../components/Maintenance.astro';
 import Visite from '../components/Visite.astro';
 ---
 <Base titre="Agence digitale à Nancy : sites internet et logiciels" description="Kontaktcom, agence digitale à Nancy, crée sites internet, sites e-commerce et logiciels métier pour artisans, commerçants et PME. Demandez un devis.">
-  {/* Essai immersif. Décidé avant le premier affichage : « /?simple » garde l'accueil habituel, « /?visite » force la 3D sur un rendu logiciel. */}
+  {/* Essai immersif. Décidé avant le premier affichage : « /?simple » garde l'accueil habituel, « /?visite » demande la 3D, même avec les animations réduites ou un rendu logiciel. */}
   <script is:inline>
     (() => {
       const q = new URLSearchParams(location.search);
-      if (q.has('simple') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (q.has('simple') || (!q.has('visite') && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
       try {
         const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !q.has('visite') });
         if (!gl) return;

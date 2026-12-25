@@ -23,11 +23,10 @@ const CHAMPS_ARTICLE = [
 /** Le type décide où la réalisation apparaît et quels champs elle demande. */
 const TYPES_REALISATION = ['site' => 'Site internet', 'vente' => 'Vente en ligne', 'logiciel' => 'Application', 'autre' => 'Autre'];
 /** Champs réservés aux sites et aux boutiques, présentés en grand. */
-const CHAMPS_SITE = ['secteur', 'url', 'activite', 'teinte', 'lieu'];
+const CHAMPS_SITE = ['secteur', 'url', 'activite', 'teinte'];
 const CHAMPS_REALISATION = [
     'nom' => ['Nom du client', 60, true], 'type' => ['Type de projet', 20, true], 'secteur' => ['Secteur', 60, true], 'url' => ['Adresse du site', 200, true], 'activite' => ['Activité du client', 300, true],
     'prestation' => ['Travail réalisé', 600, true], 'page' => ['Légende de la capture', 60, false], 'teinte' => ['Couleur du client', 7, true],
-    'lieu' => ['Lieu', 40, false],
 ];
 
 function adresse(string $t): string

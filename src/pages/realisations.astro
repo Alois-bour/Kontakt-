@@ -3,24 +3,19 @@ import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Portfolio from '../components/Portfolio.astro';
 import AppelDevis from '../components/AppelDevis.astro';
-import { realisations } from '../data/realisations';
+import { logiciels } from '../data/realisations';
 import { pageRealisations } from '../data/site';
-// Nancy d'abord : c'est l'adresse de l'agence.
-const lieux = realisations.filter((r) => r.lieu).sort((a, b) => Number(b.lieu === 'Nancy') - Number(a.lieu === 'Nancy'));
+// Le texte suit ce qui est affiché : les logiciels peuvent être masqués dans l'administration.
+const quoi = logiciels.length ? { court: 'Sites internet et logiciels', long: 'Sites internet et logiciels métier' } : { court: 'Sites internet', long: 'Sites internet' };
 ---
-<Base horsIndex={!pageRealisations} titre="Réalisations : sites internet et logiciels en Lorraine" description="Sites internet et logiciels métier conçus à Nancy par Kontaktcom pour des clients de Lorraine. Une sélection de projets, à parcourir en images.">
-  <div class="titre-court"><EntetePage compact sujet="Sites internet et logiciels métier conçus à Nancy" titre="Dernières réalisations" /></div>
+<Base horsIndex={!pageRealisations} titre={`Dernières réalisations : ${quoi.court.toLowerCase()} en Lorraine`} description={`${quoi.long} conçus à Nancy par Kontaktcom pour des clients de Lorraine. Une sélection de projets, à parcourir en images.`}>
+  <div class="titre-court"><EntetePage compact sujet={`${quoi.long} conçus à Nancy`} titre="Dernières réalisations" /></div>
   <Portfolio />
-  {lieux.length > 0 && <section class="section lieux"><div class="cadre duo">
-    <h2>Une agence à Nancy, des clients en Lorraine</h2>
-    <ul class="lignes">{lieux.map((r) => <li><h3>{r.nom}</h3><p>{r.lieu}</p></li>)}</ul>
-  </div></section>}
   <AppelDevis titre="Parlons de votre projet" />
 </Base>
 <style>
   /* Les projets des clients sont la vedette : le haut de page leur laisse la place. La classe répétée passe devant la variante compacte. */
   .titre-court.titre-court.titre-court :global(.kc-copy) { max-width: none; padding-block: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.25rem, 2vw, 1.75rem); }
   .titre-court.titre-court.titre-court :global(h1) { margin-block: 0.6rem 0; font-size: var(--kc-titre-page-mobile); }
-  .lieux { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
   @media (min-width: 54.01rem) { .titre-court.titre-court.titre-court :global(h1) { font-size: var(--kc-titre-page); } }
 </style>

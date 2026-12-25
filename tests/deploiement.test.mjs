@@ -1,7 +1,7 @@
 // Installation sur le serveur : le site en ligne reste ouvert, le site de dev n'existe jamais sans mot de passe.
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { after, test } from 'node:test';
@@ -53,7 +53,12 @@ test('le site de dev refuse de s’installer sans mot de passe, ou à la place d
   assert.notEqual(installer(dev).status, 0);
   assert.ok(!existsSync(chemin('dev/public/index.html')));
   writeFileSync(chemin('dev/deploiement/motdepasse'), 'essai:x\n');
-  assert.notEqual(installer({ ...dev, PUBLIC: chemin('public_html') }).status, 0);
+  symlinkSync(chemin('public_html'), chemin('www'));
+  for (const PUBLIC of [chemin('public_html'), `${chemin('public_html')}/`, chemin('www'), chemin('dev/../public_html')]) {
+    const r = installer({ ...dev, PUBLIC });
+    assert.notEqual(r.status, 0, PUBLIC);
+    assert.match(r.stdout, /dossier du site en ligne/, PUBLIC);
+  }
   assert.equal(lire('public_html/index.html'), 'en ligne');
 });
 

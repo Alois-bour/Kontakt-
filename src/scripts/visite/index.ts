@@ -17,8 +17,8 @@ export async function visiter(racine: HTMLElement) {
   try { ville = creerVille(toile, ecrans, place, leger); } catch { location.replace('/?simple'); return; }
   toile.addEventListener('webglcontextlost', () => location.replace('/?simple'));
 
-  // « /?visite » garde la qualité maximale, pour les captures.
-  const force = new URLSearchParams(location.search).has('visite');
+  // « /?visite=max » garde la qualité maximale, pour les captures.
+  const force = new URLSearchParams(location.search).get('visite') === 'max';
 
   let l = 0; let h = 0;
   const mesurer = () => {

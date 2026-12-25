@@ -24,7 +24,7 @@ const RAYON_PLACE = 95;
 const borne = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const doux = (a: number, b: number, x: number) => { const t = borne((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
-export function creerVille(toile: HTMLCanvasElement, ecrans: Ecran[], imagePlace: string, leger: boolean) {
+export function creerVille(toile: HTMLCanvasElement, ecrans: Ecran[], imagePlace: string, leger: boolean, imagePrete: () => void) {
   const moteur = new WebGLRenderer({ canvas: toile, antialias: leger, powerPreference: 'high-performance' });
   moteur.outputColorSpace = LinearSRGBColorSpace;
   moteur.setClearColor(0x060606);
@@ -172,7 +172,7 @@ export function creerVille(toile: HTMLCanvasElement, ecrans: Ecran[], imagePlace
   const charger = new TextureLoader();
   const LE = 27; const HE = LE / 1.7;
   const panneaux = ecrans.map((e, i) => {
-    const uniformes = { uImage: { value: null as Texture | null }, uRevele: { value: 0 }, uCadrage: { value: 1 }, uPlafond: { value: leger ? 0.95 : 0.87 } };
+    const uniformes = { uImage: { value: null as Texture | null }, uRevele: { value: 0 }, uCadrage: { value: new Vector2(1, 1) }, uPlafond: { value: leger ? 0.95 : 0.87 } };
     const g = new Group();
     const face = new Mesh(new PlaneGeometry(LE, HE), matiere(N.ecran.vertexShader, N.ecran.fragmentShader, {}, uniformes));
     face.position.z = 0.32;
@@ -185,7 +185,7 @@ export function creerVille(toile: HTMLCanvasElement, ecrans: Ecran[], imagePlace
     g.rotation.y = Math.PI - 0.5; // tournés vers le visiteur, qui recule dans l'avenue
     g.traverse((o) => { o.frustumCulled = false; });
     scene.add(g);
-    const image = () => { if (!uniformes.uImage.value) charger.load(e.image, (t) => { t.anisotropy = 8; const { width, height } = t.image as HTMLImageElement; uniformes.uCadrage.value = Math.min(1, width / 1.7 / height); moteur.initTexture(t); uniformes.uImage.value = t; }); };
+    const image = () => { if (!uniformes.uImage.value) charger.load(e.image, (t) => { t.anisotropy = 8; const { width, height } = t.image as HTMLImageElement; uniformes.uCadrage.value.set(Math.min(1, (1.7 * height) / width), Math.min(1, width / 1.7 / height)); moteur.initTexture(t); uniformes.uImage.value = t; imagePrete(); }); };
     return { uniformes, image, groupe: g };
   });
 
@@ -282,14 +282,15 @@ export function creerVille(toile: HTMLCanvasElement, ecrans: Ecran[], imagePlace
   let reflet = true; let lueur = !leger;
   let L = 1; let H = 1;
   const composer = () => {
-    composeur?.dispose(); composeur = null;
-    if (!lueur) return;
-    const r = new WebGLRenderTarget(L * finesse, H * finesse, { type: HalfFloatType, samples: 4 });
-    composeur = new EffectComposer(moteur, r);
-    composeur.addPass(new RenderPass(scene, camera));
-    eclat = new UnrealBloomPass(new Vector2(L * finesse / 2, H * finesse / 2), 0.36, 0.55, 0.88);
-    composeur.addPass(eclat);
-    fin = new ShaderPass(N.finition); composeur.addPass(fin);
+    if (!lueur) { eclat?.dispose(); fin?.dispose(); composeur?.dispose(); composeur = eclat = fin = null; return; }
+    // Créé une seule fois, puis redimensionné : le recréer remplirait la mémoire graphique.
+    if (!composeur) {
+      composeur = new EffectComposer(moteur, new WebGLRenderTarget(1, 1, { type: HalfFloatType, samples: 4 }));
+      eclat = new UnrealBloomPass(new Vector2(1, 1), 0.36, 0.55, 0.88);
+      fin = new ShaderPass(N.finition);
+      composeur.addPass(new RenderPass(scene, camera)); composeur.addPass(eclat); composeur.addPass(fin);
+    }
+    composeur.setPixelRatio(finesse); composeur.setSize(L, H);
   };
   const taille = (l: number, h: number) => {
     L = l; H = h;
@@ -344,7 +345,7 @@ export function creerVille(toile: HTMLCanvasElement, ecrans: Ecran[], imagePlace
       facade.visible = uPlace.uOpacite.value > 0.01;
       panneaux.forEach((p, i) => { const n = nEcrans + 1; const c = 3 + (i + 1) / n; p.uniformes.uRevele.value = p.uniformes.uImage.value ? doux(c - 0.3 / n, c + 0.12 / n, t) : 0; });
       if (t > 1.6 && imagesDemandees < 0) { imagesDemandees = 1; panneaux.forEach((p) => p.image()); }
-      if (t > 3 && !uPlace.uImage.value) { const vide = new Texture(); uPlace.uImage.value = vide; charger.load(imagePlace, (x) => { x.anisotropy = 8; moteur.initTexture(x); uPlace.uImage.value = x; }); }
+      if (t > 3 && !uPlace.uImage.value) { const vide = new Texture(); uPlace.uImage.value = vide; charger.load(imagePlace, (x) => { x.anisotropy = 8; moteur.initTexture(x); uPlace.uImage.value = x; imagePrete(); }); }
 
       U.uMiroir.value = reflet && camera.position.y < 70 ? 1 : 0;
       if (U.uMiroir.value) {

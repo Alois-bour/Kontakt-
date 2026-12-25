@@ -214,7 +214,7 @@ export const devant = {
     varying vec2 vUv; flat varying vec4 vInfo; varying vec3 vMonde; flat varying float vZ;
     void main() {
       float ouvert = smoothstep(uRideau, uRideau + 16., vZ + vInfo.w * 5.);
-      float a = pow(1. - vUv.y, 1.8) * smoothstep(0., .3, vUv.x) * smoothstep(1., .7, vUv.x);
+      float a = pow(max(0., 1. - vUv.y), 1.8) * smoothstep(0., .3, vUv.x) * smoothstep(1., .7, vUv.x);
       gl_FragColor = vec4(vec3(.42 * a * ouvert * exp(-length(vMonde - uCam) * uBrume)), 1.);
     }`,
   enseigne: commun + /* glsl */ `
@@ -301,7 +301,7 @@ export const voitures = {
     varying vec3 vMonde; varying float vT; varying float vQ;
     void main() {
       vec3 c = vT > .5 ? CORAIL : vec3(.95);
-      gl_FragColor = vec4(c * exp(-pow(length(vMonde - uCam) * uBrume, 1.6)) * pow(vQ, 2.2), 1.);
+      gl_FragColor = vec4(c * exp(-pow(length(vMonde - uCam) * uBrume, 1.6)) * pow(max(0., vQ), 2.2), 1.);
     }`,
 };
 
@@ -359,9 +359,9 @@ export const ecran = {
     varying vec2 vUv; varying vec3 vMonde;
     void main() { vUv = uv; vec4 p = modelMatrix * vec4(position, 1.); vMonde = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }`,
   fragmentShader: commun + /* glsl */ `
-    uniform sampler2D uImage; uniform float uRevele; uniform float uCadrage; uniform float uPlafond;
+    uniform sampler2D uImage; uniform float uRevele; uniform vec2 uCadrage; uniform float uPlafond;
     varying vec2 vUv; varying vec3 vMonde;
-    vec3 lire(vec2 u) { return texture2D(uImage, vec2(u.x, 1. - (1. - u.y) * uCadrage)).rgb; }
+    vec3 lire(vec2 u) { return texture2D(uImage, vec2(.5 + (u.x - .5) * uCadrage.x, 1. - (1. - u.y) * uCadrage.y)).rgb; }
     void main() {
       // L'écran s'allume point par point, puis l'image devient nette.
       vec2 n = vec2(56., 33.);

@@ -64,6 +64,8 @@ test('le site de dev garde sa protection à chaque version et après un retour',
     assert.ok(h.includes(`AuthUserFile "${chemin('dev/deploiement/motdepasse')}"`));
     assert.match(h, /Require valid-user/);
     assert.match(h, /noindex/);
+    assert.match(h, /ErrorDocument 403 https:\/\/dev\.kontaktcom\.fr\//);
+    assert.doesNotMatch(h, /RequireAny/);
     assert.equal(h.match(/AuthType/g).length, 1);
     assert.ok(h.endsWith('Options -Indexes\n'));
   };

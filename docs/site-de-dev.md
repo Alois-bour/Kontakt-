@@ -20,13 +20,19 @@ Les articles et les réalisations se modifient toujours dans l'administration du
 
 `scripts/deployer.sh` ajoute la protection au début du `.htaccess` à chaque installation. Sans fichier de mot de passe, il n'installe rien.
 
+Si `scripts/deployer.sh` change, le recopier sur le serveur et refaire l'installation :
+
+```bash
+cd ~/dev/deploiement && rm -rf copie && git clone -q --depth 1 -b dev github-kontaktcom:Alois-bour/Kontakt-.git copie && install -m 700 copie/scripts/deployer.sh deployer.sh && rm -f version; rm -rf copie; BRANCHE=production-dev PUBLIC=~/dev/public SUIVI=~/dev/deploiement ./deployer.sh
+```
+
 ## Première installation
 
 ### 1. Le sous-domaine
 
 1. Chez le gestionnaire du DNS (serveurs `anycast.me`, OVH), ajouter une entrée **A** : sous-domaine `dev`, même adresse IP que `kontaktcom.fr` (109.234.166.10 au 25 décembre 2026).
 2. Dans cPanel, **Domaines**, créer `dev.kontaktcom.fr` avec la racine `dev/public`. Ne pas partager la racine de `kontaktcom.fr`.
-3. Une fois le DNS actif, créer le certificat HTTPS du sous-domaine dans cPanel, puis activer **Forcer la redirection HTTPS** dans **Domaines**. Sans elle, le mot de passe pourrait circuler en clair.
+3. Une fois le DNS actif, créer le certificat HTTPS du sous-domaine dans cPanel. Laisser **Forcer la redirection HTTPS** désactivé : le script s'en charge.
 
 ### 2. Le mot de passe
 

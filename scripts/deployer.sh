@@ -14,6 +14,7 @@ SUIVI=${SUIVI:-$HOME/kontaktcom-deploiement}
 BRANCHE=${BRANCHE:-production}
 DEPOT=$SUIVI/depot.git
 MOT_DE_PASSE=$SUIVI/motdepasse
+ADRESSE=${ADRESSE:-https://dev.kontaktcom.fr/}
 
 [ -d "$PUBLIC" ] || { echo "Dossier public introuvable : $PUBLIC"; exit 1; }
 # Tout autre site que celui en ligne reste fermé : sans mot de passe, rien n'est installé.
@@ -58,16 +59,20 @@ done
 
 if [ "$BRANCHE" != production ]; then
   # Le renouvellement du certificat HTTPS doit pouvoir lire son dossier sans mot de passe.
+  # Sans HTTPS, tout est refusé et renvoyé vers l'adresse sûre : le mot de passe n'est jamais demandé en clair.
+  # Pas de <RequireAny> : cPanel le refuse, et deux lignes « Require » ont le même effet.
   cat - "$neuf/.htaccess" > "$neuf/.htaccess.protege" <<FIN
 AuthType Basic
 AuthName "Site de dev"
 AuthUserFile "$MOT_DE_PASSE"
 SetEnvIf Request_URI "^/\.well-known/acme-challenge/" certificat
-<RequireAny>
-  Require valid-user
-  Require env certificat
-</RequireAny>
+Require valid-user
+Require env certificat
 ErrorDocument 401 "Site de dev : mot de passe requis."
+<If "%{HTTPS} != 'on' && %{HTTP:X-Forwarded-Proto} != 'https'">
+  Require env certificat
+  ErrorDocument 403 $ADRESSE
+</If>
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow"
   Header always set Strict-Transport-Security "max-age=31536000"

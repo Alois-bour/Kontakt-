@@ -33,7 +33,7 @@ Le noir donne sa profondeur à la page. Les titres blancs et les gris de la vill
 
 ## Composition
 
-**Accueil.** Le titre « Sites internet. Logiciels métier. » tient sur deux lignes en Instrument Sans. Le texte précède les actions « Parlons de votre projet » et « Nos réalisations ». La tour marquée du K relie les petites façades graphite aux tours de verre. Garder le dessin séparé du texte et les deux parcours visibles sous la scène, sans numéro devant.
+**Accueil.** Le titre « Logiciels métier. Sites internet. » tient sur deux lignes en Instrument Sans. Le texte précède les actions « Parlons de votre projet » et « Nos réalisations ». La tour marquée du K relie les petites façades graphite aux tours de verre. Garder le dessin séparé du texte et les deux métiers visibles sous la scène, sans numéro devant.
 
 **Pages commerciales.** Le même hero associe une accroche blanche, une courte présentation et une scène isométrique. La rue se reconnaît aux devantures et aux stores rayés. Le quartier de verre se distingue par ses tours aux arêtes argentées. Les titres restent en Instrument Sans. Bricolage Grotesque est réservé aux enseignes illustrées.
 

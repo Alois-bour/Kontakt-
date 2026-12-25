@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import { nom, plan, univers, universDe } from '../data/site';
 const chemin = Astro.url.pathname;
-const courant = (href: string) => (chemin === href ? 'page' : undefined);
+const courant = (href: string) => (chemin === href.split('#')[0] ? 'page' : undefined);
 const monde = universDe(chemin);
 ---
 <header>

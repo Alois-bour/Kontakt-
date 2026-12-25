@@ -64,7 +64,7 @@ import Visite from '../components/Visite.astro';
   </script>
   <script>
     const visite = document.querySelector<HTMLElement>('.visite');
-    if (visite) import('../scripts/visite').then(({ visiter }) => visiter(visite));
+    if (visite) import('../scripts/visite').then(({ visiter }) => visiter(visite)).catch(() => location.replace('/?simple'));
   </script>
 </Base>
 <style>

@@ -130,16 +130,14 @@
   --kc-texte: clamp(1.05rem,1.42vw,1.3rem);
   --kc-bouton: clamp(.94rem,1.2vw,1.08rem);
   --kc-bouton-mobile: clamp(.9375rem,3.55vw,1rem);
-  --kc-parcours: clamp(1.2rem,1.9vw,1.75rem);
   --kc-legende: 1.0625rem;
   --kc-legende-mobile: .95rem;
-  --kc-serre-liens: -.035em;
 
   --kc-graisse: 550;
   --kc-fort: 600;
   --kc-ligne: 1.04;
   --kc-ligne-intro: 1.53;
-  --kc-bandeau: 7rem;
+  --kc-bandeau: 8.5rem;
 
   /* Mouvement */
   --kc-parallaxe: .65s;

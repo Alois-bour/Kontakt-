@@ -12,7 +12,7 @@ interface Props {
   scene?: 'automatisation' | SceneMetier;
 }
 const {
-  titre = 'Sites internet.', accent, sujet = 'Agence digitale à Nancy', texte, compact = false, scene,
+  titre = 'Logiciels métier.', accent, sujet = 'Agence digitale à Nancy', texte, compact = false, scene,
 } = Astro.props;
 const accueil = Astro.url.pathname === '/';
 const univers = universDe(Astro.url.pathname);
@@ -22,10 +22,10 @@ const univers = universDe(Astro.url.pathname);
     <div class="kc-copy">
       {compact && <p class="kc-tag">{sujet}</p>}
       {/* Le métier et la ville font partie du titre principal, pour la recherche comme pour la lecture à voix haute. */}
-      <h1 id="kc-titre">{!compact && <><span class="kc-tag">{sujet}</span><span class="invisible"> : </span></>}{titre}{accueil ? <><br/><span class="kc-accent">Logiciels métier.</span></> : accent && <> <span class="kc-accent">{accent}</span></>}</h1>
+      <h1 id="kc-titre">{!compact && <><span class="kc-tag">{sujet}</span><span class="invisible"> : </span></>}{titre}{accueil ? <><br/><span class="kc-accent">Sites internet.</span></> : accent && <> <span class="kc-accent">{accent}</span></>}</h1>
       {texte && <p class="kc-intro">{texte}</p>}
       {accueil ? <>
-      <p class="kc-intro">Nous créons la vitrine de votre commerce et le logiciel qui pilote votre entreprise.</p>
+      <p class="kc-intro">Nous créons le logiciel qui pilote votre entreprise et le site qui la fait connaître.</p>
       <div class="kc-actions">
         <a href="/devis/">Parlons de votre projet <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         {pageRealisations && <a href="/realisations/">Nos réalisations</a>}
@@ -42,10 +42,6 @@ const univers = universDe(Astro.url.pathname);
       </button>
     </div>}
   </div>
-  {accueil && <div class="kc-links">
-    <a href="/petites-entreprises/">Petites entreprises <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-    <a href="/pme/">PME et organisations <svg class="kc-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-  </div>}
   <slot name="suite" />
 </section>
 <script>
@@ -69,7 +65,7 @@ const univers = universDe(Astro.url.pathname);
 </script>
 <style>
   .kc{background:radial-gradient(ellipse at 75% 42%,var(--kc-ciel),transparent 48%),linear-gradient(var(--kc-nuit),var(--kc-horizon));color:var(--blanc);overflow:hidden;padding:0 var(--gouttiere)}
-  .kc-main,.kc-links{max-width:var(--kc-largeur);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .kc-main{max-width:var(--kc-largeur);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center}
   .kc-main{min-height:clamp(34rem,calc(100svh - var(--entete) - var(--kc-bandeau)),52rem)}
   .kc-copy{position:relative;z-index:1;padding:4rem 0}
   .kc-tag{display:flex;align-items:center;gap:.8rem;font-size:var(--kc-legende);font-weight:var(--fine);letter-spacing:0;color:var(--kc-intro)}
@@ -92,11 +88,6 @@ const univers = universDe(Astro.url.pathname);
   .kc-sky{position:absolute;inset:-5% -14% -5% -7%;display:grid;align-content:center;mask-image:radial-gradient(ellipse closest-side,#000 69%,transparent 100%)}
   .kc-sky :global(svg){width:100%;height:auto;max-height: min(50vw, 48rem);overflow:visible}
   .kc-pause{position:absolute;right:0;bottom:1.3rem;width:var(--cible);height:var(--cible);border-radius:50%;border:1px solid var(--kc-bord);color:var(--blanc);background:var(--kc-nuit);cursor:pointer;padding:0}
-  .kc-links{border-top:1px solid var(--kc-filet);min-height:var(--kc-bandeau)}
-  .kc-links a{display:flex;align-items:center;gap:1rem;font-size:var(--kc-parcours);letter-spacing:var(--kc-serre-liens);font-weight:var(--fine);min-height:3rem;padding-right:2.5rem}
-  .kc-links a+a{border-left:1px solid var(--kc-filet);padding:0 0 0 2.5rem}
-  .kc-links .kc-arrow{margin-left:auto}
-  .kc-links a:hover{color:var(--kc-action)}
   .kc :focus-visible{outline:2px solid var(--kc-focus);outline-offset:4px}
   .kc :global(.kc-trace){stroke-dasharray:6 94;stroke-linecap:round}
   @media(prefers-reduced-motion:no-preference){
@@ -113,7 +104,7 @@ const univers = universDe(Astro.url.pathname);
   @keyframes kc-build{from{transform:scaleY(.04);opacity:0}}
   @media(prefers-reduced-motion:reduce){.kc-pause{display:none}.kc-sky{transform:none!important}}
   @media(max-width:54rem){
-    .kc-main,.kc-links{display:block;min-height:0}
+    .kc-main{display:block;min-height:0}
     .kc-copy{padding:2.4rem 0 0}
     .kc h1{font-size:var(--kc-titre-mobile);margin:1rem 0}
     .kc-tag{font-size:var(--kc-legende-mobile)}
@@ -124,8 +115,6 @@ const univers = universDe(Astro.url.pathname);
     .kc-art{height:min(84vw,26rem)}
     .kc-sky{inset:0 -12%;justify-items:center}
     .kc-sky :global(svg){max-width:38rem;max-height:min(89vw,28rem)}
-    .kc-links a,.kc-links a+a{min-height:4.7rem;border-left:0;padding:0;gap:.75rem}
-    .kc-links a+a{border-top:1px solid var(--kc-filet)}
   }
   .interieur .kc-main { min-height: clamp(32rem, 73svh, 48rem); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .interieur h1 { font-size: var(--kc-titre-page); white-space: normal; text-wrap: balance; }

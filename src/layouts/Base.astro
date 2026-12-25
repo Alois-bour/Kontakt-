@@ -80,7 +80,7 @@ const graphe = [
       addEventListener('pagereveal', (e) => {
         if (!e.viewTransition) return;
         const c = document.documentElement.classList;
-        const sens = { '/pme/': 'vers-tours', '/petites-entreprises/': 'vers-rue' }[location.pathname] ?? 'simple';
+        const sens = { '/logiciels-metier/': 'vers-tours', '/sites-internet/': 'vers-rue' }[location.pathname] ?? 'simple';
         c.add('passage', sens);
         e.viewTransition.finished.finally(() => c.remove('passage', sens));
       });

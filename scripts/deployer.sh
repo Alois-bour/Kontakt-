@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Lancé par le serveur toutes les 5 minutes : installe la branche « production » dans le dossier public.
+# Pour le site de dev, lancé une seconde fois avec d'autres réglages (voir docs/site-de-dev.md).
 #   deployer.sh          installe la dernière version, si elle a changé
 #   deployer.sh retour   remet la version précédente, jusqu'à la prochaine publication
 # Ne supprime que des fichiers installés par ce script : les autres fichiers du dossier public restent.
@@ -10,9 +11,16 @@ umask 022
 SOURCE=${SOURCE:-github-kontaktcom:Alois-bour/Kontakt-.git}
 PUBLIC=${PUBLIC:-$HOME/public_html}
 SUIVI=${SUIVI:-$HOME/kontaktcom-deploiement}
+BRANCHE=${BRANCHE:-production}
 DEPOT=$SUIVI/depot.git
+MOT_DE_PASSE=$SUIVI/motdepasse
 
 [ -d "$PUBLIC" ] || { echo "Dossier public introuvable : $PUBLIC"; exit 1; }
+# Tout autre site que celui en ligne reste fermé : sans mot de passe, rien n'est installé.
+if [ "$BRANCHE" != production ]; then
+  [ "$PUBLIC" != "$HOME/public_html" ] || { echo "$BRANCHE ne s'installe pas dans le dossier du site en ligne"; exit 1; }
+  [ -s "$MOT_DE_PASSE" ] || { echo "Mot de passe absent : $MOT_DE_PASSE"; exit 1; }
+fi
 mkdir -p "$SUIVI"
 exec 9> "$SUIVI/verrou"
 if ! flock -n 9; then
@@ -34,9 +42,9 @@ else
   # Sans limite, une connexion figée garderait le verrou et bloquerait toutes les installations suivantes.
   # « 9>&- » : git et ses tâches de fond ne gardent pas le verrou.
   GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=3' \
-    timeout -k 10 "${DELAI:-120}" git -C "$DEPOT" fetch -q "$SOURCE" '+refs/heads/production:refs/heads/production' 9>&- ||
+    timeout -k 10 "${DELAI:-120}" git -C "$DEPOT" fetch -q "$SOURCE" "+refs/heads/$BRANCHE:refs/heads/$BRANCHE" 9>&- ||
     { echo "$(date '+%Y-%m-%d %H:%M') GitHub ne répond pas, nouvel essai dans 5 minutes"; exit 1; }
-  cible=$(git -C "$DEPOT" rev-parse refs/heads/production)
+  cible=$(git -C "$DEPOT" rev-parse "refs/heads/$BRANCHE")
   # Une version écartée par « retour » n'est pas réinstallée.
   if [ "$cible" = "$actuelle" ] || [ "$cible" = "$(lire ecartee)" ]; then exit 0; fi
 fi
@@ -47,6 +55,29 @@ git -C "$DEPOT" -c tar.umask=0022 archive "$cible" | tar -x -C "$neuf"
 for f in index.html 404.html devis.php .htaccess; do
   [ -s "$neuf/$f" ] || { echo "$f manque : version refusée"; exit 1; }
 done
+
+if [ "$BRANCHE" != production ]; then
+  # Le renouvellement du certificat HTTPS doit pouvoir lire son dossier sans mot de passe.
+  cat - "$neuf/.htaccess" > "$neuf/.htaccess.protege" <<FIN
+AuthType Basic
+AuthName "Site de dev"
+AuthUserFile "$MOT_DE_PASSE"
+SetEnvIf Request_URI "^/\.well-known/acme-challenge/" certificat
+<RequireAny>
+  Require valid-user
+  Require env certificat
+</RequireAny>
+ErrorDocument 401 "Site de dev : mot de passe requis."
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+FIN
+  mv "$neuf/.htaccess.protege" "$neuf/.htaccess"
+  # La protection avant les pages.
+  cp "$neuf/.htaccess" "$PUBLIC/.htaccess"
+fi
 
 # Les styles et polices d'abord, pour que les nouvelles pages les trouvent.
 if [ -d "$neuf/_astro" ]; then

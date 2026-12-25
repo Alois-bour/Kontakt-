@@ -26,7 +26,7 @@ Tout ce qui arrive sur `main` est publié sur `https://kontaktcom.fr` :
 2. Le site construit est déposé dans la branche `production`. Ne pas la modifier à la main.
 3. Toutes les 5 minutes, l'hébergement o2switch installe la nouvelle version avec sa copie de `scripts/deployer.sh`.
 
-GitHub n'a aucun accès au serveur. Travailler sur une branche, puis fusionner la pull request pour publier.
+GitHub n'a aucun accès au serveur. Les modifications passent d'abord par la branche `dev` et `https://dev.kontaktcom.fr` : [fonctionnement et installation du site de dev](docs/site-de-dev.md).
 
 Dans le terminal du serveur :
 
@@ -117,6 +117,7 @@ La compilation remplace la maquette Astro de confirmation par `devis/confirmatio
 - `tests/devis.test.mjs` : envoi, e-mails, refus des robots, limites par heure ;
 - `tests/gestion.test.mjs` : connexion, articles, réalisations, demandes ;
 - `tests/affichage.test.mjs` : site construit avec la page Réalisations masquée ;
+- `tests/deploiement.test.mjs` : installation du site en ligne et du site de dev, protection par mot de passe ;
 - `tests/parcours.test.mjs` : devis de bout en bout et chaque page, de 320 à 1440 px.
 
 Ils tournent sur chaque pull request et à chaque fusion. Un échec bloque la publication : le site en ligne ne change pas. Ils ne tournent pas pour un enregistrement de l'administration, qui ne change qu'un contenu. Un essai ne doit jamais dépendre d'un article ou d'un client précis.

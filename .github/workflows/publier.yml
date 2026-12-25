@@ -1,11 +1,11 @@
 # Contrôle chaque pull request. Sur main, dépose aussi le site construit dans la branche « production »,
-# que l'hébergement vient lire (voir scripts/deployer.sh). Aucun accès au serveur n'est confié à GitHub.
+# que l'hébergement vient lire (voir scripts/deployer.sh). La branche « dev » alimente « production-dev », pour le site de dev. Aucun accès au serveur n'est confié à GitHub.
 name: Contrôler et publier
 
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -37,7 +37,7 @@ jobs:
       - run: npm test
         if: ${{ !startsWith(github.event.head_commit.message, 'Administration :') }}
       - uses: actions/upload-artifact@v4
-        if: github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
         with:
           name: site
           path: dist
@@ -46,7 +46,7 @@ jobs:
 
   publier:
     needs: controler
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

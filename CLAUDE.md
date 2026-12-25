@@ -65,7 +65,7 @@ Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent
 - Polices hébergées localement, images optimisées avec `astro:assets`.
 - Hébergement o2switch, domaine `https://kontaktcom.fr`. Le formulaire de devis passe par `public/devis.php` ; ses adresses e-mail sont réglées sur le serveur (voir README).
 - `npm run build` transforme la confirmation Astro en page PHP à usage unique. Conserver le repère `KC-REFERENCE`, le contrôle du reçu et l’absence de version HTML statique en production. Les deux e-mails de `public/emails-devis.php` partagent cette référence.
-- Tout ce qui arrive sur `main` est publié automatiquement (voir README). La branche `production` est générée : ne pas la modifier.
+- Tout ce qui arrive sur `main` est publié automatiquement (voir README) ; tout ce qui arrive sur `dev` s'installe sur `https://dev.kontaktcom.fr`, protégé par mot de passe ([mode d'emploi](docs/site-de-dev.md)). Les branches `production` et `production-dev` sont générées : ne pas les modifier.
 - Le dépôt est privé ; n'y mettre aucun secret pour autant.
 
 ## Qualité attendue
@@ -79,5 +79,5 @@ Ne pas ajouter de page sans accord. Le lien « Demander un devis » est présent
 ## Méthode de travail
 
 - Proposer un plan et attendre la validation avant de coder une évolution importante.
-- Travailler sur une branche, puis ouvrir une pull request. Ne jamais pousser directement sur `main` ; seuls les enregistrements de l'administration y vont sans pull request.
+- Partir de `dev`, après y avoir récupéré `main`, travailler sur une branche, puis ouvrir une pull request vers `dev`. Kontaktcom valide sur le site de dev, puis une pull request de `dev` vers `main` met en ligne : la fusionner sans « squash », et seulement avec son accord. Ne jamais pousser directement sur `main` ; seuls les enregistrements de l'administration y vont sans pull request.
 - Avant la pull request : vérifier les types, construire le site, lancer `npm test`, contrôler les pages sur mobile et ordinateur. Un changement du formulaire ou de l'administration s'accompagne de son essai dans `tests/`.

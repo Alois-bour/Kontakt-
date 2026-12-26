@@ -54,6 +54,7 @@ export const plan = [
   ] },
   { titre: 'Kontaktcom', href: '/', liens: [
     { href: '/maintenance-site-internet/', label: 'Maintenance' },
+    { href: '/visite/', label: 'Visite en 3D' },
     { href: '/realisations/', label: 'Dernières réalisations' },
     { href: '/conseils/', label: 'Conseils' },
     { href: '/devis/', label: 'Demander un devis' },

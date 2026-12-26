@@ -16,6 +16,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 - **Appel au devis** — conserver la rupture blanche de `AppelDevis` entre les sections sombres et le pied de page, avec le bouton corail.
 
 - **Finesse** — Traits fins, fonds neutres, une action principale pleine par groupe. Utiliser `.bouton` et `.bouton.discret` dans le contenu. Aucun texte sur les dessins, aucune pastille décorative. Pas de numéro décoratif (« 01 », « 02 ») devant un titre, un lien ou une section : numéroter seulement de vraies étapes ou une liste ordonnée.
+- **Visite en 3D** — page `/visite/` ([mode d'emploi](docs/visite-3d.md)). Seule exception admise pour une bibliothèque : Three.js, chargé uniquement sur cette page. Elle doit rester lisible sans la 3D.
 - **Animations** — CSS natif et TypeScript sans bibliothèque. Garder le texte et les liens accessibles sans JavaScript, respecter `prefers-reduced-motion` et la pause de la ville. La levée des tours utilise `--kc-courbe`.
 - **Skills d'Emil Kowalski** (`.claude/skills/`, source : github.com/emilkowalski/skills) : à suivre pour créer ou relire une animation. Les règles de ce fichier passent avant : pas de bibliothèque d'animation, courbe commune `--souple` pour les interactions courantes.
 - **Skill Impeccable** (`.claude/skills/impeccable/`, version 4.13.20, source : github.com/pbakaus/impeccable) : consignes seules. Son programme (`scripts/`) et ses hooks ne sont volontairement pas installés : ne pas les télécharger sans accord, suivre le cas « Launcher unavailable » et contrôler avec Playwright et Lighthouse. Ce fichier tient lieu de PRODUCT.md et passe avant ses avis de style.
@@ -48,6 +49,7 @@ Site de Kontaktcom, agence digitale à Nancy, qui crée des sites internet et de
 | Refonte WordPress | `/refonte-site-wordpress/` |
 | Maintenance | `/maintenance-site-internet/` |
 | Dernières réalisations (masquable dans l'administration : `pageRealisations` à vérifier avant tout nouveau lien vers elle) | `/realisations/` |
+| Visite en 3D | `/visite/` |
 | Conseils (liste des articles) | `/conseils/` |
 | Articles : remplacer Excel, automatiser les devis, coût d'un site, pourquoi et coût du sur-mesure | `/conseils/…/` |
 | Devis | `/devis/` |

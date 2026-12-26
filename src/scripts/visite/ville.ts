@@ -234,31 +234,31 @@ export function creerVille(toile: HTMLCanvasElement, ecrans: Ecran[], imagePlace
   dome.renderOrder = -1;
 
   /* ---------- Parcours de la caméra ---------- */
+  // Un numéro par chapitre de la page : 0 arrivée, 1 tour, 2 avenue, 3 ville la nuit, 4 place.
   const etapes: Repere[] = [
     [0, [132, 92, 196], [0, 46, 0], 44, 0.0019],
-    [0.5, [88, 66, 262], [14, 30, 80], 48, 0.0024],
-    [0.95, [27, 13, 286], [21, 5, 220], 52, 0.0046],
-    [1.15, [18.4, 3, 262], [22.5, 3.4, 238], 54, 0.0062],
-    [1.5, [18, 2.7, 194], [24, 3.2, 176], 54, 0.0062],
-    [1.85, [18.6, 3, 112], [22.5, 5, 88], 54, 0.0058],
-    [2.02, [21, 5, 74], [10, 30, 10], 55, 0.0044],
-    [2.2, [30, 14, 45], [2, 32, 2], 56, 0.0036],
-    [2.45, [36, 46, 23], [0, 50, 2], 54, 0.003],
-    [2.68, [37, 76, -16], [0, 78, -3], 52, 0.0026],
-    [2.92, [31, 82, -72], [0, 86, 0], 50, 0.0026],
-    [3 + 0.55 / (nEcrans + 1), [26, 40, -78], [4, 38, -30], 49, 0.0032],
+    [0.4, [72, 52, 232], [12, 34, 60], 48, 0.0026],
+    [0.58, [23, 30, 214], [19, 24, 120], 52, 0.0036],
+    [0.7, [21, 7, 172], [20.5, 14, 110], 54, 0.0046],
+    [0.88, [19, 3.4, 118], [18, 15, 60], 55, 0.005],
+    [1.04, [21, 5, 74], [10, 30, 10], 55, 0.0044],
+    [1.2, [30, 14, 45], [2, 32, 2], 56, 0.0036],
+    [1.45, [36, 46, 23], [0, 50, 2], 54, 0.003],
+    [1.68, [37, 76, -16], [0, 78, -3], 52, 0.0026],
+    [1.92, [31, 82, -72], [0, 86, 0], 50, 0.0026],
+    [2 + 0.55 / (nEcrans + 1), [26, 40, -78], [4, 38, -30], 49, 0.0032],
   ];
   // Un arrêt devant chaque écran, puis on reprend de la hauteur.
   for (let i = 0; i < nEcrans; i++) {
-    const t = 3 + (i + 1.2) / (nEcrans + 1); const z = zEcran(i); const l = 0.17 / (nEcrans + 1);
+    const t = 2 + (i + 1.12) / (nEcrans + 1); const z = zEcran(i); const l = 0.14 / (nEcrans + 1);
     etapes.push([t - l, [23, 15.5, z - 31], [0.5, 17, z - 1], 48, 0.0046], [t + l, [23.4, 15, z - 37], [0.5, 17.5, z], 48, 0.0046]);
   }
   etapes.push(
-    [4.25, [44, 74, -318], [2, 40, -120], 48, 0.0022],
-    [4.7, [30, 116, -352], [0, 34, -60], 48, 0.0018],
-    [5.12, [6, 58, -404], [0, 30, -200], 48, 0.002],
-    [5.6, [0, 7, -414], [0, 21, -330], 50, 0.0022],
-    [6, [0, 6, -418], [0, 22.5, -330], 50, 0.0022],
+    [3.2, [44, 74, -318], [2, 40, -120], 48, 0.0022],
+    [3.65, [30, 116, -352], [0, 34, -60], 48, 0.0018],
+    [4.12, [6, 58, -404], [0, 30, -200], 48, 0.002],
+    [4.6, [0, 7, -414], [0, 21, -330], 50, 0.0022],
+    [5, [0, 6, -418], [0, 22.5, -330], 50, 0.0022],
   );
   const valeurs = etapes.map(([, p, c, f, b]) => [...p, ...c, f, b]);
   const lire = (t: number, rendu: number[]) => {
@@ -321,31 +321,31 @@ export function creerVille(toile: HTMLCanvasElement, ecrans: Ecran[], imagePlace
       vise.set(v[3], v[4], v[5]);
       // Le regard suit un peu la souris, davantage quand la scène est vaste.
       // Sur un écran étroit, un peu de recul pour voir chaque réalisation en entier.
-      camera.position.lerp(vise, -0.2 * etroit * doux(3.05, 3.3, t) * (1 - doux(4, 4.3, t)));
+      camera.position.lerp(vise, -0.2 * etroit * doux(2.05, 2.25, t) * (1 - doux(3, 3.25, t)));
       const d = camera.position.distanceTo(vise);
       camera.up.set(0, 1, 0); camera.lookAt(vise);
       camera.translateX(pointe.x * Math.min(d * 0.035, 5)); camera.translateY(-pointe.y * Math.min(d * 0.018, 2.4));
       camera.position.y = Math.max(camera.position.y, 1.6);
       camera.lookAt(vise);
-      camera.fov = v[6] + etroit * (t > 4.9 ? 12 : 20); camera.aspect = L / H;
+      camera.fov = v[6] + etroit * (20 - 8 * doux(3.8, 4.4, t)); camera.aspect = L / H;
       // Le sujet se place à droite du texte ; en hauteur sur un téléphone, au-dessus de lui.
-      const place = doux(5.15, 5.6, t);
+      const place = doux(4.15, 4.6, t);
       const dx = (1 - etroit) * (1 - place) * -0.2; const dy = etroit * (1 - place) * 0.17 - place * (0.2 + etroit * 0.08);
       camera.setViewOffset(L, H, dx * L, dy * H, L, H);
       camera.updateMatrixWorld();
 
       U.uCam.value.copy(camera.position); U.uBrume.value = v[7]; U.uTemps.value = temps; U.uNaissance.value = naissance;
       U.uRideau.value = Math.min(camera.position.z - 44, 260 - 44);
-      U.uMontee.value = -20 + 130 * doux(1.95, 2.75, t);
-      U.uTrace.value = doux(2.35, 2.98, t);
-      U.uOnde.value = 460 * borne((t - 4.18) / 0.75);
+      U.uMontee.value = -20 + 130 * doux(0.95, 1.75, t);
+      U.uTrace.value = doux(1.3, 1.95, t);
+      U.uOnde.value = 460 * borne((t - 3.1) / 0.75);
       U.uAllume.value = 0.17;
       U.uEchelle.value = (H * finesse) / (2 * Math.tan((camera.fov * Math.PI) / 360)) ;
-      U.uPlace.value = uPlace.uOpacite.value = doux(4.75, 5.2, t);
+      U.uPlace.value = uPlace.uOpacite.value = doux(3.75, 4.2, t);
       facade.visible = uPlace.uOpacite.value > 0.01;
-      panneaux.forEach((p, i) => { const n = nEcrans + 1; const c = 3 + (i + 1) / n; p.uniformes.uRevele.value = p.uniformes.uImage.value ? doux(c - 0.3 / n, c + 0.12 / n, t) : 0; });
-      if (t > 1.6 && imagesDemandees < 0) { imagesDemandees = 1; panneaux.forEach((p) => p.image()); }
-      if (t > 3 && !uPlace.uImage.value) { const vide = new Texture(); uPlace.uImage.value = vide; charger.load(imagePlace, (x) => { x.anisotropy = 8; moteur.initTexture(x); uPlace.uImage.value = x; imagePrete(); }); }
+      panneaux.forEach((p, i) => { const n = nEcrans + 1; const c = 2 + (i + 1) / n; p.uniformes.uRevele.value = p.uniformes.uImage.value ? doux(c - 0.3 / n, c + 0.12 / n, t) : 0; });
+      if (t > 0.6 && imagesDemandees < 0) { imagesDemandees = 1; panneaux.forEach((p) => p.image()); }
+      if (t > 2 && !uPlace.uImage.value) { const vide = new Texture(); uPlace.uImage.value = vide; charger.load(imagePlace, (x) => { x.anisotropy = 8; moteur.initTexture(x); uPlace.uImage.value = x; imagePrete(); }); }
 
       U.uMiroir.value = reflet && camera.position.y < 70 ? 1 : 0;
       if (U.uMiroir.value) {

@@ -18,8 +18,8 @@ export async function visiter(racine: HTMLElement) {
   toile.addEventListener('webglcontextlost', (e) => { e.preventDefault(); perdue = true; racine.classList.remove('prete'); });
   toile.addEventListener('webglcontextrestored', () => { perdue = false; change = true; });
 
-  // « /?visite=max » garde la qualité maximale, pour les captures.
-  const force = new URLSearchParams(location.search).get('visite') === 'max';
+  // « ?3d=max » garde la qualité maximale, pour les captures.
+  const force = new URLSearchParams(location.search).get('3d') === 'max';
 
   let l = 0; let h = 0;
   const mesurer = () => {

@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Visite from '../components/Visite.astro';
+---
+<Base titre="Visite en 3D : notre savoir-faire à Nancy" description="Parcourez une ville en 3D créée par Kontaktcom, agence digitale à Nancy : logiciels métier, sites internet et maintenance, au rythme du défilement." partage={{ image: '/visite.jpg', texte: 'La ville en 3D de Kontaktcom, la nuit, avec sa tour marquée du K' }}>
+  {/* Décidé avant le premier affichage. « ?3d » demande la visite, même avec les animations réduites ou un rendu logiciel. */}
+  <script is:inline>
+    (() => {
+      const racine = document.documentElement;
+      const voulue = new URLSearchParams(location.search).has('3d');
+      try {
+        const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: !voulue });
+        if (!gl) return;
+        // Sans carte graphique, le processeur calculerait chaque image : la visite serait saccadée.
+        const infos = gl.getExtension('WEBGL_debug_renderer_info');
+        const carte = String(gl.getParameter(infos ? infos.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        if (!voulue && /swiftshader|llvmpipe|softpipe|software|basic render/i.test(carte)) return;
+        racine.classList.add(voulue || !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'immersif' : 'visitable');
+      } catch { /* la page se lit sans la 3D */ }
+    })();
+  </script>
+  <Visite />
+  <script>
+    const racine = document.documentElement;
+    const visite = document.querySelector<HTMLElement>('.visite')!;
+    if (racine.classList.contains('visitable')) visite.querySelector<HTMLElement>('.lancer')!.hidden = false;
+    // Si la 3D ne se charge pas, la page redevient ordinaire.
+    if (racine.classList.contains('immersif')) import('../scripts/visite').then(({ visiter }) => visiter(visite)).catch(() => racine.classList.remove('immersif'));
+  </script>
+</Base>

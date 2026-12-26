@@ -11,8 +11,8 @@ import Remonter from '../components/Remonter.astro';
 import Pied from '../components/Pied.astro';
 import { entreprise, nom, universDe } from '../data/site';
 
-interface Props { titre: string; description: string; /** Prestation décrite par la page. */ service?: string; /** Page d'offre dont dépend cette page. */ parent?: { titre: string; href: string }; /** Page à tenir hors des moteurs de recherche. */ horsIndex?: boolean; /** Article de la rubrique Conseils. */ article?: { titre: string; publie: string; relu?: string } }
-const { titre, description, service, parent, horsIndex = false, article } = Astro.props;
+interface Props { titre: string; description: string; /** Prestation décrite par la page. */ service?: string; /** Page d'offre dont dépend cette page. */ parent?: { titre: string; href: string }; /** Page à tenir hors des moteurs de recherche. */ horsIndex?: boolean; /** Article de la rubrique Conseils. */ article?: { titre: string; publie: string; relu?: string }; /** Image de partage propre à la page, 1200 × 630, dans public/. */ partage?: { image: string; texte: string } }
+const { titre, description, service, parent, horsIndex = false, article, partage } = Astro.props;
 const titreComplet = `${titre} | ${nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site).href;
 const image = new URL('/og.jpg', Astro.site).href;
@@ -68,10 +68,10 @@ const graphe = [
     {horsIndex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonique} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:url" content={canonique} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={partage ? new URL(partage.image, Astro.site).href : image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kontaktcom, agence digitale à Nancy : boutiques et tours de verre au crépuscule" />
+    <meta property="og:image:alt" content={partage?.texte ?? 'Kontaktcom, agence digitale à Nancy : la ville de nuit et la tour K'} />
     <meta name="twitter:card" content="summary_large_image" />
     {graphe.length > 0 && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graphe })} />}
     <script is:inline>
@@ -80,7 +80,7 @@ const graphe = [
       addEventListener('pagereveal', (e) => {
         if (!e.viewTransition) return;
         const c = document.documentElement.classList;
-        const sens = { '/pme/': 'vers-tours', '/petites-entreprises/': 'vers-rue' }[location.pathname] ?? 'simple';
+        const sens = { '/logiciels-metier/': 'vers-tours', '/sites-internet/': 'vers-rue' }[location.pathname] ?? 'simple';
         c.add('passage', sens);
         e.viewTransition.finished.finally(() => c.remove('passage', sens));
       });

@@ -19,7 +19,8 @@ ADRESSE=${ADRESSE:-https://dev.kontaktcom.fr/}
 [ -d "$PUBLIC" ] || { echo "Dossier public introuvable : $PUBLIC"; exit 1; }
 # Tout autre site que celui en ligne reste fermé : sans mot de passe, rien n'est installé.
 if [ "$BRANCHE" != production ]; then
-  [ "$PUBLIC" != "$HOME/public_html" ] || { echo "$BRANCHE ne s'installe pas dans le dossier du site en ligne"; exit 1; }
+  # « -ef » compare les dossiers eux-mêmes : une barre finale ou un raccourci ne trompe pas le contrôle.
+  [ ! "$PUBLIC" -ef "$HOME/public_html" ] || { echo "$BRANCHE ne s'installe pas dans le dossier du site en ligne"; exit 1; }
   [ -s "$MOT_DE_PASSE" ] || { echo "Mot de passe absent : $MOT_DE_PASSE"; exit 1; }
 fi
 mkdir -p "$SUIVI"

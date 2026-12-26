@@ -1,7 +1,7 @@
 // Chrome, déjà présent sur les machines de GitHub et sur la plupart des ordinateurs. CHROME permet d'en choisir un autre.
 import { chromium } from 'playwright-core';
 
-export const ouvrirNavigateur = () => chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
+export const ouvrirNavigateur = (options = {}) => chromium.launch({ ...options, ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' }) });
 
 /** Page qui relève les erreurs de JavaScript. Une erreur attendue du serveur (4xx, 502) n'en est pas une. */
 export async function nouvellePage(contexte, erreurs) {

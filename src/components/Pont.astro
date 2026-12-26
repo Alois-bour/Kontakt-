@@ -1,10 +1,10 @@
 ---
-// Passage vers l'autre univers, pour que personne ne se sente au mauvais endroit.
+// Passage vers l'autre métier de Kontaktcom.
 interface Props { vers: 'petites' | 'pme' }
 const { vers } = Astro.props;
 const [texte, href, bouton] = vers === 'pme'
-  ? ['Vous avez une équipe, des tableurs et des doubles saisies ?', '/pme/', 'Passer du côté PME']
-  : ['Vous ouvrez un commerce ou vous travaillez seul ?', '/petites-entreprises/', 'Entrer dans la rue'];
+  ? ['Vous avez une équipe, des tableurs et des doubles saisies ?', '/logiciels-metier/', 'Voir les logiciels métier']
+  : ['Il vous faut aussi un site pour vous faire connaître ?', '/sites-internet/', 'Voir les sites internet'];
 ---
 <aside class={vers}><div class="cadre"><p>{texte}</p><a class="bouton discret" href={href}>{bouton}</a></div></aside>
 <style>
